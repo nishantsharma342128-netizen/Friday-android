@@ -1,0 +1,42 @@
+
+name: Build Friday APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract Friday Source
+        run: |
+          mkdir source
+          unzip -q Friday_v0.9.5_source-1.zip -d source
+          find source -name gradlew -type f
+
+      - name: Build APK
+        run: |
+          PROJECT_DIR=$(dirname "$(find source -name gradlew -type f | head -n 1)")
+          chmod +x "$PROJECT_DIR/gradlew"
+          cd "$PROJECT_DIR"
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Friday-v0.9.5-APK
+          path: source/**/app/build/outputs/apk/debug/*.apk
