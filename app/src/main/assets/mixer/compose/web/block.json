@@ -1,0 +1,9 @@
+{
+ "files": [
+  "kotlin/MxWebScreen.kt"
+ ],
+ "activities": [],
+ "permissions": [
+  "android.permission.INTERNET"
+ ]
+}

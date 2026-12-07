@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}#c{display:block;width:100%;height:100%}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script src="three.bundle.min.js"></script>
+<script>
+/* JARVIS v1.2 — holographic 3D face with orb morph + viseme lip sync. Procedural, no external assets. */
+(function(){
+'use strict';
+var B = window.JarvisFace || {onReady:function(){},onMode:function(){},onTap:function(){}};
+var canvas=document.getElementById('c');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setClearColor(0x000000,0);
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(32,1,0.1,50);
+camera.position.set(0,0.05,6.2);
+var CY=0x00e5ff, TEAL=0x00bfa5;
+
+function resize(){var w=window.innerWidth||1,h=window.innerHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;
+  // keep the whole head in view on tall/narrow and short/wide boxes
+  var fitH=2.9, fitW=2.5; var vfov=camera.fov*Math.PI/180;
+  var dH=fitH/2/Math.tan(vfov/2), dW=fitW/2/Math.tan(vfov/2)/camera.aspect; camera.position.z=Math.max(dH,dW)+0.6;
+  camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+
+function gs(x,y,cx,cy,sx,sy){var dx=(x-cx)/sx,dy=(y-cy)/sy;return Math.exp(-(dx*dx+dy*dy));}
+function sstep(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
+
+// ---------------- head geometry (deformed sphere) ----------------
+var headGeo=new THREE.SphereGeometry(1,64,52);
+var pos=headGeo.attributes.position, N=pos.count;
+var base=new Float32Array(N*3), unit=new Float32Array(N*3), jawW=new Float32Array(N), cornerW=new Float32Array(N);
+var MOUTH_Y=-0.47;
+for(var i=0;i<N;i++){
+  var x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+  unit[i*3]=x;unit[i*3+1]=y;unit[i*3+2]=z;
+  var X=x*0.80,Y=y*(y>0?1.0:1.16),Z=z*0.93;
+  if(y<-0.15){var k=Math.pow((-y-0.15)/0.85,1.35);X*=1-0.42*k;Z*=1-0.05*k;}
+  if(y>0.35){X*=1-0.12*(y-0.35);}
+  var f=sstep(0.05,0.7,z), d=0;
+  d+=0.22*gs(x,y,0,-0.10,0.10,0.17);           // nose bridge
+  d+=0.10*gs(x,y,0,-0.25,0.12,0.07);            // nose tip
+  d-=0.11*gs(x,y,-0.30,0.11,0.12,0.075);        // eye sockets
+  d-=0.11*gs(x,y,0.30,0.11,0.12,0.075);
+  d+=0.06*gs(x,y,-0.29,0.25,0.15,0.045);        // brows
+  d+=0.06*gs(x,y,0.29,0.25,0.15,0.045);
+  d+=0.045*gs(x,y,-0.37,-0.17,0.12,0.11);       // cheekbones
+  d+=0.045*gs(x,y,0.37,-0.17,0.12,0.11);
+  d+=0.045*gs(x,y,0,-0.44,0.15,0.07);           // lips mound
+  d-=0.035*gs(x,y,0,-0.57,0.12,0.04);           // chin crease
+  d+=0.05*gs(x,y,0,-0.80,0.22,0.12);            // chin
+  d-=0.05*gs(x,y,-0.62,0.05,0.10,0.18)*sstep(0.0,0.4,z); // temples
+  d-=0.05*gs(x,y,0.62,0.05,0.10,0.18)*sstep(0.0,0.4,z);
+  Z+=d*f*1.0;
+  base[i*3]=X;base[i*3+1]=Y;base[i*3+2]=Z;
+  jawW[i]=sstep(MOUTH_Y+0.03,MOUTH_Y-0.10,y)*sstep(-0.35,0.25,z);
+  cornerW[i]=gs(x,y,0,MOUTH_Y,0.28,0.10)*f;
+}
+function nearestFront(ux,uy){var best=-1,bd=1e9;for(var i=0;i<N;i++){if(unit[i*3+2]<0.2)continue;var dx=unit[i*3]-ux,dy=unit[i*3+1]-uy,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i;}}
+  return new THREE.Vector3(base[best*3],base[best*3+1],base[best*3+2]);}
+
+var params={open:0,wide:0,round:0,fv:0}, applied={open:-1,wide:-1,round:-1};
+var JAW_PIVOT=new THREE.Vector3(0,-0.05,-0.15);
+function applyJaw(){
+  if(Math.abs(applied.open-params.open)<0.002&&Math.abs(applied.wide-params.wide)<0.002&&Math.abs(applied.round-params.round)<0.002)return;
+  applied.open=params.open;applied.wide=params.wide;applied.round=params.round;
+  var a=params.open*0.20, c=Math.cos(a), s=Math.sin(a);
+  var sx=params.wide*0.07-params.round*0.08;
+  for(var i=0;i<N;i++){
+    var X=base[i*3],Y=base[i*3+1],Z=base[i*3+2],w=jawW[i];
+    if(w>0){var ry=Y-JAW_PIVOT.y,rz=Z-JAW_PIVOT.z;var ny=ry*c-rz*s,nz=ry*s+rz*c;Y=Y+(ny+JAW_PIVOT.y-Y)*w;Z=Z+(nz+JAW_PIVOT.z-Z)*w;}
+    X*=1+sx*cornerW[i];
+    pos.setXYZ(i,X,Y,Z);
+  }
+  pos.needsUpdate=true;headGeo.computeVertexNormals();
+}
+for(var i0=0;i0<N;i0++)pos.setXYZ(i0,base[i0*3],base[i0*3+1],base[i0*3+2]);
+headGeo.computeVertexNormals();
+
+var U={time:{value:0},glow:{value:1},vis:{value:0},col:{value:new THREE.Color(CY)},col2:{value:new THREE.Color(0x0a4f66)}};
+var holoMat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,blendSrcAlpha:THREE.OneFactor,blendDstAlpha:THREE.OneFactor,
+ vertexShader:'varying vec3 vN;varying vec3 vV;varying vec3 vW;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);vW=position;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:'uniform float time;uniform float glow;uniform float vis;uniform vec3 col;uniform vec3 col2;varying vec3 vN;varying vec3 vV;varying vec3 vW;'+
+ 'void main(){float fr=pow(1.0-abs(dot(normalize(vN),vV)),2.0);float key=max(dot(normalize(vN),normalize(vec3(0.4,0.5,0.8))),0.0);'+
+ 'float scan=0.8+0.2*sin(vW.y*90.0-time*3.0);float sweep=smoothstep(0.06,0.0,abs(fract(vW.y*0.35-time*0.25)-0.5));'+
+ 'vec3 c=col2*(0.18+0.75*key)+col*(fr*1.25+sweep*0.35);float a=(0.22+0.7*fr+0.35*key)*scan*glow;vec3 o=c*a*vis;gl_FragColor=vec4(o,clamp(max(o.r,max(o.g,o.b)),0.0,1.0));}'});
+var head=new THREE.Group(); scene.add(head);
+var shell=new THREE.Mesh(headGeo,holoMat); head.add(shell);
+var neckMat=holoMat.clone();neckMat.uniforms={time:U.time,glow:{value:0.4},vis:U.vis,col:U.col,col2:U.col2};var neck=new THREE.Mesh(new THREE.CylinderGeometry(0.27,0.36,0.8,48,8,true),neckMat);neck.position.set(0,-1.28,-0.12);scene.add(neck);
+var wireMat=new THREE.MeshBasicMaterial({color:CY,wireframe:true,transparent:true,opacity:0.10,blending:THREE.AdditiveBlending,depthWrite:false});
+var wire=new THREE.Mesh(headGeo,wireMat); wire.scale.setScalar(1.004); head.add(wire);
+
+// glow texture
+function glowTex(){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');var r=g.createRadialGradient(32,32,0,32,32,32);
+ r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.25,'rgba(120,245,255,0.8)');r.addColorStop(1,'rgba(0,229,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);var t=new THREE.CanvasTexture(c);return t;}
+var GT=glowTex();
+
+// ---------------- eyes ----------------
+var eyes=[];
+[-1,1].forEach(function(sd){
+  var p=nearestFront(0.30*sd,0.11); p.z+=0.03;
+  var g=new THREE.Group(); g.position.copy(p); g.lookAt(p.clone().add(new THREE.Vector3(0.18*sd,0.02,1)));
+  var lid=new THREE.Group(); g.add(lid);
+  var almond=new THREE.Mesh(new THREE.CircleGeometry(0.115,40),new THREE.MeshBasicMaterial({color:0x0b6e86,transparent:true,opacity:0.85,blending:THREE.AdditiveBlending,depthWrite:false,depthTest:false}));
+  almond.scale.set(1,0.48,1); lid.add(almond);
+  var rim=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(new THREE.Path().absellipse(0,0,0.12,0.058,0,Math.PI*2,false,0).getPoints(48)),new THREE.LineBasicMaterial({color:0x9ffcff,transparent:true,opacity:0.9,depthTest:false}));
+  lid.add(rim);
+  var iris=new THREE.Group(); lid.add(iris);
+  var ir=new THREE.Mesh(new THREE.RingGeometry(0.022,0.045,32),new THREE.MeshBasicMaterial({color:0x7ff8ff,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthTest:false}));
+  var pu=new THREE.Mesh(new THREE.CircleGeometry(0.018,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,depthTest:false}));
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0x66f6ff,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthTest:false}));sp.scale.set(0.22,0.22,1);
+  iris.add(ir);iris.add(pu);iris.add(sp);
+  [almond,rim,ir,pu].forEach(function(m){m.renderOrder=5;}); sp.renderOrder=6;
+  head.add(g); eyes.push({g:g,lid:lid,iris:iris,mats:[almond.material,rim.material,ir.material,pu.material,sp.material]});
+});
+
+// ---------------- mouth ----------------
+var mp=nearestFront(0,MOUTH_Y); mp.z+=0.025;
+var mouth=new THREE.Group(); mouth.position.copy(mp); mouth.rotation.x=0.18; head.add(mouth);
+var SEG=28;
+function ribbonGeo(){var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((SEG+1)*2*3),3));var idx=[];
+ for(var i=0;i<SEG;i++){var a=i*2,b=a+1,c=a+2,d=a+3;idx.push(a,b,c,b,d,c);}g.setIndex(idx);return g;}
+var upGeo=ribbonGeo(), loGeo=ribbonGeo();
+var lipMat=new THREE.MeshBasicMaterial({color:0x35eaff,transparent:true,opacity:0.55,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthTest:false,depthWrite:false});
+var upLip=new THREE.Mesh(upGeo,lipMat), loLip=new THREE.Mesh(loGeo,lipMat);
+var cavGeo=new THREE.BufferGeometry(); cavGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((SEG*2+1)*3),3));
+(function(){var idx=[];for(var i=1;i<=SEG*2;i++){idx.push(0,i,i===SEG*2?1:i+1);}cavGeo.setIndex(idx);})();
+var cav=new THREE.Mesh(cavGeo,new THREE.MeshBasicMaterial({color:0x010a10,transparent:true,opacity:0.92,side:THREE.DoubleSide,depthTest:false,depthWrite:false}));
+var edgeGeo=new THREE.BufferGeometry(); edgeGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SEG*2*3),3));
+var edge=new THREE.LineLoop(edgeGeo,new THREE.LineBasicMaterial({color:0xc8feff,transparent:true,opacity:0.95,depthTest:false}));
+var teethGeo=new THREE.BufferGeometry(); teethGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(2*3),3));
+var teeth=new THREE.Line(teethGeo,new THREE.LineBasicMaterial({color:0x7ff8ff,transparent:true,opacity:0.0,depthTest:false}));
+cav.renderOrder=7;teeth.renderOrder=8;upLip.renderOrder=9;loLip.renderOrder=9;edge.renderOrder=10;
+mouth.add(cav);mouth.add(teeth);mouth.add(upLip);mouth.add(loLip);mouth.add(edge);
+var mouthGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:CY,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthTest:false}));mouthGlow.scale.set(0.5,0.22,1);mouthGlow.renderOrder=6;mouth.add(mouthGlow);
+function updateMouth(){
+  var o=params.open, w=params.wide, r=params.round, fv=params.fv;
+  var W=0.19*(1+0.28*w-0.40*r);
+  var hu=0.006+o*0.045+r*0.012, hl=0.006+o*0.105+r*0.02;
+  var lift=fv*0.012; // F/V: lower lip tucks up under the teeth
+  var up=upGeo.attributes.position, lo=loGeo.attributes.position, cp=cavGeo.attributes.position, ep=edgeGeo.attributes.position;
+  for(var i=0;i<=SEG;i++){
+    var u=-1+2*i/SEG, sh=Math.pow(Math.max(0,1-u*u),0.75+r*0.6), x=u*W;
+    var bow=0.006*Math.exp(-Math.pow(u/0.18,2))*(1-o);
+    var iu=hu*sh, il=-(hl*sh)+lift*sh;
+    var ou=iu+0.026*Math.pow(Math.max(0,1-u*u),0.5)+0.004-bow, ol=il-0.034*Math.pow(Math.max(0,1-u*u),0.5)-0.004;
+    var cx=x*(1-0.12*r*(1-sh));
+    up.setXYZ(i*2,cx,iu,0);up.setXYZ(i*2+1,cx*1.03,ou,0);
+    lo.setXYZ(i*2,cx,il,0);lo.setXYZ(i*2+1,cx*1.03,ol,0);
+    cp.setXYZ(1+i,cx,iu,0); if(i>0&&i<SEG)cp.setXYZ(1+SEG+(SEG-i),cx,il,0);
+    if(i<SEG)ep.setXYZ(i,cx,iu,0); if(i>0)ep.setXYZ(SEG+(SEG-i),cx,il,0);
+  }
+  cp.setXYZ(0,0,(hu-hl)/2,0); cp.setXYZ(1+SEG,W,0,0);
+  up.needsUpdate=lo.needsUpdate=cp.needsUpdate=ep.needsUpdate=true;
+  var tp=teethGeo.attributes.position; tp.setXYZ(0,-W*0.55,hu*0.55,0);tp.setXYZ(1,W*0.55,hu*0.55,0);tp.needsUpdate=true;
+  teeth.material.opacity=Math.min(1,o*3)*0.7*U.vis.value;
+  mouthGlow.material.opacity=(0.15+o*0.6)*U.vis.value;
+}
+
+// ---------------- holo extras: rings + base ----------------
+var rings=new THREE.Group(); scene.add(rings);
+function ring(r,op,tilt){var m=new THREE.Mesh(new THREE.TorusGeometry(r,0.006,6,120),new THREE.MeshBasicMaterial({color:CY,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=tilt;rings.add(m);return m;}
+var r1=ring(1.15,0.35,Math.PI/2.15), r2=ring(0.9,0.22,Math.PI/2.3);
+r1.position.y=-1.22; r2.position.y=-1.28;
+var arcs=new THREE.Group(); scene.add(arcs);
+for(var k=0;k<3;k++){var a=new THREE.Mesh(new THREE.TorusGeometry(1.45+k*0.12,0.005,4,90,Math.PI*(0.5+0.25*k)),new THREE.MeshBasicMaterial({color:k===1?TEAL:CY,transparent:true,opacity:0.28,blending:THREE.AdditiveBlending,depthWrite:false}));a.rotation.z=k*2.1;arcs.add(a);}
+
+// ---------------- particles: orb <-> face morph ----------------
+var P=1600, pGeo=new THREE.BufferGeometry(), pPos=new Float32Array(P*3), orbP=new Float32Array(P*3), faceIdx=new Int32Array(P), delay=new Float32Array(P);
+for(var j=0;j<P;j++){
+  var t=Math.random();
+  if(t<0.45){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=0.62+Math.random()*0.06;orbP[j*3]=rr*Math.sin(ph)*Math.cos(th);orbP[j*3+1]=rr*Math.sin(ph)*Math.sin(th);orbP[j*3+2]=rr*Math.cos(ph);}
+  else{var R=[0.95,1.12,1.3][Math.floor(Math.random()*3)]+Math.random()*0.02,an=Math.random()*Math.PI*2;orbP[j*3]=R*Math.cos(an);orbP[j*3+1]=R*Math.sin(an);orbP[j*3+2]=(Math.random()-0.5)*0.04;}
+  var fi;do{fi=Math.floor(Math.random()*N);}while(unit[fi*3+2]<-0.3&&Math.random()<0.7);
+  faceIdx[j]=fi; delay[j]=Math.random()*0.25;
+}
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+var pMat=new THREE.PointsMaterial({color:0x8ff9ff,size:0.035,map:GT,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false});
+var pts=new THREE.Points(pGeo,pMat); scene.add(pts);
+var core=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:CY,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false}));core.scale.set(1.9,1.9,1);scene.add(core);
+var core2=new THREE.Sprite(new THREE.SpriteMaterial({map:GT,color:0xffffff,transparent:true,opacity:0.6,blending:THREE.AdditiveBlending,depthWrite:false}));core2.scale.set(0.7,0.7,1);scene.add(core2);
+
+// ---------------- state ----------------
+var morph=0, morphTarget=0, morphDur=1.5, jstate='idle';
+var VIS={A:[0.95,0.45,0.05,0],E:[0.55,0.9,0,0],I:[0.38,0.85,0,0],O:[0.75,0.05,0.9,0],U:[0.38,0,1,0],M:[0,0.15,0,0],F:[0.12,0.35,0,1],R:[0.28,0.4,0.1,0],X:[0,0,0,0]};
+var seq=[], segT=0, speaking=false, closeFast=false;
+var blinkT=2+Math.random()*3, blink=0, look=new THREE.Vector2(), lookT=new THREE.Vector2(), lookTimer=1;
+
+var FACE={
+  show:function(instant){morphTarget=1;morphDur=1.5;if(instant)morph=1;},
+  hide:function(instant){morphTarget=0;morphDur=1.2;if(instant)morph=0;},
+  speak:function(s,replace){try{var a=typeof s==='string'?JSON.parse(s):s;if(replace||!speaking){seq=a.slice();segT=0;}else seq=seq.concat(a);speaking=true;closeFast=false;}catch(e){}},
+  startSpeech:function(){speaking=true;closeFast=false;if(!seq.length){seq=[['A',90],['R',60]];segT=0;}},
+  stop:function(){seq=[];segT=0;speaking=false;closeFast=true;},
+  setState:function(s){jstate=s||'idle';},
+  pose:function(o,w,r){params.open=o;params.wide=w||0;params.round=r||0;seq=[];speaking=false;frozenPose=true;},
+  morphTo:function(m){morph=morphTarget=m;},
+  isSpeaking:function(){return speaking||seq.length>0;},
+  mouth:function(){return params.open;}
+};
+var frozenPose=false;
+window.FACE=FACE;
+canvas.addEventListener('click',function(){try{B.onTap();}catch(e){}});
+
+function ease(t){return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+var clock=new THREE.Clock(), lastMode=-1, tmp=new THREE.Vector3();
+function frame(){
+  var dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime; U.time.value=t;
+  // morph progress
+  if(morph!==morphTarget){var step=dt/morphDur;morph=morphTarget>morph?Math.min(morphTarget,morph+step):Math.max(morphTarget,morph-step);}
+  var mode=morph>=1?1:(morph<=0?0:-1); if(mode!==lastMode&&mode!==-1){lastMode=mode;try{B.onMode(mode===1?'face':'orb');}catch(e){}}
+  var e=ease(morph), faceVis=sstep(0.55,1.0,morph);
+  // lip sync
+  var tgt=VIS.X;
+  if(!frozenPose){
+    if(seq.length){segT+=dt*1000;while(seq.length&&segT>=seq[0][1]){segT-=seq[0][1];seq.shift();}
+      if(seq.length){var cur=VIS[seq[0][0]]||VIS.R,nx=seq.length>1?(VIS[seq[1][0]]||VIS.R):VIS.X,f=sstep(0.55,1.0,segT/seq[0][1])*0.45;
+        tgt=[cur[0]+(nx[0]-cur[0])*f,cur[1]+(nx[1]-cur[1])*f,cur[2]+(nx[2]-cur[2])*f,cur[3]+(nx[3]-cur[3])*f];}}
+    var kk=closeFast?45:(tgt[0]>params.open?24:18), a=1-Math.exp(-dt*kk);
+    params.open+=(tgt[0]-params.open)*a;params.wide+=(tgt[1]-params.wide)*a;params.round+=(tgt[2]-params.round)*a;params.fv+=(tgt[3]-params.fv)*a;
+    if(closeFast&&params.open<0.01)closeFast=false;
+  }
+  applyJaw(); updateMouth();
+  // head idle: sway, breathing, scan
+  var talk=params.open;
+  head.rotation.y=0.20*Math.sin(t*0.37)+0.07*Math.sin(t*0.93)+look.x*0.25;
+  head.rotation.x=0.05*Math.sin(t*0.53)-0.04+look.y*0.15+talk*0.03;
+  head.rotation.z=0.025*Math.sin(t*0.29);
+  var breath=0.5+0.5*Math.sin(t*1.7);
+  head.position.y=0.03*Math.sin(t*0.8);
+  var sb=jstate==='listening'?1.35:(jstate==='thinking'?1.15:(jstate==='speaking'?1.2:1.0));
+  U.glow.value=(0.85+0.15*breath)*sb; U.vis.value=faceVis;
+  head.scale.setScalar(0.85+0.15*e);
+  wireMat.opacity=(0.055+0.03*breath)*faceVis*sb;
+  // eyes: scan + blink
+  lookTimer-=dt; if(lookTimer<=0){lookTimer=1.2+Math.random()*2.4; if(jstate==='listening'){lookT.set(0,0);}else{lookT.set((Math.random()-0.5)*0.9,(Math.random()-0.5)*0.4);}}
+  look.x+=(lookT.x-look.x)*(1-Math.exp(-dt*5));look.y+=(lookT.y-look.y)*(1-Math.exp(-dt*5));
+  blinkT-=dt; if(blinkT<=0){blink=0.0001;blinkT=2.5+Math.random()*3.5;}
+  var lidS=1; if(blink>0){blink+=dt;var b=blink/0.16;lidS=b<0.5?1-b*2*0.92:(b<1?0.08+(b-0.5)*2*0.92:1);if(b>=1)blink=0;}
+  eyes.forEach(function(ey){ey.lid.scale.y=lidS;ey.iris.position.set(look.x*0.045,look.y*0.02,0.002);
+    var eg=(jstate==='listening'?1.0:0.85)+0.15*breath; ey.mats.forEach(function(m,ix){m.opacity=(ix===0?0.8:0.95)*faceVis*Math.min(1,eg);});});
+  lipMat.opacity=0.55*faceVis; cav.material.opacity=0.92*faceVis; edge.material.opacity=0.95*faceVis;
+  // rings
+  rings.children.forEach(function(r,ix){r.material.opacity=(ix?0.22:0.35)*faceVis*(0.8+0.2*breath);r.rotation.z+=dt*(ix?-0.2:0.15);});
+  arcs.rotation.z+=dt*0.25; arcs.children.forEach(function(a,ix){a.material.opacity=0.26*(1-e*0.55)*(0.8+0.2*Math.sin(t*2+ix));a.scale.setScalar(1-0.08*e);});
+  // particles: swirl from orb into the face surface
+  shell.updateMatrixWorld(true);
+  var sw=(1-e)*6.0, mw=shell.matrixWorld, ppos=pGeo.attributes.position;
+  for(var j=0;j<P;j++){
+    var lt=Math.min(1,Math.max(0,(morph-delay[j])/(1-0.25))); var le=ease(lt);
+    var ox=orbP[j*3],oy=orbP[j*3+1],oz=orbP[j*3+2];
+    var ang=t*0.35+sw*(0.5+delay[j])+lt*3.0, ca=Math.cos(ang),sa=Math.sin(ang);
+    var rx=ox*ca-oy*sa, ry=ox*sa+oy*ca, rz=oz;
+    var pulse=1+(jstate==='speaking'?0.04*Math.sin(t*14+j):0)+0.02*breath;
+    var fi=faceIdx[j]; tmp.set(pos.getX(fi),pos.getY(fi),pos.getZ(fi)).applyMatrix4(mw);
+    var sp=Math.sin(lt*Math.PI)*0.5; // bulge outward mid-flight
+    ppos.setXYZ(j,(rx*pulse)*(1-le)+tmp.x*le+rx*sp*0.3,(ry*pulse)*(1-le)+tmp.y*le+ry*sp*0.3,rz*(1-le)+tmp.z*le+sp*0.4);
+  }
+  ppos.needsUpdate=true;
+  pMat.opacity=(1-0.72*faceVis)*(1+0.6*Math.sin(morph*Math.PI)); pMat.size=0.04-0.018*e+0.02*Math.sin(morph*Math.PI);
+  var cs=(1-e); core.material.opacity=0.85*cs*(0.85+0.15*breath)*(jstate==='speaking'?1.2:1); core.scale.setScalar(1.9*(0.6+0.4*cs)+0.1*breath);
+  core2.material.opacity=0.6*cs;
+  renderer.render(scene,camera);
+}
+function loop(){frame();requestAnimationFrame(loop);}
+window.__frame=frame;
+updateMouth();
+try{B.onReady();}catch(e){}
+requestAnimationFrame(loop);
+})();
+</script></body></html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sn_save">Save karo</string>
+    <string name="sn_delete">Delete</string>
+    <string name="sn_cancel">Cancel</string>
+    <string name="sn_confirm_title">Pakka?</string>
+    <string name="sn_empty_list">Abhi kuch nahi hai</string>
+    <string name="sn_no_internet">Internet band hai</string>
+    <string name="sn_saved">Save ho gaya ✅</string>
+    <string name="sn_search_hint">Search karo…</string>
+</resources>

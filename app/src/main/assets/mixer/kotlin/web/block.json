@@ -1,0 +1,12 @@
+{
+ "files": [
+  "kotlin/MxWebActivity.kt",
+  "res/layout/mx_web.xml"
+ ],
+ "activities": [
+  "MxWebActivity"
+ ],
+ "permissions": [
+  "android.permission.INTERNET"
+ ]
+}

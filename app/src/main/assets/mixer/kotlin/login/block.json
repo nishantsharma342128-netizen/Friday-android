@@ -1,0 +1,1 @@
+{"files": ["kotlin/MxLoginActivity.kt", "res/layout/mx_login.xml"], "activities": ["MxLoginActivity"], "permissions": [], "gate": "        if (!MxLoginActivity.unlocked) {\n            startActivity(Intent(this, MxLoginActivity::class.java))\n            finish()\n            return\n        }"}

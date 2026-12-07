@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.ListRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="64dp">
+
+    <TextView
+        android:id="@+id/mx_list_row_icon"
+        style="@style/Kit.Avatar"
+        android:text="📌" />
+
+    <TextView
+        android:id="@+id/mx_list_row_text"
+        style="@style/Kit.Subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="14dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/mx_list_row_tag"
+        style="@style/Kit.Chip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:text="Done"
+        android:visibility="gone" />
+</LinearLayout>

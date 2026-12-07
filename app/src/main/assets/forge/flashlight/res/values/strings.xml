@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Andhere ka dost 🔦</string>
+    <string name="turn_on">🔦\nON</string>
+    <string name="turn_off">💡\nOFF</string>
+    <string name="on">Torch ON</string>
+    <string name="off">Torch OFF</string>
+    <string name="tap_hint">Bade button ko tap karo</string>
+    <string name="sos">🚨 SOS</string>
+    <string name="sos_on">SOS chal raha hai…</string>
+    <string name="strobe">⚡ Strobe</string>
+    <string name="strobe_on">Strobe chal raha hai…</string>
+    <string name="stop_mode">Rokne ke liye chip dobara dabao</string>
+    <string name="no_flash">⚠️ Is phone mein flash nahi mila</string>
+    <string name="busy">Camera abhi busy hai</string>
+    <string name="tip_title">SOS kya hai?</string>
+    <string name="tip">3 chhote, 3 lambe, 3 chhote blink — emergency signal</string>
+</resources>

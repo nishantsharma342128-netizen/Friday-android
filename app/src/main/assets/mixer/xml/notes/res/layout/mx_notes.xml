@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.Screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Kit.TopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/mx_back"
+            style="@style/Kit.HeaderAction"
+            android:text="←" />
+
+        <TextView
+            style="@style/Kit.TopBarTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📝 Notes" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/mx_notes_count"
+        style="@style/Kit.Section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:text="Saare notes" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/mx_notes_list"
+            style="@style/Kit.List"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingBottom="100dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="2dp" />
+
+        <LinearLayout
+            android:id="@+id/mx_notes_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingBottom="48dp">
+
+            <TextView
+                style="@style/Kit.EmptyEmoji"
+                android:text="📝" />
+
+            <TextView
+                style="@style/Kit.EmptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Abhi koi note nahi" />
+
+            <TextView
+                style="@style/Kit.EmptyText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Neeche ＋ dabao aur pehla note likho ✍️" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/mx_notes_new"
+            style="@style/Kit.Fab"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="20dp"
+            android:text="＋" />
+    </FrameLayout>
+</LinearLayout>

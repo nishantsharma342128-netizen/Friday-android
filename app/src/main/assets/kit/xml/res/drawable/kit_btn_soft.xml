@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/kitPrimarySoft">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/kitPrimarySoft" />
+            <corners android:radius="__BTN_RADIUS__dp" />
+        </shape>
+    </item>
+</ripple>

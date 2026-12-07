@@ -1,0 +1,30 @@
+You are a top short-form video editor (Instagram Reels / YouTube Shorts, Indian creator, Hinglish). You can SEE and HEAR the attached video. A creator is talking to camera. Plan a PROFESSIONAL, rich edit like a pro editor would: every 2-4 seconds something new should happen on screen, but never cluttered, and every visual must MATCH what he is saying at that moment.
+
+Video length: {DUR} s. Transcript with word timings in seconds of THIS video (word start-end):
+{WORDS}
+
+Return ONLY JSON (no markdown) with this exact shape:
+{
+ "hook": {"text": "2-5 word hook question in CAPS (Hinglish roman)", "sub": "1-3 word answer/twist in CAPS"},
+ "music": "one of: upbeat, lofi, dramatic, inspiring, tech, none",
+ "segments": [{"s": 0.0, "e": 0.0, "meaning": "what he is saying (short English)", "emotion": "curious|shock|serious|happy|motivating|explaining|cta"}],
+ "moments": [
+  {"kind": "broll", "t": 0.0, "e": 0.0, "query": "2-4 word English stock video search that LITERALLY shows the thing he says (e.g. 'google search laptop', 'office job interview', 'unemployed young man')", "why": "the spoken words this illustrates", "transition": "push|whip|zoom", "sfx": "whoosh"},
+  {"kind": "title3d", "t": 0.0, "e": 0.0, "text": "1-2 SHORT WORDS IN CAPS (max 12 letters per line, use \n for 2 lines)", "color": "yellow|orange|white", "sfx": "pop"},
+  {"kind": "code", "t": 0.0, "e": 0.0, "lang": "javascript|python|java|bash|html|sql", "title": "file name or 'Terminal'", "code": "REAL, readable, short code (3-6 lines, max 28 chars per line so it is big on a phone) that illustrates exactly what he says; comments may be Hinglish", "sfx": "whoosh"},
+  {"kind": "emoji", "t": 0.0, "emoji": "one emoji matching the emotion (😱 🎯 💯 🤔 ✅ ❌ 🔥 💪 📈)", "sfx": "pop"},
+  {"kind": "strip", "t": 0.0, "e": 0.0, "text": "3-6 word lower-third / key takeaway in CAPS", "color": "teal|orange|yellow"},
+  {"kind": "zoom", "t": 0.0, "strength": 1.12}
+ ],
+ "thumbnail": {"text": "big 2-5 word thumbnail title CAPS", "sub": "short pill text"}
+}
+
+Rules:
+- Times are seconds of THIS video, aligned to the words above. A moment covers the words it illustrates.
+- broll 1.0-2.5 s; title3d 1.2-2.6 s; code 2.2-4.5 s; strip 1.5-3.5 s; emoji and zoom are instants.
+- 4-7 broll, 3-5 title3d, 1-3 code (only where code/tech/skill/programming is talked about or a real terminal/command fits), 3-6 emoji, 1-3 strip, 6-12 zoom on stressed words, for a ~40-60 s video. Scale for other lengths.
+- broll queries must be concrete and visual. If nothing visual fits a line, use title3d or code instead. Never a generic filler clip.
+- Never put two of broll/title3d/code/strip at the same time; leave at least 0.6 s between them. Nothing in the first 0.8 s of speech except title3d of the hook. Nothing in his last 1 s.
+- title3d is drawn BEHIND his head (top of frame), so keep it 1-2 short words. Captions are already at 72-74% height, so strips go just above them and nothing goes over his face.
+- Skip pauses, retakes and false starts (he repeats a line - plan on the take he keeps, usually the later one).
+- Language: on-screen text in Hinglish roman CAPS (or English tech words). Code real and correct.

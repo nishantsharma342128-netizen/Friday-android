@@ -1,0 +1,27 @@
+{
+ "id": "tipcalc",
+ "title": "Tip + Bill Split",
+ "emoji": "💸",
+ "desc": "Bill, tip % slider, kitne log → har ek ka hissa",
+ "color": "#14B8A6",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "tip",
+  "bill split",
+  "bill",
+  "split",
+  "hissa",
+  "kharcha",
+  "tip calculator"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/tip_chip_on.xml"
+ ],
+ "order": 5
+}

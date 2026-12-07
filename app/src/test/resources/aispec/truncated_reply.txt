@@ -1,0 +1,1 @@
+{"name":"wooden_table_lamp","category":"lamp","units":"cm","materials":{"paint":{"color":"#8B4513","roughness":0.5,"metalness":0,"clearcoat":0},"glass":{"color":"#0d1620","roughness":0.05,"opacity":0.8},"light":{"color":"#ffffff","emissive":"#ffffff","em

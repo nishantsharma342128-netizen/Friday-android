@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TaskMaster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+
+    <div id="app" class="max-w-md mx-auto min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="p-6 bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800 dark:text-white">TaskMaster</h1>
+                <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-yellow-400">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+            <!-- Filters -->
+            <div class="flex mt-6 space-x-2">
+                <button data-filter="all" class="filter-btn active-filter flex-1 py-2 text-sm font-medium rounded-lg">All</button>
+                <button data-filter="active" class="filter-btn flex-1 py-2 text-sm font-medium rounded-lg">Active</button>
+                <button data-filter="done" class="filter-btn flex-1 py-2 text-sm font-medium rounded-lg">Done</button>
+            </div>
+        </header>
+
+        <!-- Task List -->
+        <main class="flex-1 p-4 overflow-y-auto pb-24">
+            <div id="todoList" class="space-y-3">
+                <!-- Tasks injected here -->
+            </div>
+            <div id="emptyState" class="hidden flex flex-col items-center justify-center mt-20 text-center">
+                <div class="text-6xl mb-4">✨</div>
+                <h3 class="text-lg font-semibold text-gray-500 dark:text-gray-400">All clear!</h3>
+                <p class="text-gray-400 dark:text-gray-600">Time to relax or add a new task.</p>
+            </div>
+        </main>
+
+        <!-- Input Area (Fixed Bottom) -->
+        <div class="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-gray-800 border-t dark:border-gray-700">
+            <form id="todoForm" class="flex gap-2">
+                <input type="text" id="todoInput" placeholder="Add a new task..." 
+                    class="flex-1 p-4 rounded-xl border dark:border-gray-600 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-blue-500">
+                <button type="submit" class="bg-blue-600 text-white px-6 py-4 rounded-xl font-bold active:scale-95 transition-transform">+</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

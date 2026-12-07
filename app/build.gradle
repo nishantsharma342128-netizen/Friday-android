@@ -1,0 +1,90 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) { ksFile.withInputStream { ksProps.load(it) } }
+
+android {
+    namespace 'com.nishant.jarvis'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.nishant.friday'
+        minSdk 26
+        targetSdk 35
+        versionCode 18
+        versionName '0.9.5'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        // v1.64: the only native code is the Play-services TFLite client stub; phones only (his SM-M066B = arm64), no x86
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+
+    packagingOptions {
+        resources {
+            // v1.30: PDFBox pulls BouncyCastle; its post-quantum test tables (~4 MB) are never used for reading PDFs
+            excludes += ['org/bouncycastle/pqc/**', 'org/bouncycastle/x509/**', 'META-INF/versions/9/OSGI-INF/**']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled true   // v1.26: NewPipeExtractor uses newer java.* APIs
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        htmlReport true
+        textReport true
+    }
+    testOptions { unitTests { returnDefaultValues = true; includeAndroidResources = true; all { maxHeapSize = "1536m" } } }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+    implementation 'com.google.android.gms:play-services-auth:21.3.0'   // v1.60 YouTube sign-in (Identity AuthorizationClient; matches base 18.5 / basement 18.4)
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'   // v1.57 Gemini Live voice (WebSocket)
+    implementation 'androidx.media3:media3-transformer:1.6.1'
+    implementation 'androidx.media3:media3-effect:1.6.1'
+    implementation 'androidx.media3:media3-common:1.6.1'
+    implementation 'androidx.media3:media3-exoplayer:1.6.1'   // v1.25 JARVIS Music (streams + phone songs)
+    implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.26.5'   // v1.26 music resolver (GPLv3)
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'   // v1.30 PDF se baat: per-page text (Apache-2.0)
+    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'   // v1.30 PDF se baat: per-page text (Apache-2.0)
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1'   // v1.37 screen reading: on-device OCR (model via Play services, free)
+    implementation 'androidx.camera:camera-core:1.4.1'        // v1.38 "mere samne kya hai": live camera
+    implementation 'androidx.camera:camera-camera2:1.4.1'
+    implementation 'androidx.camera:camera-lifecycle:1.4.1'
+    implementation 'androidx.camera:camera-view:1.4.1'
+    implementation 'com.google.android.gms:play-services-mlkit-image-labeling:16.0.8'
+    implementation 'com.google.android.gms:play-services-mlkit-face-detection:17.1.0'   // v1.66 ISHA Desk Buddy face follow (model via Play services, free; nothing bundled)
+    implementation 'com.google.android.gms:play-services-tflite-java:16.4.0'   // v1.64 person mask (3D text behind his head): TFLite runtime from Play services (APK carries only its ~0.5 MB JNI client stub)
+    implementation 'com.google.android.gms:play-services-mlkit-language-id:17.0.0'   // v1.39 Bhasha Auto: on-device language-id (model via Play services, free)   // v1.38 offline "ye kya hai" labels (model via Play services)
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

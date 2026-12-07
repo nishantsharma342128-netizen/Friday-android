@@ -1,0 +1,30 @@
+{
+ "id": "notes_kt",
+ "title": "Notes",
+ "emoji": "📝",
+ "desc": "2 screen: notes list + search, likhne wali screen, auto-save, share, delete, dark mode",
+ "color": "#F59E0B",
+ "activities": [
+  "MainActivity",
+  "NoteActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "notes",
+  "note",
+  "notepad",
+  "diary",
+  "नोट्स"
+ ],
+ "files": [
+  "kotlin/MainActivity.kt",
+  "kotlin/NoteActivity.kt",
+  "kotlin/NoteStore.kt",
+  "res/layout/activity_main.xml",
+  "res/layout/activity_note.xml",
+  "res/layout/item_note.xml",
+  "res/values/strings.xml"
+ ],
+ "order": 2,
+ "stack": "kotlin"
+}

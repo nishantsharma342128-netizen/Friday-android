@@ -1,0 +1,40 @@
+<<<FILE java/DetailActivity.java>>>
+package com.nishant.habittracker;
+
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+
+public class DetailActivity extends Activity {
+    private String id;
+    private TextView title, big;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        SharedPreferences prefs = getSharedPreferences("app", MODE_PRIVATE);
+        setTheme(prefs.getBoolean("dark", false) ? R.style.AppTheme_Dark : R.style.AppTheme);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_detail);
+        id = getIntent().getStringExtra("habit_id");
+        title = (TextView) findViewById(R.id.txtTitle);
+        big = (TextView) findViewById(R.id.txtBig);
+        findViewById(R.id.btnToday).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { HabitStore.markDone(DetailActivity.this, id); show(); }
+        });
+        findViewById(R.id.btnDelete).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { HabitStore.delete(DetailActivity.this, id); finish(); }
+        });
+        show();
+    }
+
+    private void show() {
+        Habit h = id == null ? null : HabitStore.find(HabitStore.load(this), id);
+        if (h == null) { finish(); return; }
+        title.setText(h.name);
+        big.setText(String.valueOf(h.streak));
+        findViewById(R.id.btnToday).setEnabled(!h.doneToday(HabitStore.today()));
+    }
+}
+<<<END>>>

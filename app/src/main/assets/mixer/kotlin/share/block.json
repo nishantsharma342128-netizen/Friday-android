@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxShareActivity.kt",
+  "res/layout/mx_share.xml"
+ ],
+ "activities": [
+  "MxShareActivity"
+ ],
+ "permissions": []
+}

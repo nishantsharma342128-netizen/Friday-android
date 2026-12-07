@@ -1,0 +1,28 @@
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    user-select: none;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 1rem;
+    background: #334155;
+    border-radius: 12px;
+    text-align: left;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+
+.option-btn:active {
+    transform: scale(0.98);
+}
+
+.correct {
+    background: #065f46 !important;
+    border-color: #10b981 !important;
+}
+
+.wrong {
+    background: #991b1b !important;
+    border-color: #ef4444 !important;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a343f">
+<title>Notes Summarizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">📝</span><h1>Notes Summarizer</h1><span id="aiKeySlot"></span></header>
+<main>
+<section class="card">
+  <label for="notes">Notes / article yahan paste karo</label>
+  <textarea id="notes" placeholder="Apne class notes, article ya chapter yahan paste karo…"></textarea>
+  <div class="chips" id="modes"><button type="button" class="chip on" data-mode="bullets">• Bullet points</button><button type="button" class="chip" data-mode="short">⚡ 3-line summary</button><button type="button" class="chip" data-mode="exam">🎯 Exam notes + Q&amp;A</button></div>
+  <div class="row"><button id="go" type="button">✨ Summarize</button></div>
+  <p class="muted" id="count">0 words</p>
+</section>
+<section class="card" id="result" hidden>
+  <div class="row"><strong style="flex:1">Summary</strong><button class="ghost" id="copy" type="button" style="flex:0 0 auto">📋 Copy</button></div>
+  <div id="out" class="out"></div>
+</section>
+<p id="status" class="muted"></p>
+</main>
+<footer>Made with ISHA · JARVIS. AI by Gemini — har user apni free key use karta hai.</footer>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

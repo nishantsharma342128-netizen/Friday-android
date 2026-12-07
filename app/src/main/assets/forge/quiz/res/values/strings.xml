@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="progress_fmt">Sawal %1$d / %2$d · Score %3$d</string>
+    <string name="qbadge_fmt">Sawal %1$d</string>
+    <string name="score_fmt">⭐ Score %1$d</string>
+    <string name="best_fmt">🏆 Best %1$d</string>
+    <string name="pick">Sahi jawab chuno</string>
+    <string name="done">Quiz khatam! 🎉</string>
+    <string name="result_fmt">Score: %1$d / %2$d
+Best: %3$d</string>
+    <string name="result_big">%1$d / %2$d</string>
+    <string name="result_hint_fmt">Tumhara best: %1$d · Shabaash!</string>
+    <string name="done_badge">Result</string>
+    <string name="restart">🔄 Phir se khelo</string>
+    <string name="right">Sahi jawab! ✅</string>
+    <string name="wrong">Galat 😅 sahi tha: %1$s</string>
+</resources>

@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ISHA Design Kit styles. Use the Kit.* styles — never hard-code colours. -->
+<resources>
+    <style name="Kit" />
+
+    <!-- Screens -->
+    <style name="Kit.Screen">
+        <item name="android:background">?attr/kitBg</item>
+    </style>
+    <style name="Kit.Header">
+        <item name="android:background">@drawable/kit_header_bg</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">26dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:elevation">__ELEV_HEADER__dp</item>
+    </style>
+    <style name="Kit.HeaderTitle">
+        <item name="android:textColor">@color/kit_header_text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:fontFamily">__FONT_BOLD__</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="Kit.HeaderSubtitle">
+        <item name="android:textColor">@color/kit_header_text2</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+    <style name="Kit.TopBar">
+        <item name="android:background">@drawable/kit_topbar_bg</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:elevation">__ELEV_HEADER__dp</item>
+    </style>
+    <style name="Kit.TopBarTitle">
+        <item name="android:textColor">@color/kit_header_text</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">__FONT_BOLD__</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingLeft">8dp</item>
+    </style>
+    <style name="Kit.HeaderAction">
+        <item name="android:background">@drawable/kit_header_action</item>
+        <item name="android:textColor">@color/kit_header_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">44dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Kit.HeaderProgress" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/kit_progress_header</item>
+        <item name="android:minHeight">8dp</item>
+        <item name="android:maxHeight">8dp</item>
+    </style>
+    <style name="Kit.Progress" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/kit_progress</item>
+        <item name="android:minHeight">8dp</item>
+        <item name="android:maxHeight">8dp</item>
+    </style>
+
+    <!-- Text -->
+    <style name="Kit.Display">
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textSize">44sp</item>
+        <item name="android:fontFamily">__FONT_BOLD__</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Kit.Title">
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">__FONT_BOLD__</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Kit.Subtitle">
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Kit.Body">
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+    <style name="Kit.Caption">
+        <item name="android:textColor">?attr/kitMuted</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+    <style name="Kit.Section">
+        <item name="android:textColor">?attr/kitMuted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Cards & lists -->
+    <style name="Kit.Card">
+        <item name="android:background">@drawable/kit_card</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Kit.Card.Clickable">
+        <item name="android:background">@drawable/kit_card_ripple</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Kit.ListRow">
+        <item name="android:background">@drawable/kit_card_ripple</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Kit.Avatar">
+        <item name="android:background">@drawable/kit_circle</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+        <item name="android:layout_width">46dp</item>
+        <item name="android:layout_height">46dp</item>
+    </style>
+    <style name="Kit.IconTile">
+        <item name="android:background">@drawable/kit_icon_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:layout_width">52dp</item>
+        <item name="android:layout_height">52dp</item>
+    </style>
+    <style name="Kit.Chevron">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:src">@drawable/kit_ic_chevron</item>
+        <item name="android:layout_marginLeft">8dp</item>
+    </style>
+    <style name="Kit.Chip">
+        <item name="android:background">@drawable/kit_chip</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+    </style>
+    <style name="Kit.Divider">
+        <item name="android:background">?attr/kitOutline</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
+    <style name="Kit.List">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">10dp</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:scrollbars">none</item>
+        <item name="android:listSelector">@android:color/transparent</item>
+        <item name="android:overScrollMode">never</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="Kit.Button" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/kit_btn</item>
+        <item name="android:textColor">?attr/kitOnPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/kit_button_height</item>
+        <item name="android:minWidth">88dp</item>
+        <item name="android:paddingLeft">22dp</item>
+        <item name="android:paddingRight">22dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+    <style name="Kit.Button.Soft">
+        <item name="android:background">@drawable/kit_btn_soft</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+    </style>
+    <style name="Kit.Button.Outline">
+        <item name="android:background">@drawable/kit_btn_outline</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+    </style>
+    <style name="Kit.Button.Text">
+        <item name="android:background">@drawable/kit_btn_text</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+    </style>
+    <style name="Kit.Button.Danger">
+        <item name="android:background">@drawable/kit_btn_danger</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+    <style name="Kit.Button.Icon">
+        <item name="android:background">@drawable/kit_btn_icon</item>
+        <item name="android:textColor">?attr/kitPrimary</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="Kit.Key" parent="Kit.Button">
+        <item name="android:background">@drawable/kit_key</item>
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+    </style>
+    <style name="Kit.Fab">
+        <item name="android:background">@drawable/kit_fab</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_width">60dp</item>
+        <item name="android:layout_height">60dp</item>
+        <item name="android:elevation">8dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+
+    <!-- Inputs -->
+    <style name="Kit.Input" parent="android:Widget.Material.EditText">
+        <item name="android:background">@drawable/kit_input</item>
+        <item name="android:textColor">?attr/kitOnSurface</item>
+        <item name="android:textColorHint">?attr/kitMuted</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+    <style name="Kit.InputLabel">
+        <item name="android:textColor">?attr/kitMuted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:layout_marginLeft">4dp</item>
+    </style>
+
+    <!-- Empty state -->
+    <style name="Kit.EmptyEmoji">
+        <item name="android:textSize">56sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/kit_empty_circle</item>
+        <item name="android:layout_width">112dp</item>
+        <item name="android:layout_height">112dp</item>
+    </style>
+    <style name="Kit.EmptyTitle" parent="Kit.Title">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginTop">16dp</item>
+    </style>
+    <style name="Kit.EmptyText" parent="Kit.Caption">
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Bottom navigation -->
+    <style name="Kit.BottomBar">
+        <item name="android:background">@drawable/kit_bottom_bar</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:elevation">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+    <style name="Kit.Tab">
+        <item name="android:background">@drawable/kit_tab</item>
+        <item name="android:textColor">?attr/kitMuted</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+{
+ "id": "calculator_compose",
+ "title": "Calculator",
+ "emoji": "🧮",
+ "desc": "Plus, minus, guna, bhaag, %, history line, dark mode button",
+ "color": "#7C3AED",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "calculator",
+  "calc",
+  "hisab",
+  "hisaab",
+  "calculater",
+  "कैलकुलेटर"
+ ],
+ "files": [
+  "kotlin/MainActivity.kt"
+ ],
+ "order": 0,
+ "stack": "compose"
+}

@@ -1,0 +1,8 @@
+{
+ "files": [
+  "kotlin/MxSettingsScreen.kt"
+ ],
+ "activities": [],
+ "permissions": [],
+ "call": "MxSettingsScreen(dark = dark, onDark = onDark)"
+}

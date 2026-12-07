@@ -1,0 +1,12 @@
+{
+ "files": [
+  "java/MxWebActivity.java",
+  "res/layout/mx_web.xml"
+ ],
+ "activities": [
+  "MxWebActivity"
+ ],
+ "permissions": [
+  "android.permission.INTERNET"
+ ]
+}

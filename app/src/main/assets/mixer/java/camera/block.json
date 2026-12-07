@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxCameraActivity.java",
+  "res/layout/mx_camera.xml"
+ ],
+ "activities": [
+  "MxCameraActivity"
+ ],
+ "permissions": []
+}

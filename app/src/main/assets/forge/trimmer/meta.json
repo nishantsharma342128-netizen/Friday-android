@@ -1,0 +1,28 @@
+{
+ "id": "trimmer",
+ "title": "Video Trimmer",
+ "emoji": "✂️",
+ "desc": "Video chuno, start/end set karo, bina quality loss kaato (MediaMuxer), Gallery mein save — auto editor ki neev",
+ "color": "#DB2777",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "trimmer",
+  "video trimmer",
+  "trim",
+  "video cutter",
+  "video kaat",
+  "cutter",
+  "video editor",
+  "ट्रिमर"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/trim_preview_bg.xml"
+ ],
+ "order": 10
+}

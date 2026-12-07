@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.calculator-container {
+    background: #1f2937;
+    box-shadow: 20px 20px 60px #1a222e, -20px -20px 60px #243040;
+}
+
+button {
+    height: 60px;
+    border-radius: 16px;
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: #2d3748;
+    box-shadow: 5px 5px 10px #1a222e, -5px -5px 10px #404e62;
+}
+
+button:active {
+    box-shadow: inset 5px 5px 10px #1a222e, inset -5px -5px 10px #404e62;
+    transform: scale(0.98);
+}
+
+.btn-op { color: #f97316; font-weight: bold; }
+.btn-equal { background: #f97316; color: white; font-weight: bold; }
+.btn-equal:active { background: #ea580c; }
+.btn-clear { color: #ef4444; }
+
+/* Custom scrollbar for history */
+#historyList::-webkit-scrollbar { width: 4px; }
+#historyList::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 2px; }

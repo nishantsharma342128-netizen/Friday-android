@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- v1.49 Repo AI: open the system installer for a release APK he chose AFTER the permission scan -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- v1.14 Power Pack -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <!-- v1.1: only for saving images/.glb to Pictures/Download on Android 8-9; Android 10+ uses MediaStore -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <package android:name="com.tyron.code" />   <!-- v1.40 CodeAssist -->
+        <package android:name="com.openai.chatgpt" />   <!-- v1.48.1 ChatGPT se banwao -->
+        <package android:name="com.whatsapp" />
+        <package android:name="com.google.android.apps.maps" />   <!-- v0.8.0 navigate to an address -->
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.google.android.youtube" />
+        <!-- v1.5: apps JARVIS opens / checks by name -->
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.jio.media.jiobeats" />
+        <package android:name="com.saavn.android" />
+        <package android:name="com.bsbportal.music" />
+        <package android:name="com.gaana" />
+        <package android:name="com.zionhuang.music" />
+        <package android:name="com.metrolist.music" />
+        <package android:name="com.dd3boh.outertune" />
+        <package android:name="com.amazon.mp3" />
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <package android:name="com.instagram.android" />
+        <package android:name="com.camerasideas.instashot" />   <!-- v1.48 "InShot mein kholo" -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <package android:name="com.google.android.gm" />
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <package android:name="com.google.ar.core" />
+    </queries>
+
+    <application
+        android:name=".JarvisApp"
+        android:largeHeap="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.Jarvis"
+        tools:targetApi="35">
+        <!-- v1.37: ask Play services to fetch the small on-device OCR model at install (free, works offline afterwards) -->
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="ocr,ica,face" />   <!-- v1.66: + face (Desk Buddy face follow), downloaded by Play services -->
+
+        <!-- v1.22 AI Creator + FRIDAY Creator Studio -->
+        <activity android:name=".AiCreatorActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".AiFormActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AiChatActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AiEditActivity" android:exported="false" android:screenOrientation="portrait" />   <!-- v1.47 AI Photo Edit -->
+        <activity android:name=".ThumbStudioActivity" android:exported="false" android:screenOrientation="portrait" />   <!-- v1.47 Thumbnail Studio Pro -->
+        <activity android:name=".GptThumbActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />   <!-- v1.48.1 ChatGPT se banwao -->
+        <activity android:name=".FridayStudioActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".V148LutPick" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />   <!-- v1.48 🎨 Color: his .cube LUT picker -->
+        <activity android:name=".VideoPackActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".InstaPackActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".ContentCalendarActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".CommentReplyActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MusicSettingsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".MusicPlayerActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" />   <!-- v1.58 Now Playing screen -->
+        <receiver android:name=".MusicReceiver" android:exported="false" />
+        <service android:name=".MusicService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <activity android:name=".VideoPlayerActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />   <!-- v0.9.0 Friday video player -->
+        <activity android:name=".ToolsActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".McuHubActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".RolesActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".ProfileActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".VideoReminderActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".DeskBuddyActivity" android:exported="false" android:screenOrientation="fullSensor" android:launchMode="singleTop" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />   <!-- v1.66 ISHA Desk Buddy · v1.67 all 4 orientations -->
+        <!-- v2.1: Desk Buddy launcher entry removed (one launcher entry: ISHA). Activity kept, not exported. -->
+        <activity android:name=".VoiceChatActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" />
+        <activity android:name=".AgentActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" />
+        <receiver android:name=".McuEcoReceiver" android:exported="false" />
+        <activity android:name=".SelfCheckActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".MultiEditActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".VideoHubActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".RemoteScheduleActivity" android:exported="false" />
+        <receiver android:name=".RemoteScheduledWaReceiver" android:exported="false" />
+        <receiver android:name=".RemoteAlarmReceiver" android:exported="false" />
+        <activity android:name=".RemoteActivity" android:exported="false" />
+        <activity android:name=".RemotePermissionsActivity" android:exported="false" />
+        <activity android:name=".RemoteLogActivity" android:exported="false" />
+        <activity android:name=".RemoteHelpActivity" android:exported="false" />
+        <!-- v1.29 FRIDAY Post Scheduler + Auto-Pilot -->
+        <activity android:name=".PostSchedulerActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <!-- v1.57.2 mic trampoline: invisible, no animation, own task (JARVIS home never comes forward), gone in ~0.3 s.
+             On screen = JARVIS "in use" → the microphone service it promotes really hears (Android 11+ while-in-use rule). -->
+        <activity android:name=".MicTrampolineActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="com.nishant.jarvis.mic" android:launchMode="singleTask" android:theme="@style/Theme.Jarvis.Trampoline"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|uiMode" />
+        <activity android:name=".PostTapActivity" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:showWhenLocked="true" android:turnScreenOn="true" />
+        <activity android:name=".AutoPilotActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <receiver android:name=".PostAlarmReceiver" android:exported="false" />
+        <!-- v1.56 Modes: screen + the notification's "Band karo" -->
+        <activity android:name=".ModesActivity" android:exported="false" android:screenOrientation="portrait" />
+        <receiver android:name=".ModeOffReceiver" android:exported="false" />
+        <receiver android:name=".PostActionReceiver" android:exported="false" />
+        <!-- v1.60 Autopilot: Google consent screen (transparent), upload worker, "net aate hi post" + daily Insta token refresh -->
+        <activity android:name=".YtConnectActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" />
+        <service android:name=".TaskHubService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".SocialPostService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".SocialNetJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".AutoPilotReceiver" android:exported="false" />
+        <service android:name=".AutoPilotService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <activity android:name=".WakeTestActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- v1.28: share a link (YouTube / Instagram / article) into JARVIS -->
+        <activity
+            android:name=".LinkShareActivity"
+            android:exported="true"
+            android:label="Friday: link samjho"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- v1.49 EDITH Repo AI: share a GitHub link (or an Insta reel whose caption has one) → "EDITH: repo samjho" -->
+        <activity android:name=".AutoManageActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".RepoAiActivity" android:exported="true" android:label="Friday: repo samjho" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".EarthActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" android:hardwareAccelerated="true" android:launchMode="singleTop" />
+        <!-- v1.47: location links (geo:, Google Maps links, shared map text) offer "JARVIS Earth". Alias so only the link is read (EarthActivity.handle ignores extras for VIEW/SEND). -->
+        <activity-alias android:name=".EarthLinkActivity" android:targetActivity=".EarthActivity" android:exported="true" android:label="Friday Earth">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="geo" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                <data android:host="maps.google.com" />
+                <data android:host="maps.google.co.in" />
+                <data android:host="maps.app.goo.gl" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                <data android:host="www.google.com" />
+                <data android:host="google.com" />
+                <data android:host="www.google.co.in" />
+                <data android:pathPrefix="/maps" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                <data android:host="goo.gl" />
+                <data android:pathPrefix="/maps" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <activity android:name=".RadarActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:hardwareAccelerated="true" />
+        <activity android:name=".DesignActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden" android:hardwareAccelerated="true" />
+        <activity android:name=".TripActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TripListActivity" android:exported="false" />
+        <activity android:name=".RemoteLostActivity" android:exported="false" />
+        <service android:name=".RemoteWatchService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User enabled anti-loss remote location and alarm access" />
+        </service>
+        <receiver android:name=".RemoteSmsReceiver" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="999"><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+        <receiver android:name=".RemoteUnlockReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.USER_PRESENT" /></intent-filter></receiver>
+        <activity android:name=".FridayManagerActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- v1.40 EDITH App Builder (CodeAssist). Share a build error (text) to it → "error theek karo". -->
+        <activity android:name=".AiBrainActivity" android:exported="false" android:label="AI Brain" />
+        <activity android:name=".AppMixerActivity" android:exported="false" android:label="App Mixer" />
+        <activity android:name=".IdeaPlanActivity" android:exported="false" android:label="Friday Idea Lab" />
+        <activity android:name=".CodeLibraryActivity" android:exported="false" android:label="Code Library" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".AppForgeActivity" android:exported="true" android:launchMode="singleTop" android:label="Friday: error theek karo"
+            android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".EdithActivity" android:exported="false" android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" />
+        <activity android:name=".EdithRunActivity" android:exported="false" android:taskAffinity="com.nishant.jarvis.edithapp"
+            android:documentLaunchMode="intoExisting" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize" />
+        <receiver android:name=".FridayReportReceiver" android:exported="false" />
+        <!-- v1.14 Power Pack -->
+        <!-- v1.16 brain: photo Q&A (also Share → JARVIS for images) and Settings › Memory -->
+        <activity android:name=".ImageAskActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait" android:label="Friday se poocho">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MemoryActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".PowerActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" />
+        <activity android:name=".LockActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTask"
+            android:taskAffinity="com.nishant.jarvis.lock" android:screenOrientation="portrait" />
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+        <service android:name=".JarvisNotifListener" android:exported="true" android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+        </service>
+        <provider android:name=".AnyFileProvider" android:authorities="com.nishant.jarvis.anyfile" android:exported="false" android:grantUriPermissions="true" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.nishant.jarvis.LISTEN" />
+                <action android:name="com.nishant.jarvis.ACTION_LISTEN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".GalleryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".ImageActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".SceneActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".Model3DActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <activity
+            android:name=".AutoEditActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- v1.65: Timeline editor (CapCut-style, THE manual editor) -->
+        <activity
+            android:name=".V165EditorActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- v1.12: FRIDAY Studio (advanced multi-track editor) -->
+        <activity
+            android:name=".StudioActivity"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+
+        <!-- v1.9: share a reel into JARVIS = "Reference add karo" -->
+        <activity
+            android:name=".RefShareActivity"
+            android:exported="true"
+            android:label="Friday: Reference add karo"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- v1.4: default digital assistant (floating face/orb overlay) -->
+        <activity
+            android:name=".AssistActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:taskAffinity="com.nishant.jarvis.assist"
+            android:theme="@style/Theme.Jarvis.Assist">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH_LONG_PRESS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".JarvisVoiceService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/voice_interaction_service" />
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".JarvisSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+
+        <service
+            android:name=".JarvisRecognitionService"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.speech" android:resource="@xml/recognition_service" />
+        </service>
+
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.nishant.jarvis.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <service
+            android:name=".JarvisService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".JarvisAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".JarvisTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_jarvis"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="false" />
+        </service>
+        <!-- v1.5: keeps an auto-edit running with the screen off / app in background (EditRunner) -->
+        <service
+            android:name=".EditExportService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="mediaProcessing|dataSync" />
+        <service
+            android:name=".MultiEditService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="mediaProcessing|dataSync" />
+        <!-- v1.30: PDF se baat, EDITH Code Studio, JARVIS Browser -->
+        <activity android:name=".DocChatActivity" android:exported="false" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DocShareActivity"
+            android:exported="true"
+            android:label="Friday: PDF se baat"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/html" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".CodeStudioActivity" android:exported="false" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".BrowserActivity" android:exported="false" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|keyboardHidden" android:hardwareAccelerated="true" />
+        <!-- v1.31 wallpaper (AI unique + live + 3D) and the JARVIS Telegram bot -->
+        <activity android:name=".WallpaperActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <!-- v1.35 READY wallpaper gallery: full-screen preview + the auto-change job -->
+        <activity android:name=".ReadyPreviewActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" />
+        <!-- v1.37 ready live wallpapers: animated preview + set -->
+        <activity android:name=".ConnectionsActivity" android:exported="false" android:label="Connect apps" />
+        <activity android:name=".BhashaActivity" android:exported="false" android:label="Bhasha" />
+        <activity android:name=".CameraVisionActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:label="Friday Camera" />
+        <activity android:name=".LivePreviewActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" />
+        <service android:name=".ReadyAutoService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <activity android:name=".TelegramActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <service android:name=".JarvisLiveWallpaper" android:exported="true" android:label="Friday Live" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
+        </service>
+        <service android:name=".JarvisVideoWallpaper" android:exported="true" android:label="Friday Video" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
+        </service>
+        <service android:name=".Jarvis3DWallpaper" android:exported="true" android:label="Friday 3D" android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
+        </service>
+        <service android:name=".TelegramBotService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled personal Telegram bot that answers the owner's own chat messages from this phone" />
+        </service>
+    
+        <!-- v1.45 hands-free: no-UI listen trampoline (tile, shortcuts, widget mic), type-a-command box, widgets, voice reminders -->
+        <activity
+            android:name=".HfListenActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.nishant.jarvis.HF_LISTEN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".HfTypeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="stateVisible"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".HfReminderReceiver" android:exported="false" />
+        <receiver android:name=".V146J2Receiver" android:exported="false" />
+        <activity
+            android:name=".V146J2WallShareActivity"
+            android:exported="true"
+            android:label="Friday: Wallpaper banao"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".V146FReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
+        <receiver
+            android:name=".HfWidget"
+            android:exported="true"
+            android:label="@string/hf_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/hf_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".HfWidgetMini"
+            android:exported="true"
+            android:label="@string/hf_widget_mini_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/hf_widget_mini_info" />
+        </receiver>
+    </application>
+</manifest>

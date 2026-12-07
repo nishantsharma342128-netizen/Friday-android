@@ -1,0 +1,1 @@
+{"files": ["java/MxNotesActivity.java", "java/MxNoteEditActivity.java", "res/layout/mx_notes.xml", "res/layout/mx_notes_edit.xml", "res/layout/mx_notes_row.xml"], "activities": ["MxNotesActivity", "MxNoteEditActivity"], "permissions": []}

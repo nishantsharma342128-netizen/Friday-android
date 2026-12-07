@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxAboutActivity.java",
+  "res/layout/mx_about.xml"
+ ],
+ "activities": [
+  "MxAboutActivity"
+ ],
+ "permissions": []
+}

@@ -1,0 +1,14 @@
+/* Custom smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Transitions for dark mode */
+body {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Custom shadow for cards */
+.shadow-sm {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}

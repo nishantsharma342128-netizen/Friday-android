@@ -1,0 +1,19 @@
+Sure! Here is the design:
+```json
+{"name": "Habit Tracker",
+ "files": [
+  {"path": "res/values/strings.xml", "what": "all UI text"},
+  {"path": "res/layout/activity_main.xml", "what": "input row + ListView of habits + dark button"},
+  {"path": "res/layout/item_habit.xml", "what": "one habit row: name, streak, done button"},
+  {"path": "res/layout/activity_detail.xml", "what": "habit detail: big streak, mark today, delete"},
+  {"path": "java/Habit.java", "what": "model: id, name, streak, lastDay"},
+  {"path": "java/HabitStore.java", "what": "SharedPreferences + org.json load/save, markToday"},
+  {"path": "java/HabitAdapter.java", "what": "BaseAdapter for the list"},
+  {"path": "java/MainActivity.java", "what": "list, add habit, open detail"},
+  {"path": "java/DetailActivity.java", "what": "detail screen, extra 'habit_id'"},
+ ],
+ "ids": {"activity_main": ["inputHabit", "btnAdd", "listHabits", "btnDark", "txtEmpty"], "item_habit": ["txtName", "txtStreak", "btnDone"], "activity_detail": ["txtTitle", "txtBig", "btnToday", "btnDelete"],},
+ "perms": [],
+ "notes": "prefs file 'app', key 'habits' (JSON array); Intent extra 'habit_id'"
+}
+```

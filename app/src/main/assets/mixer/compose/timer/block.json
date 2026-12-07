@@ -1,0 +1,9 @@
+{
+ "files": [
+  "kotlin/MxTimerScreen.kt"
+ ],
+ "activities": [],
+ "permissions": [
+  "android.permission.VIBRATE"
+ ]
+}

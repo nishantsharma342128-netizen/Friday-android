@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UChbjZFBAr3rAnr4wBlA2QbQ"/>
+ <id>yt:channel:hbjZFBAr3rAnr4wBlA2QbQ</id>
+ <yt:channelId>hbjZFBAr3rAnr4wBlA2QbQ</yt:channelId>
+ <title>Phone 2 Code</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UChbjZFBAr3rAnr4wBlA2QbQ"/>
+ <author>
+  <name>Phone 2 Code</name>
+  <uri>https://www.youtube.com/channel/UChbjZFBAr3rAnr4wBlA2QbQ</uri>
+ </author>
+ <published>2021-04-15T13:37:45+00:00</published>
+ <entry>
+  <id>yt:video:YXtJqik8Vfw</id>
+  <yt:videoId>YXtJqik8Vfw</yt:videoId>
+  <yt:channelId>UChbjZFBAr3rAnr4wBlA2QbQ</yt:channelId>
+  <title>Bina Coding Website Banao 😳 Copy-Paste Se! #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/YXtJqik8Vfw"/>
+  <author>
+   <name>Phone 2 Code</name>
+   <uri>https://www.youtube.com/channel/UChbjZFBAr3rAnr4wBlA2QbQ</uri>
+  </author>
+  <published>2026-10-27T11:30:30+00:00</published>
+  <updated>2026-10-27T11:30:31+00:00</updated>
+  <media:group>
+   <media:title>Bina Coding Website Banao 😳 Copy-Paste Se! #shorts</media:title>
+   <media:content url="https://www.youtube.com/v/YXtJqik8Vfw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/YXtJqik8Vfw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Coding seekhe bina apni website banao! 🚀
+Templyo (templyo.io) pe free template choose karo, jo chahiye edit karo aur direct publish kar do.
+Fayda #1: coding seekhne ki zaroorat nahi. Fayda #2: website instantly ready.
+Try karo aur aisi videos ke liye Phone 2 Code ko subscribe karo 🔔
+
+#shorts #websitekaisebanaye #nocode #websitedesign #framer #templyo #phone2code #techtips</media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="20"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:5_wzoIdVYDc</id>
+  <yt:videoId>5_wzoIdVYDc</yt:videoId>
+  <yt:channelId>UChbjZFBAr3rAnr4wBlA2QbQ</yt:channelId>
+  <title>No Laptop? Learn Python on Android for FREE! 🐍 #shorts #coding #pythonprogramming</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/5_wzoIdVYDc"/>
+  <author>
+   <name>Phone 2 Code</name>
+   <uri>https://www.youtube.com/channel/UChbjZFBAr3rAnr4wBlA2QbQ</uri>
+  </author>
+  <published>2026-10-26T12:20:32+00:00</published>
+  <updated>2026-10-26T12:22:23+00:00</updated>
+  <media:group>
+   <media:title>No Laptop? Learn Python on Android for FREE! 🐍 #shorts #coding #pythonprogramming</media:title>
+   <media:content url="https://www.youtube.com/v/5_wzoIdVYDc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/5_wzoIdVYDc/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="3" average="5.00" min="1" max="5"/>
+    <media:statistics views="167"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:VT2WG8AVBKc</id>
+  <yt:videoId>VT2WG8AVBKc</yt:videoId>
+  <yt:channelId>UChbjZFBAr3rAnr4wBlA2QbQ</yt:channelId>
+  <title>Don't Waste Your B.Tech Years! Learn These Skills 🔥 #shorts #coding #b.tech</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/VT2WG8AVBKc"/>
+  <author>
+   <name>Phone 2 Code</name>
+   <uri>https://www.youtube.com/channel/UChbjZFBAr3rAnr4wBlA2QbQ</uri>
+  </author>
+  <published>2026-10-25T11:06:48+00:00</published>
+  <updated>2026-10-25T11:12:15+00:00</updated>
+  <media:group>
+   <media:title>Don't Waste Your B.Tech Years! Learn These Skills 🔥 #shorts #coding #b.tech</media:title>
+   <media:content url="https://www.youtube.com/v/VT2WG8AVBKc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/VT2WG8AVBKc/hqdefault.jpg" width="480" height="360"/>
+   <media:description></media:description>
+   <media:community>
+    <media:starRating count="0" average="0.00" min="1" max="5"/>
+    <media:statistics views="34"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/kit_header_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:background="@drawable/kit_header_action"
+        android:gravity="center"
+        android:text="🔐"
+        android:textSize="50sp" />
+
+    <TextView
+        style="@style/Kit.HeaderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="center"
+        android:text="@string/app_name" />
+
+    <TextView
+        android:id="@+id/mx_login_msg"
+        style="@style/Kit.HeaderSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:gravity="center" />
+
+    <LinearLayout
+        style="@style/Kit.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="10dp"
+        android:padding="20dp">
+
+        <TextView
+            style="@style/Kit.InputLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🔑 PIN / Password" />
+
+        <EditText
+            android:id="@+id/mx_login_pin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:hint="• • • •"
+            android:inputType="textPassword"
+            android:letterSpacing="0.3"
+            android:textSize="20sp" />
+
+        <EditText
+            android:id="@+id/mx_login_pin2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:hint="Dobara likho (confirm)"
+            android:inputType="textPassword"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/mx_login_go"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="🔓 Unlock" />
+
+        <TextView
+            style="@style/Kit.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="🛡️ PIN sirf is phone mein (hash) save hota hai" />
+    </LinearLayout>
+</LinearLayout>

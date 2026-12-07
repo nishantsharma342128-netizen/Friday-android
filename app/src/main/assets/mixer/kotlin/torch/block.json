@@ -1,0 +1,11 @@
+{
+ "files": [
+  "kotlin/MxTorchActivity.kt",
+  "res/layout/mx_torch.xml",
+  "res/drawable/mx_torch_off.xml"
+ ],
+ "activities": [
+  "MxTorchActivity"
+ ],
+ "permissions": []
+}

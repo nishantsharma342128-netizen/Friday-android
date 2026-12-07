@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxCalcActivity.kt",
+  "res/layout/mx_calc.xml"
+ ],
+ "activities": [
+  "MxCalcActivity"
+ ],
+ "permissions": []
+}

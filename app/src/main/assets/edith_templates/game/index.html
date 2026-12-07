@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Catch the Bug</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-white font-sans overflow-hidden">
+
+    <div id="game-container" class="relative w-full h-screen flex flex-col items-center justify-center">
+        <!-- Start Screen -->
+        <div id="start-screen" class="absolute inset-0 bg-gray-900/90 flex flex-col items-center justify-center z-20 p-6 text-center">
+            <h1 class="text-5xl font-black text-neon-green mb-4 drop-shadow-[0_0_10px_rgba(74,222,128,0.5)]">BUG CATCHER</h1>
+            <p class="text-gray-400 mb-8">Catch the bugs, avoid the misses!</p>
+            <button id="start-btn" class="bg-green-500 hover:bg-green-400 text-gray-900 font-bold py-4 px-10 rounded-full text-xl transition-transform active:scale-95">START GAME</button>
+            <div class="mt-8 text-sm text-gray-500">Best Score: <span id="best-score-display">0</span></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="absolute inset-0 bg-gray-900/90 hidden flex-col items-center justify-center z-20 p-6 text-center">
+            <h2 class="text-4xl font-bold text-red-500 mb-2">GAME OVER</h2>
+            <p class="text-2xl mb-8">Score: <span id="final-score">0</span></p>
+            <button id="restart-btn" class="bg-blue-500 hover:bg-blue-400 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform active:scale-95">PLAY AGAIN</button>
+        </div>
+
+        <!-- HUD -->
+        <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-center z-10 pointer-events-none">
+            <div class="text-xl font-bold">Score: <span id="score">0</span></div>
+            <div class="text-xl font-bold text-red-400">Lives: <span id="lives">3</span></div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" class="touch-none"></canvas>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+html,body{margin:0;height:100%;background:#000;font-family:Roboto,"Noto Sans",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#map{position:absolute;inset:0}
+#top{position:absolute;left:8px;right:8px;top:8px;z-index:5}
+#searchbar{display:flex;align-items:center;background:rgba(4,18,26,.92);border:1px solid #04717F;border-radius:22px;padding:2px 6px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#searchbar .ic{font-size:16px;padding:0 4px}
+#q{flex:1;background:transparent;border:0;color:#E8FCFF;font-size:15px;padding:9px 4px;outline:none}
+#q::placeholder{color:#7FB8C2}
+#mic{background:none;border:0;font-size:18px}
+#results{margin-top:4px;background:rgba(4,18,26,.96);border-radius:12px;max-height:40vh;overflow:auto;display:none;border:1px solid #04717F}
+#results .r{padding:9px 12px;color:#E8FCFF;border-bottom:1px solid #0A343F;font-size:14px}
+#results .r small{display:block;color:#7FB8C2;font-size:11px}
+#styles{display:flex;gap:6px;margin-top:6px;overflow-x:auto}
+#styles button,#modes button{flex:none;background:rgba(10,52,63,.92);color:#FCC565;border:1px solid #04717F;border-radius:14px;padding:6px 10px;font-weight:bold;font-size:13px}
+#styles button.on,#modes button.on{background:#40E6FF;color:#04121A}
+#side{position:absolute;right:8px;top:118px;z-index:5;display:flex;flex-direction:column;gap:6px}
+#side button{width:42px;height:42px;border-radius:21px;background:rgba(4,18,26,.92);border:1px solid #04717F;color:#9FF3FF;font-size:17px;font-weight:bold;padding:0}
+#side button.on{background:#40E6FF;color:#04121A}
+#needle{display:inline-block;transition:transform .2s}
+.panel{position:absolute;left:8px;right:60px;top:118px;z-index:6;background:rgba(4,18,26,.96);border:1px solid #04717F;border-radius:14px;padding:8px 12px;color:#E8FCFF;font-size:14px;max-height:65vh;overflow:auto}
+.panel label{display:block;padding:6px 0}
+.panel input[type=checkbox]{transform:scale(1.25);margin-right:8px;accent-color:#40E6FF}
+.panel input:not([type]){width:100%;box-sizing:border-box;margin:4px 0;padding:9px;border-radius:10px;border:1px solid #04717F;background:#021016;color:#E8FCFF;font-size:14px}
+.ph{font-weight:bold;color:#9FF3FF;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;color:#FCC565;font-size:16px}
+.wide{width:100%;margin-top:8px;background:#FA963D;color:#04121A;border:0;border-radius:12px;padding:9px;font-weight:bold;font-size:14px}
+#modes{display:flex;gap:6px;margin-top:4px}
+.hidden{display:none!important}
+#card{position:absolute;left:8px;right:8px;bottom:26px;z-index:6;background:rgba(4,18,26,.95);border:1px solid #04717F;border-radius:16px;padding:10px 14px;color:#E8FCFF;font-size:14px;box-shadow:0 -2px 12px rgba(0,0,0,.5);max-height:38vh;overflow:auto}
+#card h3{margin:0 0 4px;color:#9FF3FF;font-size:16px}
+#card .big{font-size:20px;color:#FCC565;font-weight:bold}
+#card .row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#card .row button{background:#0A343F;color:#FCC565;border:1px solid #04717F;border-radius:12px;padding:6px 10px;font-weight:bold}
+#card ol{margin:6px 0 0;padding-left:20px;color:#BFE9EF;font-size:12px}
+.hb{font-size:13px;line-height:1.45;color:#CFEFF4}
+#toast{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:7;background:rgba(250,150,61,.95);color:#04121A;font-weight:bold;padding:7px 12px;border-radius:14px;font-size:13px;max-width:86%}
+.maplibregl-ctrl-attrib{font-size:9px!important;background:rgba(0,0,0,.45)!important;color:#ccc!important}
+.maplibregl-ctrl-attrib a{color:#9FF3FF!important}
+.mk-place{width:22px;height:22px;border-radius:50% 50% 50% 0;background:#FA963D;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 0 10px #FA963D}
+.mk-me{width:16px;height:16px;border-radius:50%;background:#2E8BFF;border:3px solid #fff;box-shadow:0 0 0 6px rgba(46,139,255,.25)}
+.mk-iss{font-size:26px;filter:drop-shadow(0 0 6px #40E6FF)}
+.mk-start{width:14px;height:14px;border-radius:50%;background:#2ECC71;border:3px solid #fff;box-shadow:0 0 8px #2ECC71}
+#card li.more{color:#FCC565;list-style:none;margin-left:-14px;cursor:pointer}
+.mk-stop{min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#FA963D;color:#04121A;font:bold 12px sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 10px #FA963D}
+.mk-stop.start{background:#2ECC71;box-shadow:0 0 10px #2ECC71}
+.mk-stop.end{background:#FDE500;box-shadow:0 0 12px #FDE500}

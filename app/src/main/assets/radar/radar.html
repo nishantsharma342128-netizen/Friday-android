@@ -1,0 +1,157 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Roboto,"Segoe UI",sans-serif;color:#9ff3ff;-webkit-user-select:none;user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;background:rgba(2,24,30,.62);border:1px solid rgba(64,230,255,.45);border-radius:6px;padding:6px 9px;font-size:11px;line-height:1.45;letter-spacing:.04em;box-shadow:0 0 12px rgba(0,220,255,.18) inset}
+.hud b{color:#FCC565;font-weight:600}.hud .t{color:#FA963D;font-size:10px;letter-spacing:.14em;margin-bottom:2px}
+#iss{left:8px;top:24px;min-width:132px}#qk{right:8px;top:24px;min-width:128px;text-align:right}
+#st{left:8px;bottom:8px;font-size:10px;color:#6fd8e8}#mode{right:8px;bottom:8px;font-size:10px}
+#card{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);width:78%;max-width:340px;display:none;background:rgba(10,30,36,.92);border:1px solid #FA963D;border-radius:10px;padding:10px 12px;font-size:13px;color:#e8fbff;box-shadow:0 0 18px rgba(250,150,61,.35)}
+#card .h{color:#FCC565;font-weight:700;font-size:14px;margin-bottom:4px}#card .x{position:absolute;right:10px;top:6px;color:#FA963D;font-size:16px}
+#off{position:absolute;left:0;right:0;top:42%;text-align:center;color:#FA963D;font-size:14px;display:none;padding:0 20px}
+#pass{left:50%;transform:translateX(-50%);bottom:8px;max-width:70%;text-align:center;font-size:10.5px;display:none}
+#guide{position:absolute;inset:0;background:rgba(0,8,12,.78);display:none;align-items:center;justify-content:center;z-index:9}
+#guide .box{width:82%;max-width:360px;background:rgba(6,40,48,.96);border:1px solid #40e6ff;border-radius:14px;padding:16px 16px 12px;color:#e8fbff;font-size:15px;line-height:1.5;box-shadow:0 0 24px rgba(64,230,255,.35)}
+#guide .n{color:#FA963D;font-size:11px;letter-spacing:.2em;margin-bottom:6px}#guide .row{display:flex;justify-content:space-between;margin-top:14px}
+#guide button{background:#0A343F;color:#FCC565;border:1px solid #04717F;border-radius:14px;padding:8px 14px;font-size:14px;font-weight:700}
+.title{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:10px;letter-spacing:.32em;color:#40e6ff;opacity:.85}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="title">ORBITAL&nbsp;RADAR</div>
+<div class="hud" id="iss"><div class="t">ISS · LIVE</div><div id="issv">ISS dhoondh raha hoon…</div></div>
+<div class="hud" id="qk"><div class="t">BHUKAMP M4.5+</div><div id="qkv">—</div></div>
+<div class="hud" id="st">—</div>
+<div class="hud" id="mode">—</div>
+<div id="card"><span class="x" onclick="hideCard()">✕</span><div class="h" id="ch"></div><div id="cb"></div></div>
+<div id="off"></div>
+<div class="hud" id="pass"></div>
+<div id="guide"><div class="box"><div class="n" id="gn"></div><div id="gt"></div><div class="row"><button onclick="guideDone()">Samajh gaya</button><button id="gb" onclick="guideNext()">Aage ›</button></div></div></div>
+<script src="world110.js"></script>
+<script>
+"use strict";
+var cv=document.getElementById('c'),g=cv.getContext('2d'),W=0,H=0,DPR=1,R=0,CX=0,CY=0;
+var rot={lam:-78*Math.PI/180,phi:20*Math.PI/180},zoom=1,auto=true,lastTouch=0,lite=false,fixed=false;
+var iss=null,track=[],quakes=[],hl=null,issSeen=false,frames=0,ftAcc=0,fpsShown=0,lastT=0;
+var D2R=Math.PI/180;
+var cities=[],wx=[],fl=[],cams=[],layers={iss:true,quakes:true,weather:false,flights:false,cams:false},gsteps=[],gi=0;
+function bridge(){return window.JRadar||null}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,lite?1:2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0)}
+window.addEventListener('resize',resize);
+function proj(lon,lat){var l=lon*D2R-rot.lam,p=lat*D2R,cp=Math.cos(p),sp=Math.sin(p),c0=Math.cos(rot.phi),s0=Math.sin(rot.phi),cl=Math.cos(l);
+ var cosc=s0*sp+c0*cp*cl;return [CX+R*cp*Math.sin(l),CY-R*(c0*sp-s0*cp*cl),cosc]}
+function path(ring,close){var on=false,n=0;for(var i=0;i<ring.length;i++){var q=proj(ring[i][0],ring[i][1]);if(q[2]>0){if(on)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1]);on=true;n++}else on=false}return n}
+function grat(){g.beginPath();for(var lo=-180;lo<180;lo+=30){var on=false;for(var la=-80;la<=80;la+=5){var q=proj(lo,la);if(q[2]>0){on?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);on=true}else on=false}}
+ for(var la2=-60;la2<=60;la2+=30){var on2=false;for(var lo2=-180;lo2<=180;lo2+=5){var q2=proj(lo2,la2);if(q2[2]>0){on2?g.lineTo(q2[0],q2[1]):g.moveTo(q2[0],q2[1]);on2=true}else on2=false}}
+ g.strokeStyle='rgba(4,113,127,0.55)';g.lineWidth=0.6;g.stroke()}
+function draw(ts){
+ var now=ts||0;var dt=lastT?now-lastT:16;lastT=now;
+ if(auto&&!fixed&&Date.now()-lastTouch>4000)rot.lam+=dt*0.00006;
+ R=Math.min(W,H)*0.40*zoom;CX=W/2;CY=H*0.52;
+ g.fillStyle='#000';g.fillRect(0,0,W,H);
+ // atmosphere glow + disk
+ var ag=g.createRadialGradient(CX,CY,R*0.96,CX,CY,R*1.22);ag.addColorStop(0,'rgba(0,220,255,0.35)');ag.addColorStop(1,'rgba(0,220,255,0)');g.fillStyle=ag;g.beginPath();g.arc(CX,CY,R*1.22,0,7);g.fill();
+ var dg=g.createRadialGradient(CX-R*0.3,CY-R*0.35,R*0.1,CX,CY,R);dg.addColorStop(0,'#06303a');dg.addColorStop(1,'#010a0d');g.fillStyle=dg;g.beginPath();g.arc(CX,CY,R,0,7);g.fill();
+ grat();
+ // highlighted country (India dikha)
+ if(hl){g.beginPath();WORLD.forEach(function(c){if(c.a===hl)c.r.forEach(function(r){path(r)})});g.fillStyle='rgba(250,150,61,0.30)';g.fill();g.strokeStyle='#FCC565';g.lineWidth=1.6;g.stroke()}
+ // coastlines / borders, glow pass + bright pass
+ g.beginPath();for(var i=0;i<WORLD.length;i++){var rs=WORLD[i].r;for(var j=0;j<rs.length;j++)path(rs[j])}
+ g.lineJoin='round';
+ if(!lite){g.strokeStyle='rgba(0,229,255,0.18)';g.lineWidth=3.2;g.stroke()}
+ g.strokeStyle='rgba(120,245,255,0.95)';g.lineWidth=lite?0.8:1.0;g.stroke();
+ // rim
+ g.beginPath();g.arc(CX,CY,R,0,7);g.strokeStyle='rgba(64,230,255,0.7)';g.lineWidth=1.2;g.stroke();
+ // scanning sweep
+ if(!lite){var a=(now/2600)%(Math.PI*2);g.beginPath();g.moveTo(CX,CY);g.arc(CX,CY,R,a,a+0.35);g.closePath();var sg=g.createRadialGradient(CX,CY,0,CX,CY,R);sg.addColorStop(0,'rgba(64,230,255,0)');sg.addColorStop(1,'rgba(64,230,255,0.10)');g.fillStyle=sg;g.fill()}
+ // quakes
+ var pulse=(now%1600)/1600;
+ for(var k=0;k<(layers.quakes?quakes.length:0);k++){var e=quakes[k],p=proj(e.lon,e.lat);e.sx=p[0];e.sy=p[1];e.vis=p[2]>0;if(!e.vis)continue;
+  var r0=Math.max(2.2,(e.m-3.8)*2.6)*Math.sqrt(zoom);var ph=(pulse+k*0.137)%1;
+  if(!lite){g.beginPath();g.arc(p[0],p[1],r0+ph*r0*2.6,0,7);g.strokeStyle='rgba(255,59,59,'+(0.75*(1-ph)).toFixed(3)+')';g.lineWidth=1.2;g.stroke()}
+  g.beginPath();g.arc(p[0],p[1],r0*1.9,0,7);g.fillStyle='rgba(255,40,40,0.18)';g.fill();
+  g.beginPath();g.arc(p[0],p[1],r0,0,7);g.fillStyle=e.m>=6?'#FF6A3D':'#FF3B3B';g.fill()}
+ drawLayers();
+ // ISS track + beacon
+ if(layers.iss&&track.length>1){g.beginPath();var on=false;for(var t=0;t<track.length;t++){var tp=proj(track[t][1],track[t][0]);if(tp[2]>0){on?g.lineTo(tp[0],tp[1]):g.moveTo(tp[0],tp[1]);on=true}else on=false}
+  g.setLineDash([4,5]);g.strokeStyle='rgba(252,197,101,0.55)';g.lineWidth=1.1;g.stroke();g.setLineDash([])}
+ if(iss&&layers.iss){var ip=proj(iss.lon,iss.lat);iss.sx=ip[0];iss.sy=ip[1];iss.vis=ip[2]>0;if(iss.vis){
+  var hp=(now%2000)/2000;g.beginPath();g.arc(ip[0],ip[1],9+hp*16,0,7);g.strokeStyle='rgba(64,230,255,'+(0.9*(1-hp)).toFixed(3)+')';g.lineWidth=1.5;g.stroke();
+  g.beginPath();g.arc(ip[0],ip[1],12,0,7);g.strokeStyle='rgba(64,230,255,0.85)';g.lineWidth=1;g.stroke();
+  var bg=g.createRadialGradient(ip[0],ip[1],0,ip[0],ip[1],10);bg.addColorStop(0,'#ffffff');bg.addColorStop(0.35,'#40e6ff');bg.addColorStop(1,'rgba(64,230,255,0)');g.fillStyle=bg;g.beginPath();g.arc(ip[0],ip[1],10,0,7);g.fill();
+  g.fillStyle='#bff8ff';g.font='bold 11px sans-serif';g.fillText('ISS',ip[0]+14,ip[1]-10)}}
+ // corner brackets
+ g.strokeStyle='rgba(250,150,61,0.8)';g.lineWidth=1.4;var b=14,m=4;[[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(function(c){g.beginPath();g.moveTo(c[0],c[1]+b*c[3]);g.lineTo(c[0],c[1]);g.lineTo(c[0]+b*c[2],c[1]);g.stroke()});
+ // fps → lite mode
+ frames++;ftAcc+=dt;if(ftAcc>3000){var fps=frames*1000/ftAcc;fpsShown=fps;if(!lite&&fps<22&&!fixed){setLite(true,true)}frames=0;ftAcc=0;showMode()}
+ if(!fixed)schedule()}
+var pending=false;function schedule(){if(pending)return;pending=true;var f=function(t){pending=false;draw(t)};if(lite)setTimeout(function(){requestAnimationFrame(f)},33);else requestAnimationFrame(f)}
+function showMode(){document.getElementById('mode').innerHTML=(lite?'LITE MODE':'HOLO MODE')+(fpsShown?' · '+Math.round(fpsShown)+' fps':'')}
+function setLite(on,autoSw){lite=!!on;resize();showMode();var b=bridge();if(b&&b.onLite)b.onLite(lite,!!autoSw)}
+// --- data from the app (Kotlin) ---
+function setIss(o){iss=o;track=o.track||track;document.getElementById('issv').innerHTML='LAT <b>'+o.lat.toFixed(2)+'°</b> LON <b>'+o.lon.toFixed(2)+'°</b><br>ALT <b>'+Math.round(o.alt)+' km</b><br>SPEED <b>'+Math.round(o.vel).toLocaleString('en-IN')+' km/h</b>'+(o.over?'<br><b>'+o.over+'</b> ke upar':'')+(o.dist?'<br>Tumse <b>'+o.dist+'</b>':'');
+ if(!issSeen&&o.follow){issSeen=true;focus(o.lon,o.lat,0)} kick()}
+function setQuakes(list,label,biggest){quakes=list||[];document.getElementById('qkv').innerHTML=label+': <b>'+quakes.length+'</b>'+(biggest?'<br>Sabse bada <b>'+biggest+'</b>':'');kick()}
+function setStatus(s){document.getElementById('st').innerHTML=s}
+function setOffline(msg){var o=document.getElementById('off');o.style.display=msg?'block':'none';o.innerHTML=msg||''}
+function focus(lon,lat,z,iso){rot.lam=lon*D2R;rot.phi=Math.max(-1.2,Math.min(1.2,lat*D2R));if(z)zoom=z;hl=iso||null;lastTouch=Date.now();kick()}
+function showCard(h,b){document.getElementById('ch').innerHTML=h;document.getElementById('cb').innerHTML=b;document.getElementById('card').style.display='block'}
+function hideCard(){document.getElementById('card').style.display='none'}
+function kick(){if(fixed)draw(lastT+16)}
+// --- touch: drag rotate, pinch zoom, tap node ---
+var pts={},startDist=0,startZoom=1,moved=false,downAt=0;
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];moved=false;downAt=Date.now();lastTouch=Date.now();var k=Object.keys(pts);if(k.length===2){var a=pts[k[0]],b=pts[k[1]];startDist=Math.hypot(a[0]-b[0],a[1]-b[1]);startZoom=zoom}});
+cv.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var k=Object.keys(pts);lastTouch=Date.now();
+ if(k.length===1){var dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.abs(dx)+Math.abs(dy)>3)moved=true;rot.lam-=dx/R;rot.phi=Math.max(-1.3,Math.min(1.3,rot.phi+dy/R));}
+ pts[e.pointerId]=[e.clientX,e.clientY];
+ if(k.length===2){moved=true;var a=pts[k[0]],b=pts[k[1]];var d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(startDist>0)zoom=Math.max(0.6,Math.min(9,startZoom*d/startDist))}kick()});
+function up(e){var had=pts[e.pointerId];delete pts[e.pointerId];if(had&&!moved&&Date.now()-downAt<400)tap(e.clientX,e.clientY)}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(e){delete pts[e.pointerId]});
+function tap(x,y){var n=nearest(x,y),b=bridge();
+ if(!n){hideCard();if(b&&b.onTap)b.onTap('');return}
+ var k=n[0],o=n[1];
+ if(k==='iss')showCard('🛰️ ISS (International Space Station)','Abhi: '+iss.lat.toFixed(2)+'°, '+iss.lon.toFixed(2)+'°'+(iss.over?' · '+iss.over+' ke upar':'')+'<br>Oonchai '+Math.round(iss.alt)+' km · Speed '+Math.round(iss.vel).toLocaleString('en-IN')+' km/h<br>Har ~92 minute mein dharti ka ek chakkar');
+ else if(k==='quake')showCard('🔴 M'+o.m.toFixed(1)+' · '+o.p,'Time: '+o.t+'<br>Gehraai: '+o.d.toFixed(0)+' km<br>Jagah: '+o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°');
+ else if(k==='flight')showCard('✈️ '+(o.c||'Plane'),'Live position · '+o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°<br>JARVIS details bata raha hai…');
+ else if(k==='wx')showCard(o.e+' '+o.id,o.t+'°C abhi');
+ else if(k==='cam')showCard('📷 '+o.n,'App ke andar chal raha hai…');
+ else if(k==='city')showCard('📍 '+o.n,o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°');
+ if(b&&b.onTap)b.onTap(k+':'+(k==='iss'?'iss':(o.id||o.n)))}
+cv.addEventListener('dblclick',function(){zoom=1;hl=null;kick()});
+
+// --- v1.29 layers: cities, weather, flights, live cams + labels ---
+var occ=[];function free(x,y,w,hh){for(var i=0;i<occ.length;i++){var o=occ[i];if(x<o[0]+o[2]&&x+w>o[0]&&y<o[1]+o[3]&&y+hh>o[1])return false}occ.push([x,y,w,hh]);return true}
+function label(x,y,t,col,sz){g.font=(sz||10)+'px sans-serif';if(!free(x,y-(sz||10),g.measureText(t).width,(sz||10)+2))return;g.lineWidth=3;g.strokeStyle='rgba(0,0,0,0.75)';g.strokeText(t,x,y);g.fillStyle=col||'#bff8ff';g.fillText(t,x,y)}
+function drawLayers(){
+ var zs=Math.sqrt(zoom);occ=[];
+ // biggest quake gets a text label
+ if(layers.quakes&&quakes.length&&zoom>=1.2){var bq=quakes.reduce(function(a,b){return b.m>a.m?b:a});var p0=proj(bq.lon,bq.lat);if(p0[2]>0)label(p0[0]+8,p0[1]+4,'M'+bq.m.toFixed(1),'#FF8A65',10)}
+ // cities: dot always when zoomed in a bit, name labels from zoom 1.6 (his city always)
+ for(var i=0;i<cities.length;i++){var c=cities[i],p=proj(c.lon,c.lat);c.sx=p[0];c.sy=p[1];c.vis=p[2]>0;if(!c.vis||(zoom<1.6&&!c.me))continue;
+  g.beginPath();g.arc(p[0],p[1],c.me?3.6:2.2,0,7);g.fillStyle=c.me?'#3DDC97':'#9ff3ff';g.fill();if(!layers.weather||c.me)label(p[0]+5,p[1]-4,c.n,c.me?'#3DDC97':'#9ff3ff',c.me?11:9.5)}
+ if(layers.weather)for(var w=0;w<wx.length;w++){var q=wx[w],pw=proj(q.lon,q.lat);q.sx=pw[0];q.sy=pw[1];q.vis=pw[2]>0;if(!q.vis)continue;
+  g.fillStyle='rgba(2,24,30,0.78)';g.strokeStyle='rgba(64,230,255,0.6)';g.lineWidth=1;var nm=zoom>=3.2;var bw=nm?78:44;if(!free(pw[0]-bw/2,pw[1]-11,bw,18))continue;g.beginPath();g.rect(pw[0]-bw/2,pw[1]-11,bw,18);g.fill();g.stroke();
+  g.font='11px sans-serif';g.fillStyle='#fff';g.fillText(q.e+' '+q.t+'°'+(nm?' '+q.id.slice(0,7):''),pw[0]-bw/2+4,pw[1]+2)}
+ if(layers.flights){g.fillStyle='#FCC565';for(var f=0;f<fl.length;f++){var a=fl[f],pf=proj(a.lon,a.lat);a.sx=pf[0];a.sy=pf[1];a.vis=pf[2]>0;if(!a.vis)continue;
+  var s=Math.min(7,2.6*zs);g.save();g.translate(pf[0],pf[1]);g.rotate(a.h*D2R);g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.7,s);g.lineTo(0,s*0.5);g.lineTo(-s*0.7,s);g.closePath();g.fill();g.restore();
+  if(zoom>=4&&a.c)label(pf[0]+6,pf[1]+3,a.c,'#FCC565',9)}}
+ if(layers.cams)for(var m=0;m<cams.length;m++){var cm=cams[m],pc=proj(cm.lon,cm.lat);cm.sx=pc[0];cm.sy=pc[1];cm.vis=pc[2]>0;if(!cm.vis)continue;
+  g.beginPath();g.arc(pc[0],pc[1],9,0,7);g.fillStyle='rgba(255,59,120,0.85)';g.fill();g.font='10px sans-serif';g.fillStyle='#fff';g.fillText('📷',pc[0]-6,pc[1]+4);if(zoom>=0.9)label(pc[0]+11,pc[1]+4,cm.n.split(' —')[0],'#FF9EC4',9.5)}
+}
+function setCities(a){cities=a||[];kick()}
+function setWeather(a){wx=a||[];kick()}
+function setFlights(a){fl=a||[];kick()}
+function setCams(a){cams=a||[];kick()}
+function setLayer(n,on){layers[n]=!!on;kick()}
+function setPass(t){var p=document.getElementById('pass');p.style.display=t?'block':'none';p.innerHTML=t||''}
+function showGuide(steps){gsteps=steps||[];gi=0;if(!gsteps.length)return;document.getElementById('guide').style.display='flex';gshow()}
+function gshow(){document.getElementById('gn').textContent='GUIDE '+(gi+1)+'/'+gsteps.length;document.getElementById('gt').textContent=gsteps[gi];document.getElementById('gb').style.visibility=gi<gsteps.length-1?'visible':'hidden'}
+function guideNext(){if(gi<gsteps.length-1){gi++;gshow()}else guideDone()}
+function guideDone(){document.getElementById('guide').style.display='none';var b=bridge();if(b&&b.onGuideDone)b.onGuideDone()}
+function nearest(x,y){var best=null,bd=24,kind='';function chk(list,k,r){for(var i=0;i<list.length;i++){var o=list[i];if(!o.vis)continue;var d=Math.hypot(o.sx-x,o.sy-y);if(d<(r||bd)&&d<bd){bd=d;best=o;kind=k}}}
+ if(layers.cams)chk(cams,'cam',26);if(layers.flights)chk(fl,'flight');if(layers.weather)chk(wx,'wx',30);if(layers.quakes)chk(quakes,'quake');if(zoom>=1.6)chk(cities,'city');
+ if(layers.iss&&iss&&iss.vis){var d0=Math.hypot(iss.sx-x,iss.sy-y);if(d0<bd){best=iss;kind='iss'}}
+ return best?[kind,best]:null}
+// fixed=true → render once per data change (box renders / tests)
+function boot(opts){opts=opts||{};fixed=!!opts.fixed;if(opts.lite)lite=true;resize();showMode();if(fixed)draw(1000);else schedule();var b=bridge();if(b&&b.onReady)b.onReady()}
+window.addEventListener('load',function(){if(!window.RADAR_NO_BOOT)boot({})});
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- JARVIS Music fallback player: YouTube's official IFrame Player API (YouTube's own player, ads and terms). Nothing is downloaded. -->
+<style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}#p{width:100%;height:100%}</style></head>
+<body><div id="p"></div>
+<script>
+var player=null, ready=false, pending=null;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('p',{width:'100%',height:'100%',
+    playerVars:{playsinline:1,autoplay:1,controls:1,rel:0,fs:0,origin:location.origin},
+    events:{
+      onReady:function(){ready=true;try{JMusic.onReady()}catch(e){} if(pending){var p=pending;pending=null;load(p.id,p.play)}},
+      onStateChange:function(e){try{JMusic.onState(e.data)}catch(x){}},
+      onError:function(e){try{JMusic.onError(e.data)}catch(x){}}
+    }});
+}
+function load(id,play){ if(!ready){pending={id:id,play:play};return} if(play){player.loadVideoById(id)}else{player.cueVideoById(id)} }
+function cmd(c,v){ if(!ready)return; try{
+  if(c=='play')player.playVideo(); else if(c=='pause')player.pauseVideo(); else if(c=='stop')player.stopVideo();
+  else if(c=='vol')player.setVolume(v); else if(c=='seek')player.seekTo(v,true);}catch(e){} }
+setInterval(function(){ if(ready&&player&&player.getCurrentTime){ try{JMusic.onTime(player.getCurrentTime()||0,player.getDuration()||0)}catch(e){} } },1000);
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body></html>

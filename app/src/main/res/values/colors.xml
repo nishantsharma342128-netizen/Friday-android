@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF02070D</color>
+    <color name="cyan">#FF00E5FF</color>
+    <color name="teal">#FF14F1D9</color>
+    <color name="cyan_dim">#FF0E5566</color>
+    <color name="text">#FFCFFBFF</color>
+    <color name="text_dim">#FF6FA9B5</color>
+    <color name="warn">#FFFFB347</color>
+    <color name="ok">#FF3DFFA2</color>
+</resources>

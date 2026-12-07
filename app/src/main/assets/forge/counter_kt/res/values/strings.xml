@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_hint">Number pe tap karo ya + dabao</string>
+    <string name="reset">↺ Reset</string>
+    <string name="goal">🎯 Goal badlo</string>
+    <string name="goal_fmt">Goal %1$d · %2$d baaki</string>
+    <string name="counter_greeting">Har ginti, sukoon ke saath ✨</string>
+    <string name="goal_done">🎉 Goal poora!</string>
+    <string name="plus_one">＋ 1</string>
+</resources>

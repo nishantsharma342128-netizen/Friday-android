@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a343f">
+<title>AI Translator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">🌐</span><h1>AI Translator</h1><span id="aiKeySlot"></span></header>
+<main>
+<section class="card">
+  <label for="src">Text</label><textarea id="src" placeholder="Kuch bhi likho — Hindi, English, Hinglish…">Bhai, kal subah 7 baje gym chalein?</textarea>
+  <div class="row"><div><label for="to">Kis language mein?</label><select id="to"><option>English</option><option>Hindi</option><option>Hinglish (Roman Hindi)</option><option>Punjabi</option><option>Marathi</option><option>Bengali</option><option>Tamil</option><option>Spanish</option><option>Japanese</option></select></div>
+  <div><label for="tone">Style</label><select id="tone"><option>Normal</option><option>Formal</option><option>Casual</option></select></div></div>
+  <div class="row" style="margin-top:12px"><button id="go" type="button">🌐 Translate</button></div>
+  <p id="status" class="muted"></p>
+</section>
+<section class="card" id="result" hidden><div class="row"><strong style="flex:1">Translation</strong><button id="copy" class="ghost" type="button" style="flex:0 0 auto">📋 Copy</button></div><div id="out" class="out" style="font-size:1.1rem"></div><p id="roman" class="muted"></p></section>
+</main>
+<footer>Made with ISHA · JARVIS. AI by Gemini — har user apni free key use karta hai.</footer>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

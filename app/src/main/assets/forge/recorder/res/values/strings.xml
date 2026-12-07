@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Awaaz pakdo, kabhi bhi 🎙️</string>
+    <string name="record">⏺\nRecord</string>
+    <string name="stop">⏹\nStop</string>
+    <string name="ready">● Ready</string>
+    <string name="recording">● Recording…</string>
+    <string name="quality">AAC · 128 kbps · .m4a</string>
+    <string name="section">RECORDINGS</string>
+    <string name="list_hint">Tap = suno · long-press = delete</string>
+    <string name="empty">Abhi koi recording nahi</string>
+    <string name="empty_hint">Upar ⏺ Record dabao, pehli recording yahan aayegi</string>
+    <string name="need_mic">Mic permission chahiye, Settings mein Allow karo</string>
+    <string name="failed">Nahi chala:</string>
+    <string name="playing">Chal raha hai:</string>
+    <string name="saved">Recording save ho gayi ✅</string>
+    <string name="delete_q">Ye recording delete karein?</string>
+    <string name="delete">Delete</string>
+    <string name="deleted">Delete ho gayi 🗑️</string>
+</resources>

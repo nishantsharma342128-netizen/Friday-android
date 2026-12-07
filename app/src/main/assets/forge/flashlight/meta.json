@@ -1,0 +1,27 @@
+{
+ "id": "flashlight",
+ "title": "Flashlight",
+ "emoji": "🔦",
+ "desc": "Ek tap torch ON/OFF + SOS signal (permission nahi chahiye)",
+ "color": "#EAB308",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "flashlight",
+  "torch",
+  "flash light",
+  "tourch",
+  "टॉर्च"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/flash_glow.xml",
+  "res/drawable/flash_off.xml",
+  "res/drawable/flash_on.xml"
+ ],
+ "order": 6
+}

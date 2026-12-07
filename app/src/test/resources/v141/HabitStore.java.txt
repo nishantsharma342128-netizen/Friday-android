@@ -1,0 +1,66 @@
+<<<FILE java/HabitStore.java>>>
+package com.nishant.habittracker;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONException;
+
+public class HabitStore {
+    private static final String KEY = "habits";
+
+    public static long today() {
+        return System.currentTimeMillis() / 86400000L;
+    }
+
+    private static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("app", Context.MODE_PRIVATE);
+    }
+
+    public static List<Habit> load(Context c) {
+        List<Habit> out = new ArrayList<Habit>();
+        try {
+            JSONArray a = new JSONArray(prefs(c).getString(KEY, "[]"));
+            for (int i = 0; i < a.length(); i++) out.add(Habit.fromJson(a.getJSONObject(i)));
+        } catch (JSONException e) {
+            // broken data: start fresh
+        }
+        return out;
+    }
+
+    public static void save(Context c, List<Habit> list) {
+        JSONArray a = new JSONArray();
+        try {
+            for (Habit h : list) a.put(h.toJson());
+        } catch (JSONException e) {
+            return;
+        }
+        prefs(c).edit().putString(KEY, a.toString()).apply();
+    }
+
+    public static Habit find(List<Habit> list, String id) {
+        for (Habit h : list) if (h.id.equals(id)) return h;
+        return null;
+    }
+
+    /** Tick today: streak +1 if yesterday was done, else starts again at 1. */
+    public static void markToday(Context c, String id) {
+        List<Habit> list = load(c);
+        Habit h = find(list, id);
+        if (h == null) return;
+        long t = today();
+        if (h.lastDay == t) return;
+        h.streak = (h.lastDay == t - 1) ? h.streak + 1 : 1;
+        h.lastDay = t;
+        save(c, list);
+    }
+
+    public static void delete(Context c, String id) {
+        List<Habit> list = load(c);
+        Habit h = find(list, id);
+        if (h != null) { list.remove(h); save(c, list); }
+    }
+}
+<<<END>>>

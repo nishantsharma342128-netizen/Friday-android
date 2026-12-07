@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Apne vichaar ✨</string>
+    <string name="theme">🌙</string>
+    <string name="search">Notes mein dhoondo…</string>
+    <string name="section">Saare notes</string>
+    <string name="empty">Abhi koi note nahi</string>
+    <string name="empty_hint">Neeche ＋ dabao aur pehla note likho</string>
+    <string name="no_match">Kuch nahi mila</string>
+    <string name="new_note">Naya note</string>
+    <string name="untitled">(bina title)</string>
+    <string name="no_body">Khaali note</string>
+    <string name="note">Note</string>
+    <string name="new_title">Naya note</string>
+    <string name="title_hint">Title</string>
+    <string name="body_hint">Yahan likho…</string>
+    <string name="save">Save</string>
+    <string name="save_btn">✓ Save</string>
+    <string name="saved">Note save ho gaya ✅</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="delete_q">Ye note delete karein?</string>
+    <string name="count_fmt">%1$d notes</string>
+    <string name="count_one">1 note</string>
+    <string name="count_zero">Pehla note likho 👇</string>
+    <string name="words_fmt">%1$d shabd</string>
+    <string name="edited_fmt">Edit kiya: %1$s</string>
+    <string name="just_now">abhi</string>
+    <string name="min_ago">%1$d min pehle</string>
+    <string name="hr_ago">%1$d ghante pehle</string>
+    <string name="yesterday">kal</string>
+    <string name="days_ago">%1$d din pehle</string>
+</resources>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a343f">
+<title>Quiz Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">❓</span><h1>Quiz Generator</h1><span id="aiKeySlot"></span></header>
+<main>
+<section class="card" id="setup">
+  <label for="topic">Topic</label><input id="topic" value="Python basics">
+  <div class="row"><div><label for="count">Sawaal</label><select id="count"><option>5</option><option selected>8</option><option>10</option></select></div>
+  <div><label for="level">Level</label><select id="level"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select></div></div>
+  <div class="row" style="margin-top:12px"><button id="make" type="button">✨ Quiz banao</button></div>
+  <p id="status" class="muted"></p>
+</section>
+<section class="card" id="quiz" hidden>
+  <div class="row"><strong id="qnum" style="flex:1">Q1</strong><span id="score" class="muted" style="flex:0 0 auto">Score 0</span></div>
+  <h2 id="question" style="font-size:1.1rem"></h2>
+  <div id="options" class="opts"></div>
+  <p id="explain" class="muted"></p>
+  <button id="next" type="button" hidden>Agla ➜</button>
+</section>
+<section class="card" id="done" hidden><h2 id="final"></h2><button id="again" type="button">🔁 Naya quiz</button></section>
+</main>
+<footer>Made with ISHA · JARVIS. AI by Gemini — har user apni free key use karta hai.</footer>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

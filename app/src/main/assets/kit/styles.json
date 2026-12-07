@@ -1,0 +1,58 @@
+{
+ "modern": {
+  "name": "✨ Modern",
+  "radius": 20,
+  "btnRadius": 100,
+  "headerRadius": 28,
+  "inputRadius": 16,
+  "keyRadius": 22,
+  "elev": 4,
+  "elevHeader": 6,
+  "angle": 315,
+  "outlined": false,
+  "glass": false,
+  "btnGradient": true
+ },
+ "minimal": {
+  "name": "◻️ Minimal",
+  "radius": 12,
+  "btnRadius": 12,
+  "headerRadius": 0,
+  "inputRadius": 12,
+  "keyRadius": 12,
+  "elev": 0,
+  "elevHeader": 0,
+  "angle": 0,
+  "outlined": true,
+  "glass": false,
+  "btnGradient": false
+ },
+ "glass": {
+  "name": "🫧 Glass",
+  "radius": 24,
+  "btnRadius": 100,
+  "headerRadius": 32,
+  "inputRadius": 18,
+  "keyRadius": 24,
+  "elev": 2,
+  "elevHeader": 0,
+  "angle": 315,
+  "outlined": false,
+  "glass": true,
+  "btnGradient": true
+ },
+ "playful": {
+  "name": "🎈 Playful",
+  "radius": 28,
+  "btnRadius": 100,
+  "headerRadius": 36,
+  "inputRadius": 22,
+  "keyRadius": 28,
+  "elev": 6,
+  "elevHeader": 8,
+  "angle": 45,
+  "outlined": false,
+  "glass": false,
+  "btnGradient": true
+ }
+}

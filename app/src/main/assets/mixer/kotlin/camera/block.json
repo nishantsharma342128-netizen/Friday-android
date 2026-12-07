@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxCameraActivity.kt",
+  "res/layout/mx_camera.xml"
+ ],
+ "activities": [
+  "MxCameraActivity"
+ ],
+ "permissions": []
+}

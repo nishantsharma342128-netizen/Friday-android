@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxShareActivity.java",
+  "res/layout/mx_share.xml"
+ ],
+ "activities": [
+  "MxShareActivity"
+ ],
+ "permissions": []
+}

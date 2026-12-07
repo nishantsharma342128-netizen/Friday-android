@@ -1,0 +1,7 @@
+JARVIS editor sound effects
+- whip.wav (v1.63, whip / push transitions): synthesized for JARVIS from filtered random noise (numpy, seed 163). No third-party audio. Released CC0 1.0 (public domain dedication).
+- whoosh.wav, swoosh.wav, pop.wav, ding.wav, click.wav, bass.wav, typing.wav, glitch.wav, riser.wav: the editor's own SFX pack, bundled since Oct 26 2026 (v1.4); used here unchanged.
+- edit/bottom_shadow.png: Nishant's own bottom-shadow gradient (reel_nov1/bottom_shadow.jpg), converted to black + alpha.
+
+v1.64: assets/edit/selfie_segmenter.tflite = MediaPipe Selfie Segmenter (float16), Google, Apache License 2.0
+(https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite; model card: MediaPipe Selfie Segmentation).

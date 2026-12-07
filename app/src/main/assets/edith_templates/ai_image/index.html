@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a343f">
+<title>AI Image Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">🎨</span><h1>AI Image Maker</h1><span id="aiKeySlot"></span></header>
+<main>
+<section class="card">
+  <label for="prompt">Kya image chahiye?</label><textarea id="prompt" style="min-height:80px">a cute robot coding on a smartphone, neon teal and orange</textarea>
+  <div class="chips" id="styles"><button type="button" class="chip on" data-s="">Normal</button><button type="button" class="chip" data-s="anime style">Anime</button><button type="button" class="chip" data-s="3d render, pixar style">3D</button><button type="button" class="chip" data-s="realistic photo">Photo</button><button type="button" class="chip" data-s="flat vector logo">Logo</button></div>
+  <div class="row"><button id="better" type="button" class="ghost">✨ Prompt behtar karo (AI)</button><button id="make" type="button">🎨 Image banao</button></div>
+  <p class="muted">Image free Pollinations server se banti hai (key nahi chahiye). "Prompt behtar karo" Gemini use karta hai.</p>
+  <p id="status" class="muted"></p>
+</section>
+<section class="card" id="result" hidden><img id="img" alt="AI generated image" style="width:100%;border-radius:14px;display:block"><div class="row" style="margin-top:10px"><a id="open" class="chip" target="_blank" rel="noopener">⬇️ Open / download</a></div></section>
+</main>
+<footer>Made with ISHA · JARVIS. AI by Gemini — har user apni free key use karta hai.</footer>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Bina quality khoye kaato 🎬</string>
+    <string name="empty">Koi video nahi chuna</string>
+    <string name="hint">Neeche 🎞 Video dabao aur gallery se chuno</string>
+    <string name="hint_steps">Video chuno → start/end set karo → ✂ Trim</string>
+    <string name="cut_title">CUT RANGE</string>
+    <string name="pick">🎞 Video</string>
+    <string name="preview">▶ Dekho</string>
+    <string name="trim">✂ Trim</string>
+    <string name="start">Start</string>
+    <string name="end">End</string>
+    <string name="working">Kaat raha hoon… (bina quality kam kiye)</string>
+    <string name="failed">Nahi hua:</string>
+    <string name="loaded_fmt">Video lambai %1$s</string>
+    <string name="range_fmt">%1$s → %2$s  (%3$s)</string>
+    <string name="saved_fmt">Save ho gaya ✅ %1$s</string>
+</resources>

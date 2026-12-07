@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ISHA Design Kit: theme colours (light + dark). Use ?attr/kitX in layouts. -->
+<resources>
+    <attr name="kitBg" format="color" />
+    <attr name="kitSurface" format="color" />
+    <attr name="kitSurface2" format="color" />
+    <attr name="kitOnSurface" format="color" />
+    <attr name="kitMuted" format="color" />
+    <attr name="kitOutline" format="color" />
+    <attr name="kitPrimary" format="color" />
+    <attr name="kitOnPrimary" format="color" />
+    <attr name="kitPrimarySoft" format="color" />
+    <attr name="kitShadow" format="color" />
+</resources>

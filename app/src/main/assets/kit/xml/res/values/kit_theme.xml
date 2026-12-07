@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ISHA Design Kit (__STYLE_NAME__ · __PALETTE_NAME__). Do not edit by hand: ISHA rewrites this file. -->
+<!-- edith-kit palette=__PALETTE_ID__ style=__STYLE_ID__ -->
+<resources>
+    <color name="kit_primary">__PRIMARY__</color>
+    <color name="kit_on_primary">__ON_PRIMARY__</color>
+    <color name="kit_grad_start">__GRAD1__</color>
+    <color name="kit_grad_end">__GRAD2__</color>
+    <color name="kit_header_text">#FFFFFF</color>
+    <color name="kit_header_text2">#D9FFFFFF</color>
+    <color name="kit_white_ripple">#40FFFFFF</color>
+    <color name="kit_success">#16A34A</color>
+    <color name="kit_danger">#E11D48</color>
+    <color name="kit_warning">#F59E0B</color>
+
+    <dimen name="kit_space_xs">4dp</dimen>
+    <dimen name="kit_space_s">8dp</dimen>
+    <dimen name="kit_space_m">16dp</dimen>
+    <dimen name="kit_space_l">24dp</dimen>
+    <dimen name="kit_space_xl">32dp</dimen>
+    <dimen name="kit_radius">__RADIUS__dp</dimen>
+    <dimen name="kit_radius_small">12dp</dimen>
+    <dimen name="kit_button_height">52dp</dimen>
+
+    <!-- Light theme (also the default) -->
+    <style name="KitLight" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="kitBg">__BG_L__</item>
+        <item name="kitSurface">__SURF_L__</item>
+        <item name="kitSurface2">__SURF2_L__</item>
+        <item name="kitOnSurface">#0F172A</item>
+        <item name="kitMuted">#64748B</item>
+        <item name="kitOutline">__OUTLINE_L__</item>
+        <item name="kitPrimary">__PRIMARY__</item>
+        <item name="kitOnPrimary">__ON_PRIMARY__</item>
+        <item name="kitPrimarySoft">__SOFT_L__</item>
+        <item name="kitShadow">__SHADOW_L__</item>
+        <item name="android:windowBackground">@drawable/kit_window_light</item>
+        <item name="android:colorBackground">__BG_L__</item>
+        <item name="android:colorPrimary">__PRIMARY__</item>
+        <item name="android:colorPrimaryDark">__GRAD1__</item>
+        <item name="android:colorAccent">__PRIMARY__</item>
+        <item name="android:colorControlActivated">__PRIMARY__</item>
+        <item name="android:textColorPrimary">#0F172A</item>
+        <item name="android:textColorSecondary">#64748B</item>
+        <item name="android:textColorHint">#94A3B8</item>
+        <item name="android:statusBarColor">__STATUS_L__</item>
+        <item name="android:navigationBarColor">__BG_L__</item>
+        <item name="android:buttonStyle">@style/Kit.Button</item>
+        <item name="android:editTextStyle">@style/Kit.Input</item>
+        <item name="android:alertDialogTheme">@style/Kit.Dialog</item>
+        <item name="android:fontFamily">__FONT__</item>
+    </style>
+
+    <!-- Dark theme -->
+    <style name="KitDark" parent="android:Theme.Material.NoActionBar">
+        <item name="kitBg">__BG_D__</item>
+        <item name="kitSurface">__SURF_D__</item>
+        <item name="kitSurface2">__SURF2_D__</item>
+        <item name="kitOnSurface">#F1F5F9</item>
+        <item name="kitMuted">#94A3B8</item>
+        <item name="kitOutline">__OUTLINE_D__</item>
+        <item name="kitPrimary">__PRIMARY_D__</item>
+        <item name="kitOnPrimary">__ON_PRIMARY__</item>
+        <item name="kitPrimarySoft">__SOFT_D__</item>
+        <item name="kitShadow">__SHADOW_D__</item>
+        <item name="android:windowBackground">@drawable/kit_window_dark</item>
+        <item name="android:colorBackground">__BG_D__</item>
+        <item name="android:colorPrimary">__PRIMARY_D__</item>
+        <item name="android:colorPrimaryDark">__BG_D__</item>
+        <item name="android:colorAccent">__PRIMARY_D__</item>
+        <item name="android:colorControlActivated">__PRIMARY_D__</item>
+        <item name="android:textColorPrimary">#F1F5F9</item>
+        <item name="android:textColorSecondary">#94A3B8</item>
+        <item name="android:textColorHint">#64748B</item>
+        <item name="android:statusBarColor">__STATUS_D__</item>
+        <item name="android:navigationBarColor">__BG_D__</item>
+        <item name="android:buttonStyle">@style/Kit.Button</item>
+        <item name="android:editTextStyle">@style/Kit.Input</item>
+        <item name="android:alertDialogTheme">@style/Kit.Dialog.Dark</item>
+        <item name="android:fontFamily">__FONT__</item>
+    </style>
+
+    <!-- AppTheme follows the phone (values-night/kit_night.xml makes it dark); UiKit.theme(this) applies the app's own ◐ choice. -->
+    <style name="AppTheme" parent="KitLight" />
+    <style name="AppTheme.Dark" parent="KitDark" />
+
+    <style name="Kit.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">__PRIMARY__</item>
+        <item name="android:windowBackground">@drawable/kit_dialog_bg</item>
+        <item name="kitSurface">__SURF_L__</item>
+    </style>
+    <style name="Kit.Dialog.Dark" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">__PRIMARY_D__</item>
+        <item name="android:windowBackground">@drawable/kit_dialog_bg</item>
+        <item name="kitSurface">__SURF_D__</item>
+    </style>
+</resources>

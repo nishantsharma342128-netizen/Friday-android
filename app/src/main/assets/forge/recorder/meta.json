@@ -1,0 +1,31 @@
+{
+ "id": "recorder",
+ "title": "Audio Recorder",
+ "emoji": "🎙️",
+ "desc": "Voice record (AAC .m4a), list, tap se suno, mic permission ke saath — auto editor ki neev",
+ "color": "#DC2626",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [
+  "android.permission.RECORD_AUDIO"
+ ],
+ "tags": [
+  "recorder",
+  "audio recorder",
+  "voice recorder",
+  "recording",
+  "record",
+  "mic",
+  "रिकॉर्डर"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/layout/item_rec.xml",
+  "res/values/strings.xml",
+  "res/drawable/rec_ring.xml",
+  "res/drawable/rec_stop.xml"
+ ],
+ "order": 8
+}

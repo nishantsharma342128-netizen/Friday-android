@@ -1,0 +1,11 @@
+{
+ "files": [
+  "java/MxTorchActivity.java",
+  "res/layout/mx_torch.xml",
+  "res/drawable/mx_torch_off.xml"
+ ],
+ "activities": [
+  "MxTorchActivity"
+ ],
+ "permissions": []
+}

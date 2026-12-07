@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.7.1 Friday logo: wave bars, status bar (white on transparent) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M2.32,9.36 A0.99,0.99 0 0 1 4.30,9.36 V14.66 A0.99,0.99 0 0 1 2.32,14.66 Z M5.22,7.13 A0.99,0.99 0 0 1 7.20,7.13 V16.90 A0.99,0.99 0 0 1 5.22,16.90 Z M8.12,5.18 A0.99,0.99 0 0 1 10.10,5.18 V18.85 A0.99,0.99 0 0 1 8.12,18.85 Z M11.02,3.22 A0.99,0.99 0 0 1 13.00,3.22 V20.80 A0.99,0.99 0 0 1 11.02,20.80 Z M13.93,5.74 A0.99,0.99 0 0 1 15.91,5.74 V18.29 A0.99,0.99 0 0 1 13.93,18.29 Z M16.83,7.97 A0.99,0.99 0 0 1 18.81,7.97 V16.06 A0.99,0.99 0 0 1 16.83,16.06 Z M19.73,9.78 A0.99,0.99 0 0 1 21.71,9.78 V14.25 A0.99,0.99 0 0 1 19.73,14.25 Z" />
+</vector>

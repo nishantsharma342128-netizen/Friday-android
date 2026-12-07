@@ -1,0 +1,78 @@
+<<<FILE java/MainActivity.java>>>
+package com.nishant.habittracker;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MainActivity extends Activity {
+    private final List<Habit> habits = new ArrayList<Habit>();
+    private HabitAdapter adapter;
+    private TextView empty;
+    private SharedPreferences prefs;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        prefs = getSharedPreferences("app", MODE_PRIVATE);
+        setTheme(prefs.getBoolean("dark", false) ? R.style.AppTheme_Dark : R.style.AppTheme);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        final EditText input = (EditText) findViewById(R.id.inputHabit);
+        ListView list = (ListView) findViewById(R.id.listHabits);
+        empty = (TextView) findViewById(R.id.txtEmpty);
+        adapter = new HabitAdapter(this, habits, new HabitAdapter.OnDone() {
+            @Override public void done(Habit h) {
+                HabitStore.markToday(MainActivity.this, h.id);
+                Toast.makeText(MainActivity.this, getString(R.string.done_today), Toast.LENGTH_SHORT).show();
+                refresh();
+            }
+        });
+        list.setAdapter(adapter);
+        list.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent i = new Intent(MainActivity.this, DetailActivity.class);
+                i.putExtra("habit_id", habits.get(position).id);
+                startActivity(i);
+            }
+        });
+        findViewById(R.id.btnAdd).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                String name = input.getText().toString().trim();
+                if (name.length() == 0) { input.setError(getString(R.string.hint_habit)); return; }
+                List<Habit> all = HabitStore.load(MainActivity.this);
+                all.add(new Habit(String.valueOf(System.currentTimeMillis()), name));
+                HabitStore.save(MainActivity.this, all);
+                input.setText("");
+                refresh();
+            }
+        });
+        findViewById(R.id.btnDark).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                prefs.edit().putBoolean("dark", !prefs.getBoolean("dark", false)).apply();
+                recreate();
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refresh();
+    }
+
+    private void refresh() {
+        habits.clear();
+        habits.addAll(HabitStore.load(this));
+        adapter.notifyDataSetChanged();
+        empty.setVisibility(habits.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+}
+<<<END>>>

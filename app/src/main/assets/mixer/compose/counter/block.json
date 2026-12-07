@@ -1,0 +1,9 @@
+{
+ "files": [
+  "kotlin/MxCounterScreen.kt"
+ ],
+ "activities": [],
+ "permissions": [
+  "android.permission.VIBRATE"
+ ]
+}

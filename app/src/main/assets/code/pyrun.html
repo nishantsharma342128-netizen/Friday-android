@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body>
+<script>
+// v1.30 ISHA Code Studio: Python AI/ML runs on the phone with Pyodide (pandas, numpy, scikit-learn, matplotlib).
+function log(s){try{JCode.log(String(s))}catch(e){}}
+function done(o){try{JCode.done(JSON.stringify(o))}catch(e){}}
+var t0=Date.now();
+var s=document.createElement('script');
+s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+s.onerror=function(){done({error:'Pyodide download nahi hua — internet check karo (pehli baar ~30 MB).',ms:Date.now()-t0})};
+s.onload=async function(){
+  var out=[];
+  try{
+    log('⏳ Python load ho raha hai…');
+    var py=await loadPyodide();
+    py.setStdout({batched:function(x){out.push(x)}});
+    py.setStderr({batched:function(x){if(!/font cache/.test(x))out.push(x)}});
+    var code=JCode.code();
+    log('📦 Libraries: '+(code.match(/^\s*(?:import|from)\s+([a-zA-Z_]+)/gm)||[]).map(function(l){return l.trim().split(/\s+/)[1]}).join(', '));
+    await py.loadPackagesFromImports(code);
+    await py.runPythonAsync("import sys, io, base64\n_imgs=[]\ntry:\n    import matplotlib\n    matplotlib.use('agg')\n    import matplotlib.pyplot as _plt\n    def _show(*a, **k):\n        b=io.BytesIO(); _plt.savefig(b, format='png', dpi=110); _imgs.append(base64.b64encode(b.getvalue()).decode()); _plt.close('all')\n    _plt.show=_show\nexcept Exception:\n    pass\n");
+    var err='';
+    try{ await py.runPythonAsync(code); }catch(e){ err=String(e.message||e); var i=err.lastIndexOf('File \"<exec>\"'); if(i>0) err=err.substring(i); }
+    try{ await py.runPythonAsync("import matplotlib.pyplot as _p\nif _p.get_fignums(): _p.show()"); }catch(e){}
+    var imgs=py.globals.get('_imgs').toJs();
+    done({stdout:out.join('\n'),error:err,images:imgs,ms:Date.now()-t0});
+  }catch(e){ done({stdout:out.join('\n'),error:String(e.message||e),ms:Date.now()-t0}); }
+};
+document.head.appendChild(s);
+</script></body></html>

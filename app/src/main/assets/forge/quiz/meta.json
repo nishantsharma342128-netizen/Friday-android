@@ -1,0 +1,30 @@
+{
+ "id": "quiz",
+ "title": "Quiz",
+ "emoji": "❓",
+ "desc": "10 sawal (GK + coding), 4 option, sahi/galat colour, score + best score",
+ "color": "#8B5CF6",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "quiz",
+  "gk",
+  "sawal",
+  "question",
+  "trivia",
+  "क्विज़"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/quiz_header_chip.xml",
+  "res/drawable/quiz_opt_right.xml",
+  "res/drawable/quiz_opt_wrong.xml",
+  "res/drawable/quiz_opt_right_dot.xml",
+  "res/drawable/quiz_opt_wrong_dot.xml"
+ ],
+ "order": 7
+}

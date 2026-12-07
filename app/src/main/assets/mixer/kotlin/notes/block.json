@@ -1,0 +1,1 @@
+{"files": ["kotlin/MxNotesActivity.kt", "kotlin/MxNoteEditActivity.kt", "res/layout/mx_notes.xml", "res/layout/mx_notes_edit.xml", "res/layout/mx_notes_row.xml"], "activities": ["MxNotesActivity", "MxNoteEditActivity"], "permissions": []}

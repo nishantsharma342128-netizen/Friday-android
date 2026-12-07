@@ -1,0 +1,38 @@
+<<<FILE java/Habit.java>>>
+package com.nishant.habittracker;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+public class Habit {
+    public String id;
+    public String name;
+    public int streak;
+    public long lastDay;
+
+    public Habit(String id, String name) {
+        this.id = id;
+        this.name = name;
+        this.streak = 0;
+        this.lastDay = -1;
+    }
+
+    public JSONObject toJson() throws JSONException {
+        JSONObject o = new JSONObject();
+        o.put("id", id);
+        o.put("name", name);
+        o.put("streak", streak);
+        o.put("lastDay", lastDay);
+        return o;
+    }
+
+    public static Habit fromJson(JSONObject o) {
+        Habit h = new Habit(o.optString("id"), o.optString("name"));
+        h.streak = o.optInt("streak", 0);
+        h.lastDay = o.optLong("lastDay", -1);
+        return h;
+    }
+
+    public boolean doneToday(long today) { return lastDay == today; }
+}
+<<<END>>>

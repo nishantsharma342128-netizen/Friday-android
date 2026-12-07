@@ -1,0 +1,26 @@
+{
+ "id": "todo_compose",
+ "title": "Todo",
+ "emoji": "✅",
+ "desc": "Kaam add karo, tick karo, long-press se delete, dark mode, phone mein save",
+ "color": "#10B981",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "todo",
+  "to do",
+  "to-do",
+  "task",
+  "tasks",
+  "kaam",
+  "checklist",
+  "टूडू"
+ ],
+ "files": [
+  "kotlin/MainActivity.kt"
+ ],
+ "order": 1,
+ "stack": "compose"
+}

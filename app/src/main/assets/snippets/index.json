@@ -1,0 +1,2549 @@
+[
+ {
+  "id": "java_prefs_helper",
+  "title": "SharedPreferences helper",
+  "lang": "java",
+  "cat": "Storage",
+  "hi": "Chhoti cheezein (naam, setting, score) phone mein save/load karo, app band hone ke baad bhi rahegi",
+  "use": "SnPrefsHelper.put(this, \"naam\", \"Nishant\"); String n = SnPrefsHelper.get(this, \"naam\", \"\");",
+  "tags": [
+   "prefs",
+   "save",
+   "settings",
+   "store"
+  ],
+  "file": "java/SnPrefsHelper.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_toast",
+  "title": "Toast helper (short/long)",
+  "lang": "java",
+  "cat": "UI",
+  "hi": "Ek line mein chhota popup message dikhao, kisi bhi thread se safe",
+  "use": "SnToast.show(this, \"Save ho gaya ✅\");",
+  "tags": [
+   "toast",
+   "message",
+   "popup"
+  ],
+  "file": "java/SnToast.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_confirm_dialog",
+  "title": "Haan/Nahi confirm dialog",
+  "lang": "java",
+  "cat": "Dialogs",
+  "hi": "Delete jaise kaam se pehle 'Pakka?' poochho, Haan dabane par hi code chalega",
+  "use": "SnConfirmDialog.ask(this, \"Delete karein?\", \"Ye wapas nahi aayega\", () -> deleteItem());",
+  "tags": [
+   "dialog",
+   "confirm",
+   "alert",
+   "yes no"
+  ],
+  "file": "java/SnConfirmDialog.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_input_dialog",
+  "title": "Text input dialog",
+  "lang": "java",
+  "cat": "Dialogs",
+  "hi": "User se naam/text likhwao popup mein, OK dabate hi value callback mein milegi",
+  "use": "SnInputDialog.ask(this, \"Naya kaam\", \"\", text -> addTask(text));",
+  "tags": [
+   "dialog",
+   "input",
+   "edittext",
+   "prompt"
+  ],
+  "file": "java/SnInputDialog.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_choice_dialog",
+  "title": "List choice dialog",
+  "lang": "java",
+  "cat": "Dialogs",
+  "hi": "Options ki list dikhao (jaise Hindi/English), user jo chune uska index milega",
+  "use": "SnChoiceDialog.pick(this, \"Bhasha chuno\", new String[]{\"Hindi\",\"English\"}, i -> setLang(i));",
+  "tags": [
+   "dialog",
+   "list",
+   "choose",
+   "options"
+  ],
+  "file": "java/SnChoiceDialog.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_http_get",
+  "title": "HTTP GET (background thread)",
+  "lang": "java",
+  "cat": "Network",
+  "hi": "Internet se text/JSON laao background thread pe, result main thread pe milega (app atkega nahi)",
+  "use": "SnHttpGet.fetch(\"https://api.github.com\", new SnHttpGet.Callback(){ public void onResult(String b, String e){ ... }});",
+  "tags": [
+   "http",
+   "get",
+   "api",
+   "internet",
+   "json"
+  ],
+  "file": "java/SnHttpGet.java",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_http_post_json",
+  "title": "HTTP POST JSON",
+  "lang": "java",
+  "cat": "Network",
+  "hi": "Server ko JSON bhejo (POST) background mein, jawab main thread pe callback mein",
+  "use": "JSONObject o = new JSONObject(); o.put(\"naam\",\"Nishant\"); SnHttpPostJson.post(url, o, (b, e) -> {...});",
+  "tags": [
+   "http",
+   "post",
+   "json",
+   "api",
+   "upload"
+  ],
+  "file": "java/SnHttpPostJson.java",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_download_file",
+  "title": "File download (background)",
+  "lang": "java",
+  "cat": "Network",
+  "hi": "Internet se koi file (image/pdf) app ke folder mein download karo, progress % ke saath",
+  "use": "SnDownloader.download(url, new File(getFilesDir(), \"photo.jpg\"), cb);",
+  "tags": [
+   "download",
+   "file",
+   "internet",
+   "progress"
+  ],
+  "file": "java/SnDownloader.java",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_network_status",
+  "title": "Internet on hai ya nahi",
+  "lang": "java",
+  "cat": "Network",
+  "hi": "Check karo phone online hai ya nahi, aur WiFi hai ya mobile data",
+  "use": "if (!SnNetworkStatus.isOnline(this)) SnToast.show(this, \"Net band hai\");",
+  "tags": [
+   "internet",
+   "online",
+   "wifi",
+   "network"
+  ],
+  "file": "java/SnNetworkStatus.java",
+  "perms": [
+   "android.permission.ACCESS_NETWORK_STATE"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_battery",
+  "title": "Battery level & charging",
+  "lang": "java",
+  "cat": "System",
+  "hi": "Battery kitni % hai aur charging lagi hai ya nahi, ek line mein pata karo",
+  "use": "int pct = SnBattery.level(this); boolean ch = SnBattery.isCharging(this);",
+  "tags": [
+   "battery",
+   "charging",
+   "power"
+  ],
+  "file": "java/SnBattery.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_vibrate",
+  "title": "Vibration helper",
+  "lang": "java",
+  "cat": "System",
+  "hi": "Phone ko vibrate karao: chhota tap, lamba buzz ya pattern",
+  "use": "SnVibrate.tap(this); SnVibrate.pattern(this, new long[]{0, 200, 100, 200});",
+  "tags": [
+   "vibrate",
+   "vibration",
+   "haptic"
+  ],
+  "file": "java/SnVibrate.java",
+  "perms": [
+   "android.permission.VIBRATE"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_notification",
+  "title": "Notification with channel",
+  "lang": "java",
+  "cat": "Notifications",
+  "hi": "Notification bar mein message dikhao (Android 8+ channel ke saath, tap karne par app khule)",
+  "use": "SnNotify.show(this, 1, \"JARVIS\", \"Kaam pura ho gaya\", MainActivity.class);",
+  "tags": [
+   "notification",
+   "notify",
+   "channel",
+   "alert"
+  ],
+  "file": "java/SnNotify.java",
+  "perms": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_clipboard",
+  "title": "Clipboard copy/paste",
+  "lang": "java",
+  "cat": "System",
+  "hi": "Text ko clipboard mein copy karo ya wahan se paste karke lao",
+  "use": "SnClipboard.copy(this, codeText); String t = SnClipboard.paste(this);",
+  "tags": [
+   "clipboard",
+   "copy",
+   "paste"
+  ],
+  "file": "java/SnClipboard.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_share",
+  "title": "Share text / file",
+  "lang": "java",
+  "cat": "Intents",
+  "hi": "WhatsApp ya kisi bhi app pe text share karo (Android ka share menu khulega)",
+  "use": "SnShare.text(this, \"Ye dekho: https://tab.bot\");",
+  "tags": [
+   "share",
+   "whatsapp",
+   "send",
+   "intent"
+  ],
+  "file": "java/SnShare.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_intents",
+  "title": "Call / Maps / Email / URL intents",
+  "lang": "java",
+  "cat": "Intents",
+  "hi": "Ek line mein dialer, Google Maps, email app ya browser kholo",
+  "use": "SnIntents.openUrl(this, \"https://google.com\"); SnIntents.dial(this, \"100\");",
+  "tags": [
+   "intent",
+   "call",
+   "dial",
+   "maps",
+   "email",
+   "browser",
+   "url"
+  ],
+  "file": "java/SnIntents.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_pick_image",
+  "title": "Gallery se image chuno",
+  "lang": "java",
+  "cat": "Intents",
+  "hi": "Gallery kholo, photo chuno aur ImageView mein dikhao (bina permission ke)",
+  "use": "SnImagePicker.open(this); // onActivityResult mein: SnImagePicker.handle(this, req, res, data, imageView)",
+  "tags": [
+   "image",
+   "gallery",
+   "pick",
+   "photo"
+  ],
+  "file": "java/SnImagePicker.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_camera_capture",
+  "title": "Camera se photo (thumbnail)",
+  "lang": "java",
+  "cat": "Intents",
+  "hi": "Camera app kholo, photo khincho aur chhota preview ImageView mein dikhao",
+  "use": "SnCameraCapture.open(this); // onActivityResult: SnCameraCapture.handle(req, res, data, imageView)",
+  "tags": [
+   "camera",
+   "photo",
+   "capture",
+   "picture"
+  ],
+  "file": "java/SnCameraCapture.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_permissions",
+  "title": "Runtime permission helper",
+  "lang": "java",
+  "cat": "Permissions",
+  "hi": "Camera/mic/location jaisi permission check karo aur maango, result ek jagah handle",
+  "use": "if (!SnPermissions.has(this, Manifest.permission.CAMERA)) SnPermissions.ask(this, Manifest.permission.CAMERA);",
+  "tags": [
+   "permission",
+   "runtime",
+   "camera",
+   "location",
+   "mic"
+  ],
+  "file": "java/SnPermissions.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_tts",
+  "title": "Text to speech (bolne wala)",
+  "lang": "java",
+  "cat": "Media",
+  "hi": "App se text bulwao (Hindi ya English awaaz mein), bina internet ke",
+  "use": "SnSpeaker s = new SnSpeaker(this, true); s.say(\"Namaste Nishant\"); // onDestroy: s.shutdown()",
+  "tags": [
+   "tts",
+   "speak",
+   "voice",
+   "bolo"
+  ],
+  "file": "java/SnSpeaker.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_media_player",
+  "title": "MediaPlayer (gaana/audio URL)",
+  "lang": "java",
+  "cat": "Media",
+  "hi": "Online URL ya phone ki audio file chalao, pause/stop ke saath",
+  "use": "SnPlayer p = new SnPlayer(); p.play(\"https://example.com/song.mp3\"); p.toggle(); p.release();",
+  "tags": [
+   "audio",
+   "music",
+   "mp3",
+   "player",
+   "song"
+  ],
+  "file": "java/SnPlayer.java",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_beep",
+  "title": "Beep / tone sound",
+  "lang": "java",
+  "cat": "Media",
+  "hi": "Bina sound file ke beep ya tone bajao (timer khatam, galat jawab etc.)",
+  "use": "SnBeep.beep(); SnBeep.error();",
+  "tags": [
+   "beep",
+   "tone",
+   "sound",
+   "alert"
+  ],
+  "file": "java/SnBeep.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_soundpool",
+  "title": "SoundPool (game sound effects)",
+  "lang": "java",
+  "cat": "Media",
+  "hi": "Game mein chhoti sound effects bina delay ke bajao (file path se load)",
+  "use": "SnSoundFx fx = new SnSoundFx(); int id = fx.load(path); fx.play(id);",
+  "tags": [
+   "sound",
+   "game",
+   "effect",
+   "soundpool"
+  ],
+  "file": "java/SnSoundFx.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_bitmap_utils",
+  "title": "Bitmap resize / rotate / save",
+  "lang": "java",
+  "cat": "Media",
+  "hi": "Photo ko chhota karo, ghumaao, ya JPG file mein save karo",
+  "use": "Bitmap small = SnBitmapUtils.scaleTo(bmp, 800); SnBitmapUtils.saveJpg(small, new File(getFilesDir(), \"a.jpg\"));",
+  "tags": [
+   "bitmap",
+   "image",
+   "resize",
+   "rotate",
+   "save"
+  ],
+  "file": "java/SnBitmapUtils.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_file_store",
+  "title": "Text file read/write",
+  "lang": "java",
+  "cat": "Storage",
+  "hi": "App ke private folder mein text file likho aur padho (notes, logs, backup)",
+  "use": "SnFileStore.write(this, \"notes.txt\", text); String t = SnFileStore.read(this, \"notes.txt\");",
+  "tags": [
+   "file",
+   "read",
+   "write",
+   "storage",
+   "txt"
+  ],
+  "file": "java/SnFileStore.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_json_list_store",
+  "title": "JSON list save (prefs)",
+  "lang": "java",
+  "cat": "Storage",
+  "hi": "String ki list (jaise todo items) ko JSON bana ke save karo aur wapas lao",
+  "use": "SnJsonListStore.save(this, \"tasks\", list); List<String> l = SnJsonListStore.load(this, \"tasks\");",
+  "tags": [
+   "json",
+   "list",
+   "save",
+   "array"
+  ],
+  "file": "java/SnJsonListStore.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_json_parse",
+  "title": "JSON parse example",
+  "lang": "java",
+  "cat": "Network",
+  "hi": "API se aaya JSON padho: object, array aur fields nikaalo safely (optString)",
+  "use": "List<String> names = SnJsonParse.names(\"{\\\"users\\\":[{\\\"name\\\":\\\"A\\\"}]}\");",
+  "tags": [
+   "json",
+   "parse",
+   "api",
+   "object",
+   "array"
+  ],
+  "file": "java/SnJsonParse.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_sqlite",
+  "title": "SQLite database (notes table)",
+  "lang": "java",
+  "cat": "Storage",
+  "hi": "Bahut saara data (notes, kharcha) database mein save karo: add, list, delete",
+  "use": "SnNotesDb db = new SnNotesDb(this); db.add(\"Doodh lana\"); List<String> all = db.all();",
+  "tags": [
+   "sqlite",
+   "database",
+   "db",
+   "table",
+   "notes"
+  ],
+  "file": "java/SnNotesDb.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_date_utils",
+  "title": "Date/time formatting",
+  "lang": "java",
+  "cat": "Text & Date",
+  "hi": "Aaj ki date, time, '5 min pehle' jaisa text aur do dates ka farak nikaalo",
+  "use": "String t = SnDateUtils.now(\"dd MMM yyyy, hh:mm a\"); String ago = SnDateUtils.ago(savedTime);",
+  "tags": [
+   "date",
+   "time",
+   "format",
+   "ago"
+  ],
+  "file": "java/SnDateUtils.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_validator",
+  "title": "Input validation (email/phone/password)",
+  "lang": "java",
+  "cat": "Text & Date",
+  "hi": "Form check karo: email sahi hai, 10 digit mobile, strong password, khaali to nahi",
+  "use": "if (!SnValidator.isEmail(s)) emailBox.setError(\"Email galat hai\");",
+  "tags": [
+   "validation",
+   "email",
+   "phone",
+   "password",
+   "regex",
+   "form"
+  ],
+  "file": "java/SnValidator.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_countdown",
+  "title": "Countdown timer",
+  "lang": "java",
+  "cat": "UI",
+  "hi": "Ulti ginti wala timer (jaise 60 se 0), har second TextView update, khatam hone par callback",
+  "use": "SnCountdown t = new SnCountdown(60, textView, () -> SnBeep.alarm()); t.start();",
+  "tags": [
+   "timer",
+   "countdown",
+   "seconds"
+  ],
+  "file": "java/SnCountdown.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_stopwatch",
+  "title": "Stopwatch (Handler)",
+  "lang": "java",
+  "cat": "UI",
+  "hi": "Start/pause/reset wali stopwatch, TextView mein mm:ss.d dikhati hai",
+  "use": "SnStopwatch sw = new SnStopwatch(textView); sw.toggle(); sw.reset();",
+  "tags": [
+   "stopwatch",
+   "timer",
+   "handler"
+  ],
+  "file": "java/SnStopwatch.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_shake_detector",
+  "title": "Shake detector",
+  "lang": "java",
+  "cat": "Sensors",
+  "hi": "Phone hilaane (shake) par koi kaam karo, jaise torch on ya random quote",
+  "use": "SnShakeDetector sd = new SnShakeDetector(this, () -> SnToast.show(this, \"Shake!\")); sd.start(); // onPause: sd.stop()",
+  "tags": [
+   "shake",
+   "sensor",
+   "accelerometer"
+  ],
+  "file": "java/SnShakeDetector.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_step_counter",
+  "title": "Step counter (kadam)",
+  "lang": "java",
+  "cat": "Sensors",
+  "hi": "Phone ke step sensor se aaj ke kadam gino (ACTIVITY_RECOGNITION permission chahiye)",
+  "use": "SnStepCounter sc = new SnStepCounter(this, steps -> stepText.setText(\"Kadam: \" + steps)); sc.start();",
+  "tags": [
+   "steps",
+   "pedometer",
+   "walk",
+   "sensor"
+  ],
+  "file": "java/SnStepCounter.java",
+  "perms": [
+   "android.permission.ACTIVITY_RECOGNITION"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_light_proximity",
+  "title": "Light + proximity sensor",
+  "lang": "java",
+  "cat": "Sensors",
+  "hi": "Roshni (lux) aur phone kaan ke paas hai ya nahi (proximity) padho",
+  "use": "SnLightProximity lp = new SnLightProximity(this, (lux, near) -> info.setText(lux + \" lux\")); lp.start();",
+  "tags": [
+   "light",
+   "proximity",
+   "lux",
+   "sensor"
+  ],
+  "file": "java/SnLightProximity.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_compass",
+  "title": "Compass (disha)",
+  "lang": "java",
+  "cat": "Sensors",
+  "hi": "Accelerometer + magnetometer se disha (degree aur N/E/S/W) nikaalo",
+  "use": "SnCompass cp = new SnCompass(this, deg -> dirText.setText(SnCompass.name(deg))); cp.start();",
+  "tags": [
+   "compass",
+   "direction",
+   "magnetic",
+   "sensor"
+  ],
+  "file": "java/SnCompass.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_view_anims",
+  "title": "View animations (fade/pulse/shake)",
+  "lang": "java",
+  "cat": "Animations",
+  "hi": "Kisi bhi View ko fade, pulse (bada-chhota) ya shake (galat input) karo ObjectAnimator se",
+  "use": "SnViewAnims.shake(passwordBox); SnViewAnims.pulse(button); SnViewAnims.fadeIn(card);",
+  "tags": [
+   "animation",
+   "fade",
+   "shake",
+   "pulse",
+   "objectanimator"
+  ],
+  "file": "java/SnViewAnims.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_count_up",
+  "title": "Number count-up animation",
+  "lang": "java",
+  "cat": "Animations",
+  "hi": "Score/paise ka number 0 se value tak animate karke dikhao (ValueAnimator)",
+  "use": "SnCountUp.run(scoreText, 0, 1250, 1200);",
+  "tags": [
+   "animation",
+   "counter",
+   "number",
+   "valueanimator"
+  ],
+  "file": "java/SnCountUp.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_simple_list",
+  "title": "ListView with add/delete",
+  "lang": "java",
+  "cat": "Lists",
+  "hi": "Code se ListView banao: add karo, long-press se delete, saari list ek jagah",
+  "use": "SnSimpleList list = new SnSimpleList(this, listView); list.add(\"Doodh\"); List<String> items = list.items();",
+  "tags": [
+   "list",
+   "listview",
+   "adapter",
+   "delete"
+  ],
+  "file": "java/SnSimpleList.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_card_adapter",
+  "title": "Custom list adapter (title + subtitle)",
+  "lang": "java",
+  "cat": "Lists",
+  "hi": "Har row mein title + chhota subtitle wali list, bina XML ke BaseAdapter se",
+  "use": "SnCardAdapter ad = new SnCardAdapter(); ad.add(\"Doodh\", \"Kal subah\"); listView.setAdapter(ad);",
+  "tags": [
+   "list",
+   "adapter",
+   "baseadapter",
+   "row"
+  ],
+  "file": "java/SnCardAdapter.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_ui_utils",
+  "title": "dp/px + keyboard hide",
+  "lang": "java",
+  "cat": "UI",
+  "hi": "dp ko pixel mein badlo aur keyboard band/khulwao (EditText ke baad zaroori)",
+  "use": "int px = SnUiUtils.dp(this, 16); SnUiUtils.hideKeyboard(this);",
+  "tags": [
+   "dp",
+   "px",
+   "keyboard",
+   "ime"
+  ],
+  "file": "java/SnUiUtils.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_flashlight",
+  "title": "Flashlight (torch) on/off",
+  "lang": "java",
+  "cat": "System",
+  "hi": "Camera flash ko torch ki tarah on/off karo (bina CAMERA permission ke, Android 6+)",
+  "use": "SnFlashlight f = new SnFlashlight(this); f.toggle();",
+  "tags": [
+   "torch",
+   "flashlight",
+   "flash",
+   "light"
+  ],
+  "file": "java/SnFlashlight.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_gradient_drawable",
+  "title": "Gradient/rounded background in code",
+  "lang": "java",
+  "cat": "Drawables",
+  "hi": "Bina XML ke View ko gradient + gol kone wala background do",
+  "use": "SnGradientBg.apply(card, 0xFF7C3AED, 0xFF06B6D4, 20);",
+  "tags": [
+   "gradient",
+   "background",
+   "rounded",
+   "drawable"
+  ],
+  "file": "java/SnGradientBg.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_device_info",
+  "title": "Device info",
+  "lang": "java",
+  "cat": "System",
+  "hi": "Phone ka model, Android version, screen size aur app version ek text mein",
+  "use": "infoText.setText(SnDeviceInfo.summary(this));",
+  "tags": [
+   "device",
+   "model",
+   "android version",
+   "info"
+  ],
+  "file": "java/SnDeviceInfo.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "java_webview",
+  "title": "WebView setup",
+  "lang": "java",
+  "cat": "UI",
+  "hi": "App ke andar website kholo: JavaScript on, links andar hi khulein, back se pichla page",
+  "use": "SnWebViewSetup.setup(webView); webView.loadUrl(\"https://google.com\"); // onBackPressed: if(!SnWebViewSetup.back(webView)) finish();",
+  "tags": [
+   "webview",
+   "website",
+   "browser",
+   "web"
+  ],
+  "file": "java/SnWebViewSetup.java",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "java_random_utils",
+  "title": "Random helpers (quiz/game)",
+  "lang": "java",
+  "cat": "Text & Date",
+  "hi": "Random number, list se random item, list shuffle aur random OTP banao",
+  "use": "int dice = SnRandom.between(1, 6); String q = SnRandom.pick(questions);",
+  "tags": [
+   "random",
+   "shuffle",
+   "dice",
+   "otp",
+   "quiz"
+  ],
+  "file": "java/SnRandom.java",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_prefs",
+  "title": "SharedPreferences helper (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Storage",
+  "hi": "Naam/score/setting phone mein save karo Kotlin style, app band hone par bhi rahega",
+  "use": "SnPrefsKt.put(this, \"naam\", \"Nishant\"); val n = SnPrefsKt.get(this, \"naam\")",
+  "tags": [
+   "prefs",
+   "save",
+   "settings"
+  ],
+  "file": "kotlin/SnPrefsKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_toast",
+  "title": "Toast extension (Kotlin)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "Context.toast(\"msg\") likho aur popup aa jaye, background thread se bhi safe",
+  "use": "with(SnToastKt) { toast(\"Save ho gaya\") }  // ya SnToastKt.show(this, \"Hi\")",
+  "tags": [
+   "toast",
+   "message",
+   "extension"
+  ],
+  "file": "kotlin/SnToastKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_dialogs",
+  "title": "Confirm + input dialogs (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Dialogs",
+  "hi": "Haan/Nahi confirm aur text input popup, lambda mein result (delete se pehle zaroor)",
+  "use": "SnDialogsKt.confirm(this, \"Delete karein?\") { delete() }; SnDialogsKt.input(this, \"Naam\") { name -> save(name) }",
+  "tags": [
+   "dialog",
+   "confirm",
+   "input",
+   "alert"
+  ],
+  "file": "kotlin/SnDialogsKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_http",
+  "title": "HTTP GET/POST (Thread + Handler)",
+  "lang": "kotlin",
+  "cat": "Network",
+  "hi": "Internet se data lao ya JSON bhejo background thread pe, result main thread pe lambda mein",
+  "use": "SnHttpKt.get(\"https://api.github.com\") { body, err -> text.text = body ?: err }",
+  "tags": [
+   "http",
+   "get",
+   "post",
+   "api",
+   "internet"
+  ],
+  "file": "kotlin/SnHttpKt.kt",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_json",
+  "title": "JSON parse/build (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Network",
+  "hi": "org.json se JSON padho aur banao: list of users, safe optString ke saath",
+  "use": "val users = SnJsonKt.parseUsers(body); val json = SnJsonKt.userJson(\"Nishant\", 20)",
+  "tags": [
+   "json",
+   "parse",
+   "api",
+   "array"
+  ],
+  "file": "kotlin/SnJsonKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_network",
+  "title": "Internet status (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Network",
+  "hi": "Phone online hai? WiFi ya mobile data? ek function se pata karo",
+  "use": "if (!SnNetworkKt.isOnline(this)) SnToastKt.show(this, \"Net band hai\")",
+  "tags": [
+   "internet",
+   "online",
+   "wifi"
+  ],
+  "file": "kotlin/SnNetworkKt.kt",
+  "perms": [
+   "android.permission.ACCESS_NETWORK_STATE"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_battery",
+  "title": "Battery % (Kotlin)",
+  "lang": "kotlin",
+  "cat": "System",
+  "hi": "Battery kitni % hai aur charger laga hai ya nahi",
+  "use": "val pct = SnBatteryKt.level(this); val charging = SnBatteryKt.isCharging(this)",
+  "tags": [
+   "battery",
+   "charging"
+  ],
+  "file": "kotlin/SnBatteryKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_vibrate",
+  "title": "Vibration (Kotlin)",
+  "lang": "kotlin",
+  "cat": "System",
+  "hi": "Phone vibrate karao: tap, buzz ya pattern (button feedback, alarm)",
+  "use": "SnVibrateKt.tap(this); SnVibrateKt.pattern(this, longArrayOf(0, 200, 100, 200))",
+  "tags": [
+   "vibrate",
+   "haptic"
+  ],
+  "file": "kotlin/SnVibrateKt.kt",
+  "perms": [
+   "android.permission.VIBRATE"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_notify",
+  "title": "Notification with channel (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Notifications",
+  "hi": "Notification dikhao Android 8+ channel ke saath; tap karte hi app khulega",
+  "use": "SnNotifyKt.show(this, 1, \"JARVIS\", \"Timer khatam!\", MainActivity::class.java)",
+  "tags": [
+   "notification",
+   "channel",
+   "alert"
+  ],
+  "file": "kotlin/SnNotifyKt.kt",
+  "perms": [
+   "android.permission.POST_NOTIFICATIONS"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_clipboard",
+  "title": "Clipboard (Kotlin)",
+  "lang": "kotlin",
+  "cat": "System",
+  "hi": "Text copy karo clipboard mein, ya wahan se paste karo",
+  "use": "SnClipboardKt.copy(this, code); val t = SnClipboardKt.paste(this)",
+  "tags": [
+   "clipboard",
+   "copy",
+   "paste"
+  ],
+  "file": "kotlin/SnClipboardKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_intents",
+  "title": "Share / call / maps / URL (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Intents",
+  "hi": "Share menu, dialer, Maps, email ya browser ek line mein kholo",
+  "use": "SnIntentsKt.share(this, \"Dekho ye!\"); SnIntentsKt.openUrl(this, \"https://google.com\")",
+  "tags": [
+   "share",
+   "intent",
+   "call",
+   "maps",
+   "email",
+   "url"
+  ],
+  "file": "kotlin/SnIntentsKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_image_pick",
+  "title": "Image picker + camera (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Intents",
+  "hi": "Gallery se photo chuno ya camera se khincho, result ImageView mein",
+  "use": "SnImagePickKt.gallery(this) // onActivityResult: SnImagePickKt.handle(req, res, data, imageView)",
+  "tags": [
+   "image",
+   "gallery",
+   "camera",
+   "photo"
+  ],
+  "file": "kotlin/SnImagePickKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_permissions",
+  "title": "Runtime permissions (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Permissions",
+  "hi": "Permission hai ya nahi check karo, maango, aur result mein granted pata karo",
+  "use": "if (!SnPermsKt.has(this, Manifest.permission.CAMERA)) SnPermsKt.ask(this, Manifest.permission.CAMERA)",
+  "tags": [
+   "permission",
+   "runtime",
+   "camera",
+   "location"
+  ],
+  "file": "kotlin/SnPermsKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_tts",
+  "title": "Text to speech (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Media",
+  "hi": "App se Hindi/English mein bulwao, offline; ready hone se pehle bola to queue ho jayega",
+  "use": "val sp = SnSpeakerKt(this, hindi = true); sp.say(\"Namaste\"); /* onDestroy */ sp.shutdown()",
+  "tags": [
+   "tts",
+   "speak",
+   "voice"
+  ],
+  "file": "kotlin/SnSpeakerKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_player",
+  "title": "Audio player (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Media",
+  "hi": "Online ya phone ki gaane ki file chalao, play/pause toggle ke saath",
+  "use": "val p = SnPlayerKt(); p.play(url); p.toggle(); p.release()",
+  "tags": [
+   "audio",
+   "music",
+   "mp3",
+   "player"
+  ],
+  "file": "kotlin/SnPlayerKt.kt",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_tone",
+  "title": "Beep tones (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Media",
+  "hi": "Bina sound file ke beep/success/error tone bajao",
+  "use": "SnToneKt.success(); SnToneKt.error()",
+  "tags": [
+   "beep",
+   "tone",
+   "sound"
+  ],
+  "file": "kotlin/SnToneKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_bitmap",
+  "title": "Bitmap utils (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Media",
+  "hi": "Photo resize, rotate, gol (circle) crop aur JPG save",
+  "use": "val small = SnBitmapKt.scaleTo(bmp, 800); val round = SnBitmapKt.circle(small)",
+  "tags": [
+   "bitmap",
+   "image",
+   "resize",
+   "circle"
+  ],
+  "file": "kotlin/SnBitmapKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_files",
+  "title": "Text files (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Storage",
+  "hi": "App ke private folder mein file likho/padho/delete karo (notes, backup)",
+  "use": "SnFilesKt.write(this, \"notes.txt\", text); val t = SnFilesKt.read(this, \"notes.txt\")",
+  "tags": [
+   "file",
+   "read",
+   "write",
+   "storage"
+  ],
+  "file": "kotlin/SnFilesKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_json_store",
+  "title": "Save list of objects as JSON (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Storage",
+  "hi": "Data class ki list (jaise kharche) JSON bana ke save/load karo prefs mein",
+  "use": "SnExpenseStoreKt.add(this, \"Chai\", 20.0); val all = SnExpenseStoreKt.load(this)",
+  "tags": [
+   "json",
+   "list",
+   "save",
+   "expense",
+   "data class"
+  ],
+  "file": "kotlin/SnExpenseStoreKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_sqlite",
+  "title": "SQLite helper (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Storage",
+  "hi": "Database table mein contacts/kharche save karo: add, list, search, delete",
+  "use": "val db = SnContactsDbKt(this); db.add(\"Rahul\", \"9876543210\"); val list = db.search(\"ra\")",
+  "tags": [
+   "sqlite",
+   "database",
+   "db",
+   "contacts"
+  ],
+  "file": "kotlin/SnContactsDbKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_dates",
+  "title": "Date/time helpers (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Text & Date",
+  "hi": "Aaj ki date, '5 min pehle', mm:ss aur din ka greeting (Good morning) banao",
+  "use": "val t = SnDatesKt.now(\"dd MMM, hh:mm a\"); val g = SnDatesKt.greeting()",
+  "tags": [
+   "date",
+   "time",
+   "format",
+   "ago",
+   "greeting"
+  ],
+  "file": "kotlin/SnDatesKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_validate",
+  "title": "Form validation (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Text & Date",
+  "hi": "Email, 10-digit mobile, PIN code aur strong password check karo",
+  "use": "if (!SnValidateKt.isEmail(email)) emailBox.error = \"Email galat hai\"",
+  "tags": [
+   "validation",
+   "email",
+   "phone",
+   "password",
+   "regex"
+  ],
+  "file": "kotlin/SnValidateKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_countdown",
+  "title": "Countdown timer (Kotlin)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "60 se 0 tak ulti ginti, har second TextView update, khatam par lambda",
+  "use": "val t = SnCountdownKt(60, timerText) { SnToneKt.success() }; t.start()",
+  "tags": [
+   "timer",
+   "countdown"
+  ],
+  "file": "kotlin/SnCountdownKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_stopwatch",
+  "title": "Stopwatch (Kotlin)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "Start/pause/reset stopwatch, lap times list ke saath",
+  "use": "val sw = SnStopwatchKt(timeText); sw.toggle(); sw.lap(); sw.reset()",
+  "tags": [
+   "stopwatch",
+   "timer",
+   "lap"
+  ],
+  "file": "kotlin/SnStopwatchKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_shake",
+  "title": "Shake detector (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Sensors",
+  "hi": "Phone hilaate hi lambda chale (dice roll, torch, random quote)",
+  "use": "val sd = SnShakeKt(this) { rollDice() }; sd.start() // onPause: sd.stop()",
+  "tags": [
+   "shake",
+   "sensor",
+   "accelerometer"
+  ],
+  "file": "kotlin/SnShakeKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_steps",
+  "title": "Step counter (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Sensors",
+  "hi": "Aaj ke kadam gino step sensor se (ACTIVITY_RECOGNITION permission maangni hogi)",
+  "use": "val sc = SnStepsKt(this) { n -> stepText.text = \"Kadam: $n\" }; sc.start()",
+  "tags": [
+   "steps",
+   "pedometer",
+   "walk"
+  ],
+  "file": "kotlin/SnStepsKt.kt",
+  "perms": [
+   "android.permission.ACTIVITY_RECOGNITION"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_light",
+  "title": "Light / proximity sensor (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Sensors",
+  "hi": "Kamre ki roshni (lux) padho; auto dark mode ya 'phone kaan pe' detect",
+  "use": "val ls = SnLightKt(this) { lux, near -> info.text = \"$lux lux\" }; ls.start()",
+  "tags": [
+   "light",
+   "proximity",
+   "lux",
+   "sensor"
+  ],
+  "file": "kotlin/SnLightKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_anims",
+  "title": "View animations (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Animations",
+  "hi": "fadeIn, shake, pulse, popIn jaisi animations kisi bhi View par",
+  "use": "SnAnimsKt.shake(passwordBox); SnAnimsKt.popIn(card)",
+  "tags": [
+   "animation",
+   "fade",
+   "shake",
+   "pulse"
+  ],
+  "file": "kotlin/SnAnimsKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_value_anim",
+  "title": "ValueAnimator: count-up + color fade",
+  "lang": "kotlin",
+  "cat": "Animations",
+  "hi": "Number ko 0 se value tak ginti ya background color smoothly badlo",
+  "use": "SnValueAnimKt.countUp(scoreText, 0, 500); SnValueAnimKt.fadeColor(view, Color.WHITE, Color.GREEN)",
+  "tags": [
+   "animation",
+   "valueanimator",
+   "counter",
+   "color"
+  ],
+  "file": "kotlin/SnValueAnimKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_list",
+  "title": "ListView add/delete (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Lists",
+  "hi": "ListView banao jisme add, long-press delete aur saari items ki list mile",
+  "use": "val list = SnListKt(this, listView); list.add(\"Doodh\"); list.onClick = { pos, item -> ... }",
+  "tags": [
+   "list",
+   "listview",
+   "adapter"
+  ],
+  "file": "kotlin/SnListKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_row_adapter",
+  "title": "Custom row adapter (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Lists",
+  "hi": "Title + subtitle wali list rows, bina XML ke code se (BaseAdapter)",
+  "use": "val ad = SnRowAdapterKt(); ad.add(\"Chai\", \"₹20\"); listView.adapter = ad",
+  "tags": [
+   "list",
+   "adapter",
+   "row",
+   "baseadapter"
+  ],
+  "file": "kotlin/SnRowAdapterKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_ui_ext",
+  "title": "View extensions (dp, show/hide, keyboard)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "Kotlin extensions: 16.dp, view.show()/hide(), keyboard band karna ek line mein",
+  "use": "with(SnUiExtKt) { button.hide(); val px = 16.dpToPx(context) }",
+  "tags": [
+   "extension",
+   "dp",
+   "keyboard",
+   "visibility"
+  ],
+  "file": "kotlin/SnUiExtKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_flashlight",
+  "title": "Torch on/off (Kotlin)",
+  "lang": "kotlin",
+  "cat": "System",
+  "hi": "Flashlight ko on/off karo CameraManager se (Android 6+, bina permission)",
+  "use": "val t = SnTorchKt(this); t.toggle()",
+  "tags": [
+   "torch",
+   "flashlight",
+   "flash"
+  ],
+  "file": "kotlin/SnTorchKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_webview",
+  "title": "WebView setup (Kotlin)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "App ke andar website: JS on, progress callback, back button se pichla page",
+  "use": "SnWebKt.setup(webView) { p -> progress.progress = p }; webView.loadUrl(\"https://google.com\")",
+  "tags": [
+   "webview",
+   "website",
+   "browser"
+  ],
+  "file": "kotlin/SnWebKt.kt",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "kt_string_ext",
+  "title": "String helpers (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Text & Date",
+  "hi": "Text ke kaam: capitalize words, ₹ format, word count, palindrome, initials",
+  "use": "SnStringKt.rupees(1250.5) // \"₹1,250.50\"; SnStringKt.initials(\"Nishant Kumar\") // \"NK\"",
+  "tags": [
+   "string",
+   "text",
+   "format",
+   "rupees",
+   "currency"
+  ],
+  "file": "kotlin/SnStringKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_quiz",
+  "title": "Quiz engine (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Text & Date",
+  "hi": "Sawaal-jawab ka engine: questions shuffle, answer check, score aur result line",
+  "use": "val q = SnQuizKt(SnQuizKt.sample()); val cur = q.current(); q.answer(2); q.resultText()",
+  "tags": [
+   "quiz",
+   "question",
+   "score",
+   "game"
+  ],
+  "file": "kotlin/SnQuizKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_compass",
+  "title": "Compass (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Sensors",
+  "hi": "Phone se disha (N/E/S/W + degree) nikaalo, qibla/direction apps ke liye",
+  "use": "val cp = SnCompassKt(this) { deg -> dir.text = SnCompassKt.name(deg) }; cp.start()",
+  "tags": [
+   "compass",
+   "direction",
+   "sensor"
+  ],
+  "file": "kotlin/SnCompassKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_device",
+  "title": "Device info (Kotlin)",
+  "lang": "kotlin",
+  "cat": "System",
+  "hi": "Phone model, Android version, RAM aur screen size ek text mein",
+  "use": "info.text = SnDeviceKt.summary(this)",
+  "tags": [
+   "device",
+   "model",
+   "ram",
+   "info"
+  ],
+  "file": "kotlin/SnDeviceKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_build_ui",
+  "title": "Build a screen in code (Kotlin DSL)",
+  "lang": "kotlin",
+  "cat": "UI",
+  "hi": "Bina XML ke poori screen code se: title, EditText, button, result (chhote apps ke liye)",
+  "use": "setContentView(SnBuildUiKt.form(this) { text -> \"Namaste $text\" })",
+  "tags": [
+   "layout",
+   "code ui",
+   "programmatic",
+   "form"
+  ],
+  "file": "kotlin/SnBuildUiKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_gradient",
+  "title": "Gradient background (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Drawables",
+  "hi": "Code se View ko gradient aur rounded corners do, XML ki zaroorat nahi",
+  "use": "SnGradientKt.apply(card, 0xFF7C3AED.toInt(), 0xFF06B6D4.toInt(), 20f)",
+  "tags": [
+   "gradient",
+   "background",
+   "rounded"
+  ],
+  "file": "kotlin/SnGradientKt.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "kt_downloader",
+  "title": "File download with progress (Kotlin)",
+  "lang": "kotlin",
+  "cat": "Network",
+  "hi": "URL se file download karo app folder mein, % progress ke saath (Thread pe)",
+  "use": "SnDownloadKt.download(url, File(filesDir, \"a.pdf\"), { p -> bar.progress = p }) { f, err -> ... }",
+  "tags": [
+   "download",
+   "file",
+   "progress"
+  ],
+  "file": "kotlin/SnDownloadKt.kt",
+  "perms": [
+   "android.permission.INTERNET"
+  ],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_gradient_card",
+  "title": "Gradient card",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Gol kono wala gradient card: title + subtitle, dashboard/home screen ke liye",
+  "use": "SnGradientCard(\"Aaj ka score\", \"1250 points\")",
+  "tags": [
+   "card",
+   "gradient",
+   "dashboard"
+  ],
+  "file": "kotlin/SnGradientCard.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_counter",
+  "title": "Counter with + / − buttons",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Remember state wala counter: +, − aur reset buttons (state samajhne ka best example)",
+  "use": "SnCounterBox(start = 0)",
+  "tags": [
+   "counter",
+   "state",
+   "button",
+   "remember"
+  ],
+  "file": "kotlin/SnCounterBox.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_email_field",
+  "title": "Validated email field",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Email TextField jo galat email par laal error dikhaye, keyboard bhi email wala",
+  "use": "var email by remember { mutableStateOf(\"\") }; SnEmailField(email) { email = it }",
+  "tags": [
+   "textfield",
+   "email",
+   "validation",
+   "input"
+  ],
+  "file": "kotlin/SnEmailField.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_password_field",
+  "title": "Password field with show/hide",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Password box jisme 👁 button se password dikhao/chhupao (login screen ke liye)",
+  "use": "var pass by remember { mutableStateOf(\"\") }; SnPasswordField(pass) { pass = it }",
+  "tags": [
+   "password",
+   "textfield",
+   "login",
+   "show hide"
+  ],
+  "file": "kotlin/SnPasswordField.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_search_list",
+  "title": "Search + filtered list",
+  "lang": "compose",
+  "cat": "Lists",
+  "hi": "Upar search box, neeche LazyColumn list jo type karte hi filter ho jaye",
+  "use": "SnSearchList(listOf(\"Aam\", \"Kela\", \"Seb\")) { item -> /* click */ }",
+  "tags": [
+   "search",
+   "filter",
+   "lazycolumn",
+   "list"
+  ],
+  "file": "kotlin/SnSearchList.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_todo_list",
+  "title": "Todo list (add / tick / delete)",
+  "lang": "compose",
+  "cat": "Lists",
+  "hi": "Poori todo list Compose mein: add, checkbox tick, 🗑 delete (mutableStateListOf)",
+  "use": "SnTodoList()",
+  "tags": [
+   "todo",
+   "list",
+   "checkbox",
+   "lazycolumn"
+  ],
+  "file": "kotlin/SnTodoList.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_confirm_dialog",
+  "title": "AlertDialog (confirm)",
+  "lang": "compose",
+  "cat": "Dialogs",
+  "hi": "Compose mein Haan/Nahi popup; delete jaise kaam se pehle confirm karwao",
+  "use": "var show by remember { mutableStateOf(false) }; if (show) SnConfirmDialog(\"Delete?\", onYes = { del() }, onDismiss = { show = false })",
+  "tags": [
+   "dialog",
+   "alert",
+   "confirm"
+  ],
+  "file": "kotlin/SnConfirmDialog.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_input_dialog",
+  "title": "Text input dialog",
+  "lang": "compose",
+  "cat": "Dialogs",
+  "hi": "Popup mein text likhwao (naam, naya item), Save par value lambda mein",
+  "use": "if (show) SnInputDialog(\"Naam likho\", onSave = { name = it }, onDismiss = { show = false })",
+  "tags": [
+   "dialog",
+   "input",
+   "textfield"
+  ],
+  "file": "kotlin/SnInputDialog.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_tabs",
+  "title": "Tabs (TabRow)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Upar tabs (Home/Search/Profile), jo tab chuno uska content neeche dikhe",
+  "use": "SnTabs(listOf(\"Home\", \"Notes\", \"Profile\")) { i -> Text(\"Tab $i\") }",
+  "tags": [
+   "tabs",
+   "tabrow",
+   "navigation"
+  ],
+  "file": "kotlin/SnTabs.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_progress",
+  "title": "Progress bars (linear + circular)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Loading ke liye gol spinner aur % wali patti (download/quiz progress)",
+  "use": "SnProgressDemo(progress = 0.6f)",
+  "tags": [
+   "progress",
+   "loading",
+   "spinner"
+  ],
+  "file": "kotlin/SnProgressDemo.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_switch_row",
+  "title": "Settings switch row",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Settings jaisi row: text + Switch (dark mode, notifications on/off)",
+  "use": "var dark by remember { mutableStateOf(false) }; SnSwitchRow(\"Dark mode\", dark) { dark = it }",
+  "tags": [
+   "switch",
+   "settings",
+   "toggle",
+   "dark mode"
+  ],
+  "file": "kotlin/SnSwitchRow.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_snackbar",
+  "title": "Scaffold + Snackbar",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Neeche se Snackbar message ('Delete hua — Undo'), coroutine scope ke saath",
+  "use": "SnSnackbarScreen()",
+  "tags": [
+   "snackbar",
+   "scaffold",
+   "undo",
+   "message"
+  ],
+  "file": "kotlin/SnSnackbarScreen.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_bottom_bar",
+  "title": "Bottom navigation bar",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Neeche 3-4 tabs wala NavigationBar (emoji icons), bina navigation library ke screen switch",
+  "use": "SnBottomBarScreen()",
+  "tags": [
+   "bottom bar",
+   "navigation",
+   "tabs",
+   "navigationbar"
+  ],
+  "file": "kotlin/SnBottomBarScreen.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_top_bar",
+  "title": "TopAppBar with actions",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Upar title bar + right side buttons (◐ dark, ⋮ menu) Material3 TopAppBar",
+  "use": "SnTopBarScreen(\"Mera App\", onToggleDark = { dark = !dark }) { pad -> /* content */ }",
+  "tags": [
+   "topappbar",
+   "toolbar",
+   "title",
+   "appbar"
+  ],
+  "file": "kotlin/SnTopBarScreen.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_animated_visibility",
+  "title": "AnimatedVisibility (show/hide)",
+  "lang": "compose",
+  "cat": "Animations",
+  "hi": "Button dabao aur content smoothly fade + slide ho ke aaye/jaye",
+  "use": "SnAnimatedVisibilityDemo()",
+  "tags": [
+   "animation",
+   "animatedvisibility",
+   "fade",
+   "expand"
+  ],
+  "file": "kotlin/SnAnimatedVisibilityDemo.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_animate_state",
+  "title": "animate*AsState (color + size)",
+  "lang": "compose",
+  "cat": "Animations",
+  "hi": "Tap karte hi box ka color aur size smoothly badle (animateColorAsState, animateDpAsState)",
+  "use": "SnAnimateStateBox()",
+  "tags": [
+   "animation",
+   "animatecolorasstate",
+   "animatedpasstate"
+  ],
+  "file": "kotlin/SnAnimateStateBox.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_pulse",
+  "title": "Pulse / breathing animation",
+  "lang": "compose",
+  "cat": "Animations",
+  "hi": "Lagatar dhadakne wala (pulse) circle, recording ya live indicator ke liye",
+  "use": "SnPulseDot(color = Color.Red)",
+  "tags": [
+   "animation",
+   "pulse",
+   "infinite",
+   "indicator"
+  ],
+  "file": "kotlin/SnPulseDot.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_dropdown",
+  "title": "Dropdown selector",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Button dabao to options ki list khule, chuna hua option dikhe (city, category)",
+  "use": "var city by remember { mutableStateOf(\"Delhi\") }; SnDropdown(listOf(\"Delhi\",\"Mumbai\"), city) { city = it }",
+  "tags": [
+   "dropdown",
+   "menu",
+   "select",
+   "spinner"
+  ],
+  "file": "kotlin/SnDropdown.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_slider",
+  "title": "Slider with value",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Slider khiskao aur value live dikhe (volume, font size, tip %)",
+  "use": "var v by remember { mutableFloatStateOf(50f) }; SnSliderRow(\"Volume\", v, 0f..100f) { v = it }",
+  "tags": [
+   "slider",
+   "range",
+   "volume",
+   "seekbar"
+  ],
+  "file": "kotlin/SnSliderRow.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_radio_group",
+  "title": "Radio button group",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Kai options mein se ek chuno (gender, quiz answer, payment mode)",
+  "use": "var pick by remember { mutableStateOf(\"Cash\") }; SnRadioGroup(listOf(\"Cash\",\"UPI\"), pick) { pick = it }",
+  "tags": [
+   "radio",
+   "options",
+   "choose",
+   "quiz"
+  ],
+  "file": "kotlin/SnRadioGroup.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_chips",
+  "title": "Filter chips",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Category chips (All, Kaam, Ghar...) jinse list filter karo, multi-select",
+  "use": "SnFilterChips(listOf(\"Kaam\",\"Ghar\",\"Padhai\"), selected) { selected = it }",
+  "tags": [
+   "chips",
+   "filter",
+   "category",
+   "tags"
+  ],
+  "file": "kotlin/SnFilterChips.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_countdown",
+  "title": "Countdown timer (LaunchedEffect)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Compose countdown: Start dabao, har second ghatega, 0 par onFinish (delay se)",
+  "use": "SnCountdownTimer(seconds = 60) { /* time up */ }",
+  "tags": [
+   "timer",
+   "countdown",
+   "launchedeffect",
+   "delay"
+  ],
+  "file": "kotlin/SnCountdownTimer.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_stopwatch",
+  "title": "Stopwatch (Compose)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Compose stopwatch: start/pause/reset, mm:ss.d format, frame-accurate",
+  "use": "SnStopwatchView()",
+  "tags": [
+   "stopwatch",
+   "timer",
+   "launchedeffect"
+  ],
+  "file": "kotlin/SnStopwatchView.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_rating",
+  "title": "Star rating bar",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "⭐ tap karke 1–5 rating do (feedback, review screen)",
+  "use": "var r by remember { mutableIntStateOf(0) }; SnRatingBar(r) { r = it }",
+  "tags": [
+   "rating",
+   "stars",
+   "review",
+   "feedback"
+  ],
+  "file": "kotlin/SnRatingBar.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_grid",
+  "title": "Grid of tiles (LazyVerticalGrid)",
+  "lang": "compose",
+  "cat": "Lists",
+  "hi": "2 column grid of rangeen tiles (home menu, gallery, categories)",
+  "use": "SnTileGrid(listOf(\"🧮\" to \"Calc\", \"📝\" to \"Notes\")) { label -> open(label) }",
+  "tags": [
+   "grid",
+   "lazyverticalgrid",
+   "tiles",
+   "menu"
+  ],
+  "file": "kotlin/SnTileGrid.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_expandable_card",
+  "title": "Expandable card (FAQ)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Tap karo to card khule aur detail dikhe, phir tap se band (FAQ/notes)",
+  "use": "SnExpandableCard(\"App kaise use karein?\", \"Bas + dabao aur likho\")",
+  "tags": [
+   "expand",
+   "card",
+   "faq",
+   "accordion"
+  ],
+  "file": "kotlin/SnExpandableCard.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_avatar",
+  "title": "Initials avatar",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Naam ke pehle akshar wala gol avatar (profile, contacts list)",
+  "use": "SnInitialsAvatar(\"Nishant Kumar\")",
+  "tags": [
+   "avatar",
+   "profile",
+   "initials",
+   "circle"
+  ],
+  "file": "kotlin/SnInitialsAvatar.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_quiz_card",
+  "title": "Quiz question card",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Sawaal + 4 options; sahi par hara, galat par laal, phir Next (quiz app)",
+  "use": "SnQuizCard(\"Bharat ki rajdhani?\", listOf(\"Mumbai\",\"Delhi\",\"Pune\",\"Goa\"), correct = 1) { ok -> score += if (ok) 1 else 0 }",
+  "tags": [
+   "quiz",
+   "question",
+   "answer",
+   "game"
+  ],
+  "file": "kotlin/SnQuizCard.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_toast_clip",
+  "title": "Toast + copy button (Compose)",
+  "lang": "compose",
+  "cat": "System",
+  "hi": "Compose button se text clipboard mein copy karo aur Toast dikhao (LocalContext)",
+  "use": "SnCopyButton(text = code)",
+  "tags": [
+   "clipboard",
+   "copy",
+   "toast",
+   "localcontext"
+  ],
+  "file": "kotlin/SnCopyButton.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_prefs_state",
+  "title": "Saved state with SharedPreferences",
+  "lang": "compose",
+  "cat": "Storage",
+  "hi": "Compose state jo SharedPreferences mein save ho, app band karke kholne par wahi value",
+  "use": "var name by snRememberPref(\"naam\", \"\"); TextField(name, { name = it })",
+  "tags": [
+   "prefs",
+   "save",
+   "state",
+   "persist"
+  ],
+  "file": "kotlin/SnPrefState.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_login_screen",
+  "title": "Login screen (local PIN)",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Simple login: username + PIN, sahi hone par onSuccess (server nahi, local check)",
+  "use": "SnLoginScreen(expectedPin = \"1234\") { loggedIn = true }",
+  "tags": [
+   "login",
+   "pin",
+   "password",
+   "screen"
+  ],
+  "file": "kotlin/SnLoginScreen.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_bottom_sheet",
+  "title": "Modal bottom sheet",
+  "lang": "compose",
+  "cat": "Dialogs",
+  "hi": "Neeche se upar aane wali sheet (options/share menu) Material3 ModalBottomSheet",
+  "use": "var open by remember { mutableStateOf(false) }; if (open) SnBottomSheet(listOf(\"Share\",\"Delete\"), { pick(it) }) { open = false }",
+  "tags": [
+   "bottom sheet",
+   "menu",
+   "options",
+   "sheet"
+  ],
+  "file": "kotlin/SnBottomSheet.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_theme",
+  "title": "Material3 theme with dark toggle",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "Apna accent color + dark mode wala MaterialTheme wrapper, poore app ko ek jagah se theme",
+  "use": "setContent { SnAppTheme(dark = isDark, accent = Color(0xFF7C3AED)) { MyScreen() } }",
+  "tags": [
+   "theme",
+   "dark mode",
+   "material3",
+   "color"
+  ],
+  "file": "kotlin/SnAppTheme.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_empty_state",
+  "title": "Empty state view",
+  "lang": "compose",
+  "cat": "Compose UI",
+  "hi": "List khaali ho to bada emoji + message + button ('Abhi koi note nahi')",
+  "use": "if (notes.isEmpty()) SnEmptyState(\"📝\", \"Abhi koi note nahi\", \"Naya note\") { add() }",
+  "tags": [
+   "empty",
+   "placeholder",
+   "state"
+  ],
+  "file": "kotlin/SnEmptyState.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "cmp_swipe_delete",
+  "title": "Swipe to delete list",
+  "lang": "compose",
+  "cat": "Lists",
+  "hi": "List item ko side swipe karke delete karo (SwipeToDismissBox)",
+  "use": "SnSwipeList(items) { item -> items.remove(item) }",
+  "tags": [
+   "swipe",
+   "delete",
+   "dismiss",
+   "list"
+  ],
+  "file": "kotlin/SnSwipeList.kt",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_rounded_bg",
+  "title": "Rounded card background",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Card/button ke liye gol kone wala safed background + halki border",
+  "use": "android:background=\"@drawable/sn_rounded_bg\"",
+  "tags": [
+   "shape",
+   "rounded",
+   "card",
+   "background"
+  ],
+  "file": "res/drawable/sn_rounded_bg.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_gradient_bg",
+  "title": "Gradient background",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Purple se blue gradient background (header, splash screen, card)",
+  "use": "android:background=\"@drawable/sn_gradient_bg\"",
+  "tags": [
+   "gradient",
+   "background",
+   "header"
+  ],
+  "file": "res/drawable/sn_gradient_bg.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_circle",
+  "title": "Circle shape",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Gol (circle) shape: avatar, badge, dot ya round button ke background ke liye",
+  "use": "android:background=\"@drawable/sn_circle\"",
+  "tags": [
+   "circle",
+   "oval",
+   "badge",
+   "avatar"
+  ],
+  "file": "res/drawable/sn_circle.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_pill_button",
+  "title": "Pill button with press state",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Capsule jaisa button jo dabane par gehra ho jaye (selector + shapes)",
+  "use": "android:background=\"@drawable/sn_pill_button\"",
+  "tags": [
+   "button",
+   "selector",
+   "pressed",
+   "pill"
+  ],
+  "file": "res/drawable/sn_pill_button.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_ripple",
+  "title": "Ripple touch effect",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Touch karne par Android wali lehar (ripple) effect, rounded background ke saath",
+  "use": "android:background=\"@drawable/sn_ripple\" android:clickable=\"true\"",
+  "tags": [
+   "ripple",
+   "touch",
+   "effect",
+   "button"
+  ],
+  "file": "res/drawable/sn_ripple.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_border_dashed",
+  "title": "Dashed border box",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Dash wali border (upload area, 'yahan photo daalo' box)",
+  "use": "android:background=\"@drawable/sn_border_dashed\"",
+  "tags": [
+   "border",
+   "dashed",
+   "stroke",
+   "upload"
+  ],
+  "file": "res/drawable/sn_border_dashed.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_edittext_bg",
+  "title": "EditText focused/normal background",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Text box ka background jo focus hone par accent color border dikhaye",
+  "use": "android:background=\"@drawable/sn_edittext_bg\"",
+  "tags": [
+   "edittext",
+   "input",
+   "focus",
+   "selector"
+  ],
+  "file": "res/drawable/sn_edittext_bg.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_progress_bar",
+  "title": "Custom horizontal progress bar",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "ProgressBar ko rounded aur accent color wala banao (layer-list)",
+  "use": "android:progressDrawable=\"@drawable/sn_progress_bar\"",
+  "tags": [
+   "progress",
+   "progressbar",
+   "layer-list"
+  ],
+  "file": "res/drawable/sn_progress_bar.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_vector_heart",
+  "title": "Vector icon (heart)",
+  "lang": "xml",
+  "cat": "Drawables",
+  "hi": "Vector heart icon, kisi bhi size par sharp; like button ke liye",
+  "use": "android:src=\"@drawable/sn_ic_heart\"",
+  "tags": [
+   "vector",
+   "icon",
+   "heart",
+   "like"
+  ],
+  "file": "res/drawable/sn_ic_heart.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_anim_fade_in",
+  "title": "Fade-in animation",
+  "lang": "xml",
+  "cat": "Animations",
+  "hi": "View ko dheere-dheere dikhao (alpha 0 se 1); AnimationUtils.loadAnimation se chalao",
+  "use": "view.startAnimation(AnimationUtils.loadAnimation(this, R.anim.sn_fade_in))",
+  "tags": [
+   "anim",
+   "fade",
+   "alpha"
+  ],
+  "file": "res/anim/sn_fade_in.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_anim_slide_up",
+  "title": "Slide-up animation",
+  "lang": "xml",
+  "cat": "Animations",
+  "hi": "Neeche se upar fisalta hua aaye (card, bottom panel); fade ke saath",
+  "use": "card.startAnimation(AnimationUtils.loadAnimation(this, R.anim.sn_slide_up))",
+  "tags": [
+   "anim",
+   "slide",
+   "translate"
+  ],
+  "file": "res/anim/sn_slide_up.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_anim_zoom",
+  "title": "Zoom-in (pop) animation",
+  "lang": "xml",
+  "cat": "Animations",
+  "hi": "Chhote se bada ho ke pop ho (dialog, badge, like)",
+  "use": "icon.startAnimation(AnimationUtils.loadAnimation(this, R.anim.sn_zoom_in))",
+  "tags": [
+   "anim",
+   "scale",
+   "zoom",
+   "pop"
+  ],
+  "file": "res/anim/sn_zoom_in.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_anim_rotate",
+  "title": "Rotate (spin) animation",
+  "lang": "xml",
+  "cat": "Animations",
+  "hi": "View ko lagatar ghumao (loading icon, refresh); repeatCount infinite",
+  "use": "loader.startAnimation(AnimationUtils.loadAnimation(this, R.anim.sn_rotate))",
+  "tags": [
+   "anim",
+   "rotate",
+   "spin",
+   "loading"
+  ],
+  "file": "res/anim/sn_rotate.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_anim_shake",
+  "title": "Shake animation",
+  "lang": "xml",
+  "cat": "Animations",
+  "hi": "Galat password par box ko left-right hilao (cycle interpolator)",
+  "use": "pinBox.startAnimation(AnimationUtils.loadAnimation(this, R.anim.sn_shake))",
+  "tags": [
+   "anim",
+   "shake",
+   "error",
+   "wrong"
+  ],
+  "file": "res/anim/sn_shake.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_card_row",
+  "title": "List row card layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "List ke liye row: emoji circle + title + subtitle + right arrow (ListView item)",
+  "use": "View v = getLayoutInflater().inflate(R.layout.sn_card_row, parent, false)",
+  "tags": [
+   "layout",
+   "row",
+   "list item",
+   "card"
+  ],
+  "file": "res/layout/sn_card_row.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_login",
+  "title": "Login form layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Ready login screen: title, username, password, login button, forgot link",
+  "use": "setContentView(R.layout.sn_login_form)",
+  "tags": [
+   "layout",
+   "login",
+   "form",
+   "password"
+  ],
+  "file": "res/layout/sn_login_form.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_profile",
+  "title": "Profile header layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Profile screen ka upar wala hissa: gol photo, naam, bio aur 3 stats",
+  "use": "setContentView(R.layout.sn_profile_header)",
+  "tags": [
+   "layout",
+   "profile",
+   "header",
+   "stats"
+  ],
+  "file": "res/layout/sn_profile_header.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_bottom_bar",
+  "title": "Bottom tab bar layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Neeche 4 tab buttons wali bar (Home/Search/Add/Profile), screen switch ke liye",
+  "use": "include layout=\"@layout/sn_bottom_bar\"",
+  "tags": [
+   "layout",
+   "bottom bar",
+   "tabs",
+   "navigation"
+  ],
+  "file": "res/layout/sn_bottom_bar.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_empty",
+  "title": "Empty state layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "List khaali ho to dikhane wala view: bada emoji, message aur button",
+  "use": "listView.setEmptyView(findViewById(R.id.sn_empty_root))",
+  "tags": [
+   "layout",
+   "empty",
+   "placeholder"
+  ],
+  "file": "res/layout/sn_empty_state.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_settings_row",
+  "title": "Settings row with Switch",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Settings screen ki ek row: title, chhota description aur Switch",
+  "use": "Switch s = findViewById(R.id.sn_setting_switch)",
+  "tags": [
+   "layout",
+   "settings",
+   "switch",
+   "row"
+  ],
+  "file": "res/layout/sn_settings_row.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_scroll_form",
+  "title": "Scrollable form layout",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Lamba form scroll ke saath: naam, phone, email, message aur submit",
+  "use": "setContentView(R.layout.sn_scroll_form)",
+  "tags": [
+   "layout",
+   "form",
+   "scrollview",
+   "input"
+  ],
+  "file": "res/layout/sn_scroll_form.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_calc_grid",
+  "title": "Calculator keypad (GridLayout)",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "4x4 GridLayout keypad (0-9, + − × ÷ =) calculator ya PIN pad ke liye",
+  "use": "setContentView(R.layout.sn_calc_grid)",
+  "tags": [
+   "layout",
+   "gridlayout",
+   "calculator",
+   "keypad"
+  ],
+  "file": "res/layout/sn_calc_grid.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_values_colors",
+  "title": "Color palette (values)",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Ready color palette (sn_ naam se): primary, success, danger, text, bg; @color/sn_success",
+  "use": "android:textColor=\"@color/sn_success\"",
+  "tags": [
+   "colors",
+   "palette",
+   "values",
+   "theme"
+  ],
+  "file": "res/values/sn_colors.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_values_dimens",
+  "title": "Dimens (spacing + text sizes)",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Ek jagah spacing aur text size (sn_space_m, sn_text_title) taaki poora app consistent dikhe",
+  "use": "android:padding=\"@dimen/sn_space_m\"",
+  "tags": [
+   "dimens",
+   "spacing",
+   "size",
+   "values"
+  ],
+  "file": "res/values/sn_dimens.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_values_styles",
+  "title": "Text + button styles",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Reusable styles: sn_TitleText, sn_BodyText, sn_AccentButton; style=\"@style/sn_TitleText\"",
+  "use": "style=\"@style/sn_TitleText\"",
+  "tags": [
+   "styles",
+   "text style",
+   "button style",
+   "values"
+  ],
+  "file": "res/values/sn_styles.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_values_strings",
+  "title": "Hinglish strings (common UI)",
+  "lang": "xml",
+  "cat": "Text & Date",
+  "hi": "Common UI text ek jagah: Save, Delete, Pakka?, khaali list; @string/sn_save",
+  "use": "android:text=\"@string/sn_save\"",
+  "tags": [
+   "strings",
+   "text",
+   "hinglish",
+   "values"
+  ],
+  "file": "res/values/sn_strings.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_file_paths",
+  "title": "FileProvider paths",
+  "lang": "xml",
+  "cat": "System",
+  "hi": "FileProvider ke liye paths file: camera full-size photo ya PDF share karne ke liye",
+  "use": "<meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@xml/sn_file_paths\" />",
+  "tags": [
+   "fileprovider",
+   "share",
+   "camera",
+   "xml"
+  ],
+  "file": "res/xml/sn_file_paths.xml",
+  "perms": [],
+  "kind": "file"
+ },
+ {
+  "id": "xml_layout_card_frame",
+  "title": "Card with shadow (FrameLayout)",
+  "lang": "xml",
+  "cat": "Layouts",
+  "hi": "Elevation (shadow) wala rounded card container, andar kuch bhi rakho",
+  "use": "include layout=\"@layout/sn_shadow_card\"",
+  "tags": [
+   "layout",
+   "card",
+   "shadow",
+   "elevation"
+  ],
+  "file": "res/layout/sn_shadow_card.xml",
+  "perms": [],
+  "kind": "file"
+ }
+]

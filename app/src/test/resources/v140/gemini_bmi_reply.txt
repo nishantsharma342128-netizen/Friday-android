@@ -1,0 +1,198 @@
+<<<NAME>>> BMI Calculator
+<<<PLAN>>> java/MainActivity.java, java/ResultActivity.java, res/layout/activity_main.xml, res/layout/activity_result.xml, res/values/strings.xml
+<<<PERMS>>> VIBRATE
+<<<SAY>>> Maine BMI Calculator bana diya — height aur weight daalo, result alag screen pe category ke saath dikhega.
+<<<FILE java/MainActivity.java>>>
+package com.example.bmi;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+import com.example.bmi.R;
+
+public class MainActivity extends Activity {
+    private SharedPreferences prefs;
+    private EditText height, weight;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        prefs = getSharedPreferences("app", MODE_PRIVATE);
+        setTheme(prefs.getBoolean("dark", false) ? R.style.AppTheme_Dark : R.style.AppTheme);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        height = (EditText) findViewById(R.id.height);
+        weight = (EditText) findViewById(R.id.weight);
+        height.setText(prefs.getString("h", ""));
+        findViewById(R.id.calc).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                double h, w;
+                try {
+                    h = Double.parseDouble(height.getText().toString()) / 100.0;
+                    w = Double.parseDouble(weight.getText().toString());
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, R.string.need_input, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (h <= 0 || w <= 0) {
+                    Toast.makeText(MainActivity.this, R.string.need_input, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                prefs.edit().putString("h", height.getText().toString()).apply();
+                Intent i = new Intent(MainActivity.this, ResultActivity.class);
+                i.putExtra("bmi", w / (h * h));
+                startActivity(i);
+            }
+        });
+        findViewById(R.id.theme).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                prefs.edit().putBoolean("dark", !prefs.getBoolean("dark", false)).apply();
+                recreate();
+            }
+        });
+    }
+}
+<<<END>>>
+<<<FILE java/ResultActivity.java>>>
+package com.example.bmi;
+
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.os.Vibrator;
+import android.view.View;
+import android.widget.TextView;
+
+public class ResultActivity extends Activity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        SharedPreferences prefs = getSharedPreferences("app", MODE_PRIVATE);
+        setTheme(prefs.getBoolean("dark", false) ? R.style.AppTheme_Dark : R.style.AppTheme);
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_result);
+        double bmi = getIntent().getDoubleExtra("bmi", 0);
+        ((TextView) findViewById(R.id.value)).setText(String.format(java.util.Locale.US, "%.1f", bmi));
+        int cat;
+        if (bmi < 18.5) cat = R.string.under;
+        else if (bmi < 25) cat = R.string.normal;
+        else if (bmi < 30) cat = R.string.over;
+        else cat = R.string.obese;
+        ((TextView) findViewById(R.id.category)).setText(cat);
+        try { ((Vibrator) getSystemService(VIBRATOR_SERVICE)).vibrate(120); } catch (Exception ignored) { }
+        findViewById(R.id.back).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) { finish(); }
+        });
+    }
+}
+<<<END>>>
+<<<FILE res/layout/activity_main.xml>>>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/app_name"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/theme"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="◐" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/height"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint="@string/height_hint"
+        android:inputType="numberDecimal" />
+
+    <EditText
+        android:id="@+id/weight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/weight_hint"
+        android:inputType="numberDecimal" />
+
+    <Button
+        android:id="@+id/calc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/forge_accent"
+        android:text="@string/calc"
+        android:textColor="@color/forge_on_accent" />
+</LinearLayout>
+<<<END>>>
+<<<FILE res/layout/activity_result.xml>>>
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fitsSystemWindows="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/forge_accent"
+        android:textSize="72sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/category"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="22sp" />
+
+    <Button
+        android:id="@+id/back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/again" />
+</LinearLayout>
+<<<END>>>
+<<<FILE res/values/strings.xml>>>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMI Calculator</string>
+    <string name="height_hint">Height (cm)</string>
+    <string name="weight_hint">Weight (kg)</string>
+    <string name="calc">BMI nikalo</string>
+    <string name="need_input">Height aur weight sahi daalo</string>
+    <string name="under">Kam wajan (Underweight)</string>
+    <string name="normal">Bilkul sahi (Normal) ✅</string>
+    <string name="over">Thoda zyada (Overweight)</string>
+    <string name="obese">Bahut zyada (Obese)</string>
+    <string name="again">Phir se</string>
+</resources>
+<<<END>>>

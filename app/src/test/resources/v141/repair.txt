@@ -1,0 +1,7 @@
+<<<PATCH java/HabitAdapter.java>>>
+<<<<<<< SEARCH
+        Button streak = (Button) v.findViewById(R.id.txtStreak);
+=======
+        TextView streak = (TextView) v.findViewById(R.id.txtStreak);
+>>>>>>> REPLACE
+<<<END>>>

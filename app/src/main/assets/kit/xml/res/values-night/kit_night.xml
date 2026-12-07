@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ISHA Design Kit: dark mode automatically when the phone is in dark mode. -->
+<resources>
+    <style name="AppTheme" parent="KitDark" />
+</resources>

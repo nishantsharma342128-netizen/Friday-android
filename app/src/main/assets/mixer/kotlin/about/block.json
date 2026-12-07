@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxAboutActivity.kt",
+  "res/layout/mx_about.xml"
+ ],
+ "activities": [
+  "MxAboutActivity"
+ ],
+ "permissions": []
+}

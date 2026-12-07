@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Bill baanto, jhagda nahi 🤝</string>
+    <string name="bill">Bill amount (₹)</string>
+    <string name="bill_hint">Jaise 1200</string>
+    <string name="people">Kitne log?</string>
+    <string name="tip_amount">Tip</string>
+    <string name="tip_pick">Tip kitni?</string>
+    <string name="total">Total</string>
+    <string name="per_person">Har ek ko dena hai</string>
+    <string name="tip_fmt">Tip %1$d%%</string>
+    <string name="money_fmt">₹ %1$.2f</string>
+    <string name="each_fmt">Har ek ka ₹ %1$.2f  (%2$d log)</string>
+    <string name="each_sub_fmt">%1$d log · tip %2$d%% shaamil</string>
+    <string name="each_empty">Neeche bill daalo, hisaab yahin dikhega</string>
+    <string name="reset">↺ Sab saaf karo</string>
+</resources>

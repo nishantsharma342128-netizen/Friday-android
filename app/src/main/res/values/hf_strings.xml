@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hf_widget_label">Friday · Bolo</string>
+    <string name="hf_widget_mini_label">Friday mic</string>
+    <string name="hf_widget_desc">Ek tap: Friday sunne lagta hai, app khole bina. Torch, score, last jawab, aur likh ke command.</string>
+    <string name="hf_widget_mini_desc">Ek tap: Friday sunne lagta hai</string>
+    <string name="hf_widget_mic">Friday se bolo</string>
+    <string name="hf_widget_type">Friday ko likho</string>
+    <string name="shortcut_type_short">Likh ke bolo</string>
+    <string name="shortcut_type_long">Friday ko command likho</string>
+    <string name="shortcut_last_short">Last jawab</string>
+    <string name="shortcut_last_long">Friday ka last jawab dobara</string>
+    <style name="HfChip">
+        <item name="android:background">@drawable/hf_chip_bg</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">#FFE6FBFF</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+</resources>

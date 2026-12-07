@@ -1,0 +1,8 @@
+{
+ "files": [
+  "kotlin/MxLoginScreen.kt"
+ ],
+ "activities": [],
+ "permissions": [],
+ "gate": "    MxLoginScreen(onUnlock = onUnlock)"
+}

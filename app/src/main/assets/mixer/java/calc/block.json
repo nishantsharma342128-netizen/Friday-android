@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxCalcActivity.java",
+  "res/layout/mx_calc.xml"
+ ],
+ "activities": [
+  "MxCalcActivity"
+ ],
+ "permissions": []
+}

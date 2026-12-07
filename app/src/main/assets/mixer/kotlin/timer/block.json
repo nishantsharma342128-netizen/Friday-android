@@ -1,0 +1,1 @@
+{"files": ["kotlin/MxTimerActivity.kt", "res/layout/mx_timer.xml"], "activities": ["MxTimerActivity"], "permissions": ["android.permission.VIBRATE"]}

@@ -1,0 +1,431 @@
+1	feat	instagram kholo	✓	cmd:OpenApp,open_app
+1	feat	camera open kar do	✓	cmd:OpenApp,open_app
+1	feat	calculator chalu karo	✓	cmd:OpenApp,open_app
+1	feat	यूट्यूब खोलो	✓	cmd:OpenApp,open_app
+2	feat	mummy ko call karo	✓	call
+2	feat	rahul ko phone lagao	✓	call
+2	feat	पापा को कॉल करो	✓	call
+3	feat	rahul ko whatsapp pe hello bhejo	✓	wa_message
+3	feat	mummy ko msg bhejo ki main aa raha hu	✓	wa_message
+3	feat	राहुल को व्हाट्सएप पर हेलो भेजो	✓	wa_message
+4	feat	rahul ko whatsapp call karo	✓	wa_call
+4	feat	mummy ko whatsapp pe video call karo	✓	wa_call
+5	feat	torch on karo	✓	torch
+5	feat	flashlight jala do	✓	torch
+5	feat	टॉर्च बंद करो	✓	torch
+6	feat	volume full karo	✓	volume
+6	feat	awaaz kam karo	✓	volume
+6	feat	वॉल्यूम बढ़ाओ	✓	volume
+7	feat	brightness kam karo	✓	brightness
+7	feat	screen ki roshni badhao	✓	brightness
+7	feat	ब्राइटनेस फुल करो	✓	brightness
+8	feat	wifi on karo	✓	settings_panel
+8	feat	bluetooth band karo	✓	settings_panel
+8	feat	mobile data on karo	✓	settings_panel
+8	feat	वाईफाई चालू करो	✓	settings_panel
+9	feat	home pe jao	✓	phone_nav
+9	feat	back karo	✓	phone_nav
+9	feat	recent apps dikhao	✓	phone_nav
+10	feat	subah 6 baje ka alarm laga do	✓	alarm
+10	feat	kal 7 baje uthana	✓	alarm
+10	feat	सुबह 6 बजे का अलार्म लगाओ	✓	alarm
+11	feat	5 minute ka timer lagao	✓	timer
+11	feat	10 min ka timer set karo	✓	timer
+11	feat	दस मिनट का टाइमर लगाओ	✓	timer
+12	feat	dnd on karo	✓	dnd
+12	feat	phone silent karo	✓	dnd
+12	feat	disturb mat karna mode on	✓	dnd
+13	feat	screenshot lo	✓	cmd:Global,phone_nav,screenshot
+13	feat	screen ka photo lo	✗	cmd:Global,phone_nav,screenshot
+13	feat	स्क्रीनशॉट लो	✓	cmd:Global,phone_nav,screenshot
+14	feat	phone lock karo	✓	cmd:Global,phone_nav
+14	feat	screen lock kar do	✓	cmd:Global,phone_nav
+14	feat	फोन लॉक करो	✓	cmd:Global,phone_nav
+15	feat	send button dabao	✓	scroll,tap,type_text
+15	feat	neeche scroll karo	✓	scroll,tap,type_text
+15	feat	hello type karo	✓	scroll,tap,type_text
+16	feat	screen pe kya hai	✓	read_screen,stage:screen read
+16	feat	screen padh ke batao	✓	read_screen,stage:screen read
+16	feat	स्क्रीन पर क्या लिखा है	✓	read_screen,stage:screen read
+17	feat	screen pe price dhundo	✓	screen_search
+18	feat	screen ko english mein translate karo	✓	screen_summary,screen_translate
+18	feat	screen ka summary batao	✓	screen_summary,screen_translate
+19	feat	mere samne kya hai	✓	act:CameraVisionActivity,camera_look
+19	feat	camera se dekh ke batao ye kya hai	✓	act:CameraVisionActivity,camera_look
+20	feat	meri notifications padho	✓	notif_last,read_notifications
+20	feat	last notification kya thi	✓	notif_last,read_notifications
+20	feat	whatsapp ke unread padho	✓	notif_last,read_notifications
+21	feat	youtube pe arijit ke gaane chalao	✓	youtube_play,youtube_search
+21	feat	youtube pe python tutorial search karo	✓	youtube_play,youtube_search
+21	feat	यूट्यूब पर गाना चलाओ	✓	youtube_play,youtube_search
+22	feat	koi gaana chalao	✓	dest:music,music_play
+22	feat	arijit singh ka gaana bajao	✓	dest:music,music_play
+22	feat	गाना चलाओ	✓	dest:music,music_play
+23	feat	gaana roko	✓	music_control
+23	feat	agla gaana	✓	music_control
+23	feat	gaana pause karo	✓	music_control
+24	feat	jarvis music kholo	✓	act:MusicSettingsActivity,dest:music,music_open
+24	feat	music player kholo	✓	act:MusicSettingsActivity,dest:music,music_open
+25	feat	30 minute baad gaana band kar dena	✓	music_sleep_timer
+26	feat	time kya hua hai	✓	date_today,time_now
+26	feat	aaj kya date hai	✓	date_today,time_now
+26	feat	कितने बजे हैं	✓	date_today,time_now
+27	feat	battery kitni hai	✓	battery,device_info
+27	feat	phone ki info batao	✓	battery,device_info
+27	feat	storage kitna bacha hai	✓	battery,device_info
+28	feat	25 guna 4 kitna hota hai	✓	calculate
+28	feat	500 ka 18 percent	✓	calculate
+29	feat	aaj mausam kaisa hai	✓	dest:weather,weather
+29	feat	kal barish hogi kya	✓	dest:weather,weather
+29	feat	मौसम कैसा है	✓	dest:weather,weather
+30	feat	aaj ki news sunao	✓	news
+30	feat	taaza khabar batao	✓	news
+30	feat	न्यूज़ सुनाओ	✓	news
+31	feat	score kya hua	✓	cricket_score
+31	feat	india ka match ka score batao	✓	cricket_score
+31	feat	स्कोर क्या है	✓	cricket_score
+32	feat	wicket girne pe batana	✗	cricket_alert
+32	feat	match alert on karo	✓	cricket_alert
+33	feat	sone ka bhav kya hai	✓	rates
+33	feat	petrol kitne ka hai	✗	rates
+33	feat	bitcoin ka rate	✓	rates
+34	feat	Goa ki trip plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	Delhi se Jaipur trip	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	trip pe chalna hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	मुझे मनाली घूमने जाना है	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	manali jana hai bike se	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	goa ghumne chalna hai 3 din	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	trip planner kholo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	feat	Jaipur ka rasta 3D mein dikhao	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+35	feat	mere purane trips dikhao	✓	act:TripListActivity,dest:trips,trips_list
+35	feat	saved trips kholo	✓	act:TripListActivity,dest:trips,trips_list
+35	feat	पुराने ट्रिप दिखाओ	✗	act:TripListActivity,dest:trips,trips_list
+36	feat	trip ka pdf bhejo	✓	trip_pdf,trip_reminders
+36	feat	trip ke reminder laga do	✓	trip_pdf,trip_reminders
+37	feat	jarvis earth kholo	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	map kholo	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	taj mahal map pe dikhao	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	ghar se station ka rasta	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	delhi se jaipur ka rasta batao	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	satellite view on karo	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	feat	नक्शा खोलो	✗	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+38	feat	radar kholo	✓	act:EarthActivity,dest:radar,radar
+38	feat	ISS kab dikhega	✓	act:EarthActivity,dest:radar,radar
+38	feat	globe pe earthquakes dikhao	✓	act:EarthActivity,dest:radar,radar
+39	feat	google pe best phone under 15000 search karo	✓	web_search
+39	feat	iphone 16 ki price search karo	✓	web_search
+40	feat	thank you ko tamil mein translate karo	✓	translate
+40	feat	mujhe paani chahiye english mein kya hoga	✓	translate
+41	feat	translator mode on karo	✓	translator_mode
+41	feat	tamil wale se baat karni hai translate karte rehna	✗	translator_mode
+42	feat	is photo ka text translate karo	✓	ocr_translate
+43	feat	tamil mein baat karo	◐	act:BhashaActivity,dest:bhasha,set_language,stage:bhasha
+43	feat	bhasha badlo	✓	act:BhashaActivity,dest:bhasha,set_language,stage:bhasha
+43	feat	english mein baat karo	◐	act:BhashaActivity,dest:bhasha,set_language,stage:bhasha
+44	feat	yaad rakhna ki meri bike ki chabi drawer mein hai	✓	memory_*
+44	feat	meri bike ki chabi kahan hai	✗	memory_*
+44	feat	ye bhool jao	✓	memory_*
+44	feat	kya yaad hai mere baare mein	✓	memory_*
+45	feat	kal subah 8 baje yaad dilana doodh lana	✓	remind_at,reminder_cancel,reminders_list
+45	feat	mere reminders dikhao	✓	remind_at,reminder_cancel,reminders_list
+45	feat	paani ka reminder band karo	✓	remind_at,reminder_cancel,reminders_list
+45	feat	शाम 5 बजे याद दिलाना	✓	remind_at,reminder_cancel,reminders_list
+46	feat	har ghante paani peene ka reminder lagao	✓	health_reminder
+47	feat	note likho kal meeting hai	✓	note_save,notes_list
+47	feat	mere notes dikhao	✓	note_save,notes_list
+47	feat	नोट सेव करो	✗	note_save,notes_list
+48	feat	aaj ka calendar batao	✓	calendar_add,calendar_today
+48	feat	kal 5 baje meeting calendar mein daalo	✓	calendar_add,calendar_today
+49	feat	aaj ka briefing do	✓	briefing_now,briefing_schedule
+49	feat	roz subah 7 baje briefing dena	✓	briefing_now,briefing_schedule
+49	feat	good morning jarvis	✗	briefing_now,briefing_schedule
+50	feat	iphone 15 ka sabse sasta price dhundo	✗	price_watch*,shop_compare
+50	feat	is phone ka price gire to batana	✗	price_watch*,shop_compare
+50	feat	price watch list dikhao	✓	price_watch*,shop_compare
+51	feat	is bill ka total karo	✓	bill_total
+52	feat	rahul ko mail likho ki kal chhutti hai	✓	mail_compose
+52	feat	email bhejo boss ko	✓	mail_compose
+53	feat	ye drive pe save karo	✓	drive_save,drive_save_result
+54	feat	ye copy karo	✓	clipboard_*,share_text
+54	feat	clipboard mein kya hai	✓	clipboard_*,share_text
+54	feat	ye share karo	✓	clipboard_*,share_text
+55	feat	meri pdf files dikhao	✓	file_delete,file_open,file_share,files
+55	feat	resume wali file kholo	✗	file_delete,file_open,file_share,files
+55	feat	files kholo	✓	file_delete,file_open,file_share,files
+56	feat	gallery kholo	✓	act:GalleryActivity,gallery
+56	feat	meri banayi images dikhao	✓	act:GalleryActivity,gallery
+57	feat	instagram pe lock laga do	✓	app_lock,app_lock_bio,app_lock_schedule
+57	feat	raat 11 baje se instagram lock karo	✓	app_lock,app_lock_bio,app_lock_schedule
+57	feat	app lock kholo	✓	app_lock,app_lock_bio,app_lock_schedule
+58	feat	dashboard dikhao	✓	dashboard,dest:dashboard,dest:power,power_tools
+58	feat	power pack kholo	✓	dashboard,dest:dashboard,dest:power,power_tools
+58	feat	phone ka haal batao	◐	dashboard,dest:dashboard,dest:power,power_tools
+59	feat	permissions kholo	✓	act:OnboardingActivity,dest:permissions,permissions
+59	feat	kaunsi permission baaki hai	✓	act:OnboardingActivity,dest:permissions,permissions
+60	feat	phone kho gaya mode on karo	✓	act:RemoteLostActivity,dest:remote_lost,lost_phone
+60	feat	lost mode chalu karo	✓	act:RemoteLostActivity,dest:remote_lost,lost_phone
+61	feat	remote jarvis on karo	✓	act:RemoteActivity,dest:remote,remote
+61	feat	remote control kholo	✓	act:RemoteActivity,dest:remote,remote
+62	feat	kal subah 9 baje rahul ko happy birthday bhejna	✗	act:RemoteScheduleActivity,dest:remote_schedule,remote_schedule
+62	feat	scheduled messages dikhao	✓	act:RemoteScheduleActivity,dest:remote_schedule,remote_schedule
+63	feat	telegram bot kholo	✓	act:TelegramActivity,dest:telegram,telegram
+63	feat	telegram setup karo	✓	act:TelegramActivity,dest:telegram,telegram
+64	feat	connect apps kholo	✓	act:ConnectionsActivity,connect_apps,dest:connect_apps
+64	feat	gmail connect karo	✓	act:ConnectionsActivity,connect_apps,dest:connect_apps
+65	feat	whatsapp ke messages padho	✓	read_notifications,whatsapp_read
+65	feat	whatsapp summary do	✓	read_notifications,whatsapp_read
+66	feat	coding mode on karo	✓	act:ModesActivity,dest:modes,modes
+66	feat	sleep mode chalu karo	✓	act:ModesActivity,dest:modes,modes
+66	feat	modes kholo	✓	act:ModesActivity,dest:modes,modes
+66	feat	गेम मोड ऑन करो	✗	act:ModesActivity,dest:modes,modes
+67	feat	multi step kholo	✓	act:AgentActivity,agent,dest:agent
+67	feat	checklist wala kaam kholo	✓	act:AgentActivity,agent,dest:agent
+68	feat	voice chat kholo	✓	act:VoiceChatActivity,dest:voice_chat
+68	feat	baat cheet mode on karo	✗	act:VoiceChatActivity,dest:voice_chat
+68	feat	bol ke baat karte hain	✗	act:VoiceChatActivity,dest:voice_chat
+69	feat	pdf se baat karo	✓	act:DocChatActivity,dest:pdf_chat,pdf_ask,pdf_chat,pdf_flashcards,pdf_quiz
+69	feat	meri pdf ka quiz banao	◐	act:DocChatActivity,dest:pdf_chat,pdf_ask,pdf_chat,pdf_flashcards,pdf_quiz
+69	feat	pdf ke flashcards banao	✓	act:DocChatActivity,dest:pdf_chat,pdf_ask,pdf_chat,pdf_flashcards,pdf_quiz
+70	feat	jarvis browser kholo	✓	act:BrowserActivity,browser,browser_agent,dest:browser
+70	feat	browser mein amazon kholo	✓	act:BrowserActivity,browser,browser_agent,dest:browser
+70	feat	browser se flipkart pe phone dhundo	✓	act:BrowserActivity,browser,browser_agent,dest:browser
+71	feat	is link ka summary do	✓	link_points,link_summary,page_summary
+71	feat	is page ka summary batao	✓	link_points,link_summary,page_summary
+71	feat	is video ke points batao	✓	link_points,link_summary,page_summary
+72	feat	is photo mein kya hai	✓	act:ImageAskActivity,image_ask,vision_ask
+72	feat	photo se poocho kholo	✓	act:ImageAskActivity,image_ask,vision_ask
+73	feat	headphone button se jagna on karo	✓	headset_wake
+74	feat	wallpaper badlo	✓	live_wallpaper,wallpaper*
+74	feat	live wallpaper lagao	✓	live_wallpaper,wallpaper*
+74	feat	iron man ka wallpaper banao	✓	live_wallpaper,wallpaper*
+74	feat	3d wallpaper lagao	✓	live_wallpaper,wallpaper*
+74	feat	roz naya wallpaper lagao	✓	live_wallpaper,wallpaper*
+74	feat	wallpaper wapas karo	✓	live_wallpaper,wallpaper*
+75	feat	dark mode karo	✓	character,dest:character,dest:hud,dest:look,hud,look
+75	feat	hud style badlo	✓	character,dest:character,dest:hud,dest:look,hud,look
+75	feat	character dikhao	✓	character,dest:character,dest:hud,dest:look,hud,look
+75	feat	app ka colour blue karo	✓	character,dest:character,dest:hud,dest:look,hud,look
+76	feat	apna chehra dikhao	✓	character,cmd:FaceMode
+76	feat	orb mode on karo	✓	character,cmd:FaceMode
+77	feat	taali se jagna on karo	✗	dest:gestures,gestures
+77	feat	gestures kholo	✓	dest:gestures,gestures
+78	feat	awaaz badlo	✓	cmd:VoiceSet,dest:voices,voice_settings
+78	feat	friday ki awaaz badlo	✗	cmd:VoiceSet,dest:voices,voice_settings
+78	feat	voice settings kholo	✓	cmd:VoiceSet,dest:voices,voice_settings
+79	feat	friday ko bulao	✓	cmd:Persona,dest:mcu_hub,persona_switch
+79	feat	edith se baat karni hai	✓	cmd:Persona,dest:mcu_hub,persona_switch
+79	feat	जार्विस पर वापस आओ	✗	cmd:Persona,dest:mcu_hub,persona_switch
+80	feat	mcu team kholo	✓	act:McuHubActivity,act:RolesActivity,dest:mcu_hub,dest:roles,mcu_hub
+80	feat	kaam ka batwara kholo	✓	act:McuHubActivity,act:RolesActivity,dest:mcu_hub,dest:roles,mcu_hub
+81	feat	ai brain kholo	✓	act:AiBrainActivity,ai_brain,dest:ai_brain
+81	feat	api key daalni hai	✗	act:AiBrainActivity,ai_brain,dest:ai_brain
+82	feat	settings kholo	✓	act:SettingsActivity,dest:settings_full,settings
+82	feat	saari settings dikhao	✓	act:SettingsActivity,dest:settings_full,settings
+82	feat	सेटिंग्स खोलो	✓	act:SettingsActivity,dest:settings_full,settings
+83	feat	self check karo	✓	act:SelfCheckActivity,cmd:SelfCheck,dest:self_check,self_check
+83	feat	app check karo kya kaam nahi kar raha	✓	act:SelfCheckActivity,cmd:SelfCheck,dest:self_check,self_check
+84	feat	wake word test karo	✓	act:WakeTestActivity,dest:wake_test,wake_test
+84	feat	jarvis bolne pe kyun nahi jaga	✗	act:WakeTestActivity,dest:wake_test,wake_test
+85	feat	jarvis ko default assistant banao	✓	default_assistant
+86	feat	chhote jawab do	✓	short_answers
+86	feat	short answer mode on	✓	short_answers
+87	feat	mere baare mein kya jaante ho	✓	act:ProfileActivity,dest:profile,profile
+87	feat	meri profile dikhao	✓	act:ProfileActivity,dest:profile,profile
+88	feat	greeting settings kholo	✓	dest:about,dest:greeting,dest:intro,help
+88	feat	tips dikhao	✓	dest:about,dest:greeting,dest:intro,help
+88	feat	kya naya hai	✓	dest:about,dest:greeting,dest:intro,help
+89	feat	tum kya kya kar sakte ho	✓	dest:intro,help
+89	feat	help	✓	dest:intro,help
+90	feat	chup ho jao	✓	clear_chat,last_result,listen_stop
+90	feat	chat saaf karo	✓	clear_chat,last_result,listen_stop
+90	feat	pichla result dikhao	✗	clear_chat,last_result,listen_stop
+91	feat	roz 6 baje video banane ka reminder lagao	✗	act:VideoReminderActivity,dest:video_reminder,owner:friday,video_reminder
+91	feat	video reminder kholo	✓	act:VideoReminderActivity,dest:video_reminder,owner:friday,video_reminder
+92	feat	ai creator kholo	✓	act:AiCreatorActivity,act:AiFormActivity,dest:ai_creator,mcu_hub
+92	feat	apni ai banao	✓	act:AiCreatorActivity,act:AiFormActivity,dest:ai_creator,mcu_hub
+92	feat	meri ai kholo	✓	act:AiCreatorActivity,act:AiFormActivity,dest:ai_creator,mcu_hub
+93	feat	is video ko edit karo	✓	act:AutoEditActivity,auto_edit,cmd:AutoEdit,dest:auto_edit
+93	feat	meri video edit kar do	✓	act:AutoEditActivity,auto_edit,cmd:AutoEdit,dest:auto_edit
+93	feat	auto edit kholo	✓	act:AutoEditActivity,auto_edit,cmd:AutoEdit,dest:auto_edit
+93	feat	वीडियो एडिट करो	✓	act:AutoEditActivity,auto_edit,cmd:AutoEdit,dest:auto_edit
+94	feat	in videos se reel bana do	✓	act:MultiEditActivity,dest:edit_anything,edit_anything
+94	feat	edit anything kholo	✓	act:MultiEditActivity,dest:edit_anything,edit_anything
+94	feat	10 video se ek video banao	✓	act:MultiEditActivity,dest:edit_anything,edit_anything
+95	feat	studio kholo	✓	act:StudioActivity,dest:studio,studio,studio_enhance,studio_open
+95	feat	timeline editor kholo	✓	act:StudioActivity,dest:studio,studio,studio_enhance,studio_open
+95	feat	video ki quality badhao	✓	act:StudioActivity,dest:studio,studio,studio_enhance,studio_open
+96	feat	is video ko cartoon mein badlo	✗	act:AutoEditActivity#cartoon,cartoon,friday_creator_reel
+96	feat	cartoon video banao	✗	act:AutoEditActivity#cartoon,cartoon,friday_creator_reel
+96	feat	cartoon wali video bana do	✗	act:AutoEditActivity#cartoon,cartoon,friday_creator_reel
+97	feat	meri videos dikhao	✓	dest:videos,my_videos
+97	feat	last video kholo	✗	dest:videos,my_videos
+97	feat	bani hui video play karo	✗	dest:videos,my_videos
+98	feat	video pack banao python pe	✓	act:VideoPackActivity,cmd:VideoMeta,dest:video_pack,video_pack
+98	feat	youtube video ka title aur script banao	✓	act:VideoPackActivity,cmd:VideoMeta,dest:video_pack,video_pack
+98	feat	अगली वीडियो का स्क्रिप्ट लिखो	✗	act:VideoPackActivity,cmd:VideoMeta,dest:video_pack,video_pack
+99	feat	insta pack banao	✓	act:InstaPackActivity,dest:insta_pack,insta_pack
+99	feat	reel ka caption aur hashtag do	✗	act:InstaPackActivity,dest:insta_pack,insta_pack
+99	feat	carousel banao	✓	act:InstaPackActivity,dest:insta_pack,insta_pack
+100	feat	is hafte ka content plan banao	✓	act:ContentCalendarActivity,content_calendar,dest:calendar
+100	feat	content calendar kholo	✓	act:ContentCalendarActivity,content_calendar,dest:calendar
+101	feat	ye video kal 6 baje instagram pe post karo	✓	act:PostSchedulerActivity,dest:post_scheduler,post_cancel,post_queue,post_schedule
+101	feat	post queue dikhao	✓	act:PostSchedulerActivity,dest:post_scheduler,post_cancel,post_queue,post_schedule
+101	feat	scheduled post cancel karo	✓	act:PostSchedulerActivity,dest:post_scheduler,post_cancel,post_queue,post_schedule
+102	feat	autopilot on karo	✗	act:AutoPilotActivity,autopilot,dest:autopilot
+102	feat	friday autopilot kholo	✓	act:AutoPilotActivity,autopilot,dest:autopilot
+102	feat	roz ek video post karo drive se	✗	act:AutoPilotActivity,autopilot,dest:autopilot
+103	feat	mere channel ka report do	✓	channel_report,cmd:ChannelReport,yt_latest
+103	feat	mere channel pe kitne subscriber hain	◐	channel_report,cmd:ChannelReport,yt_latest
+103	feat	meri latest video kaisi chal rahi hai	✓	channel_report,cmd:ChannelReport,yt_latest
+104	feat	is comment ka reply likho	✓	act:CommentReplyActivity,comment_reply,dest:comment_reply
+104	feat	comment reply kholo	✓	act:CommentReplyActivity,comment_reply,dest:comment_reply
+105	feat	is video jaisa edit karo	✓	link_*
+105	feat	is reel ka script likho	✓	link_*
+105	feat	is link se reel banao	◐	link_*
+106	feat	aaj ki reel banao	✗	friday_creator_reel,friday_plan_reminders,friday_today_reel
+106	feat	friday aaj ka video banao	✗	friday_creator_reel,friday_plan_reminders,friday_today_reel
+107	feat	thumbnail banao	✗	thumb_make,thumb_options,thumb_text
+107	feat	is video ka thumbnail banao	✓	thumb_make,thumb_options,thumb_text
+107	feat	thumbnail ka text do	✗	thumb_make,thumb_options,thumb_text
+108	feat	sher ki photo banao	✓	cmd:GenImage,image_gen
+108	feat	ek image banao sunset ki	✓	cmd:GenImage,image_gen
+108	feat	फोटो बनाओ	✓	cmd:GenImage,image_gen
+109	feat	car ka 3d model banao	✓	cmd:Gen3D,cmd:Parts3D,model3d
+109	feat	3d model banao robot ka	✓	cmd:Gen3D,cmd:Parts3D,model3d
+110	feat	3d scene banao desk pe laptop	✓	act:SceneActivity,cmd:SceneMake,cmd:SceneVideo,dest:scene3d,scene3d
+110	feat	3d studio kholo	✓	act:SceneActivity,cmd:SceneMake,cmd:SceneVideo,dest:scene3d,scene3d
+110	feat	scene ka video banao	✓	act:SceneActivity,cmd:SceneMake,cmd:SceneVideo,dest:scene3d,scene3d
+111	feat	faceless video banao	✓	faceless,friday_creator_reel
+111	feat	faceless channel ke liye video banao	✗	faceless,friday_creator_reel
+111	feat	cartoon short banao 5 coding apps pe	✓	faceless,friday_creator_reel
+112	feat	kaggle status batao	✓	kaggle_status
+113	feat	inshot kholo	✓	cmd:OpenApp,inshot_open
+114	feat	website banao meri dukan ki	✓	act:AppForgeActivity,act:EdithActivity,app_list,cmd:Edith,dest:edith,edith_code
+114	feat	edith projects kholo	✓	act:AppForgeActivity,act:EdithActivity,app_list,cmd:Edith,dest:edith,edith_code
+114	feat	todo app ka code likho	✓	act:AppForgeActivity,act:EdithActivity,app_list,cmd:Edith,dest:edith,edith_code
+115	feat	code studio kholo	✓	act:CodeStudioActivity,code_run,code_studio,dest:code_studio
+115	feat	python code chalao	✓	act:CodeStudioActivity,code_run,code_studio,dest:code_studio
+115	feat	कोड स्टूडियो खोलो	✗	act:CodeStudioActivity,code_run,code_studio,dest:code_studio
+116	feat	calculator app banao	✓	act:AppForgeActivity,app_build,app_edit,app_fix,dest:app_builder
+116	feat	app builder kholo	✓	act:AppForgeActivity,app_build,app_edit,app_fix,dest:app_builder
+116	feat	mere app mein dark mode daalo	✗	act:AppForgeActivity,app_build,app_edit,app_fix,dest:app_builder
+116	feat	app ka error theek karo	◐	act:AppForgeActivity,app_build,app_edit,app_fix,dest:app_builder
+117	feat	do apps mix karo	◐	act:AppForgeActivity,app_mix
+117	feat	app mixer kholo	✓	act:AppForgeActivity,app_mix
+118	feat	mere apps dikhao	✓	app_explain,app_list,app_send,app_templates,app_undo
+118	feat	app bhejo	◐	app_explain,app_list,app_send,app_templates,app_undo
+118	feat	app ka last change wapas karo	✓	app_explain,app_list,app_send,app_templates,app_undo
+118	feat	app templates dikhao	✓	app_explain,app_list,app_send,app_templates,app_undo
+119	feat	app ka design sundar karo	◐	ui_polish
+120	feat	python mein fibonacci ka code do	✓	code_snippet
+121	feat	website live karo	✓	site_publish
+121	feat	site publish karo	✓	site_publish
+122	feat	line follower robot design karo	✓	act:DesignActivity,design,design_buy,design_pdf,design_picker,dest:designer
+122	feat	gadget designer kholo	✓	act:DesignActivity,design,design_buy,design_pdf,design_picker,dest:designer
+122	feat	parts kahan se kharidu	✓	act:DesignActivity,design,design_buy,design_pdf,design_picker,dest:designer
+123	feat	ai apps dikhao	✓	act:AiCreatorActivity,dest:edith_ai_apps,edith_ai_apps
+123	feat	chatbot app banao	✗	act:AiCreatorActivity,dest:edith_ai_apps,edith_ai_apps
+124	feat	app idea do	✓	act:IdeaPlanActivity,dest:idea_lab,idea_best,idea_pdf_share,idea_plan,idea_test_page,idea_validate
+124	feat	mere idea ka plan banao	✓	act:IdeaPlanActivity,dest:idea_lab,idea_best,idea_pdf_share,idea_plan,idea_test_page,idea_validate
+124	feat	idea lab kholo	✗	act:IdeaPlanActivity,dest:idea_lab,idea_best,idea_pdf_share,idea_plan,idea_test_page,idea_validate
+124	feat	is idea ko validate karo	✓	act:IdeaPlanActivity,dest:idea_lab,idea_best,idea_pdf_share,idea_plan,idea_test_page,idea_validate
+125	feat	repo ai kholo	✓	repo_ai
+125	feat	github repo samjhao	✓	repo_ai
+126	feat	apk build karo cloud pe	◐	tab_build
+127	feat	website ka security check karo	✗	edith_guard,hacker_guard
+127	feat	hacker check karo meri site pe	✗	edith_guard,hacker_guard
+127	feat	koi hack to nahi kar raha	✗	edith_guard,hacker_guard
+128	feat	bhasha kholo	✓	act:BhashaActivity,dest:bhasha
+129	feat	is photo ko edit karo AI se	◐	act:AiEditActivity,ai_edit,dest:ai_edit,thumb_ai_edit
+129	feat	photo ka background hatao	✗	act:AiEditActivity,ai_edit,dest:ai_edit,thumb_ai_edit
+129	feat	ai edit kholo	✗	act:AiEditActivity,ai_edit,dest:ai_edit,thumb_ai_edit
+130	feat	code library kholo	✓	act:CodeLibraryActivity,dest:code_library
+130	feat	mere saved code dikhao	✗	act:CodeLibraryActivity,dest:code_library
+131	feat	video hub kholo	✗	act:VideoHubActivity,dest:video_editor,dest:video_hub
+132	feat	youtube connect karo	✓	act:YtConnectActivity
+132	feat	apna channel connect karo	✓	act:YtConnectActivity
+133	feat	creator desk kholo	✓	act:FridayManagerActivity,dest:creator_desk
+133	feat	drafts dikhao	✓	act:FridayManagerActivity,dest:creator_desk
+134	feat	saare tools dikhao	◐	act:ToolsActivity,dest:tools
+134	feat	tools list kholo	✗	act:ToolsActivity,dest:tools
+135	feat	editor test karo	✗	act:SelfCheckActivity,dest:editor_test
+136	feat	remote log dikhao	✓	act:RemoteActivity,act:RemoteLogActivity,dest:remote,emote*
+34	dev	गोवा की ट्रिप प्लान करो	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	dev	मनाली जाना है बाइक से	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+37	dev	मैप खोलो	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+37	dev	दिल्ली से जयपुर का रास्ता बताओ	✗	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+35	dev	मेरे ट्रिप दिखाओ	✗	act:TripListActivity,dest:trips,trips_list
+66	dev	कोडिंग मोड ऑन करो	✓	act:ModesActivity,dest:modes,modes
+22	dev	अरिजीत सिंह का गाना बजाओ	✓	dest:music,music_play
+23	dev	गाना रोको	✓	music_control
+29	dev	कल बारिश होगी क्या	✓	dest:weather,weather
+45	dev	कल सुबह 8 बजे याद दिलाना दूध लाना	✓	remind_at,reminder_cancel,reminders_list
+47	dev	नोट करो कल मीटिंग है	✓	note_save,notes_list
+44	dev	याद रखना कि चाबी ड्रॉअर में है	✓	memory_*
+40	dev	थैंक यू को तमिल में ट्रांसलेट करो	✗	translate
+27	dev	बैटरी कितनी है	✓	battery,device_info
+28	dev	25 गुणा 4 कितना होता है	✓	calculate
+93	dev	मेरी वीडियो एडिट कर दो	✓	act:AutoEditActivity,auto_edit,cmd:AutoEdit,dest:auto_edit
+94	dev	इन वीडियो से रील बना दो	✗	act:MultiEditActivity,dest:edit_anything,edit_anything
+96	dev	इस वीडियो को कार्टून में बदलो	✗	act:AutoEditActivity#cartoon,cartoon,friday_creator_reel
+98	dev	वीडियो पैक बनाओ	✗	act:VideoPackActivity,cmd:VideoMeta,dest:video_pack,video_pack
+107	dev	थंबनेल बनाओ	✗	thumb_make,thumb_options,thumb_text
+108	dev	शेर की फोटो बनाओ	✓	cmd:GenImage,image_gen
+109	dev	कार का 3D मॉडल बनाओ	✗	cmd:Gen3D,cmd:Parts3D,model3d
+103	dev	मेरे चैनल की रिपोर्ट दो	✗	channel_report,cmd:ChannelReport,yt_latest
+102	dev	ऑटोपायलट चालू करो	✗	act:AutoPilotActivity,autopilot,dest:autopilot
+101	dev	पोस्ट क्यू दिखाओ	✗	act:PostSchedulerActivity,dest:post_scheduler,post_cancel,post_queue,post_schedule
+116	dev	कैलकुलेटर ऐप बनाओ	✓	act:AppForgeActivity,app_build,app_edit,app_fix,dest:app_builder
+114	dev	मेरी दुकान की वेबसाइट बनाओ	✗	act:AppForgeActivity,act:EdithActivity,app_list,cmd:Edith,dest:edith,edith_code
+124	dev	ऐप आइडिया दो	✗	act:IdeaPlanActivity,dest:idea_lab,idea_best,idea_pdf_share,idea_plan,idea_test_page,idea_validate
+122	dev	लाइन फॉलोअर रोबोट डिज़ाइन करो	✗	act:DesignActivity,design,design_buy,design_pdf,design_picker,dest:designer
+79	dev	फ्राइडे को बुलाओ	✓	cmd:Persona,dest:mcu_hub,persona_switch
+82	dev	सेटिंग खोलो	✓	act:SettingsActivity,dest:settings_full,settings
+74	dev	वॉलपेपर बदलो	✓	live_wallpaper,wallpaper*
+2	dev	मम्मी को फोन लगाओ	✓	call
+83	dev	सेल्फ चेक करो	✗	act:SelfCheckActivity,cmd:SelfCheck,dest:self_check,self_check
+69	dev	पीडीएफ से बात करो	✗	act:DocChatActivity,dest:pdf_chat,pdf_ask,pdf_chat,pdf_flashcards,pdf_quiz
+34	trip	mujhe manali ghumne jana hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	goa ki trip	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	goa trip	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	goa jana hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	manali chalna hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	Delhi se Jaipur jana hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	delhi se jaipur ki trip plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	trip plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	ek trip plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	trip banao goa ki	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	goa ka plan banao	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	weekend pe kahin ghumne chalein	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	udaipur ghumna hai	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	kedarnath yatra plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	shimla ka tour plan karo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+37	trip	Jaipur ka rasta dikhao	✓	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+34	trip	Jaipur tak ka rasta 3D mein dikhao	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	goa trip ka map dikhao	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	trip wala feature kholo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	trip kholo	✓	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	मनाली की ट्रिप प्लान करो	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	गोवा घूमने जाना है	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	दिल्ली से जयपुर जाना है	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	ट्रिप प्लान करो	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+34	trip	मुझे गोवा जाना है 3 दिन के लिए	✗	act:TripActivity,cmd:Trip,dest:trip,trip
+37	trip	जयपुर का रास्ता दिखाओ	✗	act:EarthActivity,dest:radar,earth_layer,earth_open,earth_route,earth_search,radar
+137	feat	desk buddy chalu karo	new	desk_buddy,act:DeskBuddyActivity
+137	feat	ISHA desk buddy	new	desk_buddy,act:DeskBuddyActivity
+137	feat	buddy mode on karo	new	desk_buddy,act:DeskBuddyActivity
+137	feat	ISHA buddy mode	new	desk_buddy,act:DeskBuddyActivity
+137	feat	desk buddy band karo	new	desk_buddy_off
+137	dev	डेस्क बडी चालू करो	new	desk_buddy,act:DeskBuddyActivity
+137	dev	डेस्क बडी बंद करो	new	desk_buddy_off
+167	boss	ISHA ek gym website bana	new	team_job
+167	boss	ISHA ek portfolio website banao	new	team_job
+167	boss	ISHA ek coffee shop ki website bana do	new	team_job
+167	boss	ek sher ki image banao	new	team_job
+167	boss	FRIDAY se reel edit karwao	new	act:AutoEditActivity
+167	boss	torch on karo	new	torch
+167	boss	JARVIS kya kar raha hai	new	isha_status
+167	boss	website publish karo	new	site_publish
+167	bossdev	ईशा एक जिम वेबसाइट बना दो	new	team_job
+167	bossdev	जार्विस क्या कर रहा है	new	isha_status
+167	bossdev	टॉर्च ऑन करो	new	torch

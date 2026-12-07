@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxQuizActivity.kt",
+  "res/layout/mx_quiz.xml"
+ ],
+ "activities": [
+  "MxQuizActivity"
+ ],
+ "permissions": []
+}

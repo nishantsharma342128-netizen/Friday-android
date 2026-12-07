@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.Screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Kit.TopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/mx_back"
+            style="@style/Kit.HeaderAction"
+            android:contentDescription="Back"
+            android:text="←" />
+
+        <TextView
+            style="@style/Kit.TopBarTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🔦 Torch" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="20dp">
+
+        <TextView
+            android:id="@+id/mx_torch_status"
+            style="@style/Kit.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Torch band hai"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/mx_torch_count"
+            style="@style/Kit.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Bada button dabao, flash jal jayegi" />
+
+        <FrameLayout
+            android:id="@+id/mx_torch_ring"
+            android:layout_width="252dp"
+            android:layout_height="252dp"
+            android:layout_marginTop="36dp"
+            android:background="@drawable/kit_empty_circle"
+            android:padding="26dp">
+
+            <Button
+                android:id="@+id/mx_torch_toggle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/mx_torch_off"
+                android:elevation="8dp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:text="🔦\nON"
+                android:textColor="?attr/kitPrimary"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/mx_torch_sos"
+            style="@style/Kit.Button.Danger"
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:text="🆘  SOS" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            style="@style/Kit.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <TextView
+                style="@style/Kit.Avatar"
+                android:text="💡" />
+
+            <TextView
+                android:id="@+id/mx_torch_hint"
+                style="@style/Kit.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:text="Screen se bahar jaoge to torch apne aap band ho jayegi" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

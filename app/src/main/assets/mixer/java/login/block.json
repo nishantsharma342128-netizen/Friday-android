@@ -1,0 +1,1 @@
+{"files": ["java/MxLoginActivity.java", "res/layout/mx_login.xml"], "activities": ["MxLoginActivity"], "permissions": [], "gate": "        if (!MxLoginActivity.unlocked) {\n            startActivity(new Intent(this, MxLoginActivity.class));\n            finish();\n            return;\n        }"}

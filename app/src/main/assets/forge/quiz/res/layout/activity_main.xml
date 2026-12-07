@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.Screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Kit.Header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="48dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/progressText"
+                    style="@style/Kit.HeaderSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp" />
+
+                <TextView
+                    style="@style/Kit.HeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/theme"
+                style="@style/Kit.HeaderAction"
+                android:text="🌙" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/scoreChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/quiz_header_chip"
+                android:fontFamily="sans-serif-medium"
+                android:paddingBottom="7dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="7dp"
+                android:textColor="@color/kit_header_text"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/bestChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/quiz_header_chip"
+                android:fontFamily="sans-serif-medium"
+                android:paddingBottom="7dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="7dp"
+                android:textColor="@color/kit_header_text"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="@style/Kit.HeaderProgress"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:elevation="8dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="-30dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="24dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+            <LinearLayout
+                android:id="@+id/qcard"
+                style="@style/Kit.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:elevation="6dp"
+                android:gravity="center_horizontal"
+                android:minHeight="150dp"
+                android:padding="22dp">
+
+                <TextView
+                    android:id="@+id/qbadge"
+                    style="@style/Kit.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/trophy"
+                    style="@style/Kit.EmptyEmoji"
+                    android:layout_marginTop="8dp"
+                    android:text="🏆"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/question"
+                    style="@style/Kit.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:id="@+id/result"
+                    style="@style/Kit.Display"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textColor="?attr/kitPrimary"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/resultHint"
+                    style="@style/Kit.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pickLabel"
+                style="@style/Kit.Section"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/pick" />
+
+        <LinearLayout
+            android:id="@+id/o1"
+            style="@style/Kit.ListRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="64dp">
+
+            <TextView
+                android:id="@+id/o1l"
+                style="@style/Kit.Avatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="A"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/o1t"
+                style="@style/Kit.Subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/o2"
+            style="@style/Kit.ListRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="64dp">
+
+            <TextView
+                android:id="@+id/o2l"
+                style="@style/Kit.Avatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="B"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/o2t"
+                style="@style/Kit.Subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/o3"
+            style="@style/Kit.ListRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="64dp">
+
+            <TextView
+                android:id="@+id/o3l"
+                style="@style/Kit.Avatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="C"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/o3t"
+                style="@style/Kit.Subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/o4"
+            style="@style/Kit.ListRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="64dp">
+
+            <TextView
+                android:id="@+id/o4l"
+                style="@style/Kit.Avatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="D"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/o4t"
+                style="@style/Kit.Subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+            <Button
+                android:id="@+id/restart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/restart"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

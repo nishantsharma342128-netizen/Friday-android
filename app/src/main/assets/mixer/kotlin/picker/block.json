@@ -1,0 +1,10 @@
+{
+ "files": [
+  "kotlin/MxPickerActivity.kt",
+  "res/layout/mx_picker.xml"
+ ],
+ "activities": [
+  "MxPickerActivity"
+ ],
+ "permissions": []
+}

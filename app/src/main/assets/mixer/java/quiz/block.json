@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxQuizActivity.java",
+  "res/layout/mx_quiz.xml"
+ ],
+ "activities": [
+  "MxQuizActivity"
+ ],
+ "permissions": []
+}

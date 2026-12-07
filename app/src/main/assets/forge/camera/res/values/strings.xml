@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Photo · Video · Filters ✨</string>
+    <string name="empty">Pehli photo lo</string>
+    <string name="hint">Photo ya video lo — Gallery mein save hogi</string>
+    <string name="ready">Neeche bada button = photo 📷</string>
+    <string name="shoot">📷</string>
+    <string name="video">🎥</string>
+    <string name="share">📤</string>
+    <string name="photo_label">Photo</string>
+    <string name="video_label">Video</string>
+    <string name="share_label">Share</string>
+    <string name="share_title">Share karo</string>
+    <string name="filter_fmt">🎨 %1$s</string>
+    <string name="nothing">Pehle photo/video lo</string>
+    <string name="no_camera">Camera app nahi mila</string>
+    <string name="saved_photo">Photo Gallery (Pictures) mein save ✅</string>
+    <string name="saved_video">Video Gallery (Movies) mein save ✅</string>
+</resources>

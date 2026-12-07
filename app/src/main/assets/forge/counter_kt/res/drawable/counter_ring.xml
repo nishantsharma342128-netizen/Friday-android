@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Counter ring: gradient outer ring + soft inner disc (kit colours only). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="?attr/kitPrimarySoft" />
+        </shape>
+    </item>
+    <item android:bottom="12dp" android:left="12dp" android:right="12dp" android:top="12dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="135"
+                android:endColor="@color/kit_grad_end"
+                android:startColor="@color/kit_grad_start" />
+        </shape>
+    </item>
+    <item android:bottom="24dp" android:left="24dp" android:right="24dp" android:top="24dp">
+        <shape android:shape="oval">
+            <solid android:color="?attr/kitSurface" />
+        </shape>
+    </item>
+</layer-list>

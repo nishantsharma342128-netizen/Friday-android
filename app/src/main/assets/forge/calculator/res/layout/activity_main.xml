@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.Screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        style="@style/Kit.Header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="48dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Kit.HeaderSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/calc_greeting" />
+
+                <TextView
+                    style="@style/Kit.HeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/bTheme"
+                style="@style/Kit.HeaderAction"
+                android:text="◐" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/screenCard"
+        style="@style/Kit.Card"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginTop="-30dp"
+        android:elevation="6dp"
+        android:minHeight="150dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            style="@style/Kit.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/calc_chip" />
+
+        <TextView
+            android:id="@+id/history"
+            style="@style/Kit.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:ellipsize="start"
+            android:gravity="bottom|end"
+            android:maxLines="2"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/display"
+            style="@style/Kit.Display"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="start"
+            android:gravity="end"
+            android:maxLines="2"
+            android:text="0"
+            android:textSize="52sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/bClear" style="@style/CalcKeyClear" android:text="C" />
+            <Button android:id="@+id/bBack" style="@style/CalcKeyFn" android:text="⌫" />
+            <Button android:id="@+id/bPercent" style="@style/CalcKeyFn" android:text="%" />
+            <Button android:id="@+id/bDiv" style="@style/CalcKeyOp" android:text="÷" />
+        </LinearLayout>
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/b7" style="@style/CalcKey" android:text="7" />
+            <Button android:id="@+id/b8" style="@style/CalcKey" android:text="8" />
+            <Button android:id="@+id/b9" style="@style/CalcKey" android:text="9" />
+            <Button android:id="@+id/bMul" style="@style/CalcKeyOp" android:text="×" />
+        </LinearLayout>
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/b4" style="@style/CalcKey" android:text="4" />
+            <Button android:id="@+id/b5" style="@style/CalcKey" android:text="5" />
+            <Button android:id="@+id/b6" style="@style/CalcKey" android:text="6" />
+            <Button android:id="@+id/bMinus" style="@style/CalcKeyOp" android:text="−" />
+        </LinearLayout>
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/b1" style="@style/CalcKey" android:text="1" />
+            <Button android:id="@+id/b2" style="@style/CalcKey" android:text="2" />
+            <Button android:id="@+id/b3" style="@style/CalcKey" android:text="3" />
+            <Button android:id="@+id/bPlus" style="@style/CalcKeyOp" android:text="+" />
+        </LinearLayout>
+        <LinearLayout style="@style/CalcRow">
+            <Button android:id="@+id/b0" style="@style/CalcKey" android:layout_weight="2" android:text="0" />
+            <Button android:id="@+id/bDot" style="@style/CalcKey" android:text="." />
+            <Button android:id="@+id/bEquals" style="@style/CalcKeyEq" android:text="=" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

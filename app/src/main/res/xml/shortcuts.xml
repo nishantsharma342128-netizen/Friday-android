@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- v1.45: all three go through the no-UI trampoline (no app screen opens) -->
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutDisabledMessage="@string/shortcut_disabled"
+        android:shortcutId="listen"
+        android:shortcutLongLabel="@string/shortcut_listen_long"
+        android:shortcutShortLabel="@string/shortcut_listen_short">
+        <intent
+            android:action="com.nishant.jarvis.HF_LISTEN"
+            android:targetClass="com.nishant.jarvis.HfListenActivity"
+            android:targetPackage="com.nishant.jarvis" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutDisabledMessage="@string/shortcut_disabled"
+        android:shortcutId="type"
+        android:shortcutLongLabel="@string/shortcut_type_long"
+        android:shortcutShortLabel="@string/shortcut_type_short">
+        <intent
+            android:action="com.nishant.jarvis.HF_TYPE"
+            android:targetClass="com.nishant.jarvis.HfListenActivity"
+            android:targetPackage="com.nishant.jarvis" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutDisabledMessage="@string/shortcut_disabled"
+        android:shortcutId="last"
+        android:shortcutLongLabel="@string/shortcut_last_long"
+        android:shortcutShortLabel="@string/shortcut_last_short">
+        <intent
+            android:action="com.nishant.jarvis.HF_LAST"
+            android:targetClass="com.nishant.jarvis.HfListenActivity"
+            android:targetPackage="com.nishant.jarvis" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,249 @@
+package com.nishant.jarvis
+
+import org.json.JSONObject
+import java.util.Locale
+
+/**
+ * v1.28 live data tools — free, no key, every source has fallbacks, nothing is ever invented.
+ * Pure (network injected as [get]) so the parsers are unit-tested on fixtures saved from the box (Oct 29, 2026).
+ */
+object CricketLive {
+    const val CRICBUZZ = "https://www.cricbuzz.com/cricket-match/live-scores"
+    const val CRICBUZZ_M = "https://m.cricbuzz.com/cricket-match/live-scores"
+    const val CRICINFO_RSS = "https://static.cricinfo.com/rss/livescores.xml"
+
+    data class Inn(val runs: Int, val wkts: Int, val overs: Double)
+    data class Match(val id: String, val t1: String, val t1s: String, val t2: String, val t2s: String, val desc: String, val series: String,
+                     val format: String, val state: String, val status: String, val inn1: List<Inn>, val inn2: List<Inn>, val source: String) {
+        val live: Boolean get() = Regex("(?i)in progress|innings break|tea|lunch|stumps|drink|rain|delay|toss").containsMatchIn(state + " " + status) && !complete
+        val complete: Boolean get() = Regex("(?i)complete|won by|drawn|tied|no result|abandon").containsMatchIn(state + " " + status)
+        val preview: Boolean get() = Regex("(?i)preview|upcoming|scheduled").containsMatchIn(state) || (inn1.isEmpty() && inn2.isEmpty() && !complete && !Regex("(?i)in progress").containsMatchIn(state))
+        val name: String get() = "$t1 vs $t2" + (if (desc.isNotBlank()) ", $desc" else "")
+    }
+    data class Answer(val text: String, val spoken: String, val source: String, val matches: List<Match>, val ok: Boolean)
+
+    private fun ov(o: Double): String { val whole = o.toInt(); val balls = Math.round((o - whole) * 10).toInt(); return if (balls >= 6) "${whole + 1}" else if (balls == 0) "$whole" else "$whole.$balls" }
+    fun inn(i: Inn) = "${i.runs}/${i.wkts}" + (if (i.overs > 0) " (${ov(i.overs)} ov)" else "")
+    fun scoreLine(m: Match): String {
+        val a = if (m.inn1.isNotEmpty()) "${m.t1s} " + m.inn1.joinToString(" & ") { inn(it) } else ""
+        val b = if (m.inn2.isNotEmpty()) "${m.t2s} " + m.inn2.joinToString(" & ") { inn(it) } else ""
+        return listOf(a, b).filter { it.isNotBlank() }.joinToString(" · ")
+    }
+
+    /** Unescapes the Next.js flight data (\" → ") so the embedded match JSON can be read. */
+    fun unescape(html: String): String = html.replace("\\\\\"", "\u0001").replace("\\\"", "\"").replace("\u0001", "\\\"")
+
+    /** Balanced {...} starting at [start] (string-aware). */
+    fun objectAt(s: String, start: Int, max: Int = 20000): String? {
+        var depth = 0; var inStr = false; var esc = false
+        var i = start
+        while (i < s.length && i < start + max) {
+            val c = s[i]
+            if (inStr) { if (esc) esc = false else if (c == '\\') esc = true else if (c == '"') inStr = false }
+            else when (c) { '"' -> inStr = true; '{' -> depth++; '}' -> { depth--; if (depth == 0) return s.substring(start, i + 1) } }
+            i++
+        }
+        return null
+    }
+
+    fun objectAtLarge(s: String, start: Int) = objectAt(s, start, 3_000_000)
+
+    private fun inns(o: JSONObject?): List<Inn> {
+        if (o == null) return emptyList()
+        return listOf("inngs1", "inngs2").mapNotNull { k -> o.optJSONObject(k)?.let { Inn(it.optInt("runs"), it.optInt("wickets"), it.optDouble("overs", 0.0).let { d -> if (d.isNaN()) 0.0 else d }) } }
+    }
+
+    /** Source 1: the Cricbuzz live-scores page's embedded JSON (scores + status for every match, one request). */
+    fun parseCricbuzzJson(html: String): List<Match> {
+        val s = unescape(html)
+        val out = LinkedHashMap<String, Match>()
+        var from = 0
+        while (true) {
+            val i = s.indexOf("{\"match\":{\"matchInfo\"", from); if (i < 0) break
+            from = i + 20
+            val js = objectAt(s, i) ?: continue
+            try {
+                val m = JSONObject(js).getJSONObject("match")
+                val info = m.getJSONObject("matchInfo")
+                val id = info.optString("matchId")
+                if (id.isBlank() || out.containsKey(id)) continue
+                val t1 = info.optJSONObject("team1"); val t2 = info.optJSONObject("team2")
+                val sc = m.optJSONObject("matchScore")
+                out[id] = Match(id, t1?.optString("teamName").orEmpty(), t1?.optString("teamSName").orEmpty(), t2?.optString("teamName").orEmpty(), t2?.optString("teamSName").orEmpty(),
+                    info.optString("matchDesc"), info.optString("seriesName"), info.optString("matchFormat"), info.optString("state"), info.optString("status"),
+                    inns(sc?.optJSONObject("team1Score")), inns(sc?.optJSONObject("team2Score")), "Cricbuzz")
+            } catch (_: Exception) { }
+        }
+        return out.values.filter { it.t1.isNotBlank() && it.t2.isNotBlank() }
+    }
+
+    private val ANCHOR = Regex("<a title=\"([^\"]+?)\\s*\" href=\"(/live-cricket-scores/(\\d+)/[^\"]+)\"")
+    /** Source 2: the match links on the same page — "England vs Sri Lanka, 6th Match - Need 310 to win" (status only, no score). */
+    fun parseCricbuzzLinks(html: String): List<Match> {
+        val out = LinkedHashMap<String, Match>()
+        for (a in ANCHOR.findAll(html)) {
+            val title = a.groupValues[1].replace("&amp;", "&").replace("&#x27;", "'").trim()
+            val id = a.groupValues[3]
+            if (out.containsKey(id)) continue
+            val teams = Regex("^(.+?) vs (.+?)(?:, (.+?))?(?: - (.+))?$").find(title) ?: continue
+            val st = teams.groupValues[4].trim()
+            out[id] = Match(id, teams.groupValues[1].trim(), short(teams.groupValues[1]), teams.groupValues[2].trim(), short(teams.groupValues[2]), teams.groupValues[3].trim(), "", "",
+                if (Regex("(?i)preview").containsMatchIn(st)) "Preview" else if (Regex("(?i)won|drawn|tied|no result|abandon").containsMatchIn(st)) "Complete" else "In Progress", st, emptyList(), emptyList(), "Cricbuzz")
+        }
+        return out.values.toList()
+    }
+
+    /** Source 3: Cricinfo's live-scores RSS — "Jharkhand 131/4 * v Delhi 515/5". */
+    fun parseCricinfoRss(xml: String): List<Match> {
+        val out = ArrayList<Match>()
+        for (it in Regex("(?s)<item>.*?<title>(.*?)</title>.*?<guid>(.*?)</guid>").findAll(xml)) {
+            val t = it.groupValues[1].replace("&amp;", "&").replace(Regex("\\s+"), " ").trim()
+            val parts = t.split(Regex("\\s+v\\s+"), 2); if (parts.size < 2) continue
+            fun side(p: String): Pair<String, List<Inn>> {
+                val name = p.replace(Regex("\\d.*$"), "").replace("*", "").trim()
+                val sc = Regex("(\\d{1,3})(?:/(\\d{1,2}))?").findAll(p.substringAfter(name)).map { m -> Inn(m.groupValues[1].toInt(), m.groupValues[2].toIntOrNull() ?: 10, 0.0) }.toList()
+                return name to sc
+            }
+            val (a, ai) = side(parts[0]); val (b, bi) = side(parts[1])
+            if (a.isBlank() || b.isBlank()) continue
+            val batting = if (parts[0].contains("*")) a else if (parts[1].contains("*")) b else ""
+            out.add(Match(it.groupValues[2].trim(), a, short(a), b, short(b), "", "", "", if (batting.isNotBlank()) "In Progress" else "", if (batting.isNotBlank()) "$batting batting" else "", ai, bi, "Cricinfo"))
+        }
+        return out
+    }
+
+    private val TEAM_ALIASES = linkedMapOf(
+        "india" to listOf("india", "ind", "bharat", "भारत", "indw", "team india"), "new zealand" to listOf("new zealand", "nz", "kiwi", "kiwis"),
+        "australia" to listOf("australia", "aus", "kangaroo"), "england" to listOf("england", "eng"), "pakistan" to listOf("pakistan", "pak"),
+        "south africa" to listOf("south africa", "sa", "rsa", "proteas"), "sri lanka" to listOf("sri lanka", "sl", "srilanka"), "west indies" to listOf("west indies", "wi", "windies"),
+        "bangladesh" to listOf("bangladesh", "ban", "bd"), "afghanistan" to listOf("afghanistan", "afg"), "zimbabwe" to listOf("zimbabwe", "zim"), "ireland" to listOf("ireland", "ire"),
+        "nepal" to listOf("nepal", "nep"), "netherlands" to listOf("netherlands", "ned"),
+        "mumbai" to listOf("mumbai", "mi"), "chennai" to listOf("chennai", "csk"), "bengaluru" to listOf("bengaluru", "bangalore", "rcb"), "kolkata" to listOf("kolkata", "kkr"),
+        "delhi" to listOf("delhi", "dc"), "punjab" to listOf("punjab", "pbks"), "rajasthan" to listOf("rajasthan", "rr"), "hyderabad" to listOf("hyderabad", "srh"),
+        "gujarat" to listOf("gujarat", "gt"), "lucknow" to listOf("lucknow", "lsg"))
+    private fun short(n: String) = n.trim().split(" ").let { if (it.size == 1) it[0].take(3).uppercase(Locale.ROOT) else it.joinToString("") { w -> w.take(1).uppercase(Locale.ROOT) } }
+
+    fun teamsIn(q: String): List<String> {
+        val s = " " + q.lowercase(Locale.ROOT).replace(Regex("[^a-z\\u0900-\\u097f ]"), " ") + " "
+        return TEAM_ALIASES.filter { (_, al) -> al.any { a -> if (a.length <= 3) s.contains(" $a ") else s.contains(a) } }.keys.toList()
+    }
+    private fun has(m: Match, team: String) = (m.t1 + " " + m.t2).lowercase(Locale.ROOT).let { n -> n.contains(team) || (team == "india" && Regex("\\bindia\\b").containsMatchIn(n)) }
+    private fun women(q: String) = Regex("(?i)\\b(?:women|womens|mahila|ladies|ladkiyon|indw)\\b").containsMatchIn(q)
+    fun isWomen(m: Match) = Regex("(?i)\\bwomen").containsMatchIn(m.t1 + " " + m.t2 + " " + m.series + " " + m.desc) || Regex("^[A-Z]{2,4}W$").matches(m.t1s)
+    private fun rank(m: Match): Int = (if (m.live) 30 else if (m.complete) 10 else 0) + (if (Regex("(?i)test|odi|t20").containsMatchIn(m.format + m.desc)) 3 else 0) + (if (m.inn1.isNotEmpty() || m.inn2.isNotEmpty()) 2 else 0)
+
+    fun line(m: Match): String {
+        val sc = scoreLine(m)
+        val st = m.status.ifBlank { m.state }
+        return "🏏 ${m.name}" + (if (sc.isNotBlank()) "\n   $sc" else "") + (if (st.isNotBlank()) "\n   ${st}" else "")
+    }
+    fun spoken(m: Match): String {
+        val sc = (if (m.inn1.isNotEmpty()) "${m.t1} ${m.inn1.last().runs} par ${m.inn1.last().wkts}" else "") +
+            (if (m.inn2.isNotEmpty()) ", ${m.t2} ${m.inn2.last().runs} par ${m.inn2.last().wkts}" else "")
+        return "${m.t1} versus ${m.t2}. " + (if (sc.isNotBlank()) "$sc. " else "") + m.status.ifBlank { m.state }
+    }
+
+    /** Pick what he asked about. Never invents: if nothing matches, says which matches ARE on. */
+    fun answer(q: String, all: List<Match>, source: String): Answer {
+        if (all.isEmpty()) return Answer("❌ Live score abhi kisi source se nahi mila ($source). Net check karke dobara pucho — main andaza nahi lagaunga.", "Live score abhi nahi mil paya, main andaza nahi lagaunga.", source, emptyList(), false)
+        val teams = teamsIn(q)
+        val pool = all.filter { m -> isWomen(m) == women(q) }.ifEmpty { all }
+        if (teams.isNotEmpty()) {
+            val hit = pool.filter { m -> teams.all { has(m, it) } }.ifEmpty { pool.filter { m -> teams.any { has(m, it) } } }.sortedByDescending { rank(it) }
+            if (hit.isNotEmpty()) {
+                val top = hit.first()
+                val extra = if (top.preview) "\n(Match abhi shuru nahi hua — score tab aayega jab khel shuru hoga.)" else ""
+                return Answer(line(top) + extra + "\n— ${top.source}, abhi", spoken(top), top.source, listOf(top), true)
+            }
+            val livesNow = pool.filter { it.live }.sortedByDescending { rank(it) }.take(3)
+            val name = teams.joinToString(" / ") { it.replaceFirstChar { c -> c.uppercase() } }
+            return Answer("$name ka abhi koi match list mein nahi hai." + (if (livesNow.isNotEmpty()) "\nAbhi ye chal rahe hain:\n" + livesNow.joinToString("\n") { line(it) } else "") + "\n— $source", "$name ka abhi koi match nahi chal raha.", source, livesNow, true)
+        }
+        val live = pool.filter { it.live }.sortedByDescending { rank(it) }
+        val show = (if (live.isNotEmpty()) live else pool.sortedByDescending { rank(it) }).take(3)
+        val head = if (live.isNotEmpty()) "Abhi live:" else "Abhi koi match live nahi; latest:"
+        return Answer(head + "\n" + show.joinToString("\n") { line(it) } + "\n— $source", show.firstOrNull()?.let { spoken(it) } ?: "Koi match nahi mila.", source, show, true)
+    }
+
+    /** Tries Cricbuzz JSON → Cricbuzz mobile JSON → Cricbuzz link titles → Cricinfo RSS. [tried] gets one line per attempt (for Self-check). */
+    fun fetch(q: String, get: (String) -> String, tried: MutableList<String>? = null): Answer {
+        var linkFallback: List<Match> = emptyList()
+        for (u in listOf(CRICBUZZ, CRICBUZZ_M)) {
+            try {
+                val html = get(u)
+                val js = parseCricbuzzJson(html)
+                tried?.add("Cricbuzz${if (u == CRICBUZZ_M) " (mobile)" else ""}: ${js.size} matches")
+                if (js.isNotEmpty()) return answer(q, js, "Cricbuzz")
+                if (linkFallback.isEmpty()) linkFallback = parseCricbuzzLinks(html)
+            } catch (e: Exception) { tried?.add("Cricbuzz: ${e.message?.take(60)}") }
+        }
+        try {
+            val ci = parseCricinfoRss(get(CRICINFO_RSS))
+            tried?.add("Cricinfo RSS: ${ci.size} matches")
+            if (ci.isNotEmpty() && (linkFallback.isEmpty() || teamsIn(q).let { t -> t.isNotEmpty() && ci.any { m -> t.any { has(m, it) } } })) return answer(q, ci, "Cricinfo")
+        } catch (e: Exception) { tried?.add("Cricinfo: ${e.message?.take(60)}") }
+        if (linkFallback.isNotEmpty()) { tried?.add("Cricbuzz links: ${linkFallback.size} (status only)"); return answer(q, linkFallback, "Cricbuzz (sirf status)") }
+        return answer(q, emptyList(), "Cricbuzz, Cricinfo")
+    }
+}
+
+object NewsLive {
+    data class Item(val title: String, val source: String, val link: String)
+    data class Answer(val text: String, val spoken: String, val items: List<Item>, val source: String, val ok: Boolean)
+
+    private fun cdata(s: String) = s.replace(Regex("(?s)<!\\[CDATA\\[(.*?)]]>"), "$1").replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'").replace("&#039;", "'")
+        .replace("&lt;", "<").replace("&gt;", ">").replace(Regex("<[^>]+>"), "").replace(Regex("\\s+"), " ").trim()
+
+    /** Any RSS 2.0 feed (Google News, TOI, The Hindu, NDTV, BBC, Bing News). Google News titles end in " - Source". */
+    fun parseRss(xml: String, feedName: String, limit: Int = 8): List<Item> {
+        val out = ArrayList<Item>()
+        for (m in Regex("(?s)<item\\b.*?</item>").findAll(xml)) {
+            val body = m.value
+            val t = cdata(Regex("(?s)<title>(.*?)</title>").find(body)?.groupValues?.get(1) ?: continue)
+            if (t.isBlank()) continue
+            val link = cdata(Regex("(?s)<link>(.*?)</link>").find(body)?.groupValues?.get(1) ?: "")
+            val src = Regex("(?s)<source[^>]*>(.*?)</source>").find(body)?.groupValues?.get(1)?.let { cdata(it) }
+            val title = if (src != null && t.endsWith(" - $src")) t.removeSuffix(" - $src") else t
+            if (out.none { it.title.equals(title, true) }) out.add(Item(title.take(180), src ?: feedName, link))
+            if (out.size >= limit) break
+        }
+        return out
+    }
+
+    private val TOPICS = mapOf(
+        "sports" to listOf("sports", "sport", "khel", "खेल"), "cricket" to listOf("cricket", "क्रिकेट"), "technology" to listOf("tech", "technology", "gadget", "mobile", "ai"),
+        "business" to listOf("business", "share market", "stock", "market", "sensex", "nifty", "byapar", "vyapar"), "entertainment" to listOf("bollywood", "movie", "film", "entertainment", "manoranjan"),
+        "politics" to listOf("politics", "rajneeti", "election", "chunav"), "world" to listOf("world", "duniya", "international", "videsh"))
+    fun topicOf(t: String?): String? = t?.lowercase(Locale.ROOT)?.trim()?.takeIf { it.isNotBlank() }
+
+    fun feeds(topic: String?, hindi: Boolean): List<Pair<String, String>> {
+        val loc = if (hindi) "hl=hi&gl=IN&ceid=IN:hi" else "hl=en-IN&gl=IN&ceid=IN:en"
+        val enc = { s: String -> java.net.URLEncoder.encode(s, "UTF-8") }
+        return if (topic == null) listOfNotNull(
+            "Google News" to "https://news.google.com/rss?$loc",
+            if (hindi) "BBC Hindi" to "https://feeds.bbci.co.uk/hindi/rss.xml" else "Times of India" to "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+            "The Hindu" to "https://www.thehindu.com/news/national/feeder/default.rss",
+            "NDTV" to "https://feeds.feedburner.com/ndtvnews-top-stories")
+        else listOf(
+            "Google News" to "https://news.google.com/rss/search?q=${enc(topic)}&$loc",
+            "Bing News" to "https://www.bing.com/news/search?q=${enc(topic + " India")}&format=rss",
+            "Times of India" to (if (TOPICS["sports"]!!.any { topic.contains(it) } || topic.contains("cricket")) "https://timesofindia.indiatimes.com/rssfeeds/4719148.cms" else "https://timesofindia.indiatimes.com/rssfeedstopstories.cms"))
+    }
+
+    fun fetch(topic: String?, hindi: Boolean, get: (String) -> String, limit: Int = 5, tried: MutableList<String>? = null): Answer {
+        val tp = topicOf(topic)
+        for ((name, url) in feeds(tp, hindi)) {
+            try {
+                val items = parseRss(get(url), name, limit)
+                tried?.add("$name: ${items.size}")
+                if (items.isNotEmpty()) {
+                    val head = if (tp == null) "📰 Aaj ki top headlines" else "📰 ${tp.replaceFirstChar { it.uppercase() }} ki latest news"
+                    val text = head + ":\n" + items.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != name) " (${it.source})" else "") }.joinToString("\n") + "\n— $name"
+                    val spoken = head.removePrefix("📰 ") + ". " + items.take(3).joinToString(". ") { it.title } + "."
+                    return Answer(text, spoken, items, name, true)
+                }
+            } catch (e: Exception) { tried?.add("$name: ${e.message?.take(60)}") }
+        }
+        return Answer("❌ News abhi kisi source se nahi aayi (Google News, TOI, The Hindu, NDTV). Net check karke dobara pucho.", "News abhi nahi aa paayi, internet check karo.", emptyList(), "", false)
+    }
+}

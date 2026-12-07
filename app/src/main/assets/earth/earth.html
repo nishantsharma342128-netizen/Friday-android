@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>JARVIS Earth</title>
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="earth.css">
+</head><body>
+<div id="map"></div>
+<div id="top">
+  <div id="searchbar"><span class="ic">🔎</span><input id="q" type="search" placeholder="Jagah dhundo… (Taj Mahal, Delhi, station)" autocomplete="off"><button id="mic" title="Bolke dhundo">🎙️</button></div>
+  <div id="results"></div>
+  <div id="styles">
+    <button data-style="map" class="on">🗺️ Map</button><button data-style="satellite">🛰️ Satellite</button><button data-style="night">🌙 Raat</button><button data-style="holo">💠 Holo</button>
+  </div>
+</div>
+<div id="side">
+  <button id="b3d" title="3D tilt">3D</button>
+  <button id="bcompass" title="North"><span id="needle">⬆</span></button>
+  <button id="bglobe" title="Globe">🌍</button>
+  <button id="bme" title="Meri location">📍</button>
+  <button id="blayers" title="Layers">🧩</button>
+  <button id="broute" title="Rasta">🧭</button>
+  <button id="bhelp" title="Help">❓</button>
+</div>
+<div id="layers" class="panel hidden">
+  <div class="ph">🧩 Layers <button class="x" data-close="layers">✕</button></div>
+  <label><input type="checkbox" data-layer="buildings" checked> 🏙️ 3D buildings</label>
+  <label><input type="checkbox" data-layer="terrain"> ⛰️ Terrain (pahad 3D)</label>
+  <label><input type="checkbox" data-layer="daynight" checked> 🌗 Din / raat line</label>
+  <label><input type="checkbox" data-layer="nightlights"> 💡 Raat ki roshni (NASA)</label>
+  <label><input type="checkbox" data-layer="rain"> 🌧️ Baarish radar (RainViewer)</label>
+  <label><input type="checkbox" data-layer="iss" checked> 🛰️ ISS live + raasta</label>
+  <label><input type="checkbox" data-layer="quakes" checked> 🔴 Bhukamp (USGS)</label>
+  <label><input type="checkbox" data-layer="flights"> ✈️ Flights</label>
+  <label><input type="checkbox" data-layer="weather"> 🌦️ Mausam (shehar)</label>
+  <label><input type="checkbox" data-layer="lite"> ⚡ Lite mode (sasta phone)</label>
+  <button id="bclassic" class="wide">💠 Purana holographic globe kholo</button>
+</div>
+<div id="routep" class="panel hidden">
+  <div class="ph">🧭 Rasta <button class="x" data-close="routep">✕</button></div>
+  <input id="rfrom" placeholder="Kahan se (khaali = meri location)">
+  <input id="rto" placeholder="Kahan tak (jaise: India Gate)">
+  <div id="modes"><button data-mode="car" class="on">🚗 Car</button><button data-mode="bike">🚲 Cycle</button><button data-mode="foot">🚶 Paidal</button></div>
+  <button id="rgo" class="wide">Rasta dikhao</button>
+</div>
+<div id="card" class="hidden"></div>
+<div id="help" class="panel hidden">
+  <div class="ph">❓ JARVIS Earth <button class="x" data-close="help">✕</button></div>
+  <div class="hb">
+  <b>Kaise chalayein</b><br>
+  • 2 ungli se ghumao = rotate, 2 ungli upar/neeche = tilt (3D)<br>
+  • Search ya bolo: "Taj Mahal dikhao", "ghar se station ka rasta", "satellite on", "baarish dikhao"<br>
+  • 🌍 = poori duniya (globe), 📍 = meri jagah, 3D = buildings tilt<br><br>
+  <b>Sach (limits)</b><br>
+  • Satellite photo shehar / mohalla tak saaf hai (10 m), ghar-ghar jitna nahi (free source)<br>
+  • Live traffic free mein nahi milta, isliye rasta ka time bina traffic ka hai<br>
+  • 3D buildings OpenStreetMap se: bade shehar mein zyada, chhote town mein kam<br>
+  • Baarish radar: sirf jahan radar data hai, zoom 7 tak; flights India pe kam dikhti hain<br>
+  • Map ki seemayein (borders) OpenStreetMap ki hain, sarkari naksha nahi<br><br>
+  <b>Data</b>: OpenFreeMap © OpenMapTiles, © OpenStreetMap contributors · Sentinel-2 cloudless by EOX (CC BY-NC-SA 4.0, sirf personal use) · Terrain: AWS Terrain Tiles (Mapzen) · NASA GIBS Black Marble · Weather data by RainViewer · Search: Photon (komoot), Nominatim · Routes: OSRM, FOSSGIS · ISS: wheretheiss.at + CelesTrak · USGS · Open-Meteo · adsb.lol
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="maplibre-gl.js"></script>
+<script src="earth.js"></script>
+</body></html>

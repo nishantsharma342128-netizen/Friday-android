@@ -1,0 +1,13 @@
+{
+ "files": [
+  "kotlin/MxAlertActivity.kt",
+  "res/layout/mx_alert.xml"
+ ],
+ "activities": [
+  "MxAlertActivity"
+ ],
+ "permissions": [
+  "android.permission.VIBRATE",
+  "android.permission.POST_NOTIFICATIONS"
+ ]
+}

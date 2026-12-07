@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Kit.Screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <LinearLayout
+                style="@style/Kit.Header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingBottom="56dp"
+                android:paddingTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/mx_back"
+                        style="@style/Kit.HeaderAction"
+                        android:text="←" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="108dp"
+                    android:layout_height="108dp"
+                    android:background="@drawable/kit_header_action"
+                    android:gravity="center"
+                    android:text="🧩"
+                    android:textSize="54sp" />
+
+                <TextView
+                    android:id="@+id/mx_about_name"
+                    style="@style/Kit.HeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:text="@string/app_name" />
+
+                <TextView
+                    android:id="@+id/mx_about_version"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/kit_header_action"
+                    android:paddingBottom="6dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/kit_header_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Kit.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginTop="-32dp"
+                android:elevation="6dp">
+
+                <TextView
+                    style="@style/Kit.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="ℹ️ Is app ke baare mein" />
+
+                <TextView
+                    android:id="@+id/mx_about_text"
+                    style="@style/Kit.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ISHA App Mixer (JARVIS) se bana 🧩 Simple, fast aur offline." />
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Kit.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginTop="12dp">
+
+                <TextView
+                    style="@style/Kit.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="0dp"
+                    android:text="📱 Device" />
+
+                <TextView
+                    android:id="@+id/mx_about_device"
+                    style="@style/Kit.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="?attr/kitMuted" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/mx_about_share"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginTop="20dp"
+                android:text="⭐ Share app" />
+
+            <TextView
+                style="@style/Kit.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Made with ❤️ in India" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

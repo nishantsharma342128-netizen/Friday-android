@@ -1,0 +1,53 @@
+{
+ "ocean": {
+  "name": "🌊 Ocean",
+  "primary": "#2563EB",
+  "primaryD": "#60A5FA",
+  "grad1": "#0EA5E9",
+  "grad2": "#6366F1",
+  "bgL": "#F3F6FB",
+  "bgD": "#0B1120",
+  "surfD": "#151C2C"
+ },
+ "sunset": {
+  "name": "🌅 Sunset",
+  "primary": "#F43F5E",
+  "primaryD": "#FB7185",
+  "grad1": "#FB923C",
+  "grad2": "#EC4899",
+  "bgL": "#FFF6F3",
+  "bgD": "#160E11",
+  "surfD": "#22171B"
+ },
+ "mint": {
+  "name": "🌿 Mint",
+  "primary": "#059669",
+  "primaryD": "#34D399",
+  "grad1": "#10B981",
+  "grad2": "#0EA5E9",
+  "bgL": "#F1FAF6",
+  "bgD": "#08130F",
+  "surfD": "#12201A"
+ },
+ "purple": {
+  "name": "💜 Purple",
+  "primary": "#7C3AED",
+  "primaryD": "#A78BFA",
+  "grad1": "#8B5CF6",
+  "grad2": "#EC4899",
+  "bgL": "#F6F4FE",
+  "bgD": "#0F0B1A",
+  "surfD": "#1A1528"
+ },
+ "mono": {
+  "name": "🖤 Mono Dark",
+  "primary": "#18181B",
+  "primaryD": "#FAFAFA",
+  "onPrimaryD": "#18181B",
+  "grad1": "#18181B",
+  "grad2": "#52525B",
+  "bgL": "#F4F4F5",
+  "bgD": "#09090B",
+  "surfD": "#18181B"
+ }
+}

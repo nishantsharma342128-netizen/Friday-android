@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuiz Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-white min-h-screen font-sans flex flex-col items-center justify-center p-4">
+
+    <div id="app-container" class="w-full max-w-md bg-slate-800 rounded-3xl p-6 shadow-2xl border border-slate-700">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-xl font-bold text-indigo-400">CodeQuiz</h1>
+            <div id="score-badge" class="bg-slate-700 px-3 py-1 rounded-full text-sm">Best: <span id="high-score">0</span></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="w-full bg-slate-700 h-2 rounded-full mb-6 overflow-hidden">
+            <div id="progress-bar" class="bg-indigo-500 h-full w-0 transition-all duration-300"></div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen">
+            <div class="flex justify-between text-sm text-slate-400 mb-4">
+                <span id="question-count">Question 1/10</span>
+                <span id="timer" class="font-mono text-red-400">15s</span>
+            </div>
+            
+            <h2 id="question-text" class="text-lg font-medium mb-6 min-h-[3rem]">Loading question...</h2>
+            
+            <div id="options-container" class="space-y-3">
+                <!-- Buttons injected by JS -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden text-center py-8">
+            <div id="result-emoji" class="text-6xl mb-4">🎉</div>
+            <h2 class="text-2xl font-bold mb-2">Quiz Complete!</h2>
+            <p class="text-slate-400 mb-6">Your score: <span id="final-score" class="text-white font-bold">0</span>/10</p>
+            <button onclick="restartQuiz()" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold transition-transform active:scale-95">Play Again</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

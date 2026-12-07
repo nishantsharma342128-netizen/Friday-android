@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a343f">
+<title>Caption & Hashtag Writer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span class="logo">✍️</span><h1>Caption & Hashtag Writer</h1><span id="aiKeySlot"></span></header>
+<main>
+<section class="card">
+  <label for="topic">Post / reel kis baare mein hai?</label><input id="topic" value="Learn Python on your phone">
+  <div class="row"><div><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>YouTube Shorts</option><option>LinkedIn</option></select></div>
+  <div><label for="tone">Tone</label><select id="tone"><option>Fun</option><option>Professional</option><option>Motivational</option></select></div></div>
+  <div class="row" style="margin-top:12px"><button id="go" type="button">✨ Caption likho</button></div>
+  <p id="status" class="muted"></p>
+</section>
+<div id="results"></div>
+</main>
+<footer>Made with ISHA · JARVIS. AI by Gemini — har user apni free key use karta hai.</footer>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

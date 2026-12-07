@@ -1,0 +1,1 @@
+{"files": ["kotlin/MxCounterActivity.kt", "res/layout/mx_counter.xml"], "activities": ["MxCounterActivity"], "permissions": ["android.permission.VIBRATE"]}

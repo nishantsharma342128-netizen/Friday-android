@@ -1,0 +1,10 @@
+{
+ "files": [
+  "java/MxPickerActivity.java",
+  "res/layout/mx_picker.xml"
+ ],
+ "activities": [
+  "MxPickerActivity"
+ ],
+ "permissions": []
+}

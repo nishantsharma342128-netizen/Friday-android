@@ -1,0 +1,27 @@
+{
+ "id": "camera",
+ "title": "Camera",
+ "emoji": "📷",
+ "desc": "Photo + video lo (phone ka camera), Gallery mein save, B&W/Sepia filter, share",
+ "color": "#2563EB",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "camera",
+  "photo",
+  "selfie",
+  "pic",
+  "कैमरा"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/cam_preview_bg.xml",
+  "res/drawable/cam_round_soft.xml",
+  "res/drawable/cam_shutter.xml"
+ ],
+ "order": 9
+}

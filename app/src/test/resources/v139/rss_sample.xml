@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCBJycsmduvYEL83R_U4JriQ"/>
+ <id>yt:channel:BJycsmduvYEL83R_U4JriQ</id>
+ <yt:channelId>BJycsmduvYEL83R_U4JriQ</yt:channelId>
+ <title>Marques Brownlee</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ"/>
+ <author>
+  <name>Marques Brownlee</name>
+  <uri>https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ</uri>
+ </author>
+ <published>2008-03-21T15:25:54+00:00</published>
+ <entry>
+  <id>yt:video:2reQut8WNGc</id>
+  <yt:videoId>2reQut8WNGc</yt:videoId>
+  <yt:channelId>UCBJycsmduvYEL83R_U4JriQ</yt:channelId>
+  <title>Macbook PROLED XDR Impressions: They Said They Wouldn't!</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=2reQut8WNGc"/>
+  <author>
+   <name>Marques Brownlee</name>
+   <uri>https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ</uri>
+  </author>
+  <published>2026-10-29T02:50:34+00:00</published>
+  <updated>2026-10-31T00:22:40+00:00</updated>
+  <media:group>
+   <media:title>Macbook PROLED XDR Impressions: They Said They Wouldn't!</media:title>
+   <media:content url="https://www.youtube.com/v/2reQut8WNGc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/2reQut8WNGc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>The first touchscreen Mac is here, and I have thoughts.
+
+MKBHD Merch: http://shop.MKBHD.com
+
+Playlist of MKBHD Intro music: https://goo.gl/B3AWV5
+
+~
+http://twitter.com/MKBHD
+http://instagram.com/MKBHD
+http://facebook.com/MKBHD</media:description>
+   <media:community>
+    <media:starRating count="124608" average="5.00" min="1" max="5"/>
+    <media:statistics views="9347303"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:ai1gIWacf0I</id>
+  <yt:videoId>ai1gIWacf0I</yt:videoId>
+  <yt:channelId>UCBJycsmduvYEL83R_U4JriQ</yt:channelId>
+  <title>This can SEE Sound!</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/ai1gIWacf0I"/>
+  <author>
+   <name>Marques Brownlee</name>
+   <uri>https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ</uri>
+  </author>
+  <published>2026-10-27T20:14:55+00:00</published>
+  <updated>2026-10-28T22:29:47+00:00</updated>
+  <media:group>
+   <media:title>This can SEE Sound!</media:title>
+   <media:content url="https://www.youtube.com/v/ai1gIWacf0I?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/ai1gIWacf0I/hqdefault.jpg" width="480" height="360"/>
+   <media:description>This is an acoustic imaging camera</media:description>
+   <media:community>
+    <media:starRating count="65346" average="5.00" min="1" max="5"/>
+    <media:statistics views="2279966"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:_4ELeWAgMwo</id>
+  <yt:videoId>_4ELeWAgMwo</yt:videoId>
+  <yt:channelId>UCBJycsmduvYEL83R_U4JriQ</yt:channelId>
+  <title>ASMR iPhone Duo Unboxing</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/_4ELeWAgMwo"/>
+  <author>
+   <name>Marques Brownlee</name>
+   <uri>https://www.youtube.com/channel/UCBJycsmduvYEL83R_U4JriQ</uri>
+  </author>
+  <published>2026-10-21T14:00:33+00:00</published>
+  <updated>2026-10-24T22:12:41+00:00</updated>
+  <media:group>
+   <media:title>ASMR iPhone Duo Unboxing</media:title>
+   <media:content url="https://www.youtube.com/v/_4ELeWAgMwo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/_4ELeWAgMwo/hqdefault.jpg" width="480" height="360"/>
+   <media:description>iPhone duo only comes with 2 things in the box</media:description>
+   <media:community>
+    <media:starRating count="70614" average="5.00" min="1" max="5"/>
+    <media:statistics views="2255241"/>
+   </media:community>
+  </media:group>
+ </entry>
+ 
+</feed>

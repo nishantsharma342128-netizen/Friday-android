@@ -1,0 +1,27 @@
+{
+ "id": "counter_compose",
+ "title": "Counter (Tasbih)",
+ "emoji": "🔢",
+ "desc": "Tap counter with goal (11/21/51/108/1000), vibrate on goal, save rehta hai",
+ "color": "#EF4444",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [
+  "android.permission.VIBRATE"
+ ],
+ "tags": [
+  "counter",
+  "count",
+  "tasbih",
+  "jaap",
+  "ginti",
+  "gintee",
+  "काउंटर"
+ ],
+ "files": [
+  "kotlin/MainActivity.kt"
+ ],
+ "order": 4,
+ "stack": "compose"
+}

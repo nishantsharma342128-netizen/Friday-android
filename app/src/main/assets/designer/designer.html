@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>html,body{margin:0;height:100%;background:#020c10;overflow:hidden;font-family:Roboto,sans-serif;color:#9ff3ff}
+#v{position:absolute;inset:0}#bar{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+#bar button{background:#0A343F;color:#FCC565;border:1px solid #04717F;border-radius:16px;padding:8px 14px;margin:0 3px;font-size:13px;font-weight:bold}
+#t{position:absolute;left:10px;top:8px;font-size:12px;letter-spacing:.12em;color:#40e6ff}#lbl{position:absolute;right:10px;top:30px;font-size:11px;color:#FA963D;text-align:right}
+#err{position:absolute;top:45%;width:100%;text-align:center;color:#FA963D;display:none}</style></head><body>
+<div id="v"></div><div id="t">ISHA · DESIGN</div><div id="lbl"></div><div id="err"></div>
+<div id="bar"><button onclick="play(true)">🔧 Assemble</button><button onclick="play(false)">💥 Explode</button><button onclick="spin=!spin">⟳ Ghumao</button><button onclick="labels=!labels;showLabels()">🏷️</button></div>
+<script src="../three.bundle.min.js"></script>
+<script>
+"use strict";
+var scene,cam,ren,ctl,group,meshes=[],t=1,target=0,spin=true,labels=false,fixed=false,clock=0;
+function init(){try{ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});}catch(e){document.getElementById('err').style.display='block';document.getElementById('err').textContent='3D (WebGL) is phone pe nahi chala — Parts/Wiring/Code tab dekho';return false}
+ ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setSize(innerWidth,innerHeight);ren.setClearColor(0x020c10);document.getElementById('v').appendChild(ren.domElement);
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,1,5000);cam.position.set(260,240,320);
+ scene.add(new THREE.AmbientLight(0x88ccdd,0.75));var dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(200,400,250);scene.add(dl);var dl2=new THREE.DirectionalLight(0x33e0ff,0.5);dl2.position.set(-300,100,-200);scene.add(dl2);
+ var grid=new THREE.GridHelper(600,24,0x04717F,0x0a343f);grid.position.y=-0.5;scene.add(grid);
+ if(THREE.OrbitControls){ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.target.set(0,70,0);ctl.addEventListener('start',function(){spin=false})}
+ group=new THREE.Group();scene.add(group);window.addEventListener('resize',function(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});return true}
+function load(list,title){if(!scene&&!init())return;meshes.forEach(function(m){group.remove(m.o)});meshes=[];
+ var bb={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9};
+ list.forEach(function(s){var geo=s.k==='cyl'?new THREE.CylinderGeometry(s.w/2,s.w/2,s.h,28):s.k==='sph'?new THREE.SphereGeometry(s.w/2,24,16):s.k==='cone'?new THREE.CylinderGeometry(s.w*0.18,s.w/2,s.h,28,1,true):new THREE.BoxGeometry(s.w,s.h,s.d);
+  var col=new THREE.Color(s.c);var see=/#93C5FD/i.test(s.c);var mat=new THREE.MeshStandardMaterial({color:col,roughness:0.45,metalness:0.15,transparent:s.pr||see,opacity:see?0.35:(s.pr?0.88:1),emissive:col.clone().multiplyScalar(0.12),side:s.k==='cone'?THREE.DoubleSide:THREE.FrontSide});
+  var m=new THREE.Mesh(geo,mat);if(s.k!=='sph'){var e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:s.pr?0x9ff3ff:0x33e0ff,transparent:true,opacity:0.55}));m.add(e)}
+  m.rotation.set(s.rx*Math.PI/180,s.ry*Math.PI/180,s.rz*Math.PI/180);group.add(m);meshes.push({o:m,s:s});
+  var r=Math.max(s.w,s.h,s.d)/2;bb.x0=Math.min(bb.x0,s.x-r,s.x+s.ex*0.6-r);bb.x1=Math.max(bb.x1,s.x+r,s.x+s.ex*0.6+r);bb.y0=Math.min(bb.y0,s.y-r);bb.y1=Math.max(bb.y1,s.y+r,s.y+s.ey*0.6+r);bb.z0=Math.min(bb.z0,s.z-r,s.z+s.ez*0.6-r);bb.z1=Math.max(bb.z1,s.z+r,s.z+s.ez*0.6+r)});
+ var c=new THREE.Vector3((bb.x0+bb.x1)/2,(Math.max(0,bb.y0)+bb.y1)/2,(bb.z0+bb.z1)/2);var size=Math.max(bb.x1-bb.x0,bb.y1-bb.y0,bb.z1-bb.z0);
+ group.position.set(-c.x,0,-c.z);if(ctl)ctl.target.set(0,c.y,0);var dist=size*1.25/Math.tan(20*Math.PI/180)/Math.max(1,cam.aspect<1?cam.aspect*1.6:1.25)*0.46+50;
+ cam.position.set(dist*0.62,c.y+dist*0.42,dist*0.78);cam.lookAt(0,c.y,0);
+ document.getElementById('t').textContent='ISHA · '+(title||'DESIGN').toUpperCase();t=1;target=1;place();showLabels();if(!fixed)setTimeout(function(){play(true)},700);else render()}
+function place(){var k=t*t*(3-2*t);meshes.forEach(function(m){var s=m.s;m.o.position.set(s.x+s.ex*k,s.y+s.ey*k,s.z+s.ez*k)})}
+function play(asm){target=asm?0:1;spin=true}
+function showLabels(){document.getElementById('lbl').innerHTML=labels?meshes.map(function(m){return m.s.l}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,12).join('<br>'):(t>0.5?'Exploded view':'Assembled')}
+function setState(x){t=x;target=x;place();showLabels();render()}
+function render(){if(ren)ren.render(scene,cam)}
+function loop(){requestAnimationFrame(loop);if(!ren)return;if(Math.abs(t-target)>0.001){t+=(target-t)*0.06+(target>t?0.004:-0.004);if(Math.abs(t-target)<0.006)t=target;place();showLabels()}
+ if(spin&&group)group.rotation.y+=0.004;if(ctl)ctl.update();render()}
+function boot(o){o=o||{};fixed=!!o.fixed;init();if(!fixed)loop();var b=window.JDesign;if(b&&b.onReady)b.onReady()}
+window.addEventListener('load',function(){if(!window.NO_BOOT)boot({})});
+</script></body></html>

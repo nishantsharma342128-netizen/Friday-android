@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="sn_space_xs">4dp</dimen>
+    <dimen name="sn_space_s">8dp</dimen>
+    <dimen name="sn_space_m">16dp</dimen>
+    <dimen name="sn_space_l">24dp</dimen>
+    <dimen name="sn_radius">16dp</dimen>
+    <dimen name="sn_text_small">13sp</dimen>
+    <dimen name="sn_text_body">16sp</dimen>
+    <dimen name="sn_text_title">22sp</dimen>
+    <dimen name="sn_text_big">32sp</dimen>
+</resources>

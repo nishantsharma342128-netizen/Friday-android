@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JARVIS - Your Hinglish AI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-white font-['Outfit']">
+
+    <!-- Navbar -->
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-cyan-400">JARVIS</div>
+        <a href="#download" class="px-6 py-2 rounded-full bg-white/10 hover:bg-white/20 transition backdrop-blur-md border border-white/10">Download</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-6xl mx-auto px-6 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Your Personal <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Hinglish AI</span> Assistant.
+            </h1>
+            <p class="text-slate-400 text-lg mb-8">Meet JARVIS. Jo samjhe tumhari bhasha, tumhara style, aur kare tumhare saare complex tasks in seconds.</p>
+            <div class="flex gap-4">
+                <a href="#" class="px-8 py-4 bg-purple-600 rounded-xl font-semibold hover:bg-purple-500 transition">Get Started</a>
+                <a href="#" class="px-8 py-4 bg-white/5 rounded-xl font-semibold hover:bg-white/10 transition">Learn More</a>
+            </div>
+        </div>
+        
+        <!-- CSS Phone Mockup -->
+        <div class="relative mx-auto w-64 h-[500px] bg-slate-800 rounded-[3rem] border-8 border-slate-700 shadow-2xl shadow-purple-500/20 overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-6 bg-slate-900 rounded-b-2xl"></div>
+            <div class="p-8 h-full flex flex-col justify-center items-center text-center">
+                <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-full mb-4 animate-pulse"></div>
+                <h3 class="text-xl font-bold">JARVIS Online</h3>
+                <p class="text-sm text-slate-400 mt-2">"Bhai, coding shuru karein?"</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features -->
+    <section class="max-w-6xl mx-auto px-6 py-20">
+        <h2 class="text-3xl font-bold text-center mb-12">Superpowers at your fingertips</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="text-4xl mb-4">🎙️</div>
+                <h3 class="text-xl font-semibold mb-2">Voice Commands</h3>
+                <p class="text-slate-400 text-sm">Hinglish commands, perfect execution. Just speak naturally.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="text-4xl mb-4">🎬</div>
+                <h3 class="text-xl font-semibold mb-2">FRIDAY Editor</h3>
+                <p class="text-slate-400 text-sm">Auto-cut, subtitles, and effects for your videos.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="text-4xl mb-4">💻</div>
+                <h3 class="text-xl font-semibold mb-2">ISHA Coder</h3>
+                <p class="text-slate-400 text-sm">Your AI pair programmer. Debugging made simple.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/10">
+                <div class="text-4xl mb-4">🧊</div>
+                <h3 class="text-xl font-semibold mb-2">3D Models</h3>
+                <p class="text-slate-400 text-sm">Generate and view 3D assets on the fly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="max-w-3xl mx-auto px-6 py-20">
+        <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+        <div class="space-y-4" id="faq-container">
+            <div class="faq-item border-b border-white/10 pb-4">
+                <button class="w-full text-left font-semibold py-2 flex justify-between items-center">
+                    Is JARVIS free to use? <span>+</span>
+                </button>
+                <p class="text-slate-400 hidden mt-2 text-sm">Yes, basic features are free for everyone. Pro features require a subscription.</p>
+            </div>
+            <div class="faq-item border-b border-white/10 pb-4">
+                <button class="w-full text-left font-semibold py-2 flex justify-between items-center">
+                    Does it support Hindi? <span>+</span>
+                </button>
+                <p class="text-slate-400 hidden mt-2 text-sm">Absolutely! Hinglish is our primary focus.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-12 border-t border-white/10 text-slate-500">
+        <p>© 2024 JARVIS AI. Built by Nishant.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

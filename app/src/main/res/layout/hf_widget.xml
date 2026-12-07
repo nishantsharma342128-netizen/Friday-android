@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hf_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/hf_widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="8dp">
+    <TextView
+        android:id="@+id/hf_mic"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/hf_mic_bg"
+        android:contentDescription="@string/hf_widget_mic"
+        android:gravity="center"
+        android:text="🎙"
+        android:textSize="22sp" />
+    <TextView
+        android:id="@+id/hf_chip1"
+        style="@style/HfChip"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1" />
+    <TextView
+        android:id="@+id/hf_chip2"
+        style="@style/HfChip"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1" />
+    <TextView
+        android:id="@+id/hf_chip3"
+        style="@style/HfChip"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1" />
+    <TextView
+        android:id="@+id/hf_type"
+        style="@style/HfChip"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="6dp"
+        android:contentDescription="@string/hf_widget_type"
+        android:text="✍" />
+</LinearLayout>

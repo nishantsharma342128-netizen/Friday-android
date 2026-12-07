@@ -1,0 +1,8 @@
+I found one compile error: HabitStore has no markDone method.
+<<<PATCH java/DetailActivity.java>>>
+<<<<<<< SEARCH
+            @Override public void onClick(View v) { HabitStore.markDone(DetailActivity.this, id); show(); }
+=======
+            @Override public void onClick(View v) { HabitStore.markToday(DetailActivity.this, id); show(); }
+>>>>>>> REPLACE
+<<<END>>>

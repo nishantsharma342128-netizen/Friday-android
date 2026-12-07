@@ -1,0 +1,247 @@
+[
+ {
+  "id": "list",
+  "emoji": "📋",
+  "title": "List",
+  "cls": "MxList",
+  "desc": "Items add/delete, phone mein save",
+  "words": [
+   "list",
+   "todo",
+   "items",
+   "list wala",
+   "सूची",
+   "kaam list"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "notes",
+  "emoji": "📝",
+  "title": "Notes",
+  "cls": "MxNotes",
+  "desc": "Notes list + editor, save",
+  "words": [
+   "notes",
+   "note",
+   "notes editor",
+   "diary",
+   "नोट्स"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "form",
+  "emoji": "🧾",
+  "title": "Form",
+  "cls": "MxForm",
+  "desc": "Form: naam/phone/email check + saved entries",
+  "words": [
+   "form",
+   "entry",
+   "register",
+   "registration",
+   "फॉर्म"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "timer",
+  "emoji": "⏱️",
+  "title": "Timer",
+  "cls": "MxTimer",
+  "desc": "Countdown timer + stopwatch",
+  "words": [
+   "timer",
+   "stopwatch",
+   "countdown",
+   "टाइमर"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "counter",
+  "emoji": "🔢",
+  "title": "Counter",
+  "cls": "MxCounter",
+  "desc": "Counter / tasbih, save",
+  "words": [
+   "counter",
+   "tasbih",
+   "ginti",
+   "काउंटर"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "login",
+  "emoji": "🔐",
+  "title": "Login",
+  "cls": "MxLogin",
+  "desc": "App lock: local PIN/password (server nahi)",
+  "words": [
+   "login",
+   "lock",
+   "pin",
+   "password",
+   "लॉगिन"
+  ],
+  "kind": "gate"
+ },
+ {
+  "id": "settings",
+  "emoji": "⚙️",
+  "title": "Settings",
+  "cls": "MxSettings",
+  "desc": "Settings: dark mode, reset",
+  "words": [
+   "settings",
+   "setting",
+   "dark mode",
+   "सेटिंग"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "camera",
+  "emoji": "📷",
+  "title": "Camera",
+  "cls": "MxCamera",
+  "desc": "Photo khicho (camera app se)",
+  "words": [
+   "camera",
+   "photo",
+   "selfie",
+   "कैमरा"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "picker",
+  "emoji": "🖼️",
+  "title": "Image Picker",
+  "cls": "MxPicker",
+  "desc": "Gallery se photo chuno",
+  "words": [
+   "image picker",
+   "gallery",
+   "photo picker",
+   "image",
+   "picker",
+   "गैलरी"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "share",
+  "emoji": "📤",
+  "title": "Share",
+  "cls": "MxShare",
+  "desc": "Text share karo (WhatsApp etc.)",
+  "words": [
+   "share",
+   "bhejo",
+   "शेयर"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "web",
+  "emoji": "🌐",
+  "title": "Web Page",
+  "cls": "MxWeb",
+  "desc": "Website kholo (WebView)",
+  "words": [
+   "web",
+   "website",
+   "webview",
+   "browser",
+   "वेबसाइट"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "quiz",
+  "emoji": "❓",
+  "title": "Quiz",
+  "cls": "MxQuiz",
+  "desc": "Quiz: sawal, score",
+  "words": [
+   "quiz",
+   "question",
+   "sawal",
+   "क्विज़"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "calc",
+  "emoji": "🧮",
+  "title": "Calculator",
+  "cls": "MxCalc",
+  "desc": "Calculator",
+  "words": [
+   "calculator",
+   "calc",
+   "hisab",
+   "कैलकुलेटर"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "torch",
+  "emoji": "🔦",
+  "title": "Flashlight",
+  "cls": "MxTorch",
+  "desc": "Torch on/off",
+  "words": [
+   "flashlight",
+   "torch",
+   "टॉर्च"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "alert",
+  "emoji": "🔔",
+  "title": "Vibrate + Notification",
+  "cls": "MxAlert",
+  "desc": "Vibrate aur notification bhejo",
+  "words": [
+   "vibration",
+   "vibrate",
+   "notification",
+   "alert",
+   "नोटिफिकेशन"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "about",
+  "emoji": "ℹ️",
+  "title": "About",
+  "cls": "MxAbout",
+  "desc": "App ke baare mein",
+  "words": [
+   "about",
+   "info",
+   "jankari"
+  ],
+  "kind": "screen"
+ },
+ {
+  "id": "tabs",
+  "emoji": "🧭",
+  "title": "Bottom Tabs",
+  "cls": "",
+  "desc": "Neeche tabs se screens ke beech jao",
+  "words": [
+   "tabs",
+   "bottom tabs",
+   "navigation",
+   "bottom bar",
+   "tab"
+  ],
+  "kind": "nav"
+ }
+]

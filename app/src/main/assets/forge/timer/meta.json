@@ -1,0 +1,28 @@
+{
+ "id": "timer",
+ "title": "Stopwatch + Timer",
+ "emoji": "⏱️",
+ "desc": "Stopwatch with laps aur countdown timer (beep ke saath), dark mode",
+ "color": "#0EA5E9",
+ "activities": [
+  "MainActivity"
+ ],
+ "permissions": [],
+ "tags": [
+  "timer",
+  "stopwatch",
+  "stop watch",
+  "countdown",
+  "ghadi",
+  "टाइमर",
+  "स्टॉपवॉच"
+ ],
+ "files": [
+  "java/MainActivity.java",
+  "res/layout/activity_main.xml",
+  "res/values/strings.xml",
+  "res/drawable/timer_ring.xml",
+  "res/drawable/timer_dashed.xml"
+ ],
+ "order": 3
+}

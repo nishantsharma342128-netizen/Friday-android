@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="greeting">Har second ka hisaab ⏱️</string>
+    <string name="ready">Ready · Start dabao</string>
+    <string name="running">● Chal raha hai</string>
+    <string name="paused">⏸ Ruka hua</string>
+    <string name="stopwatch">STOPWATCH</string>
+    <string name="timer">Countdown timer</string>
+    <string name="timer_hint">Time khatam hone par beep</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="cd_start">▶ Start</string>
+    <string name="lap">🏁 Lap</string>
+    <string name="reset">↺ Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="laps_title">LAPS</string>
+    <string name="laps_empty">Stopwatch chalate hue 🏁 Lap dabao, yahan dikhenge</string>
+    <string name="no_laps">0 laps</string>
+    <string name="laps_fmt">%1$d laps</string>
+    <string name="minutes_label">Kitne minute?</string>
+    <string name="minutes_hint">jaise 5</string>
+    <string name="need_minutes">Minute daalo, jaise 5</string>
+    <string name="done">Time up! ⏰</string>
+    <string name="cd_running">Timer chalu ⏳</string>
+    <string name="lap_fmt">Lap %1$d   %2$s</string>
+    <string name="lap_title">Lap %1$d</string>
+    <string name="lap_split">+%1$s is lap mein</string>
+</resources>
