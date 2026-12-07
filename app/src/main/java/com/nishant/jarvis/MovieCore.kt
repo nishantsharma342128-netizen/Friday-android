@@ -21,23 +21,23 @@ object MovieCore {
         val aliases: List<String>, private val search: (String) -> String,
     ) {
         MXPLAYER("mxplayer", "MX Player", listOf("com.mxtech.videoplayer.ad"), true, listOf("mxplayer.in"),
-            listOf("amazon mx player", "mx player", "mxplayer", "amazon mx", "mx"), { "https://www.mxplayer.in/search?q=" + enc(it) }),
+            listOf("amazon mx player", "mx player", "mxplayer", "amazon mx", "mx"), { "https://www.mxplayer.in/search?q=" + MovieCore.enc(it) }),
         YOUTUBE("youtube", "YouTube", listOf("com.google.android.youtube"), true, listOf("youtube.com", "youtu.be"),
-            listOf("youtube movies", "youtube", "yt"), { "https://www.youtube.com/results?search_query=" + enc("$it full movie") }),
+            listOf("youtube movies", "youtube", "yt"), { "https://www.youtube.com/results?search_query=" + MovieCore.enc("$it full movie") }),
         HOTSTAR("hotstar", "JioHotstar", listOf("com.jio.media.ondemand", "in.startv.hotstar"), true, listOf("hotstar.com", "jiohotstar.com"),
-            listOf("jio hotstar", "jiohotstar", "disney hotstar", "hotstar", "jio cinema", "jiocinema"), { "https://www.hotstar.com/in/explore?search_query=" + enc(it) }),
+            listOf("jio hotstar", "jiohotstar", "disney hotstar", "hotstar", "jio cinema", "jiocinema"), { "https://www.hotstar.com/in/explore?search_query=" + MovieCore.enc(it) }),
         ZEE5("zee5", "Zee5", listOf("com.graymatrix.did"), true, listOf("zee5.com"),
-            listOf("zee 5", "zee5", "zee five", "zee"), { "https://www.zee5.com/search?q=" + enc(it) }),
+            listOf("zee 5", "zee5", "zee five", "zee"), { "https://www.zee5.com/search?q=" + MovieCore.enc(it) }),
         PLEX("plex", "Plex", listOf("com.plexapp.android"), true, listOf("plex.tv"),
-            listOf("plex"), { "https://watch.plex.tv/search?q=" + enc(it) }),
+            listOf("plex"), { "https://watch.plex.tv/search?q=" + MovieCore.enc(it) }),
         AIRTEL("airtel", "Airtel Xstream Play", listOf("tv.accedo.airtel.wynk"), true, listOf("airtelxstream.in"),
-            listOf("airtel xstream play", "airtel xstream", "xstream play", "xstream", "airtel"), { "https://www.airtelxstream.in/search?q=" + enc(it) }),
+            listOf("airtel xstream play", "airtel xstream", "xstream play", "xstream", "airtel"), { "https://www.airtelxstream.in/search?q=" + MovieCore.enc(it) }),
         ARCHIVE("archive", "Internet Archive", emptyList(), true, listOf("archive.org"),
-            listOf("internet archive", "archive org", "archive"), { "https://archive.org/search?query=" + enc(it) + "&and[]=mediatype%3A%22movies%22" }),
+            listOf("internet archive", "archive org", "archive"), { "https://archive.org/search?query=" + MovieCore.enc(it) + "&and[]=mediatype%3A%22movies%22" }),
         NETFLIX("netflix", "Netflix", listOf("com.netflix.mediaclient"), false, listOf("netflix.com"),
-            listOf("netflix"), { "https://www.netflix.com/search?q=" + enc(it) }),
+            listOf("netflix"), { "https://www.netflix.com/search?q=" + MovieCore.enc(it) }),
         PRIME("prime", "Prime Video", listOf("com.amazon.avod.thirdpartyclient"), false, listOf("primevideo.com", "amazon.in", "amazon.com"),
-            listOf("amazon prime video", "prime video", "amazon prime", "prime"), { "https://www.primevideo.com/search?phrase=" + enc(it) });
+            listOf("amazon prime video", "prime video", "amazon prime", "prime"), { "https://www.primevideo.com/search?phrase=" + MovieCore.enc(it) });
 
         fun searchUrl(title: String): String = search(title)
         /** True for an https URL on this platform's own domain (or a subdomain). */
@@ -141,6 +141,11 @@ object MovieCore {
             val withoutPlat = (t.substring(0, plat.second.first) + " " + t.substring(plat.second.last + 1)).replace(Regex("\\s+"), " ").trim()
             val origNoPlat = (raw.substring(0, plat.second.first) + " " + raw.substring(plat.second.last + 1)).replace(Regex("\\s+"), " ").trim()
             if (p == Platform.YOUTUBE && !hasMovieWord) return null   // "youtube pe X chalao" = YouTube video search (existing feature)
+            // the platform must be addressed as a place ("netflix pe …", "… on netflix") or the sentence must be about a movie —
+            // so "whatsapp archive chat kholo" / "airtel ka recharge" never become movies
+            val before = t.substring(0, plat.second.first).trimEnd(); val after = t.substring(plat.second.last + 1).trimStart()
+            val asPlace = Regex("(?:^|\\s)(?:on|in)$").containsMatchIn(before) || Regex("^(?:pe|par|pe se|par se|mein|me)(?:\\s|$)").containsMatchIn(after)
+            if (!asPlace && !hasMovieWord) return null
             val m1 = Regex("^(?:(?:pe|par|par se|pe se|mein|me|on)\\s+)?(.+?)\\s+(?:(?:pe|par|mein|me)\\s+)?$PLAY_V$").find(withoutPlat)
             val m2 = Regex("^(?:play|watch|stream|open)\\s+(.+?)(?:\\s+(?:on|in))?$").find(withoutPlat)
             val m = m1 ?: m2 ?: return null
@@ -190,7 +195,7 @@ object MovieCore {
 
     /** Gemini's {isTitle,title,year} (tolerates ```json fences and extra text). */
     fun parseTitleGuess(reply: String?): TitleGuess? = try {
-        val o = JSONObject(jsonPart(reply ?: return null))
+        val o = JSONObject(jsonPart(reply ?: ""))
         TitleGuess(o.optBoolean("isTitle", false), o.optString("title", "").trim(), o.optInt("year", 0).takeIf { it in 1890..2100 })
     } catch (_: Exception) { null }
 
@@ -212,7 +217,7 @@ object MovieCore {
 
     /** Gemini's availability answer → an allowed platform (else null). A URL is kept only if it is https on that platform's own domain. */
     fun parseAvail(reply: String?): Avail? = try {
-        val o = JSONObject(jsonPart(reply ?: return null))
+        val o = JSONObject(jsonPart(reply ?: ""))
         val p = platformOf(o.optString("platform", "")) ?: findPlatform(o.optString("platform", ""))?.first
         if (p == null) null else {
             val url = o.optString("url", "").trim().takeIf { it.isNotEmpty() && it != "null" && p.owns(it) }
@@ -287,7 +292,7 @@ object MovieCore {
     const val YT_ID_SYSTEM = "You find official YouTube uploads. Reply with JSON only."
     fun ytIdPrompt(title: String) = "Give the YouTube video ID of the official full movie \"${title.take(80)}\" uploaded by its rights holder (studio / label / official channel), " +
         "free to watch in India. If you are not sure such an official upload exists, return null. JSON {\"videoId\": \"11-char id or null\", \"channel\": \"name\"}."
-    fun parseYtId(reply: String?): String? = try { JSONObject(jsonPart(reply ?: return null)).optString("videoId").takeIf { isVideoId(it) } } catch (_: Exception) { null }
+    fun parseYtId(reply: String?): String? = try { JSONObject(jsonPart(reply ?: "")).optString("videoId").takeIf { isVideoId(it) } } catch (_: Exception) { null }
     /** YouTube Data API v3 search (only when he already saved a YouTube key). */
     fun ytSearchApi(title: String, key: String) = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDuration=long&videoEmbeddable=true&maxResults=5&regionCode=IN&q=" +
         enc("$title full movie") + "&key=" + enc(key)

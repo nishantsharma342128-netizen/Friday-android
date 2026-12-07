@@ -35,7 +35,7 @@ class V168MovieTest {
 
     @Test fun leavesOtherCommandsAlone() {
         for (s in listOf("gaana chalao", "arijit ke songs play karo", "youtube pe lofi chalao", "netflix kholo", "amazon prime kholo", "torch on",
-                "koi achi movie batao", "movie chalao", "airtel ka recharge karo", "call mummy"))
+                "koi achi movie batao", "movie chalao", "airtel ka recharge karo", "call mummy", "whatsapp archive chat kholo", "plex app kholo"))
             assertNull(s, MovieCore.parse(s))
     }
 
