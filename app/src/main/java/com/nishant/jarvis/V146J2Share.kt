@@ -37,8 +37,8 @@ class V146J2WallShareActivity : Activity() {
     companion object {
         fun sharedUri(i: Intent?): Uri? {
             if (i == null) return null
-            if (i.action == Intent.ACTION_SEND) return (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra(Intent.EXTRA_STREAM)) ?: i.data
-            return i.data
+            if (i.action == Intent.ACTION_SEND) return IntentGuard.stream(i) ?: IntentGuard.data(i)   // v1.68: content:// only
+            return IntentGuard.data(i)
         }
     }
 }

@@ -58,7 +58,7 @@ object McuStore {
     var team: List<TeamLog.Entry>
         get() = TeamLog.parse(s("team", ""))
         set(v) = ps("team", TeamLog.serialize(v))
-    fun log(who: String, what: String, note: String = "") { try { team = TeamLog.add(team, TeamLog.Entry(System.currentTimeMillis(), who, what, note)) } catch (_: Exception) {} }
+    fun log(who: String, what: String, note: String = "") { try { team = TeamLog.add(team, TeamLog.Entry(System.currentTimeMillis(), who, what, note)) } catch (e: Exception) { Err.log("McuAgent", e) } }
     var handoffNote: String
         get() { val at = p()?.getLong("handoff_at", 0L) ?: 0L; return if (System.currentTimeMillis() - at < 10 * 60_000L) s("handoff", "") else "" }
         set(v) { p()?.edit()?.putString("handoff", v)?.putLong("handoff_at", System.currentTimeMillis())?.apply() }
@@ -69,12 +69,12 @@ object McuStore {
     @Synchronized fun profile(): ProfileModel {
         profileCache?.let { return it }
         val m = ProfileModel()
-        try { profileFile()?.takeIf { it.exists() }?.let { m.load(it.readText()) } } catch (_: Exception) {}
+        try { profileFile()?.takeIf { it.exists() }?.let { m.load(it.readText()) } } catch (e: Exception) { Err.log("McuAgent", e) }
         profileCache = m; return m
     }
     @Synchronized fun saveProfile() {
         val f = profileFile() ?: return
-        try { f.parentFile?.mkdirs(); f.writeText(profile().serialize()) } catch (_: Exception) {}
+        try { f.parentFile?.mkdirs(); f.writeText(profile().serialize()) } catch (e: Exception) { Err.log("McuAgent", e) }
     }
     @Synchronized fun forgetAll() { profile().clear(); saveProfile(); ps("team", "") }
 
@@ -135,7 +135,7 @@ object McuHooks {
         if (!McuStore.learning) return
         val app = try { (CommandParser.parse(text) as? Cmd.OpenApp)?.name } catch (_: Exception) { null }
         val now = System.currentTimeMillis(); val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        thread(name = "mcu-learn") { try { McuStore.profile().learn(text, now, hour, app); McuStore.saveProfile() } catch (_: Exception) {} }
+        thread(name = "mcu-learn") { try { McuStore.profile().learn(text, now, hour, app); McuStore.saveProfile() } catch (e: Exception) { Err.log("McuAgent", e) } }
     }
 
     /** MCU voice/chat commands ("voice chat shuru karo", "aaj ka video ho gaya", "is hafte ka summary batao"). */
@@ -143,7 +143,7 @@ object McuHooks {
         val op = McuCommands.match(text) ?: return false
         val now = System.currentTimeMillis()
         val prof = McuStore.profile()
-        fun open(c: Class<*>) { try { ctx.startActivity(Intent(ctx, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
+        fun open(c: Class<*>) { try { ctx.startActivity(Intent(ctx, c).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Err.log("McuAgent", e) } }
         when (op) {
             McuCommands.Op.VOICE_CHAT -> { open(VoiceChatActivity::class.java) }
             McuCommands.Op.VIDEO_DONE -> { McuStore.markVideoDone(); if (Prefs.persona != Persona.FRIDAY) Persona.set(Persona.FRIDAY); Assistant.say(McuStyle.line(Persona.FRIDAY, McuStyle.Ev.DONE) + " Aaj ka video mark kar diya, reminder band.") }
@@ -222,7 +222,7 @@ object McuAgent {
         steps = if (IshaBoss.active()) plan.map { it.copy(persona = IshaBoss.swap(it.persona)) } else plan; running = true; PowerPack.chainRunning = true
         Assistant.addLog("SYS", "🧩 ${steps.size} kaam:\n" + AgentPlanner.checklist(steps))
         changed()
-        try { ctx.startActivity(Intent(ctx, AgentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch (_: Exception) {}
+        try { ctx.startActivity(Intent(ctx, AgentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch (e: Exception) { Err.log("McuAgent", e) }
         val who = Prefs.persona
         Assistant.say(McuStyle.line(who, McuStyle.Ev.CONFIRM, "").let { _ -> "${McuStyle.honorific(who)}, ${steps.size} kaam hain. " + steps.joinToString(", ") { McuStyle.display(it.persona) }.let { "Team: $it." } }) { run(0) }
     }
@@ -363,7 +363,7 @@ object McuEco {
                 StudioStore.calendar = StudioCalendar.markNotified(StudioStore.calendar, due.map { it.id }.toSet())
                 McuStore.log(owner, "calendar reminder: ${it0.topic.take(40)}")
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("McuAgent", e) }
         val planned = try { StudioStore.todayTopic(now) } catch (_: Exception) { null }
         VideoNudge.decide(now, tz, McuStore.nudge, McuStore.nudgeState, (listOfNotNull(planned) + IdeaBank.ideas(interests, 3, (now / 86_400_000L).toInt())).take(3).joinToString(" · "))?.let { n ->
             if (allowed()) { notify(ctx, 1, owner, n.text, true); McuStore.nudgeState = VideoNudge.record(McuStore.nudgeState, now, tz, n.level); sent(); spoken += owner to n.text; McuStore.log(owner, "video reminder (${n.level.name.lowercase(Locale.ROOT)})") }
@@ -422,7 +422,7 @@ class McuEcoReceiver : BroadcastReceiver() {
             McuEco.ACTION_SNOOZE -> { McuStore.nudgeState = VideoNudge.snooze(McuStore.nudgeState, System.currentTimeMillis(), 60); ctx.getSystemService(NotificationManager::class.java)?.cancel(2101) }
             else -> {
                 val pr = goAsync()
-                thread(name = "mcu-tick") { try { McuEco.tick(ctx) } catch (_: Exception) {} finally { pr.finish() } }
+                thread(name = "mcu-tick") { try { McuEco.tick(ctx) } catch (e: Exception) { Err.log("McuAgent", e) } finally { pr.finish() } }
             }
         }
     }
@@ -453,10 +453,10 @@ object EcoSpeaker {
                 val t = tts ?: return@TextToSpeech
                 if (st != TextToSpeech.SUCCESS) { t.shutdown(); return@TextToSpeech }
                 val v = McuStyle.voice(who)
-                try { t.language = Locale.forLanguageTag("en-IN") } catch (_: Exception) {}
+                try { t.language = Locale.forLanguageTag("en-IN") } catch (e: Exception) { Err.log("McuAgent", e) }
                 t.setPitch(v.pitch); t.setSpeechRate(v.rate)
                 t.speak(TtsText.clean(text, true), TextToSpeech.QUEUE_FLUSH, Bundle(), "eco")
-                Handler(Looper.getMainLooper()).postDelayed({ try { t.shutdown() } catch (_: Exception) {} }, 8000L + text.length * 90L)
+                Handler(Looper.getMainLooper()).postDelayed({ try { t.shutdown() } catch (e: Exception) { Err.log("McuAgent", e) } }, 8000L + text.length * 90L)
             }
         }
     }

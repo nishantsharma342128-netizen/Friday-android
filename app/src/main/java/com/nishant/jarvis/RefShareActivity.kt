@@ -11,9 +11,8 @@ class RefShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val uri: Uri? = when {
-            intent?.action == Intent.ACTION_SEND -> if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-                else @Suppress("DEPRECATION") (intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)
-            else -> intent?.data
+            intent?.action == Intent.ACTION_SEND -> IntentGuard.stream(intent)
+            else -> IntentGuard.data(intent)
         }
         if (uri != null) {
             val i = Intent(this, AutoEditActivity::class.java).setDataAndType(uri, "video/*").putExtra(AutoEditActivity.EXTRA_REF_SHARED, true)

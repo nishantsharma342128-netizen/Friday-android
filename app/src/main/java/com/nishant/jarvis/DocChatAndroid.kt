@@ -356,7 +356,7 @@ class DocShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         @Suppress("DEPRECATION")
-        val uri: Uri? = intent.data ?: (intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)
+        val uri: Uri? = IntentGuard.data(intent) ?: IntentGuard.stream(intent)   // v1.68: content:// only
         if (uri != null) startActivity(Intent(this, DocChatActivity::class.java).setDataAndType(uri, intent.type).putExtra(DocChatActivity.EXTRA_URI, uri.toString()).putExtra(DocChatActivity.EXTRA_MIME, intent.type)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
         else Toast.makeText(this, "Koi file nahi mili", Toast.LENGTH_SHORT).show()

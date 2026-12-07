@@ -45,13 +45,13 @@ object RemoteLocation {
             val complete = AtomicBoolean(false); val callbacks = ArrayList<LocationListener>()
             fun finish(result: Pair<Location, Boolean>?) {
                 if (!complete.compareAndSet(false, true)) return
-                callbacks.forEach { try { lm.removeUpdates(it) } catch (_: Exception) {} }
+                callbacks.forEach { try { lm.removeUpdates(it) } catch (e: Exception) { Err.log("RemoteDevices", e) } }
                 done(result)
             }
             handler.postDelayed({ finish(last?.let { it to true }) }, timeout)
             for (provider in providers) {
                 val listener = object : LocationListener { override fun onLocationChanged(location: Location) { finish(location to false) } }
-                try { lm.requestLocationUpdates(provider, 0L, 0f, listener, Looper.getMainLooper()); callbacks.add(listener) } catch (_: Exception) {}
+                try { lm.requestLocationUpdates(provider, 0L, 0f, listener, Looper.getMainLooper()); callbacks.add(listener) } catch (e: Exception) { Err.log("RemoteDevices", e) }
             }
             if (callbacks.isEmpty()) finish(last?.let { it to true })
         }
@@ -92,16 +92,16 @@ object RemoteRinger {
     private var generation = 0
     fun stop(c: Context) {
         generation++
-        try { player?.stop(); player?.release() } catch (_: Exception) {}
+        try { player?.stop(); player?.release() } catch (e: Exception) { Err.log("RemoteDevices", e) }
         player = null
-        if (oldVolume >= 0) try { c.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_ALARM, oldVolume, 0) } catch (_: Exception) {}
+        if (oldVolume >= 0) try { c.getSystemService(AudioManager::class.java).setStreamVolume(AudioManager.STREAM_ALARM, oldVolume, 0) } catch (e: Exception) { Err.log("RemoteDevices", e) }
         oldVolume = -1
     }
     fun ring(c: Context, lost: Boolean) {
         stop(c)
         val am = c.getSystemService(AudioManager::class.java)
         oldVolume = am.getStreamVolume(AudioManager.STREAM_ALARM)
-        try { am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0) } catch (_: Exception) {}
+        try { am.setStreamVolume(AudioManager.STREAM_ALARM, am.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0) } catch (e: Exception) { Err.log("RemoteDevices", e) }
         val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: Settings.System.DEFAULT_ALARM_ALERT_URI
         try { player = MediaPlayer().apply { setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()); setDataSource(c, uri); isLooping = true; prepare(); start() } }
         catch (_: Exception) { RemoteState.log(c, "Local", "Alarm playback unavailable") }
@@ -134,7 +134,7 @@ class RemoteLostActivity : Activity() {
         setContentView(box)
         Rx.register(this, receiver, IntentFilter(Intent.ACTION_USER_PRESENT))
     }
-    override fun onDestroy() { try { unregisterReceiver(receiver) } catch (_: Exception) {}; super.onDestroy() }
+    override fun onDestroy() { try { unregisterReceiver(receiver) } catch (e: Exception) { Err.log("RemoteDevices", e) }; super.onDestroy() }
 }
 
 class RemoteWatchService : Service() {
@@ -160,10 +160,10 @@ class RemoteWatchService : Service() {
     private val unlock = RemoteUnlockReceiver(); private var unlockOn = false
     override fun onStartCommand(i: Intent?, flags: Int, startId: Int): Int {
         if (!RemoteState.on(this)) { stopSelf(); return START_NOT_STICKY }
-        if (!unlockOn) try { Rx.register(this, unlock, IntentFilter(Intent.ACTION_USER_PRESENT)); unlockOn = true } catch (_: Exception) {}
+        if (!unlockOn) try { Rx.register(this, unlock, IntentFilter(Intent.ACTION_USER_PRESENT)); unlockOn = true } catch (e: Exception) { Err.log("RemoteDevices", e) }
         return START_STICKY
     }
-    override fun onDestroy() { if (unlockOn) try { unregisterReceiver(unlock) } catch (_: Exception) {}; unlockOn = false; super.onDestroy() }
+    override fun onDestroy() { if (unlockOn) try { unregisterReceiver(unlock) } catch (e: Exception) { Err.log("RemoteDevices", e) }; unlockOn = false; super.onDestroy() }
 }
 
 class RemoteSmsReceiver : BroadcastReceiver() {
@@ -180,7 +180,7 @@ class RemoteSmsReceiver : BroadcastReceiver() {
                     if (stamp < System.currentTimeMillis() - 5 * 60_000L) return@forEach
                     RemoteEngine.incoming(ctx, RemoteEngine.Source("sms", normalized, normalized, null), text, "sms:$normalized:$stamp:${text.hashCode()}")
                 }
-            } catch (_: Exception) {} finally { pending.finish() }
+            } catch (e: Exception) { Err.log("RemoteDevices", e) } finally { pending.finish() }
         }.start()
     }
 }

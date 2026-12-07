@@ -211,7 +211,7 @@ class RepoAiActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handle(i) }
 
     private fun handle(i: Intent?) {
-        val q = i?.getStringExtra(EXTRA_Q) ?: i?.takeIf { it.action == Intent.ACTION_SEND }?.getStringExtra(Intent.EXTRA_TEXT)
+        val q = i?.getStringExtra(EXTRA_Q) ?: i?.takeIf { it.action == Intent.ACTION_SEND }?.let { IntentGuard.text(it) }
         if (!q.isNullOrBlank()) { linkF.setText(q.trim()); go(q); return }
         // paste-free: a GitHub link on the clipboard pre-fills the field
         try { (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.text?.toString()?.takeIf { RepoLink.isRepoLink(it) }?.let { linkF.setText(it) } } catch (_: Throwable) {}

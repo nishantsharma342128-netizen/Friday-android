@@ -65,7 +65,7 @@ class ImageAskActivity : Activity() {
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); handleIncoming(i, true) }
 
     private fun handleIncoming(i: Intent, first: Boolean) {
-        if (i.action == Intent.ACTION_SEND) { (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra(Intent.EXTRA_STREAM))?.let { load(it); return } }
+        if (i.action == Intent.ACTION_SEND) { IntentGuard.stream(i)?.let { load(it); return } }
         i.getStringExtra(EXTRA_Q)?.let { qField.setText(it) }
         if (!first || jpg != null) return
         when (i.getStringExtra(EXTRA_SOURCE)) { "camera" -> openCamera(); "gallery" -> pickGallery() }

@@ -73,7 +73,7 @@ object Actions {
     /** v1.54: "raha"/"rahi" for whoever (owner) is speaking. */
     private fun rh(): String = if (Persona.isFemale) "rahi" else "raha"
     fun execute(cmd: Cmd, raw: String) {
-        try { RouteProbe.hit("cmd", cmd.javaClass.simpleName); RouteProbe.hit("tool", HfTools.toolForCmd(cmd)) } catch (_: Throwable) {}   // v1.62 replay probe
+        try { RouteProbe.hit("cmd", cmd.javaClass.simpleName); RouteProbe.hit("tool", HfTools.toolForCmd(cmd)) } catch (e: Throwable) { Err.log("Actions", e) }   // v1.62 replay probe
         PersonaGate.ensureCmd(cmd, raw) { executeOwned(cmd, raw) }
     }
     private fun executeOwned(cmd: Cmd, raw: String) {
@@ -83,10 +83,10 @@ object Actions {
         val trig = ActionTrigger.now()
         if (cmd is Cmd.Torch) {
             val d = ActionGuard.torch(trig, cmd.on, raw)
-            try { ActionLog.add(ActionLog.Entry(System.currentTimeMillis(), trig.source, ActionLog.describe(cmd), trig.text.ifBlank { raw }, d.allowed, d.why)) } catch (_: Throwable) {}
+            try { ActionLog.add(ActionLog.Entry(System.currentTimeMillis(), trig.source, ActionLog.describe(cmd), trig.text.ifBlank { raw }, d.allowed, d.why)) } catch (e: Throwable) { Err.log("Actions", e) }
             if (!d.allowed) { Assistant.addLog("SYS", "🔦 Torch nahi jalayi: ${d.why}"); Assistant.resumeWake(); return }
         } else if (cmd !is Cmd.Empty && cmd !is Cmd.Ai) {
-            try { ActionLog.add(ActionLog.Entry(System.currentTimeMillis(), trig.source, ActionLog.describe(cmd), trig.text.ifBlank { raw })) } catch (_: Throwable) {}
+            try { ActionLog.add(ActionLog.Entry(System.currentTimeMillis(), trig.source, ActionLog.describe(cmd), trig.text.ifBlank { raw })) } catch (e: Throwable) { Err.log("Actions", e) }
         }
         when (cmd) {
             is Cmd.Empty -> Assistant.resumeWake()
@@ -114,7 +114,7 @@ object Actions {
                     "WhatsApp par ${chats.size} recent chats: " + chats.joinToString("; ") { it.title.take(20) + ": " + it.text.take(55) })
             }
             is Cmd.RemoteToggle -> {
-                if (!RemoteState.ready(ctx)) { say("Pehle Settings mein Remote Karen ka secret PIN set karo."); try { ctx.startActivity(Intent(ctx, RemoteActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
+                if (!RemoteState.ready(ctx)) { say("Pehle Settings mein Remote Karen ka secret PIN set karo."); try { ctx.startActivity(Intent(ctx, RemoteActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Err.log("Actions", e) } }
                 else { RemoteState.setOn(ctx, cmd.on); say(if (cmd.on) "Remote Karen ON. Dost ke WhatsApp se PIN ke saath command bhejo." else "Remote Karen OFF.") }
             }
             is Cmd.OpenApp -> openApp(cmd.name)
@@ -170,7 +170,7 @@ object Actions {
                 if (s.edit(cmd.op)) { Assistant.addLog("Karen", "Done: ${cmd.op.name.lowercase()}"); Assistant.resumeWake() }
                 else say("Ye yahan nahi ho paya. Pehle text box select karo.")
             }
-            is Cmd.Ai -> BrainEngine.ask(ctx, cmd.text)          // v1.16: every persona answers anything (context + memory + live info)
+            is Cmd.Ai -> MovieAndroid.maybeBareTitle(ctx, cmd.text) { BrainEngine.ask(ctx, cmd.text) }   // v1.68: a bare movie title plays; anything else is chat          // v1.16: every persona answers anything (context + memory + live info)
             is Cmd.Remember -> BrainEngine.remember(cmd.fact)
             is Cmd.Recall -> BrainEngine.recall()
             is Cmd.Forget -> BrainEngine.forget(cmd.what)
@@ -364,7 +364,7 @@ object Actions {
                     val sc = TextUtil.matchScore(q, n); if (sc >= 0.7) out.add(ContactPick.Cand(n, num, sc))
                 }
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("Actions", e) }
         return out.sortedByDescending { it.score }
     }
 
@@ -372,10 +372,10 @@ object Actions {
     private fun clarify(choices: List<ContactPick.Cand>, go: (Contact) -> Unit) {
         val names = choices.map { it.name }
         val q = RiskPolicy.whichOne(names)
-        try { J1Hud.choices(names) } catch (_: Throwable) {}
-        try { RiskUi.result("❓ $q", null) } catch (_: Throwable) {}
+        try { J1Hud.choices(names) } catch (e: Throwable) { Err.log("Actions", e) }
+        try { RiskUi.result("❓ $q", null) } catch (e: Throwable) { Err.log("Actions", e) }
         Assistant.ask(q) { a ->
-            try { J1Hud.choices(emptyList()) } catch (_: Throwable) {}
+            try { J1Hud.choices(emptyList()) } catch (e: Throwable) { Err.log("Actions", e) }
             when (val i = ContactAnswer.pick(a, names)) {
                 null -> say("Samjha nahi, naam dobara bolo.")
                 -1 -> say("Theek hai, chhod diya.")
@@ -389,7 +389,7 @@ object Actions {
         if (granted(Manifest.permission.CALL_PHONE)) {
             // v1.53: no question for a saved contact — a short "✋ Ruko" window while JARVIS says it, then the call goes
             val slot = RiskUndo.hold("$label ko call") { Assistant.stopSpeaking(); say("Theek hai, call nahi kiya.") }
-            try { RiskUi.result("📞 $label ko call kar raha hoon…", slot) } catch (_: Throwable) {}
+            try { RiskUi.result("📞 $label ko call kar raha hoon…", slot) } catch (e: Throwable) { Err.log("Actions", e) }
             val t0 = System.currentTimeMillis()
             say("${label} ko call kar raha hoon.") {
                 Assistant.main.postDelayed({
@@ -406,7 +406,7 @@ object Actions {
     private fun waPackage(): String? {
         val pm = ctx.packageManager
         for (p in listOf("com.whatsapp", "com.whatsapp.w4b")) {
-            try { pm.getPackageInfo(p, 0); return p } catch (_: Exception) {}
+            try { pm.getPackageInfo(p, 0); return p } catch (e: Exception) { Err.log("Actions", e) }
         }
         return null
     }
@@ -460,7 +460,7 @@ object Actions {
         if (auto) {
             // v1.53: no "bhejun?" for a saved contact — "📤 bhej raha hoon … [✋ Ruko]" for a moment, then it goes; result "✅ … ko bhej diya: …"
             val slot = RiskUndo.hold("${c.name} ko message") { Assistant.stopSpeaking(); say("Ruk gaya, ${c.name} ko nahi bheja.") }
-            try { RiskUi.result("📤 ${c.name} ko bhej raha hoon: “${message.take(80)}”", slot) } catch (_: Throwable) {}
+            try { RiskUi.result("📤 ${c.name} ko bhej raha hoon: “${message.take(80)}”", slot) } catch (e: Throwable) { Err.log("Actions", e) }
             val t0 = System.currentTimeMillis()
             say("${c.name} ko bhej raha hoon.") {
                 Assistant.main.postDelayed({
@@ -483,7 +483,7 @@ object Actions {
         val buddy = try { DeskBuddyRunner.signal(DeskBuddyTasks.Kind.WA_SEND, ok) } catch (_: Throwable) { false }   // v1.66: Desk Buddy says "Bhej diya sir 😌" and comes back
         if (ok && who != null && txt != null) {
             val line = RiskUndo.sentLine(who, txt)
-            try { RiskUi.result(line, null) } catch (_: Throwable) {}
+            try { RiskUi.result(line, null) } catch (e: Throwable) { Err.log("Actions", e) }
             Assistant.addLog("Karen", line); if (!buddy) Assistant.say("Bhej diya, $name.", log = false)
         } else if (buddy) return
         else if (ok) say("Message bhej diya, $name.") else say("Send button nahi mila, khud Send dabao.")
@@ -512,7 +512,7 @@ object Actions {
                     if (sc > bestScore) { bestScore = sc; bestId = c.getLong(0); bestName = n }
                 }
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("Actions", e) }
         val pkg = waPackage()
         if (bestId >= 0 && bestScore >= 0.7 && pkg != null) {
             val i = Intent(Intent.ACTION_VIEW)
@@ -561,7 +561,7 @@ object Actions {
             torchOn = target
             say(if (target) Masti.maybe("Torch on.", Masti.Ev.TORCH) else "Torch off.")
             // v1.53: AUTO + 4 s Undo
-            try { RiskUi.result(if (target) "✅ Torch ON" else "✅ Torch OFF", RiskUndo.offer("Torch") { torch(!target) }) } catch (_: Throwable) {}
+            try { RiskUi.result(if (target) "✅ Torch ON" else "✅ Torch OFF", RiskUndo.offer("Torch") { torch(!target) }) } catch (e: Throwable) { Err.log("Actions", e) }
         } catch (e: Exception) {
             say("Torch abhi use nahi ho sakti, shayad camera chal raha hai.")
         }
@@ -585,7 +585,7 @@ object Actions {
             }
             val now = Math.round(am.getStreamVolume(st) * 100f / max)
             if (before >= 0) try { RiskUi.result("✅ Volume $now%", RiskUndo.offer("Volume") {
-                try { if (op == Level.MUTE) am.adjustStreamVolume(st, AudioManager.ADJUST_UNMUTE, 0); am.setStreamVolume(st, before, AudioManager.FLAG_SHOW_UI) } catch (_: Throwable) {} }) } catch (_: Throwable) {}
+                try { if (op == Level.MUTE) am.adjustStreamVolume(st, AudioManager.ADJUST_UNMUTE, 0); am.setStreamVolume(st, before, AudioManager.FLAG_SHOW_UI) } catch (e: Throwable) { Err.log("Actions", e) } }) } catch (e: Throwable) { Err.log("Actions", e) }
             if (op == Level.MUTE) Assistant.addLog("Karen", "Volume muted").also { Assistant.resumeWake() }
             else say("Volume $now percent.")
         } catch (e: SecurityException) {
@@ -749,7 +749,7 @@ object Actions {
                 val prov = if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) LocationManager.NETWORK_PROVIDER else LocationManager.GPS_PROVIDER
                 lm.getCurrentLocation(prov, null, ctx.mainExecutor) { l -> if (l != null) { Prefs.lastLat = l.latitude; Prefs.lastLon = l.longitude } }
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("Actions", e) }
     }
 
     private fun weather(city: String?) {

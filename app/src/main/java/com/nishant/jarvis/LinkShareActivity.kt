@@ -8,7 +8,7 @@ import android.os.Bundle
 class LinkShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val shared = (intent?.getStringExtra(Intent.EXTRA_TEXT) ?: "").trim()
+        val shared = IntentGuard.text(intent) ?: ""   // v1.68: validated (non-blank, capped)
         val url = ToolRouter.urlIn(shared)
         // v1.47: a Google Maps / geo link shared to "link samjho" opens in JARVIS Earth (a map link has nothing to summarise).
         if (EarthLink.isMapLink(url ?: shared.takeIf { it.startsWith("geo:", true) }) && !Regex("(?i)\\b(?:summary|points|script|caption)\\b").containsMatchIn(shared)) {

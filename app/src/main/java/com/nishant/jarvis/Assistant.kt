@@ -65,14 +65,14 @@ object Assistant {
         state = s
         if (was == JState.SPEAKING && lipId != null) lipStop()
         if (s != JState.LISTENING && s != JState.WAKE) rms = 0f
-        try { when (BtEarbudRoute.wantsRoute(s)) { true -> BtEarbudRoute.apply(app); false -> BtEarbudRoute.release(app); null -> {} } } catch (_: Throwable) {}   // v2.2 earbuds mic while listening
-        try { IshaGlowOverlay.onState(app, s) } catch (_: Throwable) {}   // v1.66: ISHA's purple edge glow (only ISHA, only while active)
+        try { when (BtEarbudRoute.wantsRoute(s)) { true -> BtEarbudRoute.apply(app); false -> BtEarbudRoute.release(app); null -> {} } } catch (e: Throwable) { Err.log("Assistant", e) }   // v2.2 earbuds mic while listening
+        try { IshaGlowOverlay.onState(app, s) } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.66: ISHA's purple edge glow (only ISHA, only while active)
         stateListeners.toList().forEach { it(s) }
     }
 
     fun addLog(who: String, text: String) {
         val e = LogEntry(who, text)
-        try { HfNotif.onLog(who, text) } catch (_: Throwable) {}   // v1.45: a command typed from the notification gets its answer there
+        try { HfNotif.onLog(who, text) } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.45: a command typed from the notification gets its answer there
         main.post {
             log.add(e)
             while (log.size > 150) log.removeAt(0)
@@ -108,7 +108,7 @@ object Assistant {
 
     fun initTts() {
         ttsReady = false
-        try { tts?.shutdown() } catch (_: Exception) {}
+        try { tts?.shutdown() } catch (e: Exception) { Err.log("Assistant", e) }
         val engine = Prefs.ttsEngine
         val listener = TextToSpeech.OnInitListener { status ->
             main.post {
@@ -319,7 +319,7 @@ object Assistant {
             val gv = if (sl == null && voiceId == null && clean.isNotBlank()) try { GeminiVoice.route(app, Prefs.persona, clean) } catch (_: Throwable) { null } else null
             if (clean.isBlank() || (gv == null && !natural && (tts == null || !ttsReady))) {
                 if (OverlaySession.awake && clean.isNotBlank()) OverlaySession.m.reply(text)
-                if (clean.isNotBlank()) { trace("⚠ TTS ready nahi", "phone ka text-to-speech ready nahi, natural voice bhi nahi — awaaz nahi aayi"); addLog("SYS", VoiceMiss.OVERLAY_PREFIX + "Awaaz engine ready nahi — Settings › Awaaz check karo"); try { initTts() } catch (_: Throwable) {} }
+                if (clean.isNotBlank()) { trace("⚠ TTS ready nahi", "phone ka text-to-speech ready nahi, natural voice bhi nahi — awaaz nahi aayi"); addLog("SYS", VoiceMiss.OVERLAY_PREFIX + "Awaaz engine ready nahi — Settings › Awaaz check karo"); try { initTts() } catch (e: Throwable) { Err.log("Assistant", e) } }
                 replyGate.ttsEnd()
                 setState(JState.IDLE)
                 then?.invoke()
@@ -356,7 +356,7 @@ object Assistant {
         if (!utteranceDone.containsKey(id)) return
         if (!natural && (tts == null || !ttsReady)) {
             trace("⚠ TTS ready nahi", "phone ka text-to-speech ready nahi, natural voice bhi nahi — awaaz nahi aayi")
-            try { initTts() } catch (_: Throwable) {}
+            try { initTts() } catch (e: Throwable) { Err.log("Assistant", e) }
             finishUtterance(id); return
         }
         trace("4 TTS bol raha", if (natural) "natural voice (online)" else "phone voice")
@@ -429,7 +429,7 @@ object Assistant {
                 ?.let { n -> allVoices().firstOrNull { it.name == n } } ?: v0) else v0
             if (v != null && t.voice?.name != v.name) t.voice = v
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("Assistant", e) }
         val masti = Masti.active      // v1.14.1: slightly warmer voice in Masti mode (phone voice too)
         val mv = McuHooks.voiceFor(Prefs.persona)   // v1.21: each persona's own phone voice (pitch/speed)
         t.setSpeechRate(Prefs.speechRate * (if (masti) 1.05f else 1f) * (mv?.rate ?: 1f) * J1Voice.factor(app, Prefs.persona))
@@ -448,7 +448,7 @@ object Assistant {
     fun stopSpeaking() {
         BargeIn.disarm()
         main.post {
-            try { tts?.stop() } catch (_: Exception) {}
+            try { tts?.stop() } catch (e: Exception) { Err.log("Assistant", e) }
             NaturalVoice.stop()
             GeminiVoice.stop(); geminiActive.clear()
             utteranceDone.clear()
@@ -474,11 +474,11 @@ object Assistant {
                 .build()
             audio.requestAudioFocus(req)
             focusReq = req
-        } catch (_: Exception) {}
+        } catch (e: Exception) { Err.log("Assistant", e) }
     }
 
     private fun abandonFocus() {
-        try { focusReq?.let { audio.abandonAudioFocusRequest(it) } } catch (_: Exception) {}
+        try { focusReq?.let { audio.abandonAudioFocusRequest(it) } } catch (e: Exception) { Err.log("Assistant", e) }
         focusReq = null
     }
 
@@ -494,7 +494,7 @@ object Assistant {
 
     fun restoreVolume() {
         if (!mutedByUs) return
-        try { audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0) } catch (_: Exception) {}
+        try { audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0) } catch (e: Exception) { Err.log("Assistant", e) }
         mutedByUs = false
     }
 
@@ -505,8 +505,8 @@ object Assistant {
         try {
             val tg = ToneGenerator(AudioManager.STREAM_MUSIC, 45)
             tg.startTone(ToneGenerator.TONE_PROP_ACK, 120)
-            main.postDelayed({ try { tg.release() } catch (_: Exception) {} }, 400)
-        } catch (_: Exception) {}
+            main.postDelayed({ try { tg.release() } catch (e: Exception) { Err.log("Assistant", e) } }, 400)
+        } catch (e: Exception) { Err.log("Assistant", e) }
     }
 
     // =============================== Speech recognition ===============================
@@ -533,7 +533,7 @@ object Assistant {
         private set
     /** v1.34 HUD hook: the overlay hears every flow event (wake flash, chime, done, ignored) without the brain knowing about views. */
     @Volatile var flowListener: ((String) -> Unit)? = null
-    private fun flow(ev: String) { try { flowListener?.invoke(ev) } catch (_: Throwable) {} }
+    private fun flow(ev: String) { try { flowListener?.invoke(ev) } catch (e: Throwable) { Err.log("Assistant", e) } }
     private val armWatchdog = Runnable {
         // v1.34: "Jarvis" alone → ONE command within ~6 s; nothing → back to sleep silently (no tease, no sound)
         if (mode == Mode.COMMAND && (state == JState.LISTENING) && (listenOrigin == "wake" || listenOrigin == "followup") && partial.isBlank()) {   // never cuts him off mid-sentence
@@ -571,8 +571,8 @@ object Assistant {
         if (r != null) { if (mode == Mode.WAKE) wakeStoppedAt = System.currentTimeMillis(); commandSession++ }   // v1.49.1: a cancelled recognizer's late onError/onResults can no longer restart the wake loop
         if (r != null) fence.end()   // v1.49.2: the session's fence closes with it
         if (r != null) {
-            try { r.cancel() } catch (_: Exception) {}
-            try { r.destroy() } catch (_: Exception) {}
+            try { r.cancel() } catch (e: Exception) { Err.log("Assistant", e) }
+            try { r.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
         }
         restoreVolume()
         if (state == JState.LISTENING || state == JState.WAKE) setState(JState.IDLE)
@@ -649,7 +649,7 @@ object Assistant {
                 say("Is phone pe speech recognition nahi mila. Google app install ya update kar do.")
                 return@post
             }
-            try { tts?.stop() } catch (_: Exception) {}
+            try { tts?.stop() } catch (e: Exception) { Err.log("Assistant", e) }
             NaturalVoice.stop(); GeminiVoice.stop(); geminiActive.clear()
             utteranceDone.clear()
             utteranceText.clear()
@@ -800,7 +800,7 @@ object Assistant {
             rms = ((rmsdB + 2f) / 12f).coerceIn(0f, 1f)
             if (rms > ClapGate.SPEECH_RMS) lastSpeechAt = System.currentTimeMillis()   // v1.36: the clap listener stays quiet while anyone talks
             if (m == Mode.WAKE && rms > wakeMaxRms) wakeMaxRms = rms
-            if (m == Mode.COMMAND && rms >= MicGate.LIVE_RMS && cmdMaxRms < MicGate.LIVE_RMS) { try { JarvisHud.micLive() } catch (_: Throwable) {} }   // v1.57.2: "Sun raha hu…" only once real audio arrives
+            if (m == Mode.COMMAND && rms >= MicGate.LIVE_RMS && cmdMaxRms < MicGate.LIVE_RMS) { try { JarvisHud.micLive() } catch (e: Throwable) { Err.log("Assistant", e) } }   // v1.57.2: "Sun raha hu…" only once real audio arrives
             if (m == Mode.COMMAND && rms > cmdMaxRms) cmdMaxRms = rms   // v1.49.1: logged with the error code (0.00 = the recognizer got silence)
         }
         override fun onBufferReceived(buffer: ByteArray?) {}
@@ -842,7 +842,7 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2
-        try { r?.destroy() } catch (_: Exception) {}
+        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
         wakeStoppedAt = System.currentTimeMillis()   // v1.49.1
         if (state == JState.WAKE || state == JState.LISTENING) setState(JState.IDLE)
         WakeWord.noteError(error)
@@ -874,7 +874,7 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2
-        try { r?.destroy() } catch (_: Exception) {}
+        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
         wakeStoppedAt = System.currentTimeMillis()   // v1.49.1: a wake hit's command listen waits for this session to free the mic
         wakeErrors = 0
         WakeWord.noteHeard(list)
@@ -960,14 +960,14 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2: this session is over — a second callback from it is dropped
-        try { r?.destroy() } catch (_: Exception) {}
+        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
         // v1.49.2 ROOT CAUSE fix: the overlay already showed his words (partials) and the recognizer then ended with NO_MATCH /
         // SPEECH_TIMEOUT / CLIENT / SERVER_DISCONNECTED instead of onResults → the command was thrown away and nothing replied.
         if (VoiceFlow.rescueOnError(error, lastCmdPartial)) {
             trace("error ke baad partial", "error $error (${VoiceMiss.name(error)}) aaya par overlay pe \"${lastCmdPartial.take(40)}\" suna tha → wahi command chala raha hoon")
             handleCommandResults(emptyList()); return
         }
-        try { WakeLog.add(WakeGate.Event(System.currentTimeMillis(), "(command)", Persona.JARVIS, 0.0, WakeGate.Verdict.REJECT, VoiceMiss.debugReason(error, listenOrigin, cmdMaxRms), cmdMaxRms, WakeLog.mediaActive(), WakeLog.screenOn())) } catch (_: Throwable) {}   // v1.49.1 debug log
+        try { WakeLog.add(WakeGate.Event(System.currentTimeMillis(), "(command)", Persona.JARVIS, 0.0, WakeGate.Verdict.REJECT, VoiceMiss.debugReason(error, listenOrigin, cmdMaxRms), cmdMaxRms, WakeLog.mediaActive(), WakeLog.screenOn())) } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.49.1 debug log
         // v1.57.2: pure silence (rms 0.00) while JARVIS is not on screen = Android muted our mic (while-in-use rule). Once per tap:
         // listen again with the trampoline held on screen for that listen (JARVIS "in use" → the mic really hears).
         if (MicGate.silentRetry(Build.VERSION.SDK_INT, listenOrigin, error, cmdHeard, cmdMaxRms, MicGate.appVisible(), MicGate.retriesThisTap, BottomFace.canOverlay(app))) {
@@ -1027,7 +1027,7 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2: results delivered — nothing may cancel / re-handle this session now
-        try { r?.destroy() } catch (_: Exception) {}
+        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
         abandonFocus()
         setPartial("")
         setState(JState.IDLE)
@@ -1133,7 +1133,7 @@ object Assistant {
     fun overlayTyped(text: String) { main.post {
         sessionOpen()
         if (state == JState.LISTENING) stopAllListening()
-        try { tts?.stop() } catch (_: Exception) {}; NaturalVoice.stop(); GeminiVoice.stop(); geminiActive.clear(); utteranceDone.clear(); utteranceText.clear(); speechCut("overlay box")
+        try { tts?.stop() } catch (e: Exception) { Err.log("Assistant", e) }; NaturalVoice.stop(); GeminiVoice.stop(); geminiActive.clear(); utteranceDone.clear(); utteranceText.clear(); speechCut("overlay box")
         if (state == JState.SPEAKING) setState(JState.IDLE)
         overlayHeard(text, typed = true)
     } }
@@ -1157,8 +1157,8 @@ object Assistant {
     /** v1.49.2: one line per step of a voice command in Settings › Wake word test (heard → routed → reply → TTS → wake). */
     fun trace(step: String, detail: String) {
         if (step.startsWith("2 ") || step.startsWith("3 ") || step.startsWith("4 ") || step.startsWith("5 ") || step.startsWith("reply chup") || step.contains("TTS")) { if (!voiceTracing()) return }
-        try { WakeLog.add(WakeGate.Event(System.currentTimeMillis(), step, VoiceFlow.PERSONA, 0.0, WakeGate.Verdict.ACCEPT, detail.take(118), 0f, false, true)) } catch (_: Throwable) {}
-        try { Log.i(TAG, "voice " + VoiceFlow.traceText(step, detail)) } catch (_: Throwable) {}
+        try { WakeLog.add(WakeGate.Event(System.currentTimeMillis(), step, VoiceFlow.PERSONA, 0.0, WakeGate.Verdict.ACCEPT, detail.take(118), 0f, false, true)) } catch (e: Throwable) { Err.log("Assistant", e) }
+        try { Log.i(TAG, "voice " + VoiceFlow.traceText(step, detail)) } catch (e: Throwable) { Err.log("Assistant", e) }
     }
 
     // =============================== Command handling ===============================
@@ -1179,12 +1179,12 @@ object Assistant {
 
     fun handleText(said: String, fromVoice: Boolean, source: ActionSource? = null, langDone: Boolean = false, ownerDone: Boolean = false) {
         CallFollowUp.takeName(said)?.let { name -> handleText("$name ko call karo", fromVoice, source, langDone, ownerDone); return }   // v0.9.0
-        if (!langDone && !ownerDone) try { MemoryAuto.learn(said) } catch (_: Throwable) {}   // v0.9.1: durable facts (name, number, likes, dates) saved without "yaad rakh"
+        if (!langDone && !ownerDone) try { MemoryAuto.learn(said) } catch (e: Throwable) { Err.log("Assistant", e) }   // v0.9.1: durable facts (name, number, likes, dates) saved without "yaad rakh"
         val text = HonestGuard.stripAddress(IshaAlias.toEdith(said))   // v1.65.1: "Friday …" routes exactly like the old "Friday …" (persona id stays "edith"); v1.67.1: "Friday, …" = an address, not a step
         main.post {
             ActionTrigger.begin(source ?: if (fromVoice) ActionSource.VOICE else ActionSource.TYPED, text)   // v1.36: every action knows who asked
             lastHeard = said
-            if (!langDone && !ownerDone) try { PersonaGate.newTurn() } catch (_: Throwable) {}   // v1.54
+            if (!langDone && !ownerDone) try { PersonaGate.newTurn() } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.54
             if (!langDone) addLog("YOU", said)
             // v1.53: "undo" / "ruko" (said or the chip) right after an AUTO action reverses / stops it — only while its 4 s window is open
             if (try { RiskUndo.tryUndo(text) } catch (_: Throwable) { false }) { routeStage = "undo"; addLog("SYS", "↩️ Ruk gaya / wapas kiya"); return@post }
@@ -1195,7 +1195,7 @@ object Assistant {
             // a question older than 45 s is gone (was: never cleared, so the next command became its answer)
             if (follow != null && !langDone && (System.currentTimeMillis() - pendingFollowUpAt > FollowGate.TTL_MS || (try { FollowGate.isNewCommand(text) } catch (_: Throwable) { false }))) {
                 pendingFollowUp = null; follow = null
-                try { trace("2 route", "purana sawaal chhoda → naya command") } catch (_: Throwable) {}
+                try { trace("2 route", "purana sawaal chhoda → naya command") } catch (e: Throwable) { Err.log("Assistant", e) }
             }
             if (follow != null) {
                 routeStage = "follow-up answer"   // v1.49.2 trace
@@ -1218,7 +1218,7 @@ object Assistant {
                 if (took) { routeStage = "desk buddy"; return@post }
             }
             routeStage = "translator"   // v1.49.2 trace
-            if (!langDone) try { if (V146J2Translator.intercept(app, text)) { RouteProbe.hit("tool", "translator_mode"); return@post } } catch (_: Throwable) {}   // v1.46: live 2-way translator mode
+            if (!langDone) try { if (V146J2Translator.intercept(app, text)) { RouteProbe.hit("tool", "translator_mode"); return@post } } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.46: live 2-way translator mode
             // v1.39 Bhasha: "Tamil mein baat karo" switches; in another language the words are turned into a Hinglish command first (offline list / Gemini)
             if (!langDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "bhasha"   // v1.49.2 trace
@@ -1231,12 +1231,17 @@ object Assistant {
                 val norm = try { VoiceRoute.routeText(text, fromVoice) } catch (_: Throwable) { null }
                 if (norm != null) {
                     routeStage = "voice text"
-                    try { trace("2 route", "suna \"${text.take(40)}\" → command \"${norm.take(50)}\"") } catch (_: Throwable) {}
+                    try { trace("2 route", "suna \"${text.take(40)}\" → command \"${norm.take(50)}\"") } catch (e: Throwable) { Err.log("Assistant", e) }
                     handleText(norm, fromVoice, source, langDone = true)
                     return@post
                 }
             }
-            try { McuHooks.onHeard(text) } catch (_: Exception) {}   // v1.21: learns him (on-device only)
+            try { McuHooks.onHeard(text) } catch (e: Exception) { Err.log("Assistant", e) }   // v1.21: learns him (on-device only)
+            // v1.68 movies by voice ("Jawan movie chalao", "Netflix pe X chalao", "X watchlist mein daal do", "meri watchlist") — legal sources only
+            if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
+                val took = try { MovieAndroid.handleVoice(app, text) } catch (e: Throwable) { Err.log("Assistant", e); false }
+                if (took) { routeStage = "movie"; return@post }
+            }
             // v1.56 Modes ("coding mode on", "mode band karo", "kaunsa mode chal raha hai", "naya mode banao Gym: …") — JARVIS-owned, before the
             // owner gate so "coding mode" is not bounced to EDITH by the word "coding" (the mode itself switches the AI)
             if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null && !PowerPack.chainRunning) {
@@ -1249,7 +1254,7 @@ object Assistant {
                 val h = try { PersonaGate.check(text) } catch (_: Throwable) { null }
                 if (h != null) {
                     routeStage = "persona owner ${h.owner}"   // v1.54 trace
-                    try { trace("2 route", "owner map → ${h.owner} · ${h.tool}" + (if (h.wrongName) " (galat AI ko bola)" else "")) } catch (_: Throwable) {}
+                    try { trace("2 route", "owner map → ${h.owner} · ${h.tool}" + (if (h.wrongName) " (galat AI ko bola)" else "")) } catch (e: Throwable) { Err.log("Assistant", e) }
                     PersonaGate.handoff(h) { handleText(h.text, fromVoice, source, langDone = true, ownerDone = true) }
                     return@post
                 }
@@ -1257,37 +1262,37 @@ object Assistant {
             // v1.45 hands-free: new intents (reminders, notes, copy/share, YouTube search, code snippet, App Mixer headless, packs) + data-passing chains
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "HandsFree router"   // v1.49.2 trace
-                try { if (HandsFree.handle(app, text)) return@post } catch (_: Throwable) {} }
+                try { if (HandsFree.handle(app, text)) return@post } catch (e: Throwable) { Err.log("Assistant", e) } }
             // v1.38: "mere samne kya hai" / "camera se dekh" (+ follow-ups while the camera is in context) → live camera vision, before screen reading
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "camera"   // v1.49.2 trace
                 val ca = try { CameraVision.parse(text) } catch (_: Throwable) { null }
-                if (ca != null) { try { RouteProbe.hit("tool", "camera_look"); CameraVision.handle(app, ca); return@post } catch (_: Throwable) {} } }
+                if (ca != null) { try { RouteProbe.hit("tool", "camera_look"); CameraVision.handle(app, ca); return@post } catch (e: Throwable) { Err.log("Assistant", e) } } }
             // v1.40 EDITH × CodeAssist: "EDITH ek calculator app bana", "is app mein button add karo", "error theek karo", "mere apps dikhao" (websites stay EDITH web)
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "Karen forge"   // v1.49.2 trace
                 val fa = try { ForgeHub.parse(app, text) } catch (_: Throwable) { null }
-                if (fa != null) { try { RouteProbe.hit("tool", HfRouter.forgeTool(fa, text)); ForgeHub.handle(app, fa, text); return@post } catch (_: Throwable) {} } }
+                if (fa != null) { try { RouteProbe.hit("tool", HfRouter.forgeTool(fa, text)); ForgeHub.handle(app, fa, text); return@post } catch (e: Throwable) { Err.log("Assistant", e) } } }
             // v1.39 Connect apps: "WhatsApp connect karo", "kaunse apps connected hain", "Drive mein meri video save kar", "kal ka schedule batao", "mera latest video"
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "connect apps"   // v1.49.2 trace
                 val cn = try { ConnectParser.parse(text) } catch (_: Throwable) { null }
-                if (cn != null) { try { RouteProbe.hit("tool", HfRouter.connectTool(cn)); ConnectHub.handle(app, cn, text); return@post } catch (_: Throwable) {} } }
+                if (cn != null) { try { RouteProbe.hit("tool", HfRouter.connectTool(cn)); ConnectHub.handle(app, cn, text); return@post } catch (e: Throwable) { Err.log("Assistant", e) } } }
             // v1.37: "screen par kya hai" / "ye kya hai" / "screen padh" read the screen before any tool / router / chat can take them
             routeStage = "screen read"   // v1.49.2 trace
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null && ScreenReadParser.parse(text) != null) {
-                try { RouteProbe.hit("tool", "read_screen"); PowerPack.analyzeScreen(text); return@post } catch (_: Throwable) {} }
+                try { RouteProbe.hit("tool", "read_screen"); PowerPack.analyzeScreen(text); return@post } catch (e: Throwable) { Err.log("Assistant", e) } }
             routeStage = "ToolExec"   // v1.49.2 trace
-            try { if (ToolExec.handle(app, text)) return@post } catch (_: Exception) {}   // v1.28 tool layer: live score, news, links, persona-independent tools
+            try { if (ToolExec.handle(app, text)) return@post } catch (e: Exception) { Err.log("Assistant", e) }   // v1.28 tool layer: live score, news, links, persona-independent tools
             routeStage = "HomeHooks"   // v1.49.2 trace
-            try { if (HomeHooks.handle(app, text)) return@post } catch (_: Exception) {}   // v1.24 JARVIS-first home: "Friday kaha hai", "app dark kar", "is video ko editing studio mein khol", "3D scene ko change kar", "settings khol"
+            try { if (HomeHooks.handle(app, text)) return@post } catch (e: Exception) { Err.log("Assistant", e) }   // v1.24 JARVIS-first home: "Friday kaha hai", "app dark kar", "is video ko editing studio mein khol", "3D scene ko change kar", "settings khol"
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 routeStage = "MultiEdit"   // v1.49.2 trace
-                try { if (MultiEditHooks.handle(app, text)) return@post } catch (_: Exception) {}   // v1.23 multi-clip "Edit Anything" (FRIDAY)
+                try { if (MultiEditHooks.handle(app, text)) return@post } catch (e: Exception) { Err.log("Assistant", e) }   // v1.23 multi-clip "Edit Anything" (FRIDAY)
                 routeStage = "AiHooks"   // v1.49.2 trace
-                try { if (AiHooks.handle(app, text)) return@post } catch (_: Exception) {}   // v1.22 custom AIs + FRIDAY Creator Studio
+                try { if (AiHooks.handle(app, text)) return@post } catch (e: Exception) { Err.log("Assistant", e) }   // v1.22 custom AIs + FRIDAY Creator Studio
                 routeStage = "McuHooks"   // v1.49.2 trace
-                try { if (McuHooks.handle(app, text)) return@post } catch (_: Exception) {}   // v1.21 MCU commands
+                try { if (McuHooks.handle(app, text)) return@post } catch (e: Exception) { Err.log("Assistant", e) }   // v1.21 MCU commands
             }
             // v1.13: EDITH's screen (when open) gets first look ("button blue kar do", "dark mode add karo")
             val ed2 = edithTarget
@@ -1308,8 +1313,8 @@ object Assistant {
             // v1.61.1: a NEW multi-step ask while an older chain / team plan is still marked running → the new one wins
             // (was: the whole sentence fell through as ONE Tap "youtube kholo aur search" → "screen pe nahi mila")
             if (PowerPack.chainRunning && (try { VoiceRoute.isNewChain(text) } catch (_: Throwable) { false })) {
-                try { McuAgent.cancelForNew() } catch (_: Throwable) {}
-                try { PowerPack.cancelForNew() } catch (_: Throwable) {}
+                try { McuAgent.cancelForNew() } catch (e: Throwable) { Err.log("Assistant", e) }
+                try { PowerPack.cancelForNew() } catch (e: Throwable) { Err.log("Assistant", e) }
                 addLog("SYS", "↪️ Pichla kaam roka, naya shuru")
             }
             if (McuStore.strict && !PowerPack.chainRunning && (try { McuHooks.tryAgent(app, text) } catch (_: Exception) { false })) return@post

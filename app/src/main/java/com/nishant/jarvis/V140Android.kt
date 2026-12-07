@@ -684,7 +684,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
 
     private fun handleIntent(i: Intent) {
         val act = i.getStringExtra(EXTRA_ACTION); val arg = i.getStringExtra(EXTRA_ARG)
-        if (i.action == Intent.ACTION_SEND) { i.getStringExtra(Intent.EXTRA_TEXT)?.let { t -> showFix = true; tab = "chat"; render(); fixBox?.setText(t); runFix(t) }; return }
+        if (i.action == Intent.ACTION_SEND) { IntentGuard.text(i)?.let { t -> showFix = true; tab = "chat"; render(); fixBox?.setText(t); runFix(t) }; return }
         i.removeExtra(EXTRA_ACTION)
         when (act) {
             ACT_BUILD -> { tab = "chat"; if (!arg.isNullOrBlank()) send(arg) }

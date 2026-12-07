@@ -183,8 +183,8 @@ class EarthActivity : Activity() {
     /** Last location link opened (tests + "share" card). */
     var lastLink: EarthLink.Target? = null; private set
     fun linkTarget(i: Intent): EarthLink.Target? = when (i.action) {
-        Intent.ACTION_VIEW -> i.dataString?.let { EarthLink.parse(it) }
-        Intent.ACTION_SEND -> EarthLink.fromShared(i.getStringExtra(Intent.EXTRA_TEXT) ?: i.getStringExtra(Intent.EXTRA_SUBJECT))
+        Intent.ACTION_VIEW -> i.dataString?.takeIf { it.length <= 4_000 && IntentGuard.schemeOk(i.data?.scheme, setOf("geo", "https", "http")) }?.let { EarthLink.parse(it) }   // v1.68: validated
+        Intent.ACTION_SEND -> EarthLink.fromShared(IntentGuard.text(i) ?: IntentGuard.subject(i))
         else -> null
     }
     fun openLink(t: EarthLink.Target) {

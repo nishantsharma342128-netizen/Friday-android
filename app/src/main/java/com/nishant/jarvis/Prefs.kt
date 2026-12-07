@@ -5,17 +5,22 @@ import android.content.SharedPreferences
 
 object Prefs {
     private lateinit var sp: SharedPreferences
+    /** v1.68: API keys / tokens live in EncryptedSharedPreferences (falls back to [sp] when the keystore is unavailable, e.g. Robolectric). */
+    private lateinit var sec: SharedPreferences
 
     fun init(ctx: Context) {
         sp = ctx.getSharedPreferences("jarvis", Context.MODE_PRIVATE)
+        sec = SecretPrefs.open(ctx, sp)
     }
+    private fun secS(k: String) = (if (::sec.isInitialized) sec else sp).getString(k, "") ?: ""
+    private fun secPut(k: String, v: String) { (if (::sec.isInitialized) sec else sp).edit().putString(k, v).apply() }
 
     private fun s(k: String, d: String) = sp.getString(k, d) ?: d
     private fun b(k: String, d: Boolean) = sp.getBoolean(k, d)
     private fun f(k: String, d: Float) = sp.getFloat(k, d)
 
     var userName: String get() = s("name", "Nishant"); set(v) = sp.edit().putString("name", v).apply()
-    var apiKey: String get() = s("gemini_key", ""); set(v) = sp.edit().putString("gemini_key", v.trim()).apply()
+    var apiKey: String get() = secS("gemini_key"); set(v) = secPut("gemini_key", v.trim())
     var model: String get() = s("model", DEFAULT_MODEL); set(v) = sp.edit().putString("model", v.trim().ifBlank { DEFAULT_MODEL }).apply()
     /** Speech-recognition language for commands: en-IN, hi-IN, en-US */
     var speechLang: String get() = s("speech_lang", "en-IN"); set(v) = sp.edit().putString("speech_lang", v).apply()
@@ -78,7 +83,7 @@ object Prefs {
     /** v1.1: his own WhatsApp number, so "WhatsApp pe bhejo" lands in his own chat (Message yourself) */
     var myWhatsApp: String get() = s("my_wa", ""); set(v) = sp.edit().putString("my_wa", v.trim()).apply()
     /** optional free Hugging Face token: more daily quota for "HQ 3D" */
-    var hfToken: String get() = s("hf_token", ""); set(v) = sp.edit().putString("hf_token", v.trim()).apply()
+    var hfToken: String get() = secS("hf_token"); set(v) = secPut("hf_token", v.trim())
     var city: String get() = s("city", ""); set(v) = sp.edit().putString("city", v.trim()).apply()
     var serviceWanted: Boolean get() = b("service_wanted", false); set(v) = sp.edit().putBoolean("service_wanted", v).apply()
     /** v1.2: show the 3D face instead of the orb (remembered across restarts). */
@@ -163,16 +168,16 @@ object Prefs {
     var editMusic: String get() = s("edit_music", "loop_hiphop"); set(v) = sp.edit().putString("edit_music", v).apply()
     var editGrade: String get() = s("edit_grade", "cine"); set(v) = sp.edit().putString("edit_grade", v).apply()
     /** v1.5: free Pexels API key for B-roll (optional; without it FRIDAY uses Mixkit's free library). */
-    var pexelsKey: String get() = s("pexels_key", ""); set(v) = sp.edit().putString("pexels_key", v.trim()).apply()
+    var pexelsKey: String get() = secS("pexels_key"); set(v) = secPut("pexels_key", v.trim())
     /** v0.8.0 YouTube Automation: YouTube Data API key (same private prefs as the other keys; never in a file or zip). */
-    var youtubeKey: String get() = s("youtube_key", ""); set(v) = sp.edit().putString("youtube_key", v.trim()).apply()
+    var youtubeKey: String get() = secS("youtube_key"); set(v) = secPut("youtube_key", v.trim())
     /** v0.8.0 barge-in: Friday stops talking when Nishant starts speaking (default ON). */
     var bargeIn: Boolean get() = b("barge_in", true); set(v) = sp.edit().putBoolean("barge_in", v).apply()
     /** v0.8.0 Mobile Control switches (Phone Control tab). Default ON. Keys: flashlight, brightness, volume, apps, wa_send, wa_call, reminders. */
     fun mcOn(k: String): Boolean = sp.getBoolean("mc_$k", true)
     fun setMc(k: String, v: Boolean) { sp.edit().putBoolean("mc_$k", v).apply() }
     /** v1.52: his own Pixabay API key (FRIDAY Viral presets' stock clips). Never logged / never in a report. */
-    var pixabayKey: String get() = s("pixabay_key", ""); set(v) = sp.edit().putString("pixabay_key", v.trim()).apply()
+    var pixabayKey: String get() = secS("pixabay_key"); set(v) = secPut("pixabay_key", v.trim())
     /** v1.63 each persona's Gemini Live voice (ONE setting per persona; defaults in GeminiVoiceCore.DEFAULTS: Charon / Aoede / Leda). */
     fun geminiVoiceOf(persona: String): String = s("gemini_voice_" + persona.lowercase(), GeminiVoiceCore.DEFAULTS[persona.lowercase()] ?: "Charon")
     fun setGeminiVoice(persona: String, voice: String) { sp.edit().putString("gemini_voice_" + persona.lowercase(), voice.trim()).apply() }

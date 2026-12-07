@@ -48,7 +48,7 @@ object HandsFree {
     @Volatile private var pendingUnlockAt = 0L
     @Volatile var lastPick: List<Track> = emptyList()
 
-    private fun later(r: () -> Unit) { if (syncForTests) r() else bg.execute { try { r() } catch (_: Throwable) {} } }
+    private fun later(r: () -> Unit) { if (syncForTests) r() else bg.execute { try { r() } catch (e: Throwable) { Err.log("HandsFree", e) } } }
     private fun ui(r: () -> Unit) { if (syncForTests) r() else Assistant.post(r) }
     private fun who() = try { Persona.name } catch (_: Throwable) { "Karen" }
 
@@ -56,11 +56,11 @@ object HandsFree {
     fun show(tool: String, text: String, spoken: String = SpeakShort.of(text), data: Map<String, String> = emptyMap()): HfResults.R {
         val r = HfResults.R(tool, text, data)
         HfResults.add(r)
-        ui { try { Assistant.addLog(who(), text); Assistant.say(J1Voice.spoken(spoken), log = false) } catch (_: Throwable) {}; try { J1Card.onResult(r) } catch (_: Throwable) {} }
+        ui { try { Assistant.addLog(who(), text); Assistant.say(J1Voice.spoken(spoken), log = false) } catch (e: Throwable) { Err.log("HandsFree", e) }; try { J1Card.onResult(r) } catch (e: Throwable) { Err.log("HandsFree", e) } }
         HfNotif.answered(text)
         return r
     }
-    private fun sys(s: String) = ui { try { Assistant.addLog("SYS", s) } catch (_: Throwable) {} }
+    private fun sys(s: String) = ui { try { Assistant.addLog("SYS", s) } catch (e: Throwable) { Err.log("HandsFree", e) } }
 
     fun locked(ctx: Context): Boolean = lockOverride ?: try { (ctx.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked } catch (_: Throwable) { false }
     fun source(): String = try { ActionTrigger.now().source.name.lowercase() } catch (_: Throwable) { "voice" }
@@ -70,14 +70,14 @@ object HandsFree {
     fun handle(ctx: Context, text: String): Boolean {
         if (text == noAiFor) return false
         val plan = try { HfChain.offlinePlan(text) { HfRouter.route(it) } } catch (_: Throwable) { null }
-        if (plan != null) { try { Assistant.routeStage = "chain"; Assistant.trace("2 route", "offline chain") } catch (_: Throwable) {}; runChain(ctx, plan, text); return true }
+        if (plan != null) { try { Assistant.routeStage = "chain"; Assistant.trace("2 route", "offline chain") } catch (e: Throwable) { Err.log("HandsFree", e) }; runChain(ctx, plan, text); return true }
         // v1.61.3 (audit row 63, his "do action ek sath nahi ho raha"): a sentence the chain splitter breaks into 2+ steps is NOT one tool —
         // leave it to the chain / team plan (was: "instagram kholo aur screenshot lo" ran only the screenshot). Same check as PersonaGate.check.
         if (multiStep(text)) return false
         val r = try { HfRouter.native(HfText.strip(text), text) } catch (_: Throwable) { null }
             ?: typedFallback(text) ?: return false
         val t = HfTools.byId(r.tool) ?: return false
-        try { Assistant.routeStage = "tool ${t.id}"; Assistant.trace("2 route", "tool ${t.id} · via ${r.via}") } catch (_: Throwable) {}   // v1.49.2 trace
+        try { Assistant.routeStage = "tool ${t.id}"; Assistant.trace("2 route", "tool ${t.id} · via ${r.via}") } catch (e: Throwable) { Err.log("HandsFree", e) }   // v1.49.2 trace
         run(ctx, t, r.args, text)
         return true
     }
@@ -126,7 +126,7 @@ object HandsFree {
         sys("🛠️ ${t.title}")
         return when (kind) {
             "n" -> try { native(ctx, what, args, heard) } catch (e: Throwable) { show(t.id, "❌ ${t.title}: abhi nahi ho paya (${e.message?.take(60)})") }
-            "tb" -> { ui { try { ToolExec.run(ctx, ToolRouter.Call(what, args, "v1.45", heard)) } catch (_: Throwable) {} }; HfResults.R(t.id, t.title).also { HfResults.add(it) } }
+            "tb" -> { ui { try { ToolExec.run(ctx, ToolRouter.Call(what, args, "v1.45", heard)) } catch (e: Throwable) { Err.log("HandsFree", e) } }; HfResults.R(t.id, t.title).also { HfResults.add(it) } }
             "open" -> { ui { HomeRegistry.byId(what)?.let { HomeNav.open(ctx, it) } ?: legacy(ctx, heard) }; HfResults.R(t.id, t.title) }
             else -> {
                 val tpl = what
@@ -140,7 +140,7 @@ object HandsFree {
         }
     }
     /** Through the old command chain exactly as if he had said it (no AI tools for this phrase → no loop). */
-    fun legacy(ctx: Context, phrase: String, langDone: Boolean = true) { noAiFor = phrase; ui { try { Assistant.handleText(phrase, fromVoice = false, source = ActionTrigger.now().source, langDone = langDone) } catch (_: Throwable) {} } }
+    fun legacy(ctx: Context, phrase: String, langDone: Boolean = true) { noAiFor = phrase; ui { try { Assistant.handleText(phrase, fromVoice = false, source = ActionTrigger.now().source, langDone = langDone) } catch (e: Throwable) { Err.log("HandsFree", e) } } }
 
     // ------------------------------------------------------------------ chains
     fun runChain(ctx: Context, steps: List<HfChain.Step>, heard: String) {
@@ -225,7 +225,7 @@ object HandsFree {
         else -> V146.native(ctx, name, a, heard) ?: show(name, "❌ $name abhi nahi")
     }
 
-    fun copy(ctx: Context, text: String) = ui { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen", text)) } catch (_: Throwable) {} }
+    fun copy(ctx: Context, text: String) = ui { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen", text)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
     private fun readClip(ctx: Context): String = try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty() } catch (_: Throwable) { "" }
     /** What "ye share karo" sends: the content, not JARVIS's sentence about it (copied text, first search hit + link, pack text …). */
     fun shareable(r: HfResults.R): String = r.data["text"]?.takeIf { it.isNotBlank() }
@@ -235,7 +235,7 @@ object HandsFree {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         if (app != null && Regex("(?i)whats").containsMatchIn(app)) send.setPackage("com.whatsapp")
         val ch = Intent.createChooser(send, "Karen — share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        try { ctx.startActivity(ch) } catch (_: Throwable) { try { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {} }
+        try { ctx.startActivity(ch) } catch (_: Throwable) { try { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
         // Android blocks screens from the background unless the HUD is on screen → also a tap-able notification
         HfNotif.post(ctx, 31, "📤 Share karo", text.take(120), PendingIntent.getActivity(ctx, 31, ch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
     }
@@ -286,7 +286,7 @@ object HandsFree {
         when {
             Regex("\\bcopy\\b").containsMatchIn(t) -> later { native(ctx, "clipboard_copy", mapOf("text" to tr.title + " " + url), ans) }
             Regex("\\bshare\\b").containsMatchIn(t) -> later { native(ctx, "share_text", mapOf("text" to tr.title + " " + url), ans) }
-            else -> { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {}; Assistant.say("Chala raha hoon: ${tr.title.take(60)}") }
+            else -> { try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Throwable) { Err.log("HandsFree", e) }; Assistant.say("Chala raha hoon: ${tr.title.take(60)}") }
         }
     }
 
@@ -325,8 +325,8 @@ object HandsFree {
 
 /** Persisted "this provider/model can't do tools" answers. */
 object HfBrainStore {
-    fun load(ctx: Context) { try { ctx.getSharedPreferences("hands_free", Context.MODE_PRIVATE).getStringSet("json_only", emptySet())?.let { HfBrain.jsonOnly.addAll(it) } } catch (_: Throwable) {} }
-    fun save(ctx: Context) { try { ctx.getSharedPreferences("hands_free", Context.MODE_PRIVATE).edit().putStringSet("json_only", HashSet(HfBrain.jsonOnly)).apply() } catch (_: Throwable) {} }
+    fun load(ctx: Context) { try { ctx.getSharedPreferences("hands_free", Context.MODE_PRIVATE).getStringSet("json_only", emptySet())?.let { HfBrain.jsonOnly.addAll(it) } } catch (e: Throwable) { Err.log("HandsFree", e) } }
+    fun save(ctx: Context) { try { ctx.getSharedPreferences("hands_free", Context.MODE_PRIVATE).edit().putStringSet("json_only", HashSet(HfBrain.jsonOnly)).apply() } catch (e: Throwable) { Err.log("HandsFree", e) } }
 }
 
 // ===================================================================== reminders by voice
@@ -374,9 +374,9 @@ object HfReminders {
     fun schedule(ctx: Context, r: Rem) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         try { if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.at, pi(ctx, r.id)) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.at, pi(ctx, r.id)) }
-        catch (_: Throwable) { try { am.set(AlarmManager.RTC_WAKEUP, r.at, pi(ctx, r.id)) } catch (_: Throwable) {} }
+        catch (_: Throwable) { try { am.set(AlarmManager.RTC_WAKEUP, r.at, pi(ctx, r.id)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
     }
-    fun unschedule(ctx: Context, id: Int) { try { (ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(pi(ctx, id)) } catch (_: Throwable) {} }
+    fun unschedule(ctx: Context, id: Int) { try { (ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(pi(ctx, id)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
     fun rescheduleAll(ctx: Context) { val now = clock(); all(ctx).forEach { if (it.at > now || it.repeat != "none") schedule(ctx, if (it.at > now) it else it.copy(at = next(it, now))) } }
     fun next(r: Rem, now: Long): Long { if (r.repeat == "yearly") return J1Memory.nextYearlyFrom(r.at, now); var t = r.at; val step = if (r.repeat == "weekly") 7 * 86_400_000L else 86_400_000L; while (t <= now) t += step; return t }
     /** Fired: notification (+ spoken when JARVIS is up), repeat re-armed, one-shot removed. */
@@ -389,19 +389,19 @@ object HfReminders {
             nm.notify(5000 + id, Notification.Builder(ctx, "jarvis_remind").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("⏰ Yaad hai? ${r.text}").setContentText("Karen reminder")
                 .setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Notification.CATEGORY_REMINDER).setAutoCancel(true)
                 .addAction(Notification.Action.Builder(null, "⏰ 10 min baad", snooze).build()).build())
-        } catch (_: Throwable) {}
-        try { Assistant.say("Boss, yaad dila raha hoon: ${r.text}") } catch (_: Throwable) {}
+        } catch (e: Throwable) { Err.log("HandsFree", e) }
+        try { Assistant.say("Boss, yaad dila raha hoon: ${r.text}") } catch (e: Throwable) { Err.log("HandsFree", e) }
         if (r.repeat != "none") { val n = r.copy(at = next(r, clock())); save(ctx, l.map { if (it.id == id) n else it }); schedule(ctx, n) } else save(ctx, l.filter { it.id != id })
     }
     fun snooze(ctx: Context, id: Int, text: String? = null) {
         val t = text ?: "Reminder"; add(ctx, clock() + 10 * 60_000L, t, "none")
-        try { ctx.getSystemService(NotificationManager::class.java).cancel(5000 + id) } catch (_: Throwable) {}
+        try { ctx.getSystemService(NotificationManager::class.java).cancel(5000 + id) } catch (e: Throwable) { Err.log("HandsFree", e) }
     }
 }
 
 class HfReminderReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, i: Intent) {
-        try { Prefs.init(ctx.applicationContext) } catch (_: Throwable) {}
+        try { Prefs.init(ctx.applicationContext) } catch (e: Throwable) { Err.log("HandsFree", e) }
         when (i.action) {
             "com.nishant.jarvis.HF_REMIND" -> HfReminders.fire(ctx, i.getIntExtra("id", -1))
             "com.nishant.jarvis.HF_SNOOZE" -> HfReminders.snooze(ctx, i.getIntExtra("id", -1), i.getStringExtra("text"))
@@ -428,7 +428,7 @@ object HfNotif {
             nm.createNotificationChannel(NotificationChannel("jarvis_hf", "Karen answers", NotificationManager.IMPORTANCE_DEFAULT))
             nm.notify(id, Notification.Builder(ctx, "jarvis_hf").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(title).setContentText(text)
                 .setStyle(Notification.BigTextStyle().bigText(text)).setAutoCancel(true).apply { if (pi != null) setContentIntent(pi) }.build())
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) { Err.log("HandsFree", e) }
     }
     /** Typed from the notification ("⌨️ Likho"): run it headless; the next answer updates the notification. */
     fun typed(ctx: Context, text: String) {
@@ -463,7 +463,7 @@ object HfReady {
         Check("ai", "AI tools (koi bhi free key)", Prefs.apiKey.isNotBlank() || HandsFree.slots(ctx).isNotEmpty(), "Mushkil baatein AI se: Gemini ya Groq/OpenRouter ki free key (AI Brain)", "Key daalo"))
     fun openAssistantSettings(ctx: Context) {
         val tries = listOf(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS), Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS), Intent(Settings.ACTION_SETTINGS))
-        for (i in tries) try { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (_: Throwable) {}
+        for (i in tries) try { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } catch (e: Throwable) { Err.log("HandsFree", e) }
     }
     fun fix(a: Activity, id: String) {
         try { when (id) {
@@ -474,7 +474,7 @@ object HfReady {
             "battery" -> a.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + a.packageName)))
             "service" -> JarvisService.start(a)
             "ai" -> a.startActivity(Intent(a, SettingsActivity::class.java))
-        } } catch (_: Throwable) { try { a.startActivity(Perms.appDetails(a)) } catch (_: Throwable) {} }
+        } } catch (_: Throwable) { try { a.startActivity(Perms.appDetails(a)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
     }
     /** Self-check rows (optional: they never turn the old "sab theek" summary red). */
     fun items(ctx: Context): List<SelfCheck.Item> { val c = checks(ctx); val s = score(c)
@@ -489,7 +489,7 @@ class HfListenActivity : Activity() {
         @Volatile var lastStarted: String? = null }
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
-        try { Prefs.init(applicationContext) } catch (_: Throwable) {}
+        try { Prefs.init(applicationContext) } catch (e: Throwable) { Err.log("HandsFree", e) }
         when (intent?.action) {
             ACTION_LAST -> { lastStarted = "last"; HandsFree.native(this, "last_result", emptyMap(), "") }
             ACTION_TYPE -> { lastStarted = "type"; startActivity(Intent(this, HfTypeActivity::class.java)) }
@@ -502,7 +502,7 @@ class HfListenActivity : Activity() {
         }
         finish()
     }
-    private fun fallback() { try { startActivity(Intent(this, MainActivity::class.java).setAction(MainActivity.ACTION_LISTEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {} }
+    private fun fallback() { try { startActivity(Intent(this, MainActivity::class.java).setAction(MainActivity.ACTION_LISTEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Throwable) { Err.log("HandsFree", e) } }
 }
 
 /** "⌨️ Command likho" — a small box over whatever is on screen; the answer is spoken + shown in the HUD/notification. */
