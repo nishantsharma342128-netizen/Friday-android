@@ -67,7 +67,7 @@ object KaggleNet {
     private fun sse(url: String, timeout: Int): String {
         val c = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000; readTimeout = timeout
-            setRequestProperty("User-Agent", "Friday-Android/1.48"); setRequestProperty("Accept", "text/event-stream")
+            setRequestProperty("User-Agent", "Karen-Android/1.48"); setRequestProperty("Accept", "text/event-stream")
         }
         val sb = StringBuilder()
         try {

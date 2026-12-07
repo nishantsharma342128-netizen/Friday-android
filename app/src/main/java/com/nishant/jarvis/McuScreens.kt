@@ -26,7 +26,7 @@ internal object McuUi {
         if (onClick != null) { isClickable = true; setOnClickListener { onClick() } }
         contentDescription = McuStyle.display(p)
     }
-    fun honesty(a: Activity) = UiKit.helper(a, "Sach: Friday aur Friday AI hain, zinda ya sentient nahi. Jo seekhte hain wo sirf is phone pe rehta hai; Gemini ko sirf wahi jaata hai jo aap khud poochte ho.")
+    fun honesty(a: Activity) = UiKit.helper(a, "Sach: Karen AI hain, zinda ya sentient nahi. Jo seekhte hain wo sirf is phone pe rehta hai; Gemini ko sirf wahi jaata hai jo aap khud poochte ho.")
     fun row(a: Activity, views: List<View>, gapDp: Int = 8) = LinearLayout(a).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; layoutParams = UiKit.lp(a, 8)
         views.forEachIndexed { i, v -> addView(v, LinearLayout.LayoutParams(-2, -2).apply { if (i > 0) marginStart = UiKit.dp(a, gapDp) }) }
@@ -45,18 +45,17 @@ class McuHubActivity : Activity() {
     override fun onResume() { super.onResume(); render() }
     fun render() {
         val c = body; c.removeAllViews()
-        c.addView(UiKit.helper(this, "Friday = boss: phone + daily life + baat-cheet. Friday = coding, Friday = YouTube/Insta/video — dono Friday ke under. Jiska kaam wahi kare; Friday kaam deti hai aur update batati hai."))
-        c.addView(McuUi.row(this, listOf(Persona.JARVIS, Persona.FRIDAY, Persona.EDITH).map { p -> McuUi.personaChip(this, p, Prefs.persona == p) { Persona.set(p); render() } }))
+        c.addView(UiKit.helper(this, "Karen = ek hi AI: phone + daily life + baat-cheet + coding + YouTube/Insta/video. Lambe kaam background mein chalte hain, Karen update batati hai."))
         c.addView(UiKit.section(this, "Team"))
         // v1.33: voice chat, Mere baare mein, video reminder, multi-step, FRIDAY Studio and AI Creator were repeated here — each has ONE home entry now
-        c.addView(UiKit.valueRow(this, "🧩", "Kaam ka batwara", RoleBook.describe(McuStore.roles), "Badlo") { startActivity(Intent(this, RolesActivity::class.java)) })
+        // v1.68: "Kaam ka batwara" (persona roles) removed — Karen does every job
         c.addView(UiKit.section(this, "Rules"))
         c.addView(UiKit.toggleRow(this, "🛡️", "Sirf apna kaam (strict roles)", "Kisi aur ka kaam aaye to bolke handoff karega", McuStore.strict) { McuStore.strict = it })
         c.addView(UiKit.toggleRow(this, "🧠", "Mujhe seekho", "Chat, apps, video topics, active time — sirf phone pe", McuStore.learning) { McuStore.learning = it })
         c.addView(UiKit.toggleRow(this, "🗣️", "Alag awaaz (pitch/speed)", "Phone voice mein teeno ki apni awaaz", McuStore.mcuVoices) { McuStore.mcuVoices = it })
         c.addView(UiKit.section(this, "Khud se batana (proactive)"))
         val cfg = McuStore.proactive
-        c.addView(UiKit.toggleRow(this, "🔋", "Battery kam (${cfg.batteryAt}%)", "Friday bata dega", cfg.battery) { McuStore.proactive = McuStore.proactive.copy(battery = it) })
+        c.addView(UiKit.toggleRow(this, "🔋", "Battery kam (${cfg.batteryAt}%)", "Karen bata dega", cfg.battery) { McuStore.proactive = McuStore.proactive.copy(battery = it) })
         c.addView(UiKit.toggleRow(this, "🌅", "Subah ka brief (${VideoNudge.hm(cfg.morningMin)})", "Mausam, aaj ka video, cricket match ho to", cfg.morning) { McuStore.proactive = McuStore.proactive.copy(morning = it) })
         c.addView(UiKit.toggleRow(this, "💡", "Interest wale tips", "Din mein ek, aapki pasand ke hisaab se", cfg.tips) { McuStore.proactive = McuStore.proactive.copy(tips = it) })
         c.addView(UiKit.toggleRow(this, "📊", "Hafte ka summary (Ravivar shaam)", "\"is hafte 3 Python videos…\"", cfg.weekly) { McuStore.proactive = McuStore.proactive.copy(weekly = it) })
@@ -80,7 +79,7 @@ class RolesActivity : Activity() {
         super.onCreate(b); McuUi.init(this)
         val (root, c, foot) = UiKit.screen(this); setContentView(root); Perms.applyInsets(root)
         c.addView(UiKit.appBar(this, "🧩 Kaam ka batwara", { finish() }))
-        c.addView(UiKit.helper(this, "Kaun sa kaam kaun karega, aap decide karo. Jiska kaam nahi, wo khud nahi karega — bolega \"Ye Friday ka kaam hai sir, usse de raha hoon\" aur de dega."))
+        c.addView(UiKit.helper(this, "Kaun sa kaam kaun karega, aap decide karo. Jiska kaam nahi, wo khud nahi karega — bolega \"Ye Karen ka kaam hai sir, usse de raha hoon\" aur de dega."))
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; c.addView(body)
         foot.addView(UiKit.secondary(this, "↩️ Default pe wapas") { McuStore.roles = RoleBook.DEFAULTS; render() })
         render()
@@ -127,10 +126,10 @@ class ProfileActivity : Activity() {
     fun render() {
         val c = body; c.removeAllViews()
         val now = System.currentTimeMillis(); val p = McuStore.profile()
-        c.addView(UiKit.helper(this, "Ye sab aapki baaton, Friday se khole gaye apps, video topics aur aapke active time se seekha hai. Sab sirf is phone pe hai. ✕ dabake koi bhi cheez bhool jao."))
+        c.addView(UiKit.helper(this, "Ye sab aapki baaton, Karen se khole gaye apps, video topics aur aapke active time se seekha hai. Sab sirf is phone pe hai. ✕ dabake koi bhi cheez bhool jao."))
         c.addView(UiKit.box(this, ok = !p.isEmpty()).apply {
             addView(UiKit.label(this@ProfileActivity, "📋 Is hafte"))
-            addView(UiKit.text(this@ProfileActivity, if (p.isEmpty()) "Abhi kuch nahi seekha. Friday se baat karte raho." else p.weeklySummary(now).replaceFirstChar { it.uppercase() } + ".", 15f, UiKit.TEXT))
+            addView(UiKit.text(this@ProfileActivity, if (p.isEmpty()) "Abhi kuch nahi seekha. Karen se baat karte raho." else p.weeklySummary(now).replaceFirstChar { it.uppercase() } + ".", 15f, UiKit.TEXT))
         })
         c.addView(UiKit.section(this, "Pasand / interests"))
         val ints = p.interests(now, 10); val rising = p.rising(now).toSet()
@@ -147,7 +146,7 @@ class ProfileActivity : Activity() {
         }
         c.addView(UiKit.section(this, "Active time"))
         c.addView(UiKit.text(this, p.activeHours(3).joinToString(", ") { p.hourLabel(it) }.ifBlank { "—" }, 15f, UiKit.TEXT))
-        c.addView(UiKit.section(this, "Apps (Friday se khole)"))
+        c.addView(UiKit.section(this, "Apps (Karen se khole)"))
         val apps = p.topApps(6)
         if (apps.isEmpty()) c.addView(UiKit.helper(this, "—"))
         else c.addView(UiKit.chips(this, apps.map { a -> UiKit.chip(this, "$a ✕").apply { isClickable = true; setOnClickListener { p.forgetApp(a); McuStore.saveProfile(); render() } } }))
@@ -175,7 +174,7 @@ class VideoReminderActivity : Activity() {
     fun render() {
         val c = body; c.removeAllViews()
         val st = McuStore.nudge; val now = System.currentTimeMillis()
-        c.addView(UiKit.helper(this, "Friday yaad dilayegi: time pe video mark nahi hua to notification + 3 topic ideas. Late hua to 2 aur 4 ghante baad dheere se dobara. Kai din video nahi aaya to bhi bolegi."))
+        c.addView(UiKit.helper(this, "Karen yaad dilayegi: time pe video mark nahi hua to notification + 3 topic ideas. Late hua to 2 aur 4 ghante baad dheere se dobara. Kai din video nahi aaya to bhi bolegi."))
         c.addView(UiKit.toggleRow(this, "🔔", "Reminder ON", VideoNudge.describe(st), st.enabled) { McuStore.nudge = McuStore.nudge.copy(enabled = it); render() })
         c.addView(UiKit.section(this, "Kis din"))
         val names = listOf("", "Ravi", "Som", "Mangal", "Budh", "Guru", "Shukra", "Shani")
@@ -183,11 +182,11 @@ class VideoReminderActivity : Activity() {
             UiKit.chip(this, names[d], if (d in st.days) UiKit.ChipKind.OK else UiKit.ChipKind.NORMAL).apply { isClickable = true; setOnClickListener {
                 val ds = McuStore.nudge.days.toMutableSet(); if (!ds.remove(d)) ds.add(d); if (ds.isNotEmpty()) McuStore.nudge = McuStore.nudge.copy(days = ds); render() } }
         }))
-        c.addView(UiKit.valueRow(this, "⏰", "Video ka time", "Is time tak video mark nahi hua to Friday bolegi", VideoNudge.hm(st.atMin)) {
+        c.addView(UiKit.valueRow(this, "⏰", "Video ka time", "Is time tak video mark nahi hua to Karen bolegi", VideoNudge.hm(st.atMin)) {
             TimePickerDialog(this, { _, h, m -> McuStore.nudge = McuStore.nudge.copy(atMin = h * 60 + m); render() }, st.atMin / 60, st.atMin % 60, false).show()
         })
         c.addView(UiKit.valueRow(this, "🎯", "Din mein kitne video", "Itne mark hone pe us din ka reminder band", "${st.perDay}") { McuStore.nudge = McuStore.nudge.copy(perDay = st.perDay % 3 + 1); render() })
-        c.addView(UiKit.valueRow(this, "📈", "Bhool gaya alert", "Itne din video na aaye to Friday bolegi", "${st.gapDays} din") { McuStore.nudge = McuStore.nudge.copy(gapDays = if (st.gapDays >= 7) 2 else st.gapDays + 1); render() })
+        c.addView(UiKit.valueRow(this, "📈", "Bhool gaya alert", "Itne din video na aaye to Karen bolegi", "${st.gapDays} din") { McuStore.nudge = McuStore.nudge.copy(gapDays = if (st.gapDays >= 7) 2 else st.gapDays + 1); render() })
         val prof = McuStore.profile()
         c.addView(UiKit.valueRow(this, "🧠", "Mere uploads se time seekho", "${prof.uploads.size} video mark hue hain (3+ chahiye)", "Seekho") {
             val inf = VideoNudge.infer(prof.uploads, McuStore.tz)
@@ -226,7 +225,7 @@ class VoiceChatActivity : Activity(), Assistant.ConvoHook {
         super.onCreate(b); McuUi.init(this)
         val (root, c, foot) = UiKit.screen(this); setContentView(root); Perms.applyInsets(root)
         c.addView(UiKit.appBar(this, "🎙️ Bol ke baat", { finish() }))
-        c.addView(UiKit.helper(this, "Ek baar tap karo, phir bas bolte raho — jawab ke baad wo khud sunega. Naam lo: \"Friday, aaj ka hook likho\" / \"Friday, python loop samjhao\". \"Bas\" ya \"bye\" bolo to band."))
+        c.addView(UiKit.helper(this, "Ek baar tap karo, phir bas bolte raho — jawab ke baad wo khud sunega. Naam lo: \"Karen, aaj ka hook likho\" / \"Karen, python loop samjhao\". \"Bas\" ya \"bye\" bolo to band."))
         chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; c.addView(chips)
         talk = UiKit.text(this, "🎙️", 64f, Color.BLACK, bold = true).apply {
             gravity = Gravity.CENTER; isClickable = true; contentDescription = "Talk button"
@@ -241,14 +240,14 @@ class VoiceChatActivity : Activity(), Assistant.ConvoHook {
         lastAi = UiKit.text(this, "", 16f, UiKit.TEXT).apply { layoutParams = UiKit.lp(this@VoiceChatActivity, 8) }
         c.addView(lastYou); c.addView(lastAi)
         c.addView(UiKit.helper(this, "Beech mein rokna (barge-in): bolte waqt bade button pe tap karo, wo turant chup hoke sunega. Android mic aur speaker ek saath reliably nahi chala sakta, isliye awaaz se beech mein rokna tap se hota hai.").apply { layoutParams = UiKit.lp(this@VoiceChatActivity, 18) })
-        c.addView(UiKit.helper(this, "\"Hey Friday\" wake word Settings › Wake word mein pehle se hai (phone ka free recognizer, battery thodi zyada). Hindi/English dono samajhta hai (hi-IN / en-IN, Settings › language)."))
+        c.addView(UiKit.helper(this, "\"Hey Karen\" wake word Settings › Wake word mein pehle se hai (phone ka free recognizer, battery thodi zyada). Hindi/English dono samajhta hai (hi-IN / en-IN, Settings › language)."))
         foot.addView(UiKit.secondary(this, "⏹️ Band karo") { act(loop.on(VoiceLoop.Ev.Stop)); finish() })
         renderChips(); render()
     }
     private fun renderChips() {
         chips.removeAllViews()
-        listOf(Persona.JARVIS, Persona.FRIDAY, Persona.EDITH).forEachIndexed { i, p ->
-            chips.addView(McuUi.personaChip(this, p, Prefs.persona == p) { Persona.set(p); renderChips(); render() }, LinearLayout.LayoutParams(-2, -2).apply { if (i > 0) marginStart = UiKit.dp(this@VoiceChatActivity, 8); topMargin = UiKit.dp(this@VoiceChatActivity, 10) })
+        listOf(Persona.EDITH).forEachIndexed { i, p ->   // v1.68: one assistant chip (Karen), no switching
+            chips.addView(McuUi.personaChip(this, p, true) { render() }, LinearLayout.LayoutParams(-2, -2).apply { if (i > 0) marginStart = UiKit.dp(this@VoiceChatActivity, 8); topMargin = UiKit.dp(this@VoiceChatActivity, 10) })
         }
     }
     override fun onStart() { super.onStart(); Assistant.onState(stateL); Assistant.onLog(logL); Assistant.convoHook = this; Assistant.pauseWake(true) }
@@ -346,7 +345,7 @@ class AgentActivity : Activity() {
         if (steps.isEmpty()) {
             c.addView(UiKit.box(this).apply {
                 addView(UiKit.label(this@AgentActivity, "Abhi koi multi-step kaam nahi"))
-                addView(UiKit.helper(this@AgentActivity, "Bolke dekho:\n• \"Manali trip plan kar bike se, kal 6 baje alarm laga aur mummy ko message draft kar\"\n• \"Friday reel ka hook likh aur Friday python code likh\"\n• \"Torch on kar aur volume full kar\""))
+                addView(UiKit.helper(this@AgentActivity, "Bolke dekho:\n• \"Manali trip plan kar bike se, kal 6 baje alarm laga aur mummy ko message draft kar\"\n• \"Karen reel ka hook likh aur Karen python code likh\"\n• \"Torch on kar aur volume full kar\""))
             })
             return
         }

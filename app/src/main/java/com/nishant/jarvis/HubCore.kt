@@ -13,9 +13,9 @@ import java.util.Locale
  */
 object FeatureHub {
     enum class Section(val label: String, val emoji: String, val sub: String) {
-        JARVIS("Friday (boss) · phone, music & daily", "💜", "Phone control, baat-cheet, info, wallpaper, Desk Buddy"),
-        FRIDAY("Friday · YouTube, Insta & video", "🧡", "Editing, ideas, posts"),
-        EDITH("Friday · coding", "🔵", "Code, website, app, gadgets, Idea Lab, hacker guard"),
+        JARVIS("Karen (boss) · phone, music & daily", "💜", "Phone control, baat-cheet, info, wallpaper, Desk Buddy"),
+        FRIDAY("Karen · YouTube, Insta & video", "🧡", "Editing, ideas, posts"),
+        EDITH("Karen · coding", "🔵", "Code, website, app, gadgets, Idea Lab, hacker guard"),
         SETTINGS("Settings", "⚙️", "Jagana, awaaz, look, key")
     }
 
@@ -29,37 +29,37 @@ object FeatureHub {
             extraKeys = listOf("mode", "modes", "coding mode", "chill mode", "work mode", "shoot mode", "sleep mode", "game mode")),
         Feature("voice_chat", Section.JARVIS, "🗣️", "Bol ke baat (voice chat)", "Hands-free baat, jawab ke baad khud sunta hai", listOf("voice_chat")),
         Feature("pdf_chat", Section.JARVIS, "📄", "PDF se baat", "PDF / notes do, sawaal poocho — page number ke saath", listOf("pdf_chat")),
-        Feature("browser", Section.JARVIS, "🌐", "Friday Browser", "Tabs, downloads + AI agent (Flipkart/Amazon dhoondh)", listOf("browser")),
+        Feature("browser", Section.JARVIS, "🌐", "Karen Browser", "Tabs, downloads + AI agent (Flipkart/Amazon dhoondh)", listOf("browser")),
         Feature("image_ask", Section.JARVIS, "📷", "Photo se poocho", "Photo dikhao, sawaal poocho", listOf("image_ask")),
-        Feature("music", Section.JARVIS, "🎵", "Friday Music", "Gaane chalao · favourites · history", listOf("music")),
+        Feature("music", Section.JARVIS, "🎵", "Karen Music", "Gaane chalao · favourites · history", listOf("music")),
         Feature("live_info", Section.JARVIS, "📡", "Live: cricket · news · mausam · rates", "Ek tap mein aaj ka haal", listOf("cricket", "news", "weather", "rates"), open = "live_info",
             extraKeys = listOf("live info", "aaj ka haal", "live updates")),
         Feature("wallpaper", Section.JARVIS, "🖌️", "Wallpaper (Ready + AI + Live + 3D)", "Ready HD gallery · jo bolo wahi banega · live · 3D", listOf("wallpaper")),
         Feature("power", Section.JARVIS, "⚡", "Phone power", "Dashboard · app lock · files · health reminders", listOf("power", "dashboard", "app_lock", "files", "reminders")),   // v1.55: clap/shake → Settings › More › Jagana
         Feature("agent", Section.JARVIS, "✅", "Multi-step kaam", "Ek line mein kai kaam, checklist ke saath", listOf("agent")),
-        Feature("remote", Section.JARVIS, "📡", "Remote Friday", "Dusre phone se control · scheduled messages · phone kho gaya", listOf("remote", "remote_schedule", "remote_lost")),
+        Feature("remote", Section.JARVIS, "📡", "Remote Karen", "Dusre phone se control · scheduled messages · phone kho gaya", listOf("remote", "remote_schedule", "remote_lost")),
         Feature("connect_apps", Section.JARVIS, "🔗", "Connect apps", "WhatsApp · Drive · Calendar · Gmail · YouTube · Canva · koi bhi app", listOf("connect_apps", "yt_connect")),
-        Feature("telegram", Section.JARVIS, "✈️", "Telegram bot", "Telegram pe Friday se chat — sirf tumhara account", listOf("telegram")),
+        Feature("telegram", Section.JARVIS, "✈️", "Telegram bot", "Telegram pe Karen se chat — sirf tumhara account", listOf("telegram")),
         Feature("trip", Section.JARVIS, "🧭", "Trip planner", "Route, kharcha, din-wise plan · purane trips", listOf("trip", "trips")),
         Feature("radar", Section.JARVIS, "🌍", "Orbital Radar (globe)", "ISS, bhukamp, mausam, flights, live cams", listOf("radar")),
-        Feature("memory", Section.JARVIS, "🧠", "Memory Core", "Yaadein & profile: jo yaad rakhne ko bola + jo Friday ne seekha", listOf("memory", "profile")),
+        Feature("memory", Section.JARVIS, "🧠", "Memory Core", "Yaadein & profile: jo yaad rakhne ko bola + jo Karen ne seekha", listOf("memory", "profile")),
         Feature("gallery", Section.FRIDAY, "🖼️", "Gallery (images, 3D models)", "Banaye hue images aur 3D models", listOf("gallery")),
         // ---- FRIDAY
         Feature("video_editor", Section.FRIDAY, "🎬", "Video Editor", "1 video = Creator Reel · 2–10 = Edit Anything · Cartoon Short · Meri Videos · timeline",
             listOf("auto_edit", "edit_anything", "studio", "videos", "video_hub"), open = "video_editor", extraKeys = listOf("video editor", "editor", "editing", "video edit")),
-        Feature("friday_studio", Section.FRIDAY, "💡", "Friday Creator Studio", "Ideas · YouTube pack · Insta pack · calendar + reminder · comment reply",
+        Feature("friday_studio", Section.FRIDAY, "💡", "Karen Creator Studio", "Ideas · YouTube pack · Insta pack · calendar + reminder · comment reply",
             listOf("friday_studio", "video_pack", "insta_pack", "calendar", "video_reminder", "comment_reply", "creator_desk", "ai_edit")),
         Feature("post_scheduler", Section.FRIDAY, "📤", "Auto-post", "Insta/YouTube pe time pe post · Drive se Auto-Pilot", listOf("post_scheduler", "autopilot")),
         Feature("scene3d", Section.FRIDAY, "🧊", "3D Scene Studio", "Bolke 3D scene, ghumao, reel video", listOf("scene3d")),
         // ---- EDITH
         Feature("video_player", Section.FRIDAY, "▶️", "Video player (MX jaisa)", "Phone ki videos · MP4, MKV, WebM · speed, audio track, subtitles (SRT/VTT)", listOf("video_player")),   // v0.9.0
-        Feature("code_studio", Section.EDITH, "💻", "Friday Code Studio", "Har language: run, input, auto-fix, ZIP, website live · purane projects bhi", listOf("code_studio", "edith", "code_library")),
+        Feature("code_studio", Section.EDITH, "💻", "Karen Code Studio", "Har language: run, input, auto-fix, ZIP, website live · purane projects bhi", listOf("code_studio", "edith", "code_library")),
         Feature("app_builder", Section.EDITH, "📱", "App Builder (CodeAssist)", "Bolke Android app · 11 ready apps · CodeAssist mein ▶ Run · error theek karo", listOf("app_builder")),   // v1.40
         Feature("designer", Section.EDITH, "🤖", "Gadget / Robot Designer", "AI design, 3D, wiring, code, parts, STL", listOf("designer")),
         Feature("idea_lab", Section.EDITH, "💡", "Idea Lab", "App/product idea → plan → test page → code", listOf("idea_lab")),   // v1.62: own voice/home entry (was Settings-only)
         Feature("ai_creator", Section.EDITH, "🧪", "AI Creator (apni AI)", "Apni AI banao + AI web apps (chatbot, quiz…)", listOf("ai_creator", "edith_ai_apps")),
         // ---- Settings
-        Feature("wake_test", Section.SETTINGS, "🎙️", "Wake word (“Friday” bolke jagao)", "ON/OFF + test · taali / phone hilana", listOf("wake_test", "gestures")),
+        Feature("wake_test", Section.SETTINGS, "🎙️", "Wake word (“Karen” bolke jagao)", "ON/OFF + test · taali / phone hilana", listOf("wake_test", "gestures")),
         Feature("voices", Section.SETTINGS, "🗣️", "Awaaz, bhasha & greeting", "36 voices · 🌐 35 bhashayein (Tamil, Spanish…) · app kholte hi kya bole", listOf("voices", "greeting", "bhasha")),
         Feature("look", Section.SETTINGS, "🎨", "Look", "Dark/light, colour, text · HUD style · character", listOf("look", "hud", "character")),
         Feature("mcu_hub", Section.SETTINGS, "🤝", "AI team", "Kaam ka batwara · rules · khud se batana", listOf("mcu_hub", "roles")),

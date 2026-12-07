@@ -334,7 +334,7 @@ object TempHost {
         Host("litterbox", "https://litterbox.catbox.moe/resources/internals/api.php", 1000L * 1024 * 1024, mapOf("reqtype" to "fileupload", "time" to "1h"), "fileToUpload"),
         Host("uguu", "https://uguu.se/upload", 128L * 1024 * 1024, emptyMap(), "files[]"),
         Host("tmpfiles", "https://tmpfiles.org/api/v1/upload", 100L * 1024 * 1024, emptyMap(), "file"))
-    fun req(h: Host, file: File, mime: String) = SocialHttp.Req("POST", h.url, mapOf("User-Agent" to "Friday/1.60.1 (Android)"),
+    fun req(h: Host, file: File, mime: String) = SocialHttp.Req("POST", h.url, mapOf("User-Agent" to "Karen/1.60.1 (Android)"),
         SocialHttp.Body.Multipart(h.fields, h.fileField, file, "jarvis_" + file.length() + (if (mime.startsWith("image")) ".jpg" else ".mp4"), mime))
     /** Direct-download https URL from each host's answer, else null. */
     fun parse(h: Host, body: String): String? = when (h.name) {

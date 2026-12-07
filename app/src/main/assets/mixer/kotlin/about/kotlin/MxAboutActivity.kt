@@ -38,7 +38,7 @@ class MxAboutActivity : Activity() {
             val i = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_SUBJECT, name)
-                putExtra(Intent.EXTRA_TEXT, "Mera app \"$name\" (v$version) dekho! ISHA App Mixer (JARVIS) se bana 🧩")
+                putExtra(Intent.EXTRA_TEXT, "Mera app \"$name\" (v$version) dekho! Karen App Mixer (Karen) se bana 🧩")
             }
             try {
                 startActivity(Intent.createChooser(i, "App share karo"))

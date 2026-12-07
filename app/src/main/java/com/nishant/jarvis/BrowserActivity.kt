@@ -65,12 +65,12 @@ object SitePublish {
         ". Hamesha ke liye: neeche \"Claim this site\" dabao → free Netlify account (Google/GitHub/email, unke hi page pe) → link hamesha live, bina password. Ek baar login ke baad agli baar seedha tumhare account mein publish hoga."
     else "\nTumhare Netlify account mein save hai — hamesha live."
 
-    val GUIDE = """🚀 Website free mein live (JARVIS Browser se):
-1. ISHA/Code Studio mein 🚀 Publish dabao — JARVIS Browser mein Netlify Drop khulega aur site ki ZIP khud daal dega.
+    val GUIDE = """🚀 Website free mein live (Karen Browser se):
+1. Karen/Code Studio mein 🚀 Publish dabao — Karen Browser mein Netlify Drop khulega aur site ki ZIP khud daal dega.
 2. 5-10 sec mein https://….netlify.app link aa jayega.
 3. Pehli baar: link 1 ghante ka + password wala hota hai. "Claim this site" dabao → Netlify pe free account (Google se 1 tap) → hamesha live.
-4. Uske baad JARVIS Browser mein login yaad rahega — har publish seedha tumhare account mein.
-Koi API key nahi, password JARVIS kabhi nahi dekhta (wo Netlify ke page pe hi daloge)."""
+4. Uske baad Karen Browser mein login yaad rahega — har publish seedha tumhare account mein.
+Koi API key nahi, password Karen kabhi nahi dekhta (wo Netlify ke page pe hi daloge)."""
 
     fun start(ctx: Context, name: String, files: Map<String, String>, ref: String) {
         canPublish(files)?.let { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show(); return }
@@ -177,7 +177,7 @@ class BrowserActivity : Activity() {
         stepsScroll = ScrollView(this).apply { setBackgroundColor(0xFF06121A.toInt()); addView(stepsBox); visibility = View.GONE }
         col.addView(stepsScroll, LinearLayout.LayoutParams(-1, dp(210)))
         val ag = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(6), dp(4), dp(6), dp(6)) }
-        agentInput = UiKit.field(this, "🕹️ Friday ko bolo: Flipkart pe 500 ke andar earphones dhoondh", "").apply { setSingleLine(true); imeOptions = EditorInfo.IME_ACTION_GO; textSize = 14f
+        agentInput = UiKit.field(this, "🕹️ Karen ko bolo: Flipkart pe 500 ke andar earphones dhoondh", "").apply { setSingleLine(true); imeOptions = EditorInfo.IME_ACTION_GO; textSize = 14f
             setOnEditorActionListener { _, a, _ -> if (a == EditorInfo.IME_ACTION_GO) { startTask(text.toString()); setText(""); true } else false } }
         ag.addView(agentInput, LinearLayout.LayoutParams(0, -2, 1f))
         ag.addView(UiKit.chip(this, "🎤").apply { setOnClickListener { voice() } })
@@ -327,7 +327,7 @@ class BrowserActivity : Activity() {
             is BrowserAgent.Guard.Block -> { log("🛑 ${gd.why}", UiKit.ACCENT); say(gd.why); resumeChip(); return }
             is BrowserAgent.Guard.Confirm -> {
                 js("JA.highlight('${a.i}','❓')") {}
-                AlertDialog.Builder(this).setTitle("Pakka?").setMessage(gd.why + "\n\n(Friday bina tumhare OK ke kuch kharidta/bhejta nahi.)")
+                AlertDialog.Builder(this).setTitle("Pakka?").setMessage(gd.why + "\n\n(Karen bina tumhare OK ke kuch kharidta/bhejta nahi.)")
                     .setPositiveButton("Haan, dabao") { _, _ -> allowRiskyOnce = true; act(a, s) }.setNegativeButton("Nahi") { _, _ -> log("✋ Ruk gaya (tumne mana kiya).", UiKit.DIM); task = null }.show()
                 return
             }
@@ -339,7 +339,7 @@ class BrowserActivity : Activity() {
             "click" -> { log("👆 Click: \"${el?.text?.take(40) ?: a.i}\""); history.add("clicked [${a.i}] ${el?.text?.take(40)}"); waitingLoad = true
                 js("JA.click('${a.i}',$risky)") { ui.postDelayed({ if (waitingLoad) { waitingLoad = false; continueTask() } }, 3500) } }
             "type" -> { log("⌨️ Type: \"${a.text.take(40)}\"" + if (a.submit) " + Enter" else ""); history.add("typed '${a.text.take(40)}' in [${a.i}]"); waitingLoad = a.submit
-                js("JA.type('${a.i}',${JSONObject.quote(a.text)},${a.submit})") { r -> if (r.contains("\"secret\":true")) { log("🛑 Password/OTP Friday nahi bharti — tum khud bharo.", UiKit.ACCENT); task = null } else ui.postDelayed({ if (waitingLoad) { waitingLoad = false }; continueTask() }, if (a.submit) 3500 else 900) } }
+                js("JA.type('${a.i}',${JSONObject.quote(a.text)},${a.submit})") { r -> if (r.contains("\"secret\":true")) { log("🛑 Password/OTP Karen nahi bharti — tum khud bharo.", UiKit.ACCENT); task = null } else ui.postDelayed({ if (waitingLoad) { waitingLoad = false }; continueTask() }, if (a.submit) 3500 else 900) } }
             "scroll" -> { log("↕️ Scroll"); history.add("scrolled"); js("JA.scroll('${if (a.text == "up") "up" else "down"}')") { ui.postDelayed({ continueTask() }, 1200) } }
             "open" -> { log("🌐 Khol raha hoon: ${a.url.take(60)}"); history.add("opened ${a.url.take(80)}"); waitingLoad = true; load(a.url) }
             "back" -> { log("◀ Wapas"); history.add("went back"); waitingLoad = true; web()?.goBack() }
@@ -407,7 +407,7 @@ class BrowserActivity : Activity() {
         try {
             val name = URLUtil.guessFileName(u, cd, mime)
             val r = DownloadManager.Request(Uri.parse(u)).setMimeType(mime).addRequestHeader("User-Agent", ua)
-                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED).setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "Friday/$name")
+                .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED).setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "Karen/$name")
             CookieManager.getInstance().getCookie(u)?.let { r.addRequestHeader("Cookie", it) }
             (getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager).enqueue(r)
             BrowserStore.addDownload(this, name, u); toast("⬇️ Download: $name")
@@ -421,7 +421,7 @@ class BrowserActivity : Activity() {
             js("JA.publish()") { r ->
                 if (r.contains("\"ok\":true")) { pubInjected = true; log("📦 ZIP daal di (${z.length() / 1024} KB) — Netlify upload kar raha hai…", UiKit.DIM); ui.postDelayed({ publishStep() }, 3000) }
                 else if (pubTries++ < 6) ui.postDelayed({ publishStep() }, 2500)
-                else { log("⚠️ Netlify ka drop box nahi mila. Neeche \"browse to upload\" pe tap karke Download/Friday se ZIP chuno.", UiKit.ACCENT); PublicFiles.saveDownload(this, z, z.name, "application/zip") }
+                else { log("⚠️ Netlify ka drop box nahi mila. Neeche \"browse to upload\" pe tap karke Download/Karen se ZIP chuno.", UiKit.ACCENT); PublicFiles.saveDownload(this, z, z.name, "application/zip") }
             }
             return
         }
@@ -451,7 +451,7 @@ class BrowserActivity : Activity() {
     }
     private fun downloadsDialog() {
         val d = BrowserStore.list(this, "downloads")
-        AlertDialog.Builder(this).setTitle("⬇️ Downloads (Download/Friday)").setItems((d.map { it.title } + "📂 Saare downloads kholo").toTypedArray()) { _, w ->
+        AlertDialog.Builder(this).setTitle("⬇️ Downloads (Download/Karen)").setItems((d.map { it.title } + "📂 Saare downloads kholo").toTypedArray()) { _, w ->
             try { startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) } catch (_: Exception) {}
         }.show()
     }

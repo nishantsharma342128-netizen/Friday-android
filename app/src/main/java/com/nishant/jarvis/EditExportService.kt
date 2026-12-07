@@ -64,7 +64,7 @@ class EditExportService : Service() {
 
         fun doneNotification(ctx: Context, ok: Boolean, msg: String, output: String?): Notification {
             channels(ctx)
-            val b = builder(ctx, CH_DONE).setContentTitle(if (ok) "Friday: Video ready ✅" else "Friday: edit ruk gaya").setContentText(msg)
+            val b = builder(ctx, CH_DONE).setContentTitle(if (ok) "Karen: Video ready ✅" else "Karen: edit ruk gaya").setContentText(msg)
                 .setAutoCancel(true).setContentIntent(openEditor(ctx))
             if (ok && output != null) {
                 val send = Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, android.net.Uri.parse(output)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -111,7 +111,7 @@ class EditExportService : Service() {
             val cancel = PendingIntent.getService(ctx, 8, Intent(ctx, EditExportService::class.java).setAction(ACTION_CANCEL), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             @Suppress("DEPRECATION")
             // v1.48: "Step 4/5: Video encode… 63%  •  ~2 min baaki" (the runner's real stages: analyse, plan, overlays, encode, save)
-            return builder(ctx, CH).setContentTitle(V148Steps.title(pct, msg, etaSec)).setSubText("Friday video edit").setContentText(msg)
+            return builder(ctx, CH).setContentTitle(V148Steps.title(pct, msg, etaSec)).setSubText("Karen video edit").setContentText(msg)
                 .setProgress(100, pct.coerceIn(0, 100), pct <= 0).setOngoing(true).setOnlyAlertOnce(true)
                 .setContentIntent(openEditor(ctx)).addAction(Notification.Action.Builder(null, "Cancel", cancel).build()).build()
         }

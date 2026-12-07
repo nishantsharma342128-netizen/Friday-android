@@ -121,7 +121,7 @@ class ExportLog(val device: String, val sdk: Int, val source: String) {
 
     fun text(): String {
         val sb = StringBuilder()
-        sb.append("Friday export v").append(AppVersion.NAME).append(" (").append(AppVersion.CODE).append(") | Android ").append(sdk).append(" | ").append(ExportSupport.clean(device, 48)).append('\n')
+        sb.append("Karen export v").append(AppVersion.NAME).append(" (").append(AppVersion.CODE).append(") | Android ").append(sdk).append(" | ").append(ExportSupport.clean(device, 48)).append('\n')
         sb.append("Source: ").append(source).append('\n')
         if (plan.isNotBlank()) sb.append(plan.trimEnd()).append('\n')
         sb.append("Result: ").append(final ?: "FAILED").append('\n')

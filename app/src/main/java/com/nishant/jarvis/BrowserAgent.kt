@@ -136,7 +136,7 @@ Prefer the site's own search box. "read" = you need the page text. "done" when t
         when (a.kind) {
             "type" -> {
                 if (el == null) return Guard.Block("Wo field nahi mila")
-                if (el.secret || Regex("(?i)password|passcode|otp|cvv|card number|pin").containsMatchIn(el.name + " " + el.ph + " " + el.text)) return Guard.Block("Password/OTP/card Friday kabhi nahi bharti — tum khud bharo.")
+                if (el.secret || Regex("(?i)password|passcode|otp|cvv|card number|pin").containsMatchIn(el.name + " " + el.ph + " " + el.text)) return Guard.Block("Password/OTP/card Karen kabhi nahi bharti — tum khud bharo.")
                 if (Regex("\\b\\d{12,19}\\b").containsMatchIn(a.text)) return Guard.Block("Card number jaisa kuch type nahi karunga.")
                 if (a.submit && RISKY.containsMatchIn(s.elements.filter { it.risky }.joinToString(" ") { it.text }) && Regex("(?i)checkout|payment|order|cart").containsMatchIn(s.url)) return Guard.Confirm("Ye form bhejna hai (\"${el.text.take(30)}\") — pakka?")
             }

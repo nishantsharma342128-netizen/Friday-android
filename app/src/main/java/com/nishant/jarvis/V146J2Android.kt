@@ -160,7 +160,7 @@ object J2Briefing {
     /** Alarm: speak + notification, then tomorrow. */
     fun fire(ctx: Context) {
         val b = build(ctx)
-        J2Speak.notify(ctx, "jarvis_brief", "Friday morning briefing", 8601, "☀️ Friday briefing", b.card)
+        J2Speak.notify(ctx, "jarvis_brief", "Karen morning briefing", 8601, "☀️ Karen briefing", b.card)
         J2Speak.say(ctx, b.spoken)
         arm(ctx)
     }
@@ -180,7 +180,7 @@ object J2Cricket {
         val m = ans?.matches?.firstOrNull { (it.t1 + " " + it.t2 + " " + it.t1s + " " + it.t2s).lowercase(Locale.ROOT).contains(team.lowercase(Locale.ROOT).take(5)) || (team == "india" && Regex("\\bIND\\b").containsMatchIn(it.t1s + " " + it.t2s)) }
         if (m == null || m.preview) {
             val miss = sp.getInt("cric_miss", 0) + 1
-            if (miss > 48) { off(ctx); J2Speak.notify(ctx, "jarvis_cricket", "Friday cricket alerts", 8602, "🏏 Score alert band", "${team.replaceFirstChar { it.uppercase() }} ka 8 ghante tak koi live match nahi mila, alert band kar diya."); return emptyList() }
+            if (miss > 48) { off(ctx); J2Speak.notify(ctx, "jarvis_cricket", "Karen cricket alerts", 8602, "🏏 Score alert band", "${team.replaceFirstChar { it.uppercase() }} ka 8 ghante tak koi live match nahi mila, alert band kar diya."); return emptyList() }
             sp.edit().putInt("cric_miss", miss).apply(); J2Alarm.at(ctx, J2Alarm.A_CRIC, System.currentTimeMillis() + 10 * 60_000L, false); return emptyList()
         }
         val now = J2Score.snap(m)
@@ -188,7 +188,7 @@ object J2Cricket {
         sp.edit().putString("cric_snap", now.enc()).putInt("cric_miss", 0).apply()
         if (ev.isNotEmpty()) {
             val text = ev.joinToString("\n") { it.text } + "\n" + CricketLive.scoreLine(m)
-            J2Speak.notify(ctx, "jarvis_cricket", "Friday cricket alerts", 8602, ev.last().text, text, high = true)
+            J2Speak.notify(ctx, "jarvis_cricket", "Karen cricket alerts", 8602, ev.last().text, text, high = true)
             J2Speak.say(ctx, ev.joinToString(". ") { it.text.replace(Regex("[🏏🏆!]"), "").trim() })
         }
         if (now.complete) off(ctx) else J2Alarm.at(ctx, J2Alarm.A_CRIC, System.currentTimeMillis() + (if (m.live) 3 else 8) * 60_000L, false)
@@ -234,7 +234,7 @@ object J2See {
         val img = image(ctx) ?: return noImage("vision_ask", "us cheez")
         val q = question.ifBlank { "Is photo mein kya hai?" }
         try {
-            val a = J2Vision.ask(ctx, q, img.first, "Tum Friday ho, ek Hinglish phone assistant. Photo dekh ke short, sahi Hinglish (Roman) mein 1-3 line jawab do. Andaza ho to bolo. Markdown mat use karo.", 500)
+            val a = J2Vision.ask(ctx, q, img.first, "Tum Karen ho, ek Hinglish phone assistant. Photo dekh ke short, sahi Hinglish (Roman) mein 1-3 line jawab do. Andaza ho to bolo. Markdown mat use karo.", 500)
             return HandsFree.show("vision_ask", "📷 ${a.text}\n— ${a.by}", a.text, mapOf("text" to a.text, "title" to a.text.take(80)))
         } catch (_: Throwable) {}
         val b = bitmap(img.first)
@@ -282,7 +282,7 @@ object J2Music {
         val q = J2Mood.build(q0.ifBlank { if (mood.isBlank() && a["artist"].isNullOrBlank()) heard else "" }, mood, a["artist"])
             ?: return HandsFree.show("music_play", "🎵 Kaunsa gaana? Bolo: \"arijit ke gaane bajao\" ya \"gym wale gaane\".")
         run(ctx, MusicCmd.Cmd.Play(q.query, q.label, q.collection))
-        return HandsFree.show("music_play", "🎵 ${q.label.replaceFirstChar { it.uppercase() }} — Friday Music mein chala raha hoon" + (if (mood.isNotBlank()) " (${J2Mood.MOODS[mood]?.first})" else ""), "${q.label} chala raha hoon.", mapOf("title" to q.label, "query" to q.query))
+        return HandsFree.show("music_play", "🎵 ${q.label.replaceFirstChar { it.uppercase() }} — Karen Music mein chala raha hoon" + (if (mood.isNotBlank()) " (${J2Mood.MOODS[mood]?.first})" else ""), "${q.label} chala raha hoon.", mapOf("title" to q.label, "query" to q.query))
     }
     fun control(ctx: Context, action: String, heard: String): HfResults.R {
         val act = action.ifBlank { val t = HfText.norm(heard); when { Regex("\\b(?:agla|agle|next)\\b").containsMatchIn(t) -> "next"; Regex("\\b(?:pichla|previous|pehle wala)\\b").containsMatchIn(t) -> "previous"
@@ -296,7 +296,7 @@ object J2Music {
         if (minutes <= 0) { J2Store.sp(ctx).edit().remove("sleep_at").apply(); J2Alarm.cancel(ctx, J2Alarm.A_SLEEP); return HandsFree.show("music_sleep_timer", "😴 Sleep timer hata diya.", "Sleep timer hata diya.") }
         val at = System.currentTimeMillis() + minutes * 60_000L
         J2Store.sp(ctx).edit().putLong("sleep_at", at).apply(); J2Alarm.at(ctx, J2Alarm.A_SLEEP, at)
-        return HandsFree.show("music_sleep_timer", "😴 Sleep timer: $minutes min baad gaana band (Friday Music + baaki apps ka bhi).", "Theek hai, $minutes minute baad gaana band kar dunga.", mapOf("minutes" to minutes.toString()))
+        return HandsFree.show("music_sleep_timer", "😴 Sleep timer: $minutes min baad gaana band (Karen Music + baaki apps ka bhi).", "Theek hai, $minutes minute baad gaana band kar dunga.", mapOf("minutes" to minutes.toString()))
     }
     /** Timer fired: stop JARVIS Music + take audio focus so Spotify / YT Music / others pause too. */
     fun sleepFire(ctx: Context) {
@@ -308,7 +308,7 @@ object J2Music {
             am.requestAudioFocus(req)
             Handler(Looper.getMainLooper()).postDelayed({ try { am.abandonAudioFocusRequest(req) } catch (_: Throwable) {} }, 1500)
         } catch (_: Throwable) {}
-        J2Speak.notify(ctx, "jarvis_hf", "Friday answers", 8604, "😴 Sleep timer", "Gaana band kar diya. Good night!")
+        J2Speak.notify(ctx, "jarvis_hf", "Karen answers", 8604, "😴 Sleep timer", "Gaana band kar diya. Good night!")
     }
 }
 
@@ -386,7 +386,7 @@ object J2Drive {
         val i = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, ShareProvider.uri(f)).putExtra(Intent.EXTRA_TEXT, txt).putExtra(Intent.EXTRA_SUBJECT, name)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK).setPackage("com.google.android.apps.docs")
         val ok = try { ctx.startActivity(i); true } catch (_: Throwable) { false }
-        return HandsFree.show("drive_save_result", if (ok) "☁️ Drive ka \"Save\" khul gaya — folder chuno aur Save dabao. (Connect apps → Drive folder link karoge to agli baar seedha save hoga.)" else "☁️ Phone mein Google Drive app nahi mila. File Friday mein save hai: $name",
+        return HandsFree.show("drive_save_result", if (ok) "☁️ Drive ka \"Save\" khul gaya — folder chuno aur Save dabao. (Connect apps → Drive folder link karoge to agli baar seedha save hoga.)" else "☁️ Phone mein Google Drive app nahi mila. File Karen mein save hai: $name",
             if (ok) "Drive khul gaya, Save dabao." else "Drive app nahi mila.", mapOf("file" to name, "text" to txt))
     }
 }
@@ -410,14 +410,14 @@ object J2TripTools {
     fun weatherFire(ctx: Context) {
         val p = J2Store.sp(ctx).getString("trip_wx", null)?.split(",") ?: return
         val line = try { Weather.speak(Weather.fetch(p[0].toDouble(), p[1].toDouble(), p.drop(2).joinToString(","))) } catch (_: Throwable) { null } ?: return
-        J2Speak.notify(ctx, "jarvis_brief", "Friday morning briefing", 8605, "🧳 Aaj safar hai — ${p.drop(2).joinToString(",")}", line)
+        J2Speak.notify(ctx, "jarvis_brief", "Karen morning briefing", 8605, "🧳 Aaj safar hai — ${p.drop(2).joinToString(",")}", line)
         J2Speak.say(ctx, "Boss, aaj safar ka din hai. $line")
         J2Store.sp(ctx).edit().remove("trip_wx").apply()
     }
     /** The PDF's content: (line, style 0 body / 1 heading / 2 title). */
     fun lines(t: TripResult): List<Pair<String, Int>> {
         val l = ArrayList<Pair<String, Int>>()
-        l.add("Friday Trip — ${t.from.name} → ${t.to.name}" to 2)
+        l.add("Karen Trip — ${t.from.name} → ${t.to.name}" to 2)
         l.add("${t.req.mode?.label ?: ""} · ${t.days.size} din · shuru ${t.startDate.ifBlank { "—" }} · kharcha ≈ ${TripMoney.rs(t.cost.total)}".trim(' ', '·') to 0)
         l.add("" to 0); l.add("Din-wise plan" to 1)
         days(t).forEach { d -> l.add("Din ${d.n} (${java.text.SimpleDateFormat("EEE d MMM", Locale.US).format(java.util.Date(d.at))}): ${d.text}" to 0) }
@@ -470,13 +470,13 @@ object J2DailyWall {
     fun fire(ctx: Context) {
         val d = get(ctx) ?: return
         val r = try { ReadyApply.applyNow(ctx, d.category, null) } catch (e: Throwable) { Triple(false, "Wallpaper nahi badla: ${e.message?.take(40)}", null) }
-        if (!r.first) J2Speak.notify(ctx, "jarvis_hf", "Friday answers", 8603, "🖼️ Roz ka wallpaper", r.second)
+        if (!r.first) J2Speak.notify(ctx, "jarvis_hf", "Karen answers", 8603, "🖼️ Roz ka wallpaper", r.second)
         arm(ctx)
     }
     /** Latest gallery photo → wallpaper (voice). The Share route is V146J2WallShareActivity. */
     fun fromLatestPhoto(ctx: Context): HfResults.R {
         val perm = if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_IMAGES else Manifest.permission.READ_EXTERNAL_STORAGE
-        if (ctx.checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) return HandsFree.show("wallpaper_photo", "🖼️ Photo padhne ki permission nahi hai. Gallery mein photo kholo → Share → JARVIS \"Wallpaper banao\" chuno.")
+        if (ctx.checkSelfPermission(perm) != PackageManager.PERMISSION_GRANTED) return HandsFree.show("wallpaper_photo", "🖼️ Photo padhne ki permission nahi hai. Gallery mein photo kholo → Share → Karen \"Wallpaper banao\" chuno.")
         val jpg = try { J2See.latestPhoto(ctx, Long.MAX_VALUE) } catch (_: Throwable) { null } ?: return HandsFree.show("wallpaper_photo", "🖼️ Gallery mein koi photo nahi mili.")
         val f = File(ctx.cacheDir, "j2_wall_in.jpg"); f.writeBytes(jpg)
         val r = WallApply.apply(ctx, f, WallTarget.BOTH, "photo", "photo")
@@ -527,7 +527,7 @@ object V146J2Translator {
         Thread {
             val out = translate(ctx, text, turn.to)
             if (out.isNullOrBlank()) say("Translate ke liye AI key chahiye (Gemini ya Groq). Translator band karne ke liye bolo translator band.")
-            else { try { Assistant.addLog("Friday", "🗣️ ${J2Trans.name(turn.from)} → ${J2Trans.name(turn.to)}: $out") } catch (_: Throwable) {}; say(out) }
+            else { try { Assistant.addLog("Karen", "🗣️ ${J2Trans.name(turn.from)} → ${J2Trans.name(turn.to)}: $out") } catch (_: Throwable) {}; say(out) }
         }.apply { isDaemon = true }.start()
         return true
     }

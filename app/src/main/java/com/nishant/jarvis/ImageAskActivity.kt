@@ -86,7 +86,7 @@ class ImageAskActivity : Activity() {
         try {
             val i = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
             if (Build.VERSION.SDK_INT >= 29) {
-                val v = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, "jarvis_ask_${System.currentTimeMillis()}.jpg"); put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg"); put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Friday") }
+                val v = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, "jarvis_ask_${System.currentTimeMillis()}.jpg"); put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg"); put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Karen") }
                 cameraUri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v)
                 cameraUri?.let { i.putExtra(MediaStore.EXTRA_OUTPUT, it); i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
             }
@@ -98,7 +98,7 @@ class ImageAskActivity : Activity() {
         super.onRequestPermissionsResult(req, perms, res)
         if (req != REQ_CAM_PERM) return
         if (res.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) openCamera()
-        else toast("Camera permission nahi di. Settings › Apps › Friday › Permissions › Camera allow karo, ya Gallery use karo.")
+        else toast("Camera permission nahi di. Settings › Apps › Karen › Permissions › Camera allow karo, ya Gallery use karo.")
     }
 
     @Deprecated("framework API")

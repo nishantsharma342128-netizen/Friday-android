@@ -2,7 +2,7 @@ package com.nishant.jarvis
 
 /** v1.26 Arduino/ESP32 code templates for the EDITH Designer. {{PINS}} etc. are filled from the wire list by [DesignCode]. */
 object DesignSrc {
-    val ARM_ESP32 = """// JARVIS Robotic Arm — ESP32 + {{N}} servos, WiFi slider control
+    val ARM_ESP32 = """// Karen Robotic Arm — ESP32 + {{N}} servos, WiFi slider control
 // Library: ESP32Servo (Arduino IDE > Library Manager). Board: ESP32 Dev Module.
 #include <WiFi.h>
 #include <WebServer.h>
@@ -16,7 +16,7 @@ const int MAX_ANGLE = 170;
 WebServer server(80);
 
 String page() {
-  String h = "<html><head><meta name=viewport content='width=device-width'><style>body{background:#051B21;color:#9ff3ff;font-family:sans-serif}input{width:90%}</style></head><body><h3>Friday ARM</h3>";
+  String h = "<html><head><meta name=viewport content='width=device-width'><style>body{background:#051B21;color:#9ff3ff;font-family:sans-serif}input{width:90%}</style></head><body><h3>Karen ARM</h3>";
 {{SLIDERS}}
   h += "<script>function s(j,v){fetch('/set?j='+j+'&a='+v)}</script></body></html>";
   return h;
@@ -37,7 +37,7 @@ void setup() {
     servos[i].write(90);
     delay(200);   // ek-ek karke, taaki adapter pe jhatka na pade
   }
-  WiFi.softAP("Friday-ARM", "isha1234");
+  WiFi.softAP("Karen-ARM", "isha1234");
   Serial.println(WiFi.softAPIP());   // 192.168.4.1
   server.on("/", []() { server.send(200, "text/html", page()); });
   server.on("/set", handleSet);
@@ -48,7 +48,7 @@ void loop() {
   server.handleClient();
 }
 """
-    val ARM_UNO = """// Friday Robotic Arm — Arduino Uno + {{N}} servos, Serial control ("b 120", "s 60", "e 90", "g 30")
+    val ARM_UNO = """// Karen Robotic Arm — Arduino Uno + {{N}} servos, Serial control ("b 120", "s 60", "e 90", "g 30")
 #include <Servo.h>
 
 {{PINS}}
@@ -64,7 +64,7 @@ void setup() {
     servos[i].write(90);
     delay(200);
   }
-  Serial.println("Friday ARM ready: b/s/e/g/w/r <angle>");
+  Serial.println("Karen ARM ready: b/s/e/g/w/r <angle>");
 }
 
 void loop() {
@@ -76,7 +76,7 @@ void loop() {
   }
 }
 """
-    val CAR_ESP32 = """// JARVIS Robot Car — ESP32 + L298N{{US_TITLE}}, WiFi buttons
+    val CAR_ESP32 = """// Karen Robot Car — ESP32 + L298N{{US_TITLE}}, WiFi buttons
 #include <WiFi.h>
 #include <WebServer.h>
 
@@ -112,7 +112,7 @@ void setup() {
   for (int p : outs) pinMode(p, OUTPUT);
 {{US_SETUP}}
   go('s');
-  WiFi.softAP("Friday-CAR", "isha1234");
+  WiFi.softAP("Karen-CAR", "isha1234");
   server.on("/", []() { server.send_P(200, "text/html", PAGE); });
   server.on("/go", []() { go(server.arg("m").charAt(0)); server.send(200, "text/plain", "ok"); });
   server.begin();
@@ -123,7 +123,7 @@ void loop() {
 {{US_LOOP}}
 }
 """
-    val CAR_UNO = """// JARVIS Robot Car — Arduino Uno + L298N{{US_TITLE}}, Serial control (f/b/l/r/s)
+    val CAR_UNO = """// Karen Robot Car — Arduino Uno + L298N{{US_TITLE}}, Serial control (f/b/l/r/s)
 {{PINS}}
 const int SPEED = 200;
 const int STOP_CM = 20;
@@ -157,7 +157,7 @@ void loop() {
 {{US_LOOP}}
 }
 """
-    val LINE_UNO = """// JARVIS Line Follower — Arduino Uno + 2 IR sensors + L298N
+    val LINE_UNO = """// Karen Line Follower — Arduino Uno + 2 IR sensors + L298N
 {{PINS}}
 const int SPEED = 150;
 
@@ -183,7 +183,7 @@ void loop() {
   else drive(0, 0);
 }
 """
-    val PLANT_ESP32 = """// JARVIS Plant Watering — ESP32 + capacitive soil sensor + relay + pump
+    val PLANT_ESP32 = """// Karen Plant Watering — ESP32 + capacitive soil sensor + relay + pump
 {{PINS}}
 int DRY_LEVEL = 2600;   // Serial Monitor mein sookhi/geeli value dekh ke set karo
 const unsigned long PUMP_MS = 3000;
@@ -206,7 +206,7 @@ void loop() {
   delay(2000);
 }
 """
-    val HOME_ESP32 = """// JARVIS Smart Home — ESP32 + 4-channel relay, WiFi buttons
+    val HOME_ESP32 = """// Karen Smart Home — ESP32 + 4-channel relay, WiFi buttons
 #include <WiFi.h>
 #include <WebServer.h>
 
@@ -226,7 +226,7 @@ String page() {
 
 void setup() {
   for (int i = 0; i < 4; i++) { pinMode(relays[i], OUTPUT); setRelay(i, false); }
-  WiFi.softAP("Friday-HOME", "isha1234");
+  WiFi.softAP("Karen-HOME", "isha1234");
   server.on("/", []() { server.send(200, "text/html", page()); });
   server.on("/t", []() { int i = server.arg("i").toInt(); if (i >= 0 && i < 4) setRelay(i, !on[i]); server.sendHeader("Location", "/"); server.send(303); });
   server.begin();
@@ -234,7 +234,7 @@ void setup() {
 
 void loop() { server.handleClient(); }
 """
-    val WEATHER_ESP32 = """// Friday Weather Station — ESP32 + DHT22 + 0.96" OLED
+    val WEATHER_ESP32 = """// Karen Weather Station — ESP32 + DHT22 + 0.96" OLED
 // Libraries: DHT sensor library (Adafruit), Adafruit SSD1306, Adafruit GFX
 #include <Wire.h>
 #include <DHT.h>
@@ -265,7 +265,7 @@ void loop() {
   delay(2000);
 }
 """
-    val DRONE_NOTES = """// JARVIS Drone — no DIY flight code (honest)
+    val DRONE_NOTES = """// Karen Drone — no DIY flight code (honest)
 // Use a ready F405 flight controller with Betaflight firmware.
 // Betaflight Configurator checklist:
 // 1. Ports: UART2 = Serial RX (ELRS receiver)

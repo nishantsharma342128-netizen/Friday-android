@@ -420,7 +420,7 @@ object ProEngine {
         val e = p.edl
         if (e.pages.isNotEmpty()) return p
         val pages = ArrayList<CapPage>()
-        var t = 0L; val words = listOf("FRIDAY", "EXPORT", "TEST")
+        var t = 0L; val words = listOf("Karen", "EXPORT", "TEST")
         while (t + 1200 <= e.mainMs) { pages.add(CapPage(t, t + 1200, words.mapIndexed { i, w -> CapWord(w, t + i * 300L, t + i * 300L + 300, i == 1) }, 1)); t += 1200 }
         return Prepared(e.copy(pages = pages), p.bed, p.voiceGainDb, p.rgb, p.brollDir, p.thumb, p.avatar, p.notes)
     }

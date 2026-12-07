@@ -35,7 +35,7 @@ object PhoneToggles {
         } catch (_: SecurityException) { grant(label) }
     }
     private fun grant(label: String) {
-        say("$label mode ke liye ek permission chahiye (Do Not Disturb access). List mein Friday on karo, phir dobara bolo.")
+        say("$label mode ke liye ek permission chahiye (Do Not Disturb access). List mein Karen on karo, phir dobara bolo.")
         Actions.launch(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
     }
 
@@ -88,7 +88,7 @@ object PhoneToggles {
         val gone = J1LockAct.unschedule(ctx, app)
         if (gone.isEmpty()) { say("\"$app\" ka koi lock schedule nahi mila. Laga hua hai: " + had.joinToString(", ") { it.label } + "."); return }
         val line = "🔓 " + gone.joinToString(", ") + " ka lock schedule hata diya."
-        Assistant.addLog("Friday", line); Assistant.say(line.removePrefix("🔓 "), log = false)
+        Assistant.addLog("Karen", line); Assistant.say(line.removePrefix("🔓 "), log = false)
     }
 
     // ------------------------------------------------------------------ Quick Settings tile (fix 8): only with Screen Control, else the panel + one line

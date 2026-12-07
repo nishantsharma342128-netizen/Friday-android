@@ -96,7 +96,7 @@ object PublicFiles {
                 val cv = ContentValues().apply {
                     put(MediaStore.MediaColumns.DISPLAY_NAME, name)
                     put(MediaStore.MediaColumns.MIME_TYPE, mime)
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, "$legacyDir/Friday")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "$legacyDir/Karen")
                     put(MediaStore.MediaColumns.IS_PENDING, 1)
                 }
                 val uri = ctx.contentResolver.insert(collection, cv) ?: return false
@@ -106,7 +106,7 @@ object PublicFiles {
                 true
             } else {
                 @Suppress("DEPRECATION")
-                val d = File(Environment.getExternalStoragePublicDirectory(legacyDir), "Friday").apply { mkdirs() }
+                val d = File(Environment.getExternalStoragePublicDirectory(legacyDir), "Karen").apply { mkdirs() }
                 src.copyTo(File(d, name), overwrite = true)
                 true
             }
@@ -417,7 +417,7 @@ object HQ3D {
         c.requestMethod = method
         c.connectTimeout = 20_000
         c.readTimeout = timeoutMs
-        c.setRequestProperty("User-Agent", "Friday-Android/1.1")
+        c.setRequestProperty("User-Agent", "Karen-Android/1.1")
         if (Prefs.hfToken.isNotBlank()) c.setRequestProperty("Authorization", "Bearer " + Prefs.hfToken)
         return c
     }
@@ -553,7 +553,7 @@ object Sender {
         return i
     }
 
-    private fun caption(c: Creation) = if (c.isModel) "Friday ne banaya 3D model: ${c.title} (.glb file kisi bhi 3D viewer mein khulegi)" else "Friday ne banayi image: ${c.title}"
+    private fun caption(c: Creation) = if (c.isModel) "Karen ne banaya 3D model: ${c.title} (.glb file kisi bhi 3D viewer mein khulegi)" else "Karen ne banayi image: ${c.title}"
 
     fun send(c: Creation, via: SendVia, to: String?) {
         if (!c.ready()) { say(if (c.isModel) "3D model abhi ready nahi hua, ek second." else "Image file nahi mili."); return }
@@ -583,7 +583,7 @@ object Sender {
         }
         if (!Actions.launch(i)) { say("WhatsApp khul nahi paya."); return }
         when {
-            auto -> Assistant.addLog("Friday", "WhatsApp → ${label.ifBlank { "chat" }}: ${c.title}")
+            auto -> Assistant.addLog("Karen", "WhatsApp → ${label.ifBlank { "chat" }}: ${c.title}")
             number != null -> say("WhatsApp mein ${if (label == "aapko") "aapki chat" else "$label ki chat"} khol di, bas Send dabao.")
             else -> say("WhatsApp khol diya. Contact chuno, khud ko bhejna ho toh upar wala Message yourself chuno. Settings mein apna WhatsApp number daal do toh seedha bhej dunga.")
         }
@@ -607,7 +607,7 @@ object Sender {
             else -> Prefs.myEmail.ifBlank { null }
         }
         val i = buildIntent(c.shareFiles(), caption(c) + "\n\nPrompt: " + c.prompt.take(400))
-            .putExtra(Intent.EXTRA_SUBJECT, "Friday: ${c.title}")
+            .putExtra(Intent.EXTRA_SUBJECT, "Karen: ${c.title}")
         if (addr != null) i.putExtra(Intent.EXTRA_EMAIL, arrayOf(addr))
         val gmail = gmailInstalled()
         val auto = addr != null && gmail && JarvisAccessibilityService.instance != null && Prefs.autoSendWhatsApp
@@ -620,7 +620,7 @@ object Sender {
         } else Actions.launch(Intent.createChooser(i, "Email app chuno"))
         if (!launched) { say("Email app nahi khul paya."); return }
         when {
-            auto -> Assistant.addLog("Friday", "Email → $addr: ${c.title}")
+            auto -> Assistant.addLog("Karen", "Email → $addr: ${c.title}")
             addr == null && to == null -> say("Email likh diya, bas To mein address daal ke Send dabao. Settings mein apna email daal do toh agli baar seedha bhej dunga.")
             else -> say("Email ready hai${if (addr != null) " $addr ke liye" else ""}, Send dabao.")
         }

@@ -73,7 +73,7 @@ object OverlaySession {
             if (!awake) open()
             turns.add(Turn(text.trim())); while (turns.size > MAX_TURNS) turns.removeAt(0)
             heardAt = now; hasHeard = true; replied = false
-            if (isEndWord(text)) { ending = true; state = S.SPEAKING; log.add("end"); return listOf(Fx.Say("Theek hai sir, main yahin hoon. \"Friday\" bolna.")) }
+            if (isEndWord(text)) { ending = true; state = S.SPEAKING; log.add("end"); return listOf(Fx.Say("Theek hai sir, main yahin hoon. \"Karen\" bolna.")) }
             state = S.WORKING; log.add("heard"); return emptyList()
         }
 

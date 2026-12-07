@@ -204,14 +204,14 @@ object EdithPipeline {
                 applied = a2.copy(changes = Edith.diffFiles(project.files, a2.files))
                 parsed = p2.copy(say = p2.say.ifBlank { parsed.say })
                 reply = r2; model = m2; repaired = true
-            } else if (!parsed.hasWork) throw Failed("Friday ka code do baar adhoora aaya. Request thodi chhoti karke dobara bolo.", r2)
+            } else if (!parsed.hasWork) throw Failed("Karen ka code do baar adhoora aaya. Request thodi chhoti karke dobara bolo.", r2)
             else notes.add("Kuch chhote changes apply nahi hue: " + applied.failedPatches.joinToString { it.path })
         }
         var files = applied.files
         if (fresh && !files.containsKey("index.html")) files.keys.firstOrNull { it.endsWith(".html") }?.let { first ->
             files = LinkedHashMap(files).apply { put("index.html", remove(first)!!) }
         }
-        if (!files.containsKey("index.html") && files.keys.none { it.endsWith(".html") }) throw Failed("Friday ke jawab mein koi HTML page nahi mila. 🔁 Retry dabao.", reply)
+        if (!files.containsKey("index.html") && files.keys.none { it.endsWith(".html") }) throw Failed("Karen ke jawab mein koi HTML page nahi mila. 🔁 Retry dabao.", reply)
         notes.addAll(applied.problems)
         // v1.59 design + hacker check: deterministic fixes, then at most ONE repair call for what needs judgement
         var check: EdithGuard.Report? = null

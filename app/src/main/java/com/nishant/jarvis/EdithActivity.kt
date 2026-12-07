@@ -184,7 +184,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
         bar.addView(txt("‹", 30f, EdithUi.TEXT, true).apply { setPadding(dp(10), 0, dp(10), dp(4)); setOnClickListener { finish() }; contentDescription = "Back" })
         bar.addView(avatar(), LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(10) })
         val tcol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        tcol.addView(txt("Friday", 19f, EdithUi.PURPLE, true).apply { letterSpacing = 0.12f; setShadowLayer(12f, 0f, 0f, EdithUi.PURPLE) })
+        tcol.addView(txt("Karen", 19f, EdithUi.PURPLE, true).apply { letterSpacing = 0.12f; setShadowLayer(12f, 0f, 0f, EdithUi.PURPLE) })
         subtitle = txt("AI coder · websites & apps", 13f, EdithUi.DIM).apply { maxLines = 1; isSingleLine = true }
         tcol.addView(subtitle)
         bar.addView(tcol, LinearLayout.LayoutParams(0, -2, 1f))
@@ -267,7 +267,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
         val p = project
         if (p == null || p.chat.isEmpty()) {
             val hero = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = EdithUi.grad(dp(20).toFloat()); setPadding(dp(18), dp(16), dp(18), dp(16)) }
-            hero.addView(txt("Hi ${try { Prefs.userName.ifBlank { "Nishant" } } catch (_: Exception) { "Nishant" }}, main Friday hoon 👩‍💻", 20f, Color.WHITE, true))
+            hero.addView(txt("Hi ${try { Prefs.userName.ifBlank { "Nishant" } } catch (_: Exception) { "Nishant" }}, main Karen hoon 👩‍💻", 20f, Color.WHITE, true))
             hero.addView(txt("Bolo kya banana hai — website, web app, game, tool. Main poora code likhti hoon, preview yahin dikhta hai, phir chat se badalte jao.", 14.5f, 0xFFEDE9FE.toInt()).apply { setPadding(0, dp(6), 0, 0) })
             hero.addView(txt("\"mujhe ek coaching class ki website chahiye\"  ·  \"todo app bana do\"", 13f, 0xFFCFFAFE.toInt()).apply { setPadding(0, dp(8), 0, 0) })
             chatList.addView(hero, lp(0))
@@ -290,7 +290,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
                 aiGrid.addView(row)
             }
             chatList.addView(aiGrid)
-            chatList.addView(txt("App use karne wala apni free Gemini key 🔑 daalega (uske phone mein save). Tumhari key code/ZIP mein kabhi nahi jaati; preview mein Friday ki safe bridge chalti hai.", 12.5f, EdithUi.DIM).apply { setPadding(dp(4), dp(8), dp(4), 0) })
+            chatList.addView(txt("App use karne wala apni free Gemini key 🔑 daalega (uske phone mein save). Tumhari key code/ZIP mein kabhi nahi jaati; preview mein Karen ki safe bridge chalti hai.", 12.5f, EdithUi.DIM).apply { setPadding(dp(4), dp(8), dp(4), 0) })
             chatList.addView(pill("🧪 Apni AI banao (AI Creator)", EdithUi.SURFACE2, EdithUi.TEXT) { startActivity(Intent(this, AiCreatorActivity::class.java)) }.apply { layoutParams = lp(10) })
             chatList.addView(pill("🔎 Repo AI: GitHub repo samjho", EdithUi.SURFACE2, EdithUi.TEXT) { RepoAiActivity.open(this, null) }.apply { layoutParams = lp(10) })   // v1.49
             val n = EdithStore.all(this).size
@@ -318,7 +318,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
     private fun bubble(who: String, text: String, extra: View?): View {
         val me = who == "you"
         val wrap = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = if (me) Gravity.END else Gravity.START }
-        if (!me) wrap.addView(txt("Friday", 11.5f, EdithUi.PURPLE, true).apply { setPadding(dp(6), 0, 0, dp(2)) })
+        if (!me) wrap.addView(txt("Karen", 11.5f, EdithUi.PURPLE, true).apply { setPadding(dp(6), 0, 0, dp(2)) })
         val tv = txt(text, 15f, if (me) Color.WHITE else EdithUi.TEXT).apply {
             setPadding(dp(14), dp(10), dp(14), dp(10)); setTextIsSelectable(true)
             background = if (me) EdithUi.bg(0xFF6D28D9.toInt(), dp(18).toFloat()) else EdithUi.bg(EdithUi.SURFACE, dp(18).toFloat(), EdithUi.STROKE, dp(1))
@@ -368,7 +368,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
     private fun onProgress(pr: EdithGen.Progress) = runOnUiThread {
         val files = if (pr.filesTotal > 0) " ${pr.filesDone}/${pr.filesTotal} files" else ""
         val cur = pr.current?.let { " · $it" } ?: ""
-        val who = if (pr.stage == "repair") "Friday code theek kar raha hai…" else if (pr.chars < 80) "Friday soch raha hai…" else "Friday likh raha hai…"
+        val who = if (pr.stage == "repair") "Karen code theek kar raha hai…" else if (pr.chars < 80) "Karen soch raha hai…" else "Karen likh raha hai…"
         showProgress("$who$files$cur\n${pr.chars / 1000}k characters · ${pr.model}")
         progressBar?.let { b -> if (pr.filesTotal > 0) { b.isIndeterminate = false; b.progress = (100 * (pr.filesDone + 0.5f) / pr.filesTotal).toInt().coerceIn(3, 98) } }
     }
@@ -406,12 +406,12 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
         busy = true; cancel = false
         retry = { run(mode, text, errors) }
         showTab(0)
-        showProgress(if (mode == EdithPipeline.Mode.FIX) "Friday errors dekh raha hai…" else "Friday soch raha hai…")
+        showProgress(if (mode == EdithPipeline.Mode.FIX) "Karen errors dekh raha hai…" else "Karen soch raha hai…")
         Thread {
             try {
                 val dir = if (mode == EdithPipeline.Mode.BUILD) EdithDeal.next(this, text) else null   // v1.59 dealt design direction
                 val r = EdithPipeline.run(p, text, mode, errors, direction = dir, ownKey = EdithAiApps.ownKey()) { prompt, stage ->
-                    if (stage == "guard") runOnUiThread { showProgress("Friday design + hacker check kar raha hai…") }
+                    if (stage == "guard") runOnUiThread { showProgress("Karen design + hacker check kar raha hai…") }
                     EdithGen.call(Edith.SYSTEM, prompt, { onProgress(it) }, { cancel }, stage) }
                 runOnUiThread {
                     busy = false; hideProgress()
@@ -431,7 +431,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
             } catch (e: EdithPipeline.Failed) {
                 runOnUiThread { busy = false; hideProgress(); errorCard(e.message ?: "Code adhoora aaya", true) }
             } catch (e: Throwable) {      // v1.65: Throwable — an Error in parse/guard must not kill EDITH silently
-                runOnUiThread { busy = false; hideProgress(); errorCard("Friday ke andar bug: " + EdithGuard.reason(e) + ". Ye net ki galti nahi hai. 🔁 Retry dabao.", true) }
+                runOnUiThread { busy = false; hideProgress(); errorCard("Karen ke andar bug: " + EdithGuard.reason(e) + ". Ye net ki galti nahi hai. 🔁 Retry dabao.", true) }
             }
         }.start()
     }
@@ -488,7 +488,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
     private fun voice() {
         try {
             startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Friday sun raha hai — kya banana hai?"), REQ_VOICE)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Karen sun raha hai — kya banana hai?"), REQ_VOICE)
         } catch (_: Exception) { toast("Is phone pe voice input nahi mila — type karo") }
     }
 
@@ -657,7 +657,7 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
         if (p != null && p.files.isNotEmpty()) {
             projList.addView(section("📤 ${p.name} — bhejo / install karo"))
             val acts = listOf(
-                Triple("📦", "ZIP → Downloads", "Download/Friday mein website ZIP (PWA files ke saath)") to { exportZip(false, share = false) },
+                Triple("📦", "ZIP → Downloads", "Download/Karen mein website ZIP (PWA files ke saath)") to { exportZip(false, share = false) },
                 Triple("📤", "Share ZIP", "WhatsApp / Drive / Telegram pe bhejo") to { exportZip(false, share = true) },
                 Triple("📲", "Home screen pe lagao", "Phone pe app ki tarah icon — offline chalega") to { pinShortcut() },
                 Triple("🌐", "Browser mein kholo", "Chrome mein chalao, wahan se 'Install app' bhi") to { openInBrowser() },
@@ -746,11 +746,11 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
                 runOnUiThread {
                     if (share) {
                         val i = Intent(Intent.ACTION_SEND).setType("application/zip").putExtra(Intent.EXTRA_STREAM, ShareProvider.uri(f))
-                            .putExtra(Intent.EXTRA_TEXT, if (android) "${p.name} — Android Studio project (Friday)" else "${p.name} — website (Friday)")
+                            .putExtra(Intent.EXTRA_TEXT, if (android) "${p.name} — Android Studio project (Karen)" else "${p.name} — website (Karen)")
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         try { startActivity(Intent.createChooser(i, "ZIP bhejo")) } catch (_: Exception) { toast("Share nahi ho paya") }
                     }
-                    toast(if (saved) "✅ Download/Friday/${f.name}" else "ZIP bana, Downloads mein save nahi hua")
+                    toast(if (saved) "✅ Download/Karen/${f.name}" else "ZIP bana, Downloads mein save nahi hua")
                     if (android) addChat("edith", "🤖 Android Studio project ZIP ready: ${f.name}. GitHub pe upload karo → Actions tab → 'Build APK' → Artifacts se APK. Steps ZIP ke README mein hain.")
                 }
             } catch (e: Exception) { runOnUiThread { toast("ZIP nahi bana: ${e.message?.take(60)}") } }
@@ -779,12 +779,12 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
     }
 
     private fun menu() {
-        val items = arrayOf("🧠 Model: " + (try { Prefs.edithModel } catch (_: Exception) { "auto" }), "🔊 Friday bole: " + (if (try { Prefs.edithSpeak } catch (_: Exception) { true }) "ON" else "OFF"),
+        val items = arrayOf("🧠 Model: " + (try { Prefs.edithModel } catch (_: Exception) { "auto" }), "🔊 Karen bole: " + (if (try { Prefs.edithSpeak } catch (_: Exception) { true }) "ON" else "OFF"),
             "🚀 Publish help", "🔑 Gemini key (Settings)", "↩ Undo last change")
         AlertDialog.Builder(this).setItems(items) { _, w ->
             when (w) {
-                0 -> AlertDialog.Builder(this).setTitle("Friday ka Gemini model").setItems(EdithGen.CHOICES.map { it.second }.toTypedArray()) { _, k -> Prefs.edithModel = EdithGen.CHOICES[k].first; toast("Model: " + EdithGen.CHOICES[k].first) }.show()
-                1 -> { Prefs.edithSpeak = !Prefs.edithSpeak; toast("Friday bole: " + if (Prefs.edithSpeak) "ON" else "OFF") }
+                0 -> AlertDialog.Builder(this).setTitle("Karen ka Gemini model").setItems(EdithGen.CHOICES.map { it.second }.toTypedArray()) { _, k -> Prefs.edithModel = EdithGen.CHOICES[k].first; toast("Model: " + EdithGen.CHOICES[k].first) }.show()
+                1 -> { Prefs.edithSpeak = !Prefs.edithSpeak; toast("Karen bole: " + if (Prefs.edithSpeak) "ON" else "OFF") }
                 2 -> publishHelp()
                 3 -> KeyHome.open(this, "gemini")
                 4 -> undo()
@@ -818,9 +818,9 @@ class EdithActivity : Activity(), Assistant.EdithTarget {
 const val PUBLISH_HELP = """Website ko internet pe live karna (free, laptop nahi chahiye):
 
 1️⃣ Netlify Drop (sabse aasaan)
-• JARVIS › Projects › 📦 ZIP → Downloads
+• Karen › Projects › 📦 ZIP → Downloads
 • Chrome mein app.netlify.com/drop kholo
-• "browse to upload" dabao → Download/JARVIS se ZIP chuno
+• "browse to upload" dabao → Download/Karen se ZIP chuno
 • Link turant milta hai (xyz.netlify.app). Free account banaoge to link hamesha rahega, warna ~1 ghante mein hat jata hai.
 
 2️⃣ GitHub Pages (hamesha ke liye free)
@@ -829,6 +829,6 @@ const val PUBLISH_HELP = """Website ko internet pe live karna (free, laptop nahi
 • Settings › Pages › Branch: main › Save
 • 1-2 min mein: tumhara-naam.github.io/repo-naam
 
-📲 Install as app: live link Chrome mein kholo › ⋮ › "Install app" / "Add to Home screen". JARVIS manifest + service worker khud daal deta hai, isliye offline bhi chalega.
+📲 Install as app: live link Chrome mein kholo › ⋮ › "Install app" / "Add to Home screen". Karen manifest + service worker khud daal deta hai, isliye offline bhi chalega.
 
 Sirf apne phone ke liye: Projects › 📲 Home screen pe lagao (bina internet ke chalta hai)."""

@@ -13,7 +13,7 @@ object CharacterStore {
 
     val LOOKS = listOf(
         Opt("cartoon", "🧍", "Cartoon character", "Poora animated character, haath hilata hai"),
-        Opt("face", "🙂", "Asli chehra", "Realistic chehra (Friday ladka, Friday ladki)"),
+        Opt("face", "🙂", "Asli chehra", "Realistic chehra (Karen ladka, Karen ladki)"),
         Opt("holo", "💠", "Hologram chehra", "Purana neela hologram"),
         Opt("orb", "🌀", "Sirf orb", "Koi chehra nahi, bas chamakta orb"))
     val TONES = listOf(
@@ -73,12 +73,12 @@ object CharacterStore {
 /** v1.55 ▶ sample lines: each AI speaks in its own style (Hinglish), English-only voices get an English line. Pure. */
 object VoiceSamples {
     fun line(persona: String, englishOnly: Boolean, boss: String = "Boss"): String = when (persona) {
-        Persona.FRIDAY -> if (englishOnly) "Hi $boss, Friday here. Your video is edited, captions are synced. Shall I post it?"
-            else "Hi $boss, main Friday hoon! Teri video ready hai — cuts, captions sab set. Insta pe daal doon?"
-        Persona.EDITH -> if (englishOnly) "Hello $boss, Friday here. The build passed. Want me to publish the site?"
-            else "Hello $boss, Friday here. Code ready hai, build bhi pass. Website live kar doon?"
-        else -> if (englishOnly) "Good evening $boss. Friday online. Shall I call Rahul or set an alarm?"
-            else "Haan $boss, main Friday hoon. Batao, Rahul ko call karun ya subah 6 baje ka alarm laga doon?"
+        Persona.FRIDAY -> if (englishOnly) "Hi $boss, Karen here. Your video is edited, captions are synced. Shall I post it?"
+            else "Hi $boss, main Karen hoon! Teri video ready hai — cuts, captions sab set. Insta pe daal doon?"
+        Persona.EDITH -> if (englishOnly) "Hello $boss, Karen here. The build passed. Want me to publish the site?"
+            else "Hello $boss, Karen here. Code ready hai, build bhi pass. Website live kar doon?"
+        else -> if (englishOnly) "Good evening $boss. Karen online. Shall I call Rahul or set an alarm?"
+            else "Haan $boss, main Karen hoon. Batao, Rahul ko call karun ya subah 6 baje ka alarm laga doon?"
     }
     /** Cloud voices need internet (free, no key). Returns the reason a sample can't play, or null. */
     fun blocked(cloud: Boolean, online: Boolean): String? = if (cloud && !online) "Internet chahiye (ye online awaaz hai)" else null

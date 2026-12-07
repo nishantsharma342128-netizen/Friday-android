@@ -78,7 +78,7 @@ object RemoteTracker {
         handler.postDelayed({
             val j = job
             if (j == null || j.sender.sender != src.sender || !RemoteState.on(c)) return@postDelayed
-            if (System.currentTimeMillis() >= j.until) { RemoteEngine.send(c, src, "🤖 Friday: Tracking khatam."); job = null; return@postDelayed }
+            if (System.currentTimeMillis() >= j.until) { RemoteEngine.send(c, src, "🤖 Karen: Tracking khatam."); job = null; return@postDelayed }
             RemoteEngine.location(c, src); tick(c, src)
         }, 120_000L)
     }
@@ -107,7 +107,7 @@ object RemoteRinger {
         catch (_: Exception) { RemoteState.log(c, "Local", "Alarm playback unavailable") }
         val launch = Intent(c, RemoteLostActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("lost", lost)
         val pi = PendingIntent.getActivity(c, 55117, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val ch = NotificationChannel("remote_alarm", "Remote Friday alarm", NotificationManager.IMPORTANCE_HIGH).apply { lockscreenVisibility = Notification.VISIBILITY_PUBLIC }
+        val ch = NotificationChannel("remote_alarm", "Remote Karen alarm", NotificationManager.IMPORTANCE_HIGH).apply { lockscreenVisibility = Notification.VISIBILITY_PUBLIC }
         val nm = c.getSystemService(NotificationManager::class.java); nm.createNotificationChannel(ch)
         val n = Notification.Builder(c, "remote_alarm").setSmallIcon(android.R.drawable.ic_lock_idle_alarm).setContentTitle("This phone belongs to Nishant")
             .setContentText(RemoteState.ownerMessage(c)).setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -142,17 +142,17 @@ class RemoteWatchService : Service() {
         fun sync(c: Context) {
             val i = Intent(c, RemoteWatchService::class.java)
             try { if (RemoteState.on(c)) c.startForegroundService(i) else c.stopService(i) }
-            catch (_: Exception) { RemoteState.log(c, "Local", "Background watch couldn't start; open Remote Friday screen") }
+            catch (_: Exception) { RemoteState.log(c, "Local", "Background watch couldn't start; open Remote Karen screen") }
         }
     }
     override fun onBind(i: Intent?): IBinder? = null
     override fun onCreate() {
         super.onCreate()
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel("remote_watch", "Remote Friday on", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel("remote_watch", "Remote Karen on", NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 117, Intent(this, RemoteActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         try { startForeground(1117, Notification.Builder(this, "remote_watch").setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle("Remote Friday ON").setContentText("PIN-protected WhatsApp/SMS commands").setOngoing(true).setContentIntent(open).build()) }
+            .setContentTitle("Remote Karen ON").setContentText("PIN-protected WhatsApp/SMS commands").setOngoing(true).setContentIntent(open).build()) }
         catch (_: Exception) { RemoteState.log(this, "Local", "Background watch notification denied; service stopped"); stopSelf() }
     }
     // v1.20: Android 8+ never delivers USER_PRESENT to a manifest receiver, so "ring until unlocked" and the "last unlock"

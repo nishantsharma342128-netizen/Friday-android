@@ -209,7 +209,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != REQ_CAM) return
         if (grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) setCameraMode(true)
-        else toastS("Camera permission nahi mili. Settings › Apps › Friday › Permissions › Camera se on kar sakte ho")
+        else toastS("Camera permission nahi mili. Settings › Apps › Karen › Permissions › Camera se on kar sakte ho")
     }
 
     private fun setCameraMode(on: Boolean) {
@@ -302,7 +302,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
             f.outputStream().use { out.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
             val name = "JARVIS_${creation?.safeName() ?: "model"}_camera_${System.currentTimeMillis() / 1000}.png"
             val ok = PublicFiles.saveImage(this, f, name, "image/png")
-            toastS(if (ok) "📸 Gallery mein save ho gaya (Pictures/Friday)" else "Photo save nahi hui")
+            toastS(if (ok) "📸 Gallery mein save ho gaya (Pictures/Karen)" else "Photo save nahi hui")
         } catch (e: Exception) { toastS("Photo nahi bani: ${e.message?.take(40)}") }
     }
 
@@ -414,7 +414,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
             is PartCmd.Unhide -> { js("PARTS.unhide()"); say("Chhupe hue parts wapas aa gaye.") }
             is PartCmd.Undo -> web.evaluateJavascript("PARTS.undo()") { v -> say(if (v == "1") "Undo kar diya." else "Undo karne ko kuch nahi hai.") }
             is PartCmd.Redo -> web.evaluateJavascript("PARTS.redo()") { v -> say(if (v == "1") "Redo kar diya." else "Redo karne ko kuch nahi hai.") }
-            is PartCmd.Save -> exportEdited { e -> say("Edit save ho gaya. Gallery mein ${e.title} naam se hai, aur .glb file Download Friday folder mein.") }
+            is PartCmd.Save -> exportEdited { e -> say("Edit save ho gaya. Gallery mein ${e.title} naam se hai, aur .glb file Download Karen folder mein.") }
             is PartCmd.ResetView -> js("PARTS.resetView()")
             is PartCmd.Zoom -> js("PARTS.zoom(${pc.zoomIn})")
             is PartCmd.Select -> {
@@ -547,7 +547,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
         val c = creation ?: return
         if (prev == null && error == null && !oldOnly) { generateSmart(); return }
         js("JARVIS_BUSY(true, ${JSONObject.quote(if (error == null) "DESIGNING " + c.title.uppercase() + "…" else "FIXING MODEL…")})")
-        setStatus(if (error == null) "Friday design kar raha hai… (20-40 sec)" else "Error mila, theek kar raha hoon…")
+        setStatus(if (error == null) "Karen design kar raha hai… (20-40 sec)" else "Error mila, theek kar raha hoon…")
         synchronized(generating) {
             if (!generating.add(c.id) && error == null) {
                 // another screen instance is already generating this one: wait for its file
@@ -607,7 +607,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
     private fun generateSmart() {
         val c = creation ?: return
         js("JARVIS_BUSY(true, ${JSONObject.quote("DESIGNING " + c.title.uppercase() + "…")})")
-        setStatus("Friday design kar raha hai…")
+        setStatus("Karen design kar raha hai…")
         Assistant.io.execute {
             val r: Result<Pair<String, String>> = try {
                 val kind = Logo3D.detect(c.prompt)
@@ -772,7 +772,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
                 PublicFiles.saveDownload(this, e.glb, "JARVIS_${e.safeName()}_${e.id}.glb", "model/gltf-binary")
                 PublicFiles.saveImage(this, e.png, "JARVIS_${e.safeName()}_${e.id}.png", "image/png")
                 edited = false
-                setStatus("Saved edit • Gallery + Download/Friday (${e.glb.length() / 1024} KB)")
+                setStatus("Saved edit • Gallery + Download/Karen (${e.glb.length() / 1024} KB)")
                 pe(e)
             } catch (ex: Exception) { setStatus("Save error: ${ex.message?.take(60)}"); say("Edit save nahi ho paya.") }
             return
@@ -781,7 +781,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
             c.glb.writeBytes(Base64.decode(glbB64, Base64.DEFAULT))
             c.png.writeBytes(Base64.decode(pngB64, Base64.DEFAULT))
             saveGlb(false); savePng(false)
-            setStatus("Ready • saved: Download/Friday/${glbName()} (${c.glb.length() / 1024} KB)")
+            setStatus("Ready • saved: Download/Karen/${glbName()} (${c.glb.length() / 1024} KB)")
         } catch (e: Exception) {
             setStatus("Export error: ${e.message?.take(60)}")
         }
@@ -801,7 +801,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
         val c = creation ?: return
         if (!c.glb.exists()) { if (toast) toastS("Model abhi ready nahi"); return }
         val ok = PublicFiles.saveDownload(this, c.glb, glbName(), "model/gltf-binary")
-        if (toast) toastS(if (ok) "Saved: Download/Friday/${glbName()}" else "Save nahi hua")
+        if (toast) toastS(if (ok) "Saved: Download/Karen/${glbName()}" else "Save nahi hua")
     }
 
     private fun savePng(toast: Boolean) {
@@ -812,7 +812,7 @@ class Model3DActivity : Activity(), Assistant.PartsTarget {
                 val b64 = v?.trim('"')
                 if (!b64.isNullOrBlank() && b64 != "null") try { c.png.writeBytes(Base64.decode(b64, Base64.DEFAULT)) } catch (_: Exception) {}
                 val ok = c.png.exists() && PublicFiles.saveImage(this, c.png, "JARVIS_${c.safeName()}_${System.currentTimeMillis()}.png", "image/png")
-                toastS(if (ok) "Screenshot saved: Pictures/Friday" else "Save nahi hua")
+                toastS(if (ok) "Screenshot saved: Pictures/Karen" else "Save nahi hua")
             }
             return
         }

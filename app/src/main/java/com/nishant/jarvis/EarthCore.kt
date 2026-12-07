@@ -34,7 +34,7 @@ data class ERoute(val mode: String, val distanceM: Double, val durationS: Double
 
 /** Usage rules of every free service we call (checked Oct 31 2026) — the UI help + MERGE.md quote these. */
 object EarthPolicy {
-    const val UA = "Friday-Android/1.47 (personal assistant app; com.nishant.jarvis)"
+    const val UA = "Karen-Android/1.47 (personal assistant app; com.nishant.jarvis)"
     /** Nominatim: absolute max 1 req/s, identifying UA, cache results, NO search-as-you-type. OSRM demo + FOSSGIS: ≤1 req/s, non-commercial, valid UA. */
     const val MIN_GAP_MS = 1100L
     /** RainViewer (2026): free for personal use, past 2 h only, max zoom 7, Universal Blue (scheme 2) only, 100 req/IP/min, attribution required. */
@@ -214,7 +214,7 @@ object EarthLayers {
     }
     fun js(p: Pick): String = if (p.kind == "style") "E.setStyle(${JSONObject.quote(p.id)})" else "E.setLayer(${JSONObject.quote(p.id)},${p.on})"
     fun said(p: Pick): String = when (p.kind) {
-        "style" -> when (p.id) { "satellite" -> "🛰️ Satellite view on (shehar tak saaf, ghar-ghar jitna nahi)."; "night" -> "🌙 Raat wala map on."; "holo" -> "💠 Friday holo style on."; else -> "🗺️ Normal map." }
+        "style" -> when (p.id) { "satellite" -> "🛰️ Satellite view on (shehar tak saaf, ghar-ghar jitna nahi)."; "night" -> "🌙 Raat wala map on."; "holo" -> "💠 Karen holo style on."; else -> "🗺️ Normal map." }
         else -> (when (p.id) { "terrain" -> "⛰️ 3D pahad"; "rain" -> "🌧️ Baarish radar"; "daynight" -> "🌗 Din-raat line"; "nightlights" -> "💡 Raat ki roshni"; "buildings" -> "🏙️ 3D buildings"
             "iss" -> "🛰️ ISS"; "flights" -> "✈️ Flights"; "quakes" -> "🔴 Bhukamp"; "weather" -> "🌦️ Mausam"; else -> "⚡ Lite mode" }) + if (p.on) " on." else " band."
     }

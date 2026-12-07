@@ -121,7 +121,7 @@ object PersonaOwner {
     }
 
     // ------------------------------------------------------------------ words
-    fun display(p: String) = "Friday"   // v2.1: one assistant; internal owner labels still exist, the name the person hears is ISHA
+    fun display(p: String) = "Karen"   // v2.1: one assistant; internal owner labels still exist, the name the person hears is ISHA
     private val SEND = setOf("wa_message", "share_text", "file_share", "mail_compose", "remote_schedule", "drive_save", "drive_save_result", "app_send", "idea_pdf_share", "design_pdf_share", "trip_pdf")
     private val CALL = setOf("call", "wa_call")
     private val OPEN = Regex("^(?:open_|.*_open$|.*_list$|settings_panel|dashboard|files|gallery|my_videos|studio|post_queue|browser|code_studio)")

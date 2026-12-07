@@ -177,7 +177,7 @@ object LinkTools {
                 if (p == null || p.loginWall) return Material(Kind.INSTAGRAM, url, "", "Instagram", "", false, "Instagram ne bina login ke ye post nahi dikhaya (login wall)", page = p)
                 return Material(Kind.INSTAGRAM, url, p.title, "Instagram", "Caption: ${p.text}\nMeta: ${p.description}", false, "Instagram caption (video ki awaaz nahi)", page = p)
             }
-            Kind.DRIVE -> return Material(Kind.DRIVE, url, "", "Google Drive", "", false, "Drive folder → Friday Auto-Pilot (v1.29)")
+            Kind.DRIVE -> return Material(Kind.DRIVE, url, "", "Google Drive", "", false, "Drive folder → Karen Auto-Pilot (v1.29)")
             Kind.WEB -> {
                 val p = try { parsePage(get(url)).also { tried?.add("page: ${it.text.length} chars") } } catch (e: Exception) { tried?.add("page: ${e.message?.take(50)}"); null }
                     ?: return Material(Kind.WEB, url, "", "web", "", false, "Page khula nahi")

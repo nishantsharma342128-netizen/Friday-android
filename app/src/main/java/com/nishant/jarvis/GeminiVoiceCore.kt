@@ -49,7 +49,7 @@ object GeminiVoiceCore {
         GV("Alnilam", false, "firm"), GV("Schedar", false, "even"), GV("Gacrux", true, "mature"), GV("Pulcherrima", true, "forward"),
         GV("Achird", false, "friendly"), GV("Zubenelgenubi", false, "casual"), GV("Vindemiatrix", true, "gentle"), GV("Sadachbia", false, "lively"),
         GV("Sadaltager", false, "knowledgeable"), GV("Sulafat", true, "warm"))
-    const val EDITH_DEFAULT_VOICE = "Leda"
+    const val EDITH_DEFAULT_VOICE = "Achernar"   // v1.68: Karen = one voice (the soft female Desk Buddy voice)
     /** v1.66 ISHA Desk Buddy has its OWN voice pick (his 1:59 PM reference: a soft, sweet, slightly breathy young Hindi girl voice).
      *  Default Achernar = the only Gemini voice Google describes as "soft" (the breathy one, Enceladus, is male). He can switch in the same picker. */
     const val DESK = "deskbuddy"
@@ -64,9 +64,11 @@ object GeminiVoiceCore {
         Persona.FRIDAY to "a cheerful, sweet, lovable young Indian woman, playful and caring, speaking natural Hinglish",
         DESK to DeskBuddyPersona.VOICE_STYLE)
     val PERSONAS = listOf(Persona.JARVIS, Persona.FRIDAY, Persona.EDITH)
+    /** v1.68: the voice picker shows Karen only. */
+    val VISIBLE = listOf(Persona.EDITH)
 
     fun known(name: String?): GV? = ALL.firstOrNull { it.name.equals(name?.trim(), true) }
-    fun label(p: String) = when (p) { DESK -> "Friday Desk Buddy"; else -> "Friday" }   // v0.5.0: one visible name
+    fun label(p: String) = when (p) { DESK -> "Karen Desk Buddy"; else -> "Karen" }   // v0.5.0: one visible name
 
     /** The persona's pick (his choice, else its default; an unknown / old name → default). JVM without Prefs → default. */
     fun choice(persona: String): String {
@@ -82,21 +84,21 @@ object GeminiVoiceCore {
         return ALL.sortedWith(compareBy({ it.name != current }, { if (femaleFirst) !it.female else it.female }))
     }
 
-    val VOICES: List<PVoice> get() = PERSONAS.map { pv(it, choice(it)) }
+    val VOICES: List<PVoice> get() = VISIBLE.map { pv(it, choice(it)) }
 
     fun pv(persona: String, voice: String): PVoice { val p = persona.lowercase(); return PVoice(p, known(voice)?.name ?: DEFAULTS[p] ?: "Charon", label(p), (STYLES[p] ?: STYLES.getValue(Persona.JARVIS))) }
 
     /** "jiska kaam wahi kare": the persona that speaks the line decides the voice. Custom AIs / unknown → null (old voice). */
-    fun voiceFor(persona: String?): PVoice? { val p = persona?.lowercase() ?: return null
+    fun voiceFor(persona: String?): PVoice? { val p = persona?.lowercase()?.let { if (it in PERSONAS) Persona.EDITH else it } ?: return null   // v1.68: every owner id speaks in Karen's voice
         if (p == Persona.EDITH && DeskBuddyGate.open) return pv(DESK, choice(DESK))   // v1.66: ISHA on the Desk Buddy screen speaks in its own voice + style
         return if (p in PERSONAS || p == DESK) pv(p, choice(p)) else null }
 
     /** ▶ sample line in that persona's style (Hinglish), the same for every voice so he compares voices, not sentences. */
     fun sampleLine(persona: String): String = when (persona.lowercase()) {
-        Persona.EDITH -> "Hi sir, main Friday. Friday ko website de di hai, tab tak mujhse baat karo na?"
+        Persona.EDITH -> "Hi sir, main Karen. Website ban rahi hai, tab tak mujhse baat karo na?"
         DESK -> "Sir, phir se late? Main kab se aapka wait kar rahi thi… hmm. Chaliye, ab bataiye kya karna hai?"
-        Persona.FRIDAY -> "Hiii! Main Friday. Chalo aaj ek mast video banate hain, kya bolte ho?"
-        else -> "Namaste sir, main Friday hoon. Bataiye, aaj kya kaam karna hai?"
+        Persona.FRIDAY -> "Hiii! Main Karen. Chalo aaj ek mast video banate hain, kya bolte ho?"
+        else -> "Namaste sir, main Karen hoon. Bataiye, aaj kya kaam karna hai?"
     }
 
     fun systemInstruction(v: PVoice): String =

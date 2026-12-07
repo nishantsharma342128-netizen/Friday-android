@@ -99,9 +99,9 @@ class ToolsActivity : Activity() {
             pill(n, l.accent == c, c) { setLook(ThemeCmd.Change.Accent(n, c)) } }
         list.addView(hscroll(*colors.toTypedArray()).apply { setPadding(0, dp(8), 0, 0) })
         list.addView(hscroll(pill("A−", false) { setLook(ThemeCmd.Change.Text(-1)) }, pill("Text ${(l.textScale * 100).toInt()}%", l.textScale == 1f) { setLook(ThemeCmd.Change.Text(0)) }, pill("A+", false) { setLook(ThemeCmd.Change.Text(+1)) },
-            pill("Friday colour", l.jarvisColor != 0, if (l.jarvisColor != 0) l.jarvisColor else 0xFF22D3EE.toInt()) { setLook(ThemeCmd.Change.PersonaColor(Persona.JARVIS, null, null)) },
+            pill("Karen colour", l.jarvisColor != 0, if (l.jarvisColor != 0) l.jarvisColor else 0xFF22D3EE.toInt()) { setLook(ThemeCmd.Change.PersonaColor(Persona.JARVIS, null, null)) },
             pill("↺ Default", false) { setLook(ThemeCmd.Change.Reset) }).apply { setPadding(0, dp(8), 0, 0) })
-        list.addView(TextView(this).apply { text = "Bolke bhi: “app dark kar de”, “theme blue kar”, “text bada kar”, “Friday ka colour badal”, “animations band kar”"; textSize = sp(13f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(8), 0, 0) })
+        list.addView(TextView(this).apply { text = "Bolke bhi: “app dark kar de”, “theme blue kar”, “text bada kar”, “Karen ka colour badal”, “animations band kar”"; textSize = sp(13f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(8), 0, 0) })
         // v1.55: Orb/HUD and Character are their own rows in Settings › More (not repeated here)
     }
 
@@ -130,7 +130,7 @@ class ToolsActivity : Activity() {
         if (page == "look" && q.isBlank()) { list.addView(section("🎨 Look")); lookBlock(); list.addView(row("‹", "Wapas", "Settings pe", "") { finish() }); return }
         if (page == "live" && q.isBlank()) {
             list.addView(section("📡 Live — ek tap"))
-            FeatureHub.LIVE.forEach { (label, cmd) -> list.addView(row(label.take(2), label.drop(2).trim(), "Friday chat mein: “$cmd”", "") { HubRecent.add(this, "live_info"); Assistant.handleText(cmd, fromVoice = false); finish() }) }
+            FeatureHub.LIVE.forEach { (label, cmd) -> list.addView(row(label.take(2), label.drop(2).trim(), "Karen chat mein: “$cmd”", "") { HubRecent.add(this, "live_info"); Assistant.handleText(cmd, fromVoice = false); finish() }) }
             list.addView(row("‹", "Wapas", "Settings pe", "") { finish() }); return
         }
         if (q.isBlank()) {
@@ -145,13 +145,13 @@ class ToolsActivity : Activity() {
                 FeatureHub.section(sec).forEach { featureRow(it) }
             }
             list.addView(section("🧹 Chat"))
-            list.addView(row("🧹", "Friday chat saaf karo", "Phone pe save hui baatein aur cards hata do (sirf is phone pe thi)", "") {
+            list.addView(row("🧹", "Karen chat saaf karo", "Phone pe save hui baatein aur cards hata do (sirf is phone pe thi)", "") {
                 AlertDialog.Builder(this).setTitle("Chat saaf karein?").setMessage("Saari purani baatein aur cards hat jayenge.").setPositiveButton("Haan, saaf karo") { _, _ -> ChatStore.clear(); try { Gemini.clear() } catch (_: Throwable) {} }.setNegativeButton("Rehne do", null).show() })
-            list.addView(TextView(this).apply { text = "Har cheez bolke bhi khulti hai: “wallpaper laga”, “meri video edit kar”, “Friday python mein game bana”, “app lock khol”"; textSize = sp(13f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(14), 0, 0) })
+            list.addView(TextView(this).apply { text = "Har cheez bolke bhi khulti hai: “wallpaper laga”, “meri video edit kar”, “Karen python mein game bana”, “app lock khol”"; textSize = sp(13f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(14), 0, 0) })
             return
         }
         val hits = FeatureHub.search(q)
-        if (hits.isEmpty()) { list.addView(TextView(this).apply { text = "“$q” nahi mila. Jaise: editor, wallpaper, PDF, Friday, trip, awaaz"; textSize = sp(15f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(18), 0, 0) }); return }
+        if (hits.isEmpty()) { list.addView(TextView(this).apply { text = "“$q” nahi mila. Jaise: editor, wallpaper, PDF, Karen, trip, awaaz"; textSize = sp(15f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(18), 0, 0) }); return }
         var lastSec: FeatureHub.Section? = null
         for (h in hits) {
             if (h.feature.section != lastSec) { lastSec = h.feature.section; list.addView(section("${lastSec.emoji} ${lastSec.label}")) }
@@ -176,8 +176,8 @@ class ToolsActivity : Activity() {
     }
 
     private fun about() {
-        AlertDialog.Builder(this).setTitle("Friday ${AppVersion.NAME}")
-            .setMessage("v1.33: saare features ek jagah — ${FeatureHub.summary()}\n\nNaya simple Friday:\n• App khulte hi Friday, neeche chat + mic\n• “Friday kaha hai” / “Friday kaha hai” → control us AI ke paas\n• “Friday wapas aao” → wapas\n• ⚙️ mein saare features\n• Bolke: “is video ko editing studio mein khol”, “3D scene ko change kar”, “app dark kar de”\n\nSab kuch phone pe; AI jawab aapki free Gemini key se.")
+        AlertDialog.Builder(this).setTitle("Karen ${AppVersion.NAME}")
+            .setMessage("v1.33: saare features ek jagah — ${FeatureHub.summary()}\n\nNaya simple Karen:\n• App khulte hi Karen, neeche chat + mic\n• “Karen kaha hai” / “Karen kaha hai” → control us AI ke paas\n• “Karen wapas aao” → wapas\n• ⚙️ mein saare features\n• Bolke: “is video ko editing studio mein khol”, “3D scene ko change kar”, “app dark kar de”\n\nSab kuch phone pe; AI jawab aapki free Gemini key se.")
             .setPositiveButton("Theek hai", null).setNeutralButton("Tips dobara") { _, _ -> startActivity(Intent(this, OnboardingActivity::class.java).putExtra("forceIntro", true)) }.show()
     }
 }

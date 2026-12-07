@@ -40,15 +40,15 @@ class FridayReportReceiver : BroadcastReceiver() {
         if (!store.isDailyEnabled()) return
         if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(FridayAlerts.CHANNEL, "Friday daily report", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(FridayAlerts.CHANNEL, "Karen daily report", NotificationManager.IMPORTANCE_DEFAULT))
         val now = System.currentTimeMillis()
         if (!store.claimNotification(now)) return
         store.saveReport(now)
         val pi = PendingIntent.getActivity(ctx, 161, Intent(ctx, FridayManagerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(ctx, FridayAlerts.CHANNEL)
-            .setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Friday · daily content report")
-            .setContentText("Your report is ready in Friday. Tap to review sources and drafts.")
+            .setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Karen · daily content report")
+            .setContentText("Your report is ready in Karen. Tap to review sources and drafts.")
             .setContentIntent(pi).setAutoCancel(true).build()
         try { nm.notify(160, n) } catch (_: SecurityException) { }
     }

@@ -44,7 +44,7 @@ object HudCore {
 
     /** One-line status under the persona name. */
     fun status(m: Mode, persona: String): String = when (m) {
-        Mode.SLEEP -> "So raha hoon · \"Friday\" bolo"
+        Mode.SLEEP -> "So raha hoon · \"Karen\" bolo"
         Mode.WAKE -> "Haan sir?"
         Mode.LISTENING -> "Sun raha hoon…"
         Mode.THINKING -> if (persona == Persona.EDITH) "Code soch rahi hoon…" else if (persona == Persona.FRIDAY) "Soch rahi hoon…" else "Processing…"

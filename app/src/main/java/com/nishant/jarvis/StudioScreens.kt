@@ -39,7 +39,7 @@ internal object StudioUi {
         addView(UiKit.text(a, text, if (mono) 14f else 15f, UiKit.TEXT).apply { setTextIsSelectable(true); setPadding(0, UiKit.dp(a, 6), 0, 0); if (mono) typeface = android.graphics.Typeface.MONOSPACE })
     }
     fun honesty(a: Activity) = UiKit.box(a, warn = true).apply {
-        addView(UiKit.text(a, "Sach: Friday khud kuch post/upload nahi karti — sirf Copy / Share button. Views, followers, watch time jaisa data yahan nahi dikhta (uske liye tumhara YouTube/Insta login chahiye) — YouTube Studio / Instagram Insights mein dekho. Trends = free public signals, guaranteed viral nahi.", 13.5f, UiKit.TEXT))
+        addView(UiKit.text(a, "Sach: Karen khud kuch post/upload nahi karti — sirf Copy / Share button. Views, followers, watch time jaisa data yahan nahi dikhta (uske liye tumhara YouTube/Insta login chahiye) — YouTube Studio / Instagram Insights mein dekho. Trends = free public signals, guaranteed viral nahi.", 13.5f, UiKit.TEXT))
     }
     fun channelChips(a: Activity, chs: List<StudioChannels.Channel>, sel: String, onPick: (String) -> Unit): View =
         UiKit.chips(a, chs.map { c -> UiKit.chip(a, (if (c.id == sel) "✓ " else "") + (if (c.platform == StudioChannels.Platform.INSTAGRAM) "📸 " else if (c.face) "🎥 " else "🖥️ ") + c.handle + if (c.platform == StudioChannels.Platform.YOUTUBE) (if (c.face) " face" else " faceless") else "",
@@ -55,7 +55,7 @@ class FridayStudioActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); StudioUi.init(this)
         val (root, c, f) = UiKit.screen(this); setContentView(root); Perms.applyInsets(root)
-        c.addView(StudioUi.bar(this, "🎬 Friday Creator Studio"))
+        c.addView(StudioUi.bar(this, "🎬 Karen Creator Studio"))
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; c.addView(body)
         f.addView(UiKit.primary(this, "🎬 Video pack banao") { startActivity(Intent(this, VideoPackActivity::class.java)) })
         f.addView(UiKit.ghost(this, "🎞️ Video Editor (1 ya 10 videos)") { startActivity(Intent(this, VideoHubActivity::class.java)) })   // v1.33: one editor entry
@@ -83,7 +83,7 @@ class FridayStudioActivity : Activity() {
     }
     fun render() {
         val c = body; c.removeAllViews()
-        c.addView(UiKit.helper(this, "Boss, ye Friday ka content desk hai: 3 channels ke ideas, ek tap video pack, Insta carousel, calendar aur comment replies. Titles/description/caption English mein, script Hinglish mein."))
+        c.addView(UiKit.helper(this, "Boss, ye Karen ka content desk hai: 3 channels ke ideas, ek tap video pack, Insta carousel, calendar aur comment replies. Titles/description/caption English mein, script Hinglish mein."))
         c.addView(UiKit.section(this, "Mere channels"))
         for (ch in StudioStore.channels) c.addView(UiKit.valueRow(this, if (ch.platform == StudioChannels.Platform.INSTAGRAM) "📸" else if (ch.face) "🎥" else "🖥️", ch.label, "${ch.niche} · ${ch.tone}", "Edit") { editChannel(ch) })
         c.addView(UiKit.section(this, "Aaj ke ideas"))
@@ -211,7 +211,7 @@ class VideoPackActivity : Activity() {
     private fun thumb(p: StudioPacks.VideoPack) {
         status = "🖼️ Thumbnail background ban raha hai (free image server, 20–60 sec)… Text \"${p.thumbText}\" khud upar likhna (Canva/editor)."; render()
         thread(name = "thumb") {
-            val msg = try { ImageGen.make(p.thumbPrompt) { }.let { "🖼️ Thumbnail image Gallery (Pictures/Friday) mein save. Upar text likho: ${p.thumbText}" } } catch (e: Exception) { "Image nahi bani: ${e.message ?: "server busy"}. Thodi der baad try karo." }
+            val msg = try { ImageGen.make(p.thumbPrompt) { }.let { "🖼️ Thumbnail image Gallery (Pictures/Karen) mein save. Upar text likho: ${p.thumbText}" } } catch (e: Exception) { "Image nahi bani: ${e.message ?: "server busy"}. Thodi der baad try karo." }
             StudioUi.main.post { if (isFinishing) return@post; status = msg; render() }
         }
     }
@@ -245,7 +245,7 @@ class InstaPackActivity : Activity() {
         c.addView(img, LinearLayout.LayoutParams(-1, -2).apply { topMargin = UiKit.dp(this@InstaPackActivity, 8) })
         c.addView(StudioUi.block(this, "Slides ka text", p.slides.joinToString("\n") { "${it.n}. ${it.title} — ${it.body}" }))
         if (saved.isNotEmpty()) c.addView(UiKit.primary(this, "📤 ${saved.size} slides share karo") { CarouselRender.share(this, saved) }.apply { layoutParams = UiKit.lp(this@InstaPackActivity, 6) })
-        else c.addView(UiKit.secondary(this, "🖼️ Saari slides PNG banao (Pictures/Friday)") { renderAll(p) }.apply { layoutParams = UiKit.lp(this@InstaPackActivity, 6) })
+        else c.addView(UiKit.secondary(this, "🖼️ Saari slides PNG banao (Pictures/Karen)") { renderAll(p) }.apply { layoutParams = UiKit.lp(this@InstaPackActivity, 6) })
         c.addView(StudioUi.block(this, "Reel script (Hinglish)", p.reel.joinToString("\n") { "[${it.time}] ${it.label}: ${it.line}" }))
         c.addView(StudioUi.block(this, "Caption (English)", p.caption))
         val ig = CreatorCheck.insta(p.hashtagSets, p.topic)   // v1.33: Instagram's 5-hashtag limit
@@ -263,7 +263,7 @@ class InstaPackActivity : Activity() {
     private fun renderAll(p: StudioPacks.InstaPack) {
         status = "🖼️ ${p.slides.size} slides ban rahi hain…"; render()
         thread(name = "carousel") { val got = try { CarouselRender.saveAllUris(this, p.slides, insta().handle, p.topic) } catch (_: Exception) { emptyList() }
-            StudioUi.main.post { if (isFinishing) return@post; saved = got; status = if (got.isEmpty()) "PNG save nahi hui — storage check karo." else "✅ ${got.size} slides Gallery › Pictures/Friday mein. Share dabao → Instagram → ek carousel post."; render() } }
+            StudioUi.main.post { if (isFinishing) return@post; saved = got; status = if (got.isEmpty()) "PNG save nahi hui — storage check karo." else "✅ ${got.size} slides Gallery › Pictures/Karen mein. Share dabao → Instagram → ek carousel post."; render() } }
     }
     private fun polish(p: StudioPacks.InstaPack) {
         status = "✨ Gemini se polish ho raha hai (1 request)…"; render()
@@ -287,7 +287,7 @@ class ContentCalendarActivity : Activity() {
     override fun onResume() { super.onResume(); if (::body.isInitialized) render() }
     fun render() {
         val c = body; c.removeAllViews(); val tz = McuStore.tz
-        c.addView(UiKit.helper(this, "Har plan ka time aate hi Friday reminder bhejegi (v1.21 video reminder ke saath, quiet hours mein chup). ✅ Done dabane pe \"Mere baare mein\" mein video count hota hai aur us din ka nudge band."))
+        c.addView(UiKit.helper(this, "Har plan ka time aate hi Karen reminder bhejegi (v1.21 video reminder ke saath, quiet hours mein chup). ✅ Done dabane pe \"Mere baare mein\" mein video count hota hai aur us din ka nudge band."))
         val days = StudioCalendar.weekDays(weekStart, tz)
         c.addView(MainRow.row(this, listOf(UiKit.chip(this, "◀ Pichla").apply { isClickable = true; setOnClickListener { weekStart = StudioCalendar.dayKey(StudioCalendar.at(weekStart, 720, tz) - 7 * 86_400_000L, tz); render() } },
             UiKit.text(this, "${StudioCalendar.label(days.first(), tz)} – ${StudioCalendar.label(days.last(), tz)}", 15f, UiKit.TEXT, bold = true),
@@ -374,6 +374,6 @@ class CommentReplyActivity : Activity() {
             val t = input.text.toString().trim(); status = "✨ Gemini se drafts…"; render()
             thread(name = "reply-ai") { val (l, err) = StudioAi.replies(t, StudioChannels.byId(StudioStore.channels, channel)); StudioUi.main.post { if (isFinishing) return@post; drafts = l; status = err ?: "✨ AI drafts ready"; render() } }
         }.apply { layoutParams = UiKit.lp(this@CommentReplyActivity, 10) })
-        c.addView(UiKit.helper(this, "Copy karke YouTube / Instagram app mein khud reply karo — Friday khud reply post nahi karti.").apply { layoutParams = UiKit.lp(this@CommentReplyActivity, 10) })
+        c.addView(UiKit.helper(this, "Copy karke YouTube / Instagram app mein khud reply karo — Karen khud reply post nahi karti.").apply { layoutParams = UiKit.lp(this@CommentReplyActivity, 10) })
     }
 }

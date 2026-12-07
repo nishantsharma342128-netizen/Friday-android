@@ -19,7 +19,7 @@ import java.io.File
  * also keeps its edit project (the AutoEditJob JSON + a hard link to its source clip) so "Studio mein re-edit karo" reopens it.
  */
 object VideoSave {
-    enum class Target(val label: String) { MOVIES("Gallery › Movies/Friday"), DOWNLOADS("Files › Download/Friday"), LEGACY("Movies/Friday (file)") }
+    enum class Target(val label: String) { MOVIES("Gallery › Movies/Karen"), DOWNLOADS("Files › Download/Karen"), LEGACY("Movies/Karen (file)") }
     data class Result(val uri: Uri?, val target: Target?, val error: String) { val ok get() = uri != null }
 
     /** Pure: try the targets in order; an attempt counts only if it returns a uri AND the read-back size matches. */
@@ -38,8 +38,8 @@ object VideoSave {
     fun saveVerified(ctx: Context, f: File, name: String): Result {
         val expected = f.length()
         return firstVerified(targets(), expected, { t -> when (t) {
-            Target.MOVIES -> insert(ctx, f, name, MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), Environment.DIRECTORY_MOVIES + "/Friday")
-            Target.DOWNLOADS -> if (Build.VERSION.SDK_INT >= 29) insert(ctx, f, name, MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), Environment.DIRECTORY_DOWNLOADS + "/Friday") else null
+            Target.MOVIES -> insert(ctx, f, name, MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), Environment.DIRECTORY_MOVIES + "/Karen")
+            Target.DOWNLOADS -> if (Build.VERSION.SDK_INT >= 29) insert(ctx, f, name, MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), Environment.DIRECTORY_DOWNLOADS + "/Karen") else null
             Target.LEGACY -> legacy(ctx, f, name)
         } })
     }
@@ -68,7 +68,7 @@ object VideoSave {
 
     @Suppress("DEPRECATION")
     private fun legacy(ctx: Context, f: File, name: String): Pair<Uri?, Long>? {
-        val d = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Friday").apply { mkdirs() }
+        val d = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Karen").apply { mkdirs() }
         val dst = File(d, name); f.copyTo(dst, overwrite = true)
         try { MediaScannerConnection.scanFile(ctx, arrayOf(dst.absolutePath), arrayOf("video/mp4"), null) } catch (_: Exception) {}
         return Uri.fromFile(dst) to dst.length()
@@ -137,14 +137,14 @@ object VideoLibrary {
         val out = ArrayList<Item>()
         if (Build.VERSION.SDK_INT < 29) {
             @Suppress("DEPRECATION")
-            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "JARVIS").listFiles()?.filter { it.name.endsWith(".mp4") }?.forEach {
-                out.add(Item(it.name, it.lastModified(), 0, it.length(), Uri.fromFile(it), it, "Movies/Friday", null)) }
+            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Karen").listFiles()?.filter { it.name.endsWith(".mp4") }?.forEach {
+                out.add(Item(it.name, it.lastModified(), 0, it.length(), Uri.fromFile(it), it, "Movies/Karen", null)) }
             return out
         }
-        for ((col, label) in listOf(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Movies/Friday", MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Download/Friday")) {
+        for ((col, label) in listOf(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Movies/Karen", MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Download/Karen")) {
             try {
                 ctx.contentResolver.query(col, arrayOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.DATE_ADDED, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DURATION, MediaStore.MediaColumns.RELATIVE_PATH),
-                    MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.MIME_TYPE + " LIKE 'video/%'", arrayOf(label.substringBefore("/") + "/Friday%"), MediaStore.MediaColumns.DATE_ADDED + " DESC")?.use { c ->
+                    MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.MIME_TYPE + " LIKE 'video/%'", arrayOf(label.substringBefore("/") + "/Karen%"), MediaStore.MediaColumns.DATE_ADDED + " DESC")?.use { c ->
                     while (c.moveToNext()) {
                         val u = ContentUris.withAppendedId(col, c.getLong(0))
                         out.add(Item(c.getString(1) ?: "video.mp4", c.getLong(2) * 1000, c.getLong(4), c.getLong(3), u, null, label, null))

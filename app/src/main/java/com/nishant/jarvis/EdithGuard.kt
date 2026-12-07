@@ -35,7 +35,7 @@ object DesignFloor {
 - No API keys, passwords, tokens or secrets in any file. If a feature needs a key, the END USER types their own at runtime.
 - Treat every user input and fetched text as hostile: show it with textContent/createElement (or escape it), never innerHTML/insertAdjacentHTML/document.write with that data; never eval, new Function, or setTimeout/setInterval with a string.
 - Forms: validate every field (type, required, maxlength, pattern) and again in JS before use. No admin/debug/test pages, no password checks in JavaScript.
-- Do not write a Content-Security-Policy tag yourself: JARVIS adds one that allows exactly the sources the page uses (object-src 'none'), so load scripts/styles/fonts only from the https CDNs you really need.
+- Do not write a Content-Security-Policy tag yourself: Karen adds one that allows exactly the sources the page uses (object-src 'none'), so load scripts/styles/fonts only from the https CDNs you really need.
 - Every target="_blank" link also has rel="noopener noreferrer"; every external resource loads over https://.
 - Use addEventListener in app.js instead of inline onclick= attributes.
 - localStorage only for harmless app data (todos, scores, settings) — never passwords, tokens or personal secrets."""
@@ -451,7 +451,7 @@ object EdithGuard {
     }
 
     /** v1.65.1: a crash inside a check is the app's bug, never "net check karo". */
-    fun bugLine(bugs: List<String>): String = "Friday ke andar bug: " + bugs.joinToString("; ") + " (ye check chhod diya, website save ho gayi)"
+    fun bugLine(bugs: List<String>): String = "Karen ke andar bug: " + bugs.joinToString("; ") + " (ye check chhod diya, website save ho gayi)"
     fun reason(t: Throwable): String = (t.javaClass.simpleName + ": " + (t.message ?: "").lineSequence().firstOrNull().orEmpty()).take(120)
 
     /** Runs one check/fix step; on any Throwable records the bug and returns [fallback]. */
@@ -474,7 +474,7 @@ object EdithGuard {
     }
 
     fun repairInstruction(issues: List<GuardIssue>): String = buildString {
-        append("Friday DESIGN + HACKER CHECK found these problems. Fix ONLY these, keep the design, content and features otherwise the same:\n")
+        append("Karen DESIGN + HACKER CHECK found these problems. Fix ONLY these, keep the design, content and features otherwise the same:\n")
         for (i in issues) append("- ").append(if (i.file.isNotEmpty()) i.file + ": " else "").append(EXPLAIN[i.id] ?: i.msg).append('\n')
     }
 

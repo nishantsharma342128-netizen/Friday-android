@@ -40,7 +40,7 @@ object TrendNet {
 /** v1.59 FRIDAY idea engine: 5 reel ideas a day (hook + angle). One AI call through the AI Brain when a key is set, else local. */
 object ReelIdeaNet {
     private fun sp(ctx: Context) = ctx.applicationContext.getSharedPreferences("friday_v159", Context.MODE_PRIVATE)
-    private const val SYS = "You are Friday, a careful Instagram/YouTube content strategist. Reply with JSON only. Never invent analytics."
+    private const val SYS = "You are Karen, a careful Instagram/YouTube content strategist. Reply with JSON only. Never invent analytics."
     fun today(ctx: Context, force: Boolean = false): List<ReelIdeas.ReelIdea> {
         val day = System.currentTimeMillis() / 86_400_000L
         if (!force && sp(ctx).getLong("ideas_day", -1) == day) decode(sp(ctx).getString("ideas", null)).takeIf { it.size >= 5 }?.let { return it }
@@ -71,7 +71,7 @@ object ReelIdeaNet {
 object FacelessVideo {
     private val main = Handler(Looper.getMainLooper())
     @Volatile var running = false; private set
-    private const val UA = "Mozilla/5.0 (Linux; Android 14) Friday/1.59"
+    private const val UA = "Mozilla/5.0 (Linux; Android 14) Karen/1.59"
 
     fun start(ctx: Context, topic: String, status: (String) -> Unit, edit: (File, List<String>, String) -> Unit, fail: (String) -> Unit) {
         val app = ctx.applicationContext
@@ -86,7 +86,7 @@ object FacelessVideo {
                 } catch (_: Throwable) { "" }
                 status("script")
                 val script = (if (try { ForgeEngine.hasKey() } catch (_: Throwable) { false }) try {
-                    FacelessPlan.parse(AiBrainRuntime.call(app, FreeAi.Role.CHAT, "You are Friday, a faceless-reel scriptwriter. Reply with JSON only.", FacelessPlan.prompt(topic, research), 1500, { FacelessPlan.parse(it) != null }).text)
+                    FacelessPlan.parse(AiBrainRuntime.call(app, FreeAi.Role.CHAT, "You are Karen, a faceless-reel scriptwriter. Reply with JSON only.", FacelessPlan.prompt(topic, research), 1500, { FacelessPlan.parse(it) != null }).text)
                 } catch (_: Throwable) { null } else null) ?: FacelessPlan.offline(topic, research)
                 status("voice")
                 val dir = File(app.filesDir, "autoedit").apply { mkdirs() }

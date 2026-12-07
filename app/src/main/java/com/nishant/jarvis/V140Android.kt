@@ -236,7 +236,7 @@ object ForgeCa {
         val zip = try { writeZip(ctx, p) } catch (_: Exception) { null }
         val cap = try { writeCaproj(ctx, p) } catch (_: Exception) { null }
         val docs = exportDocuments(ctx, p, zip, cap)
-        val where = if (docs) "Documents/JARVIS_Apps/${p.folder}" else "Friday ke projects"
+        val where = if (docs) "Documents/JARVIS_Apps/${p.folder}" else "Karen ke projects"
         if (!installed(ctx)) return How.NOT_INSTALLED to "Project ready ($where). CodeAssist install nahi hai — Play Store se free install karo, phir \"CodeAssist mein bhejo\" bolo."
         val folder = try { findFolder(ctx, p) } catch (_: Exception) { null }
         if (folder != null) {
@@ -266,7 +266,7 @@ object ForgeCa {
 
     /** Text on CodeAssist's screen (its build/error panel) through JARVIS's accessibility service; null if not possible. */
     fun readScreen(): Pair<String?, String> {
-        val svc = JarvisAccessibilityService.instance ?: return null to "Accessibility ON nahi hai (Settings → Accessibility → Friday)."
+        val svc = JarvisAccessibilityService.instance ?: return null to "Accessibility ON nahi hai (Settings → Accessibility → Karen)."
         val snap = try { ScreenNodes.snapshot(svc) } catch (_: Throwable) { return null to "Screen padh nahi paya." }
         if (snap.pkg != Forge.CA_PKG) return null to "Abhi CodeAssist screen pe nahi hai."
         val text = snap.nodes.flatMap { listOf(it.text, it.desc) }.filter { it.isNotBlank() }.distinct().joinToString("\n")
@@ -316,7 +316,7 @@ object ForgeEngine {
         Thread {
             try {
                 ui.let { post { it.status("Plan bana rahi hoon (${stack.label})…") } }
-                val a = ai(ctx, FreeAi.Role.PLAN, "You are Friday, a senior Android developer. Answer only in the requested shape.", Forge.planPrompt(Stacks.strip(request), stack), ui, 1500) { it.contains("NAME", true) || it.contains("FEATURES", true) }
+                val a = ai(ctx, FreeAi.Role.PLAN, "You are Karen, a senior Android developer. Answer only in the requested shape.", Forge.planPrompt(Stacks.strip(request), stack), ui, 1500) { it.contains("NAME", true) || it.contains("FEATURES", true) }
                 val p = Forge.parsePlan(a.text, Forge.nameFrom(request))
                 lastBy = listOf(a.by())
                 busy = false
@@ -365,7 +365,7 @@ object ForgeEngine {
                     post { ui.status("${t0.title} template (${p.stack.badge}) se shuru, ab \"${extras.joinToString(" ")}\" jod rahi hoon…") }
                     val a = ai(ctx, FreeAi.Role.CODE, ForgePro.system(p.pkg, p.name, p.stack), Forge.editPrompt(p, request), ui) { Forge.parseReply(it, p.pkg).ops.isNotEmpty() || it.contains("<<<ASK") }
                     val r = Forge.parseReply(a.text, p.pkg)
-                    if (r.ask != null && r.ops.isEmpty()) { busy = false; post { ui.done(null, "Friday: " + r.ask, ok = false) }; return@Thread }
+                    if (r.ask != null && r.ops.isEmpty()) { busy = false; post { ui.done(null, "Karen: " + r.ask, ok = false) }; return@Thread }
                     val out = finish(ctx, p, r, request, ui, fresh = false, by = listOf("Code: " + a.by()))
                     busy = false; post { ui.done(out.first, out.second, ok = out.third) }
                     return@Thread
@@ -374,7 +374,7 @@ object ForgeEngine {
                 val acc = Forge.accentFor(name0)
                 val p0 = Forge.Project(ForgeStore.newId(), name0, pkg, acc, Forge.scaffold(name0, pkg, acc, stack, EdithDeal.kitForNewBuild(ctx)), plan?.perms ?: emptyList(), null, emptyList(), emptyList(), now, now, stack = stack)
                 val o = ForgePro.build(request, plan, p0, example(ctx, request, stack), caller(ctx, ui)) { s -> post { ui.status(s) } }
-                if (o.ask != null) { busy = false; post { ui.done(null, "Friday: " + o.ask, ok = false) }; return@Thread }
+                if (o.ask != null) { busy = false; post { ui.done(null, "Karen: " + o.ask, ok = false) }; return@Thread }
                 val p = Forge.commit(p0.copy(name = o.name), o.files, "build", System.currentTimeMillis(), request, o.perms)
                 ForgeStore.save(ctx, p)
                 lastBy = o.by
@@ -418,7 +418,7 @@ object ForgeEngine {
                 post { ui.status("\"${instruction.take(40)}\" — ${p.name} mein kar rahi hoon…") }
                 val a = ai(ctx, FreeAi.Role.CODE, ForgePro.system(p.pkg, p.name, p.stack), Forge.editPrompt(p, instruction), ui) { Forge.parseReply(it, p.pkg).ops.isNotEmpty() || it.contains("<<<ASK") }
                 val r = Forge.parseReply(a.text, p.pkg)
-                if (r.ask != null && r.ops.isEmpty()) { busy = false; post { ui.done(p, "Friday: " + r.ask, ok = false) }; return@Thread }
+                if (r.ask != null && r.ops.isEmpty()) { busy = false; post { ui.done(p, "Karen: " + r.ask, ok = false) }; return@Thread }
                 val out = finish(ctx, p, r, instruction, ui, fresh = false, label = instruction.take(40), by = listOf("Code: " + a.by()))
                 busy = false; post { ui.done(out.first, out.second, ok = out.third) }
             } catch (e: Exception) { busy = false; post { ui.done(p, errLine(e), ok = false) } }
@@ -451,7 +451,7 @@ object ForgeEngine {
         if (busy) { ui.status("Ek kaam chal raha hai, ruko…"); return }
         busy = true; cancel = false
         Thread {
-            try { val a = ai(ctx, FreeAi.Role.CHAT, "You are Friday, a friendly Android teacher. Plain Hinglish text only.", Forge.explainPrompt(p, q), ui, 1500); lastBy = listOf(a.by()); busy = false; post { ui.done(p, a.text.trim().take(1500) + "\n🧠 " + a.by()) } }
+            try { val a = ai(ctx, FreeAi.Role.CHAT, "You are Karen, a friendly Android teacher. Plain Hinglish text only.", Forge.explainPrompt(p, q), ui, 1500); lastBy = listOf(a.by()); busy = false; post { ui.done(p, a.text.trim().take(1500) + "\n🧠 " + a.by()) } }
             catch (e: Exception) { busy = false; post { ui.done(p, errLine(e), ok = false) } }
         }.start()
     }
@@ -501,7 +501,7 @@ object ForgeHub {
                 val tp = Forge.matchTemplate(bare, ForgeStore.templatesFor(ctx, st))
                 val instant = tp != null && (Forge.extraWishes(bare, tp).isEmpty() || !ForgeEngine.hasKey())
                 open(ctx, AppForgeActivity.ACT_BUILD, idea)
-                say(when { instant -> "${tp!!.title} app ${st.label} mein bana raha hoon, phir CodeAssist mein kholunga."; ForgeEngine.hasKey() -> "Theek hai, Friday ${st.label} mein app bana raha hai. Pehle plan dikhaunga."; else -> "Custom app ke liye ek free AI key chahiye, AI Brain mein daalo. Ready apps screen pe hain." })
+                say(when { instant -> "${tp!!.title} app ${st.label} mein bana raha hoon, phir CodeAssist mein kholunga."; ForgeEngine.hasKey() -> "Theek hai, Karen ${st.label} mein app bana raha hai. Pehle plan dikhaunga."; else -> "Custom app ke liye ek free AI key chahiye, AI Brain mein daalo. Ready apps screen pe hain." })
             }
             ForgeParser.Kind.EDIT -> { open(ctx, AppForgeActivity.ACT_EDIT, heard); say("Theek hai, app mein kar rahi hoon.") }
             ForgeParser.Kind.FIX -> fixFromScreen(ctx, heard)
@@ -513,7 +513,7 @@ object ForgeHub {
                 if (u == null) say("Undo ke liye pichla version nahi hai.") else { ForgeStore.save(ctx, u); val (_, m) = ForgeCa.deliver(ctx, u, open = false); say("Pichla version wapas. $m") } }
             ForgeParser.Kind.EXPLAIN -> open(ctx, AppForgeActivity.ACT_EXPLAIN, heard)
             ForgeParser.Kind.STACK -> { ForgeStore.setStackChoice(ctx, a.idea); open(ctx, AppForgeActivity.ACT_STACK, a.idea)
-                say("Theek hai, ab Friday naye apps " + (if (a.idea == Stacks.AUTO) "khud language chun ke" else AppStack.of(a.idea).label + " mein") + " banayega.") }
+                say("Theek hai, ab Karen naye apps " + (if (a.idea == Stacks.AUTO) "khud language chun ke" else AppStack.of(a.idea).label + " mein") + " banayega.") }
             ForgeParser.Kind.TAB -> { val ok = tabAsk(ctx, a, heard); say(if (ok) "WhatsApp pe Tab ke liye request likh di — bas Send dabao. Tab bana ke APK bhejega." else "WhatsApp nahi khula. Tab ko WhatsApp pe khud message karo.") }
         }
         log(a.kind.name.lowercase(), heard)
@@ -554,7 +554,7 @@ object ForgeHub {
         ForgeEngine.fix(ctx, p, raw, object : ForgeEngine.Ui {
             override fun status(s: String) {}
             override fun done(p2: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) {
-                ForgeStore.addChat(ctx, "Friday", msg)
+                ForgeStore.addChat(ctx, "Karen", msg)
                 if (p2 != null && p2.updated != p.updated) { val removed = p.files.keys - p2.files.keys; val (_, m) = ForgeCa.deliver(ctx, p2, removed = removed.mapNotNull { it }); save(ctx, p2); say(msg.substringBefore(" Check kiya") + " " + m) } else say(msg)
             }
         })
@@ -565,15 +565,15 @@ object ForgeHub {
         val a = parse(ctx, text) ?: return null
         val list = ForgeStore.list(ctx)
         return when (a.kind) {
-            ForgeParser.Kind.LIST -> if (list.isEmpty()) "📱 Abhi koi app nahi. Phone pe bolo: \"Friday ek calculator app bana\"." else "📱 Tumhare apps:\n" + list.take(10).joinToString("\n") { "• ${it.name} [${it.stack.badge}] (${it.pkg}) · ${it.files.size} files" }
+            ForgeParser.Kind.LIST -> if (list.isEmpty()) "📱 Abhi koi app nahi. Phone pe bolo: \"Karen ek calculator app bana\"." else "📱 Tumhare apps:\n" + list.take(10).joinToString("\n") { "• ${it.name} [${it.stack.badge}] (${it.pkg}) · ${it.files.size} files" }
             ForgeParser.Kind.TEMPLATES -> "📱 Ready apps (Java + XML): " + ForgeStore.templates(ctx).joinToString(", ") { it.emoji + " " + it.title } +
                 ForgeStore.stackTemplates(ctx).groupBy { it.stack }.entries.joinToString("") { (st, l) -> "\n${st.chip}: " + l.joinToString(", ") { it.title } }
-            ForgeParser.Kind.BUILD -> { main.post { handle(ctx, a, text) }; "📱 Phone pe Friday App Builder khul raha hai: \"${a.idea.take(60)}\". Plan/app wahin dikhega, phir CodeAssist mein ▶ Run." }
-            ForgeParser.Kind.FIX -> if (Forge.looksLikeBuildError(text) && list.isNotEmpty()) { main.post { ForgeEngine.fix(ctx, ForgeStore.current(ctx)!!, text, object : ForgeEngine.Ui { override fun status(s: String) {}; override fun done(p: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) { ForgeStore.addChat(ctx, "Friday", msg); if (p != null) { ForgeCa.deliver(ctx, p, open = false); save(ctx, p) } } }) }; "🛠 Error mila, phone pe theek kar raha hoon — fix CodeAssist ke folder / Documents/JARVIS_Apps mein jayega." }
+            ForgeParser.Kind.BUILD -> { main.post { handle(ctx, a, text) }; "📱 Phone pe Karen App Builder khul raha hai: \"${a.idea.take(60)}\". Plan/app wahin dikhega, phir CodeAssist mein ▶ Run." }
+            ForgeParser.Kind.FIX -> if (Forge.looksLikeBuildError(text) && list.isNotEmpty()) { main.post { ForgeEngine.fix(ctx, ForgeStore.current(ctx)!!, text, object : ForgeEngine.Ui { override fun status(s: String) {}; override fun done(p: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) { ForgeStore.addChat(ctx, "Karen", msg); if (p != null) { ForgeCa.deliver(ctx, p, open = false); save(ctx, p) } } }) }; "🛠 Error mila, phone pe theek kar raha hoon — fix CodeAssist ke folder / Documents/JARVIS_Apps mein jayega." }
                 else "🛠 Error ka text yahin paste karo (\"error theek karo\" + error), ya phone pe CodeAssist khol ke bolo \"error theek karo\"."
             ForgeParser.Kind.STACK -> { ForgeStore.setStackChoice(ctx, a.idea); "📱 App language: " + Stacks.choiceLabel(a.idea) + " — ab naye apps isi mein banenge." }
             ForgeParser.Kind.TAB -> "📨 Phone pe App Builder mein \"📨 Tab se banwao\" dabao — WhatsApp pe request ready ho jayegi, tum Send dabana."
-            else -> "📱 Ye phone pe Friday App Builder mein hota hai. Bolo: \"${text.take(60)}\""
+            else -> "📱 Ye phone pe Karen App Builder mein hota hai. Bolo: \"${text.take(60)}\""
         }
     }
 }
@@ -629,7 +629,7 @@ object ForgeWatch {
             override fun status(s: String) {}
             override fun done(p2: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) {
                 busy = false
-                ForgeStore.addChat(ctx, "Friday", msg)
+                ForgeStore.addChat(ctx, "Karen", msg)
                 if (p2 != null && p2.updated != p.updated) {
                     val (how, _) = ForgeCa.deliver(ctx, p2, open = false, removed = p.files.keys - p2.files.keys)
                     ForgeStore.save(ctx, p2.copy(sentAt = System.currentTimeMillis()))
@@ -703,16 +703,16 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
     override fun done(p: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) {
         status = ""
         if (plan != null) { this.plan = plan; ForgeHub.pendingPlan = plan; ForgeHub.pendingIdea = planRequest
-            chat("Friday", "Plan ready 👇 \"Banao\" dabao ya badlav likho." + msg.substringAfter("\n🧠", "").let { if (it.isBlank()) "" else "\n🧠$it" })
+            chat("Karen", "Plan ready 👇 \"Banao\" dabao ya badlav likho." + msg.substringAfter("\n🧠", "").let { if (it.isBlank()) "" else "\n🧠$it" })
             speak(plan.spoken()); render(); return }
         if (p != null) ForgeHub.pendingPlan = null
-        chat("Friday", msg)
+        chat("Karen", msg)
         val deliver = deliverNext; deliverNext = false
         if (deliver && p != null && ok && ForgeStore.autoOpen && p.updated > p.sentAt && !isFinishing) {
             val prev = p.versions.lastOrNull()?.files?.keys ?: emptySet()
             val (_, m) = ForgeCa.deliver(this, p, open = true, removed = prev - p.files.keys)
             ForgeStore.save(this, p.copy(sentAt = System.currentTimeMillis()))
-            chat("Friday", m); speak(msg.substringBefore(". ") + ". " + m)
+            chat("Karen", m); speak(msg.substringBefore(". ") + ". " + m)
         } else speak(msg)
         render()
     }
@@ -733,11 +733,11 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
             a?.kind == ForgeParser.Kind.STACK -> {
                 ForgeStore.setStackChoice(this, a.idea)
                 if (pending != null) { plan = null; deliverNext = true; ForgeEngine.build(this, planRequest, pending, this, forced = ForgeEngine.stackFor(this, planRequest + " " + a.idea, pending)) }
-                else chat("Friday", "Theek hai — ab naye apps " + Stacks.choiceLabel(a.idea) + " mein banenge.")
+                else chat("Karen", "Theek hai — ab naye apps " + Stacks.choiceLabel(a.idea) + " mein banenge.")
             }
             pending != null && Regex("^(?:haan|ha|han|yes|ok|okay|theek hai|thik hai|banao|bana do|kar do|chalo|go|done|sahi hai)\\b").containsMatchIn(Forge.norm(text)) -> { plan = null; deliverNext = true; ForgeEngine.build(this, planRequest, pending, this) }
             pending != null && a?.kind != ForgeParser.Kind.BUILD -> { planRequest = "$planRequest. Badlav: $text"; plan = null; ForgeEngine.plan(this, planRequest, this) }
-            a?.kind == ForgeParser.Kind.FIX -> { showFix = true; val clip = ForgeCa.clipboard(this); if (clip != null && Forge.looksLikeBuildError(clip)) runFix(clip) else { chat("Friday", "Error yahan paste karo (ya CodeAssist pe jaake bolo \"error theek karo\" — main screen se padh lungi)."); render() } }
+            a?.kind == ForgeParser.Kind.FIX -> { showFix = true; val clip = ForgeCa.clipboard(this); if (clip != null && Forge.looksLikeBuildError(clip)) runFix(clip) else { chat("Karen", "Error yahan paste karo (ya CodeAssist pe jaake bolo \"error theek karo\" — main screen se padh lungi)."); render() } }
             a?.kind == ForgeParser.Kind.UNDO && cur != null -> doUndo(cur)
             a?.kind == ForgeParser.Kind.EXPLAIN && cur != null -> ForgeEngine.explain(this, cur, text, this)
             a?.kind == ForgeParser.Kind.SEND && cur != null -> resend(cur)
@@ -753,10 +753,10 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
     fun tabNow(said: String = "") {
         plan?.let { ForgeHub.pendingPlan = it; ForgeHub.pendingIdea = planRequest }
         val (idea, pl) = ForgeHub.tabIdea(this, said.ifBlank { input?.text?.toString().orEmpty() })
-        if (idea.isBlank() && pl == null) { chat("Friday", "Pehle app ka idea likho (ya bolo), phir \"📨 Tab se banwao\" dabao."); render(); return }
+        if (idea.isBlank() && pl == null) { chat("Karen", "Pehle app ka idea likho (ya bolo), phir \"📨 Tab se banwao\" dabao."); render(); return }
         lastTabUrl = TabAsk.url(idea, pl)
-        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(lastTabUrl))); chat("Friday", "WhatsApp pe Tab ke liye request likh di — wahan Send dabao. Tab bana ke APK bhejega 📨") }
-        catch (_: Exception) { chat("Friday", "WhatsApp nahi khula — Tab ko WhatsApp pe (+1 251 276 5320) apna idea bhej do.") }
+        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(lastTabUrl))); chat("Karen", "WhatsApp pe Tab ke liye request likh di — wahan Send dabao. Tab bana ke APK bhejega 📨") }
+        catch (_: Exception) { chat("Karen", "WhatsApp nahi khula — Tab ko WhatsApp pe (+1 251 276 5320) apna idea bhej do.") }
         render()
     }
     var lastTabUrl: String? = null
@@ -769,9 +769,9 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         else { deliverNext = true; ForgeEngine.build(this, request, null, this) }
     }
 
-    private fun runFix(raw: String) { val p = ForgeStore.current(this) ?: run { chat("Friday", "Pehle ek app banao."); render(); return }; deliverNext = true; ForgeEngine.fix(this, p, raw, this) }
-    private fun doUndo(p: Forge.Project) { val u = Forge.undo(p, System.currentTimeMillis()); if (u == null) chat("Friday", "Pichla version nahi hai.") else { ForgeStore.save(this, u); chat("Friday", "Pichla version wapas (↩ ${p.versions.last().label})."); resend(u) }; render() }
-    private fun resend(p: Forge.Project) { val prev = p.versions.lastOrNull()?.files?.keys ?: emptySet(); val (_, m) = ForgeCa.deliver(this, p, removed = prev - p.files.keys); ForgeStore.save(this, p.copy(sentAt = System.currentTimeMillis())); chat("Friday", m); speak(m); render() }
+    private fun runFix(raw: String) { val p = ForgeStore.current(this) ?: run { chat("Karen", "Pehle ek app banao."); render(); return }; deliverNext = true; ForgeEngine.fix(this, p, raw, this) }
+    private fun doUndo(p: Forge.Project) { val u = Forge.undo(p, System.currentTimeMillis()); if (u == null) chat("Karen", "Pichla version nahi hai.") else { ForgeStore.save(this, u); chat("Karen", "Pichla version wapas (↩ ${p.versions.last().label})."); resend(u) }; render() }
+    private fun resend(p: Forge.Project) { val prev = p.versions.lastOrNull()?.files?.keys ?: emptySet(); val (_, m) = ForgeCa.deliver(this, p, removed = prev - p.files.keys); ForgeStore.save(this, p.copy(sentAt = System.currentTimeMillis())); chat("Karen", m); speak(m); render() }
 
     // ---------------------------------------------------------------- UI
     fun render() {
@@ -801,13 +801,13 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         nk.addView(nkr)
         nk.addView(UiKit.text(this, "Features tick karo → poora app bina AI ke · 100+ ready snippets offline", 12.5f, UiKit.DIM))
         body.addView(nk, UiKit.lp(this, 8))
-        body.addView(UiKit.helper(this, "Bolo ya likho: \"ek calculator app bana\", \"kotlin mein todo app banao\", \"compose mein notes app\", \"is app mein history add karo\", \"error theek karo\". JARVIS ${if (choice == Stacks.AUTO) "khud language chunti hai (simple → Java + XML, modern UI → Compose)" else AppStack.of(choice).label + " project"} likhti hai → .caproj CodeAssist mein Import → tum ▶ Run dabao."))
+        body.addView(UiKit.helper(this, "Bolo ya likho: \"ek calculator app bana\", \"kotlin mein todo app banao\", \"compose mein notes app\", \"is app mein history add karo\", \"error theek karo\". Karen ${if (choice == Stacks.AUTO) "khud language chunti hai (simple → Java + XML, modern UI → Compose)" else AppStack.of(choice).label + " project"} likhti hai → .caproj CodeAssist mein Import → tum ▶ Run dabao."))
         val lines = ForgeStore.chat(this).takeLast(8)
         for ((who, t) in lines) body.addView(bubble(who, t), UiKit.lp(this, 6))
         if (status.isNotBlank()) body.addView(UiKit.text(this, "⏳ $status", 14f, UiKit.ACCENT, bold = true), UiKit.lp(this, 8))
         plan?.let { pl ->
             val box = UiKit.box(this, warn = true)
-            box.addView(UiKit.text(this, "🧭 Friday ka plan", 16f, bold = true))
+            box.addView(UiKit.text(this, "🧭 Karen ka plan", 16f, bold = true))
             box.addView(UiKit.text(this, pl.text(), 14.5f, UiKit.TEXT))
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             row.addView(UiKit.primary(this, "✅ Banao") { val p = plan; plan = null; if (p != null) { deliverNext = true; ForgeEngine.build(this, planRequest, p, this) }; render() }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = UiKit.dp(this@AppForgeActivity, 6) })
@@ -851,12 +851,12 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         box.addView(UiKit.chips(this, Stacks.CHOICES.map { c ->
             UiKit.chip(this, Stacks.choiceShort(c) + (if (c == "java" || c == "kotlin") " + XML" else ""), if (c == choice) UiKit.ChipKind.WARN else UiKit.ChipKind.NORMAL).apply {
                 tag = "stack_$c"
-                setOnClickListener { ForgeStore.setStackChoice(this@AppForgeActivity, c); chat("Friday", "Ab naye apps: " + Stacks.choiceLabel(c)); render() }
+                setOnClickListener { ForgeStore.setStackChoice(this@AppForgeActivity, c); chat("Karen", "Ab naye apps: " + Stacks.choiceLabel(c)); render() }
             } }))
         box.addView(UiKit.text(this, when (choice) {
             "kotlin" -> "Kotlin + XML layouts · android.* only · offline build"
             "compose" -> "Kotlin + Jetpack Compose (Material 3) · pehli build pe internet"
-            Stacks.AUTO -> "Friday chunegi: simple app → Java + XML, modern / sundar UI → Compose"
+            Stacks.AUTO -> "Karen chunegi: simple app → Java + XML, modern / sundar UI → Compose"
             else -> "Java + XML · sabse simple, offline build (pehle jaisa)"
         }, 12.5f, UiKit.DIM))
         return box
@@ -865,16 +865,16 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
     /** v1.44 🎨 Design Kit picker: UI style + colour palette for every new app (and ✨ UI sudhaaro). */
     private fun kitPicker(k: DesignKit.Choice): View {
         val box = UiKit.box(this)
-        box.addView(UiKit.text(this, "🎨 App ka design (Friday Design Kit)", 15f, bold = true))
+        box.addView(UiKit.text(this, "🎨 App ka design (Karen Design Kit)", 15f, bold = true))
         box.addView(UiKit.chips(this, DesignKit.STYLES.values.map { s ->
             UiKit.chip(this, s.name, if (s.id == k.style) UiKit.ChipKind.WARN else UiKit.ChipKind.NORMAL).apply {
                 tag = "kitstyle_${s.id}"
-                setOnClickListener { ForgeStore.setKitChoice(this@AppForgeActivity, k.copy(style = s.id)); chat("Friday", "Ab naye apps ka design: " + DesignKit.label(DesignKit.current)); render() }
+                setOnClickListener { ForgeStore.setKitChoice(this@AppForgeActivity, k.copy(style = s.id)); chat("Karen", "Ab naye apps ka design: " + DesignKit.label(DesignKit.current)); render() }
             } }))
         box.addView(UiKit.chips(this, DesignKit.PALETTES.values.map { p ->
             UiKit.chip(this, p.name, if (p.id == k.palette) UiKit.ChipKind.WARN else UiKit.ChipKind.NORMAL).apply {
                 tag = "kitpal_${p.id}"
-                setOnClickListener { ForgeStore.setKitChoice(this@AppForgeActivity, k.copy(palette = p.id)); chat("Friday", "Ab naye apps ka design: " + DesignKit.label(DesignKit.current)); render() }
+                setOnClickListener { ForgeStore.setKitChoice(this@AppForgeActivity, k.copy(palette = p.id)); chat("Karen", "Ab naye apps ka design: " + DesignKit.label(DesignKit.current)); render() }
             } }))
         box.addView(UiKit.text(this, "Har app: gradient header, rounded cards + shadow, pill buttons, dark mode auto, animations. Purane app ke liye: ✨ UI sudhaaro", 12.5f, UiKit.DIM))
         return box
@@ -889,9 +889,9 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         val after = UiLint.score(UiLint.check(o.files, p.stack))
         val np = Forge.commit(p, o.files, "✨ UI sudhaaro", System.currentTimeMillis())
         ForgeStore.save(this, np)
-        chat("Friday", UiUpgrade.summary(o, before, after, kit))
+        chat("Karen", UiUpgrade.summary(o, before, after, kit))
         val left = UiLint.check(np.files, np.stack)
-        if (o.how != "fresh" && left.isNotEmpty() && ForgeEngine.hasKey()) { chat("Friday", "Ab AI se baaki design bhi sudhaar raha hoon…"); deliverNext = true; ForgeEngine.edit(this, np, UiLint.restylePrompt(left, np.stack), this) }
+        if (o.how != "fresh" && left.isNotEmpty() && ForgeEngine.hasKey()) { chat("Karen", "Ab AI se baaki design bhi sudhaar raha hoon…"); deliverNext = true; ForgeEngine.edit(this, np, UiLint.restylePrompt(left, np.stack), this) }
         else resend(np)
         render()
     }
@@ -908,7 +908,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
 
     private fun bubble(who: String, t: String): View {
         val me = who == "YOU"
-        val tv = UiKit.text(this, (if (me) "" else "Friday · ") + t, 14.5f, if (me) UiKit.TEXT else 0xFFE9D5FF.toInt())
+        val tv = UiKit.text(this, (if (me) "" else "Karen · ") + t, 14.5f, if (me) UiKit.TEXT else 0xFFE9D5FF.toInt())
         // v1.41: "🧠 Groq · gpt-oss-120b" (answered by) shown small + dim under EDITH's reply
         val by = if (me) -1 else tv.text.indexOf("\n🧠")
         if (by > 0) tv.text = android.text.SpannableString(tv.text).apply {
@@ -943,7 +943,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         val nKt = p.files.keys.count { it.endsWith(".kt") && !DesignKit.isKitPath(it) }; val nJava = p.files.keys.count { it.endsWith(".java") && !DesignKit.isKitPath(it) }
         box.addView(UiKit.text(this, "${p.pkg} · ${acts.size} screen · " + listOfNotNull(if (nKt > 0) "$nKt Kotlin" else null, if (nJava > 0 || nKt == 0) "$nJava Java" else null).joinToString(" + ") + " · ${p.files.keys.count { it.contains("/res/layout") }} layout" + (if (p.perms.isNotEmpty()) " · 🔐 " + p.perms.joinToString(",") { it.removePrefix("android.permission.") } else ""), 12.5f, UiKit.DIM))
         box.addView(UiKit.text(this, "🎨 " + (DesignKit.choiceIn(p.files)?.let { DesignKit.label(it) } ?: "purana design — ✨ UI sudhaaro dabao"), 12.5f, UiKit.DIM))
-        box.addView(UiKit.text(this, (if (p.template != null) "Ready template" else "Friday (Gemini)") + " · v${p.versions.size + 1}" + (if (p.sentAt > 0) " · CodeAssist ko bheja ${ago(p.sentAt)}" else " · abhi CodeAssist ko nahi bheja"), 12.5f, UiKit.DIM))
+        box.addView(UiKit.text(this, (if (p.template != null) "Ready template" else "Karen (Gemini)") + " · v${p.versions.size + 1}" + (if (p.sentAt > 0) " · CodeAssist ko bheja ${ago(p.sentAt)}" else " · abhi CodeAssist ko nahi bheja"), 12.5f, UiKit.DIM))
         if (p.asks.isNotEmpty()) box.addView(UiKit.text(this, "🧠 Yaad: " + p.asks.takeLast(3).joinToString(" → ") { it.take(40) }, 12.5f, UiKit.DIM))
         issues.take(3).forEach { box.addView(UiKit.text(this, it.toString().take(120), 12.5f, UiKit.ERR)) }
         fun row(vararg bs: Pair<String, () -> Unit>) { val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }; bs.forEachIndexed { i, (s, f) -> r.addView(if (bs.size == 1 && current) UiKit.primary(this, s, f) else UiKit.secondary(this, s, f), LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = UiKit.dp(this@AppForgeActivity, 6) }) }; box.addView(r) }
@@ -962,14 +962,14 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
     private fun fixPanel(): View {
         val box = UiKit.box(this, warn = true)
         box.addView(UiKit.text(this, "🛠 Build error theek karo", 16f, bold = true))
-        box.addView(UiKit.helper(this, "CodeAssist mein Run pe error aaye: error text copy karke yahan paste karo, ya CodeAssist khula rakh ke bolo \"Friday error theek karo\" (Accessibility ON ho to main screen se padh lungi). Error Friday ko Share bhi kar sakte ho."))
+        box.addView(UiKit.helper(this, "CodeAssist mein Run pe error aaye: error text copy karke yahan paste karo, ya CodeAssist khula rakh ke bolo \"Karen error theek karo\" (Accessibility ON ho to main screen se padh lungi). Error Karen ko Share bhi kar sakte ho."))
         val ed = EditText(this).apply { hint = "Error yahan paste karo…"; setTextColor(UiKit.TEXT); setHintTextColor(UiKit.DIM); textSize = 13f; typeface = Typeface.MONOSPACE; minLines = 4; maxLines = 8; gravity = Gravity.TOP
             background = UiKit.bg(this@AppForgeActivity, UiKit.BG, 12, UiKit.STROKE2, 1f); setPadding(UiKit.dp(this@AppForgeActivity, 10), UiKit.dp(this@AppForgeActivity, 8), UiKit.dp(this@AppForgeActivity, 10), UiKit.dp(this@AppForgeActivity, 8)) }
         fixBox = ed
         box.addView(ed, UiKit.lp(this, 8))
         val r = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         r.addView(UiKit.secondary(this, "📋 Clipboard") { ForgeCa.clipboard(this)?.let { ed.setText(it) } ?: Toast.makeText(this, "Clipboard khali hai", Toast.LENGTH_SHORT).show() }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = UiKit.dp(this@AppForgeActivity, 6) })
-        r.addView(UiKit.secondary(this, "👁 CodeAssist screen") { val (t, why) = ForgeCa.readScreen(); if (t != null) ed.setText(t) else Toast.makeText(this, why + " CodeAssist mein error khula rakh ke Friday ko voice se bolo.", Toast.LENGTH_LONG).show() }, LinearLayout.LayoutParams(0, -2, 1f))
+        r.addView(UiKit.secondary(this, "👁 CodeAssist screen") { val (t, why) = ForgeCa.readScreen(); if (t != null) ed.setText(t) else Toast.makeText(this, why + " CodeAssist mein error khula rakh ke Karen ko voice se bolo.", Toast.LENGTH_LONG).show() }, LinearLayout.LayoutParams(0, -2, 1f))
         box.addView(r)
         box.addView(UiKit.primary(this, "🛠 Theek karo") { val t = ed.text.toString(); if (t.isBlank()) Toast.makeText(this, "Pehle error paste karo", Toast.LENGTH_SHORT).show() else { chat("YOU", "error theek karo"); runFix(t); showFix = false; render() } })
         return box
@@ -977,7 +977,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
 
     private fun renderProjects() {
         val list = ForgeStore.list(this)
-        body.addView(UiKit.helper(this, "Har app Friday mein save hai + Documents/JARVIS_Apps mein copy. Kholo → badlav bolo; ▶ Bhejo → CodeAssist; Zip share → kisi ko bhi."))
+        body.addView(UiKit.helper(this, "Har app Karen mein save hai + Documents/JARVIS_Apps mein copy. Kholo → badlav bolo; ▶ Bhejo → CodeAssist; Zip share → kisi ko bhi."))
         if (list.isEmpty()) body.addView(UiKit.text(this, "Abhi koi app nahi. 💬 Banao tab pe bolo: \"ek calculator app bana\".", 15f, UiKit.DIM), UiKit.lp(this, 12))
         val cur = ForgeStore.current(this)?.id
         list.forEach { body.addView(projectCard(it, current = false)) }
@@ -991,7 +991,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         head.addView(UiKit.chip(this, if (inst) "✅ Installed" else "⚪ Not installed", if (inst) UiKit.ChipKind.OK else UiKit.ChipKind.WARN))
         box.addView(head)
         box.addView(UiKit.text(this, "Phone pe hi Android apps (Java/Kotlin) build karne wala free IDE — by tyron12233 (open source).", 13.5f, UiKit.DIM))
-        box.addView(UiKit.text(this, "📦 Pakka rasta: Friday .caproj banata hai → CodeAssist → Import → ▶ Run (Java, Kotlin, Compose — teeno).", 14f, UiKit.TEXT, bold = true))
+        box.addView(UiKit.text(this, "📦 Pakka rasta: Karen .caproj banata hai → CodeAssist → Import → ▶ Run (Java, Kotlin, Compose — teeno).", 14f, UiKit.TEXT, bold = true))
         box.addView(UiKit.text(this, "📂 Folder link (optional): " + (if (lk) "✅ judi hai — fix seedha CodeAssist ke project mein" else "⚪ nahi — fix ke baad naya .caproj import karo") + ". Android 11+ pe CodeAssist ka folder (Android/data) dusre apps ko nahi dikhta, isliye ye shayad kaam na kare.", 13f, if (lk) UiKit.OK else UiKit.DIM))
         if (!inst) box.addView(UiKit.primary(this, "⬇️ Play Store se install karo") { ForgeCa.playStore(this) })
         else {
@@ -1005,7 +1005,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         body.addView(UiKit.section(this, "Folder link (optional)"))
         body.addView(UiKit.text(this, "\"Folder jodo\" → picker → \"CodeAssist\" → codeassist → projects → \"Use this folder\" → Allow. Android 11+ (tumhara Android 16) pe CodeAssist ke projects Android/data/com.tyron.code mein hote hain jo picker shayad na dikhaye — tab .caproj Import hi rasta hai, wo hamesha chalta hai.", 14f, UiKit.DIM))
         body.addView(UiKit.section(this, "Imaandari se"))
-        body.addView(UiKit.text(this, "• Build/Run button tum dabaoge — CodeAssist kisi aur app ko build start karne nahi deta.\n• Java + XML aur Kotlin + XML apps bina internet build hote hain. Compose apps ki pehli build pe CodeAssist ~30 MB libraries download karta hai (internet ON rakho), phir offline.\n• Friday CodeAssist ka apna package (.caproj) bhejta hai. Pehli baar Android poochega \"Open with\" → CodeAssist chuno.\n• Na khule to: CodeAssist → Import → Documents/JARVIS_Apps/<Naam>.caproj.\n• Import ke baad project CodeAssist ke andar hota hai. Fix ke baad Friday naya .caproj banata hai — dobara Import karo (folder link chale to fix seedha usi project mein).", 13.5f, UiKit.DIM))
+        body.addView(UiKit.text(this, "• Build/Run button tum dabaoge — CodeAssist kisi aur app ko build start karne nahi deta.\n• Java + XML aur Kotlin + XML apps bina internet build hote hain. Compose apps ki pehli build pe CodeAssist ~30 MB libraries download karta hai (internet ON rakho), phir offline.\n• Karen CodeAssist ka apna package (.caproj) bhejta hai. Pehli baar Android poochega \"Open with\" → CodeAssist chuno.\n• Na khule to: CodeAssist → Import → Documents/JARVIS_Apps/<Naam>.caproj.\n• Import ke baad project CodeAssist ke andar hota hai. Fix ke baad Karen naya .caproj banata hai — dobara Import karo (folder link chale to fix seedha usi project mein).", 13.5f, UiKit.DIM))
     }
 
     private fun ago(t: Long): String { val m = (System.currentTimeMillis() - t) / 60000; return when { m < 1 -> "abhi"; m < 60 -> "$m min pehle"; m < 1440 -> "${m / 60} ghante pehle"; else -> "${m / 1440} din pehle" } }
@@ -1033,12 +1033,12 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
     }
 
     private fun delete(p: Forge.Project) {
-        AlertDialog.Builder(this).setMessage("${p.name} Friday se delete karein? (CodeAssist / Documents wali copy rahegi)").setPositiveButton("Delete") { _, _ -> ForgeStore.delete(this, p.id); render() }.setNegativeButton("Cancel", null).show()
+        AlertDialog.Builder(this).setMessage("${p.name} Karen se delete karein? (CodeAssist / Documents wali copy rahegi)").setPositiveButton("Delete") { _, _ -> ForgeStore.delete(this, p.id); render() }.setNegativeButton("Cancel", null).show()
     }
 
     private fun voice() {
         try { startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Friday sun raha hai — kaunsa app?"), REQ_VOICE) } catch (_: Exception) { Toast.makeText(this, "Voice input nahi mila", Toast.LENGTH_SHORT).show() }
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Karen sun raha hai — kaunsa app?"), REQ_VOICE) } catch (_: Exception) { Toast.makeText(this, "Voice input nahi mila", Toast.LENGTH_SHORT).show() }
     }
 
     private fun pickTree() { try { startActivityForResult(ForgeCa.linkIntent(), REQ_TREE) } catch (_: Exception) { Toast.makeText(this, "Folder picker nahi khula", Toast.LENGTH_SHORT).show() } }
@@ -1048,7 +1048,7 @@ class AppForgeActivity : Activity(), ForgeEngine.Ui {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQ_VOICE && resultCode == RESULT_OK) data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { send(it) }
         if (requestCode == REQ_TREE && resultCode == RESULT_OK) data?.data?.let { u ->
-            if (ForgeCa.onLinked(this, u)) { chat("Friday", "CodeAssist folder jud gaya ✅ Ab fix seedha project mein jayenge."); speak("CodeAssist folder jud gaya.") }
+            if (ForgeCa.onLinked(this, u)) { chat("Karen", "CodeAssist folder jud gaya ✅ Ab fix seedha project mein jayenge."); speak("CodeAssist folder jud gaya.") }
             else { Toast.makeText(this, "Ye CodeAssist ka folder nahi hai — picker mein \"CodeAssist\" chuno", Toast.LENGTH_LONG).show() }
             render()
         }

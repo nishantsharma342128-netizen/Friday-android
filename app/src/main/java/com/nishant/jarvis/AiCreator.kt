@@ -12,7 +12,7 @@ import java.util.Locale
  */
 object AiCreator {
     const val MAX = 10
-    val RESERVED = setOf("JARVIS", "FRIDAY", "ISHA", "TAB", "GOOGLE", "GEMINI", "SIRI", "ALEXA")
+    val RESERVED = setOf("Karen", "Karen", "Karen", "TAB", "GOOGLE", "GEMINI", "SIRI", "ALEXA")
 
     /** What the custom AI is for (its declared kaam). Keywords decide what it may answer. */
     enum class Kind(val id: String, val emoji: String, val label: String, val words: List<String>) {
@@ -125,7 +125,7 @@ object AiCreator {
 
     /** Validated add (max 10, unique names, not JARVIS/FRIDAY/EDITH). Returns the new list or an Hinglish error. */
     fun add(list: List<Ai>, ai: Ai): Pair<List<Ai>, String?> {
-        val n = cleanName(ai.name) ?: return list to "Naam 2–16 letters ka ho, aur Friday nahi ho sakta."
+        val n = cleanName(ai.name) ?: return list to "Naam 2–16 letters ka ho, aur Karen nahi ho sakta."
         val existing = list.firstOrNull { it.id == ai.id }
         if (list.any { it.id != ai.id && it.name.equals(n, true) }) return list to "\"$n\" naam ki AI pehle se hai."
         if (existing == null && list.size >= MAX) return list to "Max $MAX custom AI ban sakti hain. Koi purani delete karo."
@@ -136,14 +136,14 @@ object AiCreator {
 
     // ----------------------------------------------------------------- brain prompt
     fun systemPrompt(a: Ai, userName: String, profileLine: String = ""): String = buildString {
-        append("Tum '").append(a.name).append("' ho — Nishant ki banayi hui ek custom AI persona (uske Friday app ke andar). ")
+        append("Tum '").append(a.name).append("' ho — Nishant ki banayi hui ek custom AI persona (uske Karen app ke andar). ")
         append("Tumhara kaam (role): ").append(a.role).append(" [").append(a.kind.label).append("]. ")
         append("Personality: ").append(a.personality).append(". ")
         append(when (a.language) { "English" -> "Reply in simple English."; "Hindi" -> "Hamesha saral Hindi mein jawab do (Roman script, Hindi words)."; "Hinglish" -> "Hamesha Hinglish (Roman Hindi + English) mein jawab do."
             else -> "Reply in ${a.language} (Roman script), simple words." }).append(' ')
         append(if (a.female) "Female verb forms use karo. " else "Male verb forms use karo. ")
         append("User ka naam ").append(userName.ifBlank { "Nishant" }).append(". Chhote, kaam ke jawab do (3-6 lines), phone pe padhne layak, markdown tables nahi. ")
-        if (a.kind != Kind.FRIEND) append("STRICT ROLE: sirf apne kaam (").append(a.kind.label).append(" / ").append(a.role).append(") ke sawaal ka jawab do. Kuch aur poocha jaye to ek line mein bolo ki ye tumhara kaam nahi, Friday se poochho. ")
+        if (a.kind != Kind.FRIEND) append("STRICT ROLE: sirf apne kaam (").append(a.kind.label).append(" / ").append(a.role).append(") ke sawaal ka jawab do. Kuch aur poocha jaye to ek line mein bolo ki ye tumhara kaam nahi, Karen se poochho. ")
         if (a.dos.isNotEmpty()) append("Hamesha: ").append(a.dos.joinToString("; ")).append(". ")
         if (a.donts.isNotEmpty()) append("Kabhi nahi: ").append(a.donts.joinToString("; ")).append(". ")
         if (a.kind == Kind.FITNESS || a.kind == Kind.HEALTH) append("Medical/injury baat pe doctor/expert se milne ko bolo; dangerous advice mat do. ")
@@ -223,7 +223,7 @@ object AiCreator {
                 s.startsWith("[") -> JSONArray(s).let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }
                 else -> JSONObject(s).let { o -> o.optJSONArray("ais")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: listOf(o) }
             }
-        } catch (_: Exception) { return Triple(list, emptyList(), "Ye JSON samajh nahi aaya. Friday se export ki hui file/text paste karo.") }
+        } catch (_: Exception) { return Triple(list, emptyList(), "Ye JSON samajh nahi aaya. Karen se export ki hui file/text paste karo.") }
         var out = list; val added = ArrayList<String>(); val skipped = ArrayList<String>()
         items.forEachIndexed { i, o ->
             val ai = fromJson(o, idGen(i), now, out.size) ?: run { skipped.add(o.optString("name").ifBlank { "?" }); return@forEachIndexed }

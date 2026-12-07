@@ -14,7 +14,7 @@ import kotlin.math.max
 
 /** v1.19 network for the trip planner: Nominatim (UA, ≤1 req/s, cached), OSRM public demo server, Overpass (with a mirror), Open-Meteo daily. */
 object TripNet {
-    const val UA = "Friday-Android/1.19 (com.nishant.jarvis; personal trip planner)"
+    const val UA = "Karen-Android/1.19 (com.nishant.jarvis; personal trip planner)"
     val OVERPASS = listOf("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
     @Volatile var http: (String, String?, Int) -> String = { url, form, timeout -> request(url, form, timeout) }
 
@@ -293,7 +293,7 @@ object TripPlanner {
             val s = pois.filter { it.kind == "sight" }.take(12).joinToString(", ") { it.name }
             if (s.isNotBlank()) append("Sights near $to from OpenStreetMap: $s\n")
         }
-        val system = "You are Friday, an Indian trip planner. Write a day-wise plan in casual Hinglish (Roman script), max 900 characters, one line per day starting 'Din N:'. " +
+        val system = "You are Karen, an Indian trip planner. Write a day-wise plan in casual Hinglish (Roman script), max 900 characters, one line per day starting 'Din N:'. " +
             "Use ONLY the given distances/days (never invent km or prices), suggest start time, 2-3 sights, local food, and night stay area. No markdown, no bullets."
         val out = Gemini.raw(system, facts, models, 700, 0.6, null).trim()
         BrainEngine.meter.call(models.first())

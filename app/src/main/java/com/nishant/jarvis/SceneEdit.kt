@@ -196,7 +196,7 @@ object SceneEdit {
                     s.objects.firstOrNull { it.name == "desk" || it.name == "table" } else null
                 repeat(c.count.coerceAtMost(room)) { k ->
                     val o = Scene3D.Obj(newId(s, canon), kind, canon, SceneCatalog.label(canon)); o.color = c.color
-                    if (kind == "logo" || kind == "text") o.text = "Friday"
+                    if (kind == "logo" || kind == "text") o.text = "Karen"
                     Scene3D.measure(o)
                     if (support != null) { o.on = support.id; o.pos = doubleArrayOf(support.pos[0] + (k - 0.5) * 20, 0.0, support.pos[2]) }
                     else { val b = Scene3D.bounds(s, true); o.pos = doubleArrayOf((b[0] + b[3]) / 2 + (k * 1.3 - 0.5) * o.size[0], 0.0, b[5] + o.size[2] / 2 + 15) }

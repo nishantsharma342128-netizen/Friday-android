@@ -65,7 +65,7 @@ class FridayManagerActivity : Activity() {
         clear()
         page.addView(Ui.title(this, "F.R.I.D.A.Y · CREATOR DESK", 22f))
         label("Three separate destinations. No passwords here, no automatic upload. Review every draft, then tap Post inside YouTube or Instagram.", true)
-        button("← Friday") { finish() }
+        button("← Karen") { finish() }
         heading("Discover · India coding/tech")
         label("YouTube autocomplete (gl=IN) shows searches people type. It does NOT establish what is trending or how many views a topic gets. Tap Refresh to retrieve live suggestions.", true)
         button("↻ Refresh public search suggestions") { refresh() }
@@ -111,7 +111,7 @@ class FridayManagerActivity : Activity() {
 
     private fun openClue(e: TrendClue) {
         AlertDialog.Builder(this).setTitle("Search clue · ${e.topic}")
-            .setMessage("YouTube autocomplete · India region · ${e.ageLabel(System.currentTimeMillis())}\n\nThis is a suggestion observed when FRIDAY fetched it, not proof of a trend. Check current video results before claiming it is hot.")
+            .setMessage("YouTube autocomplete · India region · ${e.ageLabel(System.currentTimeMillis())}\n\nThis is a suggestion observed when Karen fetched it, not proof of a trend. Check current video results before claiming it is hot.")
             .setPositiveButton("See YouTube results") { _, _ -> open(FridayCore.searchUrl(e.topic)) }
             .setNeutralButton("See source request") { _, _ -> open(e.sourceUrl) }
             .setNegativeButton("Draft idea") { _, _ -> topicField?.setText(e.topic) }
@@ -153,7 +153,7 @@ class FridayManagerActivity : Activity() {
         button("Save edited draft") { reviewing = saved(d); toast("Draft saved on this phone") }
         button("Improve SEO with Gemini (optional key)") {
             val current = saved(d)
-            if (Prefs.apiKey.isBlank()) { toast("No Gemini key saved. The offline draft still works; add a key in Friday Settings if you want AI wording.") }
+            if (Prefs.apiKey.isBlank()) { toast("No Gemini key saved. The offline draft still works; add a key in Karen Settings if you want AI wording.") }
             else Thread {
                 try {
                     val revised = FridaySeo.enhance(current)
@@ -185,7 +185,7 @@ class FridayManagerActivity : Activity() {
             "This opens YouTube or YouTube Studio, not an auto-upload. Choose ${d.destination.display} at the upload screen, paste the saved title, description and tags, then tap Publish yourself. If you share a video, check the receiving app selected the correct channel."
         else "This opens Instagram. Select @phone2codee, paste the caption (some share screens ignore shared text), then tap Share/Post yourself."
         AlertDialog.Builder(this).setTitle("Your OK for this handoff?")
-            .setMessage("DESTINATION: ${d.destination.display}\n\n${d.title}\n\n$instructions\n\nNo upload happens in Friday.")
+            .setMessage("DESTINATION: ${d.destination.display}\n\n${d.title}\n\n$instructions\n\nNo upload happens in Karen.")
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Copy draft & open app") { _, _ ->
                 if (!FridayCore.canHandoff(d, displayed = d.destination, userConfirmed = true)) return@setPositiveButton
@@ -196,14 +196,14 @@ class FridayManagerActivity : Activity() {
     private fun handoff(d: FridayDraft) {
         val text = if (d.destination.platform == "YouTube") "${d.title}\n\n${d.description}\n\nTags: ${d.tags}"
             else d.caption
-        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday ${d.destination.display}", text))
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen ${d.destination.display}", text))
         val pkg = if (d.destination.platform == "Instagram") "com.instagram.android" else "com.google.android.youtube"
         val uri = media
         if (uri != null) {
             val intent = Intent(Intent.ACTION_SEND).setType("video/*")
                 .putExtra(Intent.EXTRA_STREAM, uri).putExtra(Intent.EXTRA_TEXT, text)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).setPackage(pkg)
-            intent.clipData = ClipData.newRawUri("Friday video", uri)
+            intent.clipData = ClipData.newRawUri("Karen video", uri)
             try { startActivity(intent); toast("Draft copied. Confirm account and tap Post inside app."); return }
             catch (_: Exception) { /* Browser/app fallback below, without claiming upload. */ }
         }
@@ -235,7 +235,7 @@ class FridayManagerActivity : Activity() {
     }
 
     private fun showReport(report: String) {
-        clear(); page.addView(Ui.title(this, "Friday · DAILY REPORT", 22f))
+        clear(); page.addView(Ui.title(this, "Karen · DAILY REPORT", 22f))
         button("← Creator desk") { dashboard() }
         label(report)
         button("Share report via WhatsApp (you send)") {

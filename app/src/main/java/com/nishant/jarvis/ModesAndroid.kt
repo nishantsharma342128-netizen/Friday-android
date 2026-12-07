@@ -157,7 +157,7 @@ object ModesAndroid {
         val existing = st.all().firstOrNull { Modes.norm(it.name) == Modes.norm(d.name) }
         val m = Modes.Mode(existing?.id ?: st.newId(d.name), d.name, existing?.icon ?: "⚡", existing?.color ?: Modes.COLORS[6], d.persona, d.nature, d.steps, existing?.builtin == true)
         val q = ModeVoice.confirmText(d) + if (existing != null) " (purana ${existing.title} badal jayega)" else ""
-        try { Assistant.addLog("Friday", q) } catch (_: Throwable) {}
+        try { Assistant.addLog("Karen", q) } catch (_: Throwable) {}
         try { RiskUi.askChips(q, RiskPolicy.Act.NOTE) } catch (_: Throwable) {}
         Assistant.ask("${d.name} mode mein ${d.steps.size} kaam. Save karun?") { a ->
             try { RiskUi.clear() } catch (_: Throwable) {}

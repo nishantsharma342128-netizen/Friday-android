@@ -171,7 +171,7 @@ class JarvisAccessibilityService : AccessibilityService() {
         val b = btn
         if (b != null) {
             waCallPkg = null
-            if (b.performAction(AccessibilityNodeInfo.ACTION_CLICK)) Assistant.addLog("Friday", "WhatsApp call button dabaya ✓")
+            if (b.performAction(AccessibilityNodeInfo.ACTION_CLICK)) Assistant.addLog("Karen", "WhatsApp call button dabaya ✓")
             // newer WhatsApp asks "Call?" once — confirm it
             Assistant.main.postDelayed({ rootOf(pkg)?.let { r -> walk(r) { n -> val t = (n.text ?: "").toString().lowercase(); if (n.isClickable && (t == "call" || t == "कॉल करें" || t == "voice call")) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); false } else true } } }, 900)
         } else Assistant.main.postDelayed(waCallRunnable, 500)

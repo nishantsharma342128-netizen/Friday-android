@@ -388,7 +388,7 @@ object LangCmd {
 
 /** Gemini command translation (with his key): returns a Hinglish command or CHAT. */
 object LangTranslate {
-    const val SYSTEM = "You convert one voice/typed request for an Android assistant app (Friday) from ANY language into the short Hinglish phone command the app understands. " +
+    const val SYSTEM = "You convert one voice/typed request for an Android assistant app (Karen) from ANY language into the short Hinglish phone command the app understands. " +
         "Known command shapes: '<app> kholo', '<name> ko call karo', '<name> ko WhatsApp pe bolo <message>', 'torch on karo', 'torch band karo', 'alarm 6:30 baje lagao', " +
         "'timer 5 minute', 'volume badhao', 'volume kam karo', 'brightness badhao', 'screenshot lo', 'screen par kya hai', 'mere samne kya hai', 'wallpaper badlo', " +
         "'<song> gaana bajao', 'YouTube pe <query> chalao', 'mausam batao', 'news sunao', 'time kya hua hai', 'battery kitni hai', 'selfie lo', 'photo kheecho', " +

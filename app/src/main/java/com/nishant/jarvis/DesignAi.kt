@@ -179,7 +179,7 @@ object DesignAi {
     fun defaultThreshold(sensor: String) = when (sensor) { "ultrasonic" -> 20; "dht22" -> 30; "ldr" -> 1200; "soil" -> 2500; "gas" -> 1800; "rain" -> 2000; "water" -> 1500; "flame", "ir_obstacle", "ir_line", "button" -> 1; else -> 0 }
 
     // ------------------------------------------------------------------ Gemini (his own key) → strict JSON spec
-    fun prompt(idea: String): String = """You are Friday, a hardware project designer for an Indian beginner (budget, parts from Robu/Amazon India).
+    fun prompt(idea: String): String = """You are Karen, a hardware project designer for an Indian beginner (budget, parts from Robu/Amazon India).
 Design: "$idea".
 You may ONLY use these part types (exact strings): ${DesignLib.PARTS.joinToString(", ") { "${it.type} (${it.name})" }}.
 Body (3D layout) must be one of: ${DesignLib.BODIES.joinToString(", ")}. Board: "ESP32" (WiFi/Bluetooth) or "UNO".
@@ -206,7 +206,7 @@ Return ONLY JSON: {"title": short Hinglish/English title, "emoji": one emoji, "b
     /** Template → AI (his key) → offline recipe/parts → nearest template (with an honest line). Blocking (network). */
     fun create(idea: String, key: String = try { Prefs.apiKey } catch (_: Throwable) { "" }, post: ((String, JSONObject) -> String)? = null): Result {
         templateFor(idea)?.let { return Result(DesignTemplates.build(it), "ready design") }
-        recipe(idea)?.let { r -> return Result(DesignBuild.build(r), "Friday ki recipe book") }
+        recipe(idea)?.let { r -> return Result(DesignBuild.build(r), "Karen ki recipe book") }
         val a = if (post != null) ai(idea, key, post) else ai(idea, key)
         if (a != null) return Result(DesignBuild.build(a), "AI (Gemini, tumhari key)")
         offline(idea)?.let { return Result(DesignBuild.build(it), if (key.isBlank()) "offline (Gemini key nahi — tumhare bataye parts se)" else "offline (AI abhi nahi chala — tumhare bataye parts se)") }

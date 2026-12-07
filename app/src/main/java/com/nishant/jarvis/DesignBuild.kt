@@ -134,7 +134,7 @@ object DesignBuild {
         if (car) safety += "18650 cell ulta mat lagao, charge sirf proper charger se."
         if (inst.any { it.type == "pump" }) safety += "Electronics paani se door dibbe mein."
         if (safety.isEmpty()) safety += "USB se test karo, taar dhyan se jodo (VCC/GND ulta = sensor kharab)."
-        val notes = ArrayList<String>(listOf("Prices approx — estimates hain.", "Friday ne library ke parts se assemble kiya — free-form shapes nahi, 3D model simple blocks hai."))
+        val notes = ArrayList<String>(listOf("Prices approx — estimates hain.", "Karen ne library ke parts se assemble kiya — free-form shapes nahi, 3D model simple blocks hai."))
         if (s.note.isNotBlank()) notes += s.note
         if (uno && ANALOG.any { a -> inst.any { it.type == a } }) notes += "Uno pe analog 0-1023 hota hai — threshold Serial Monitor dekh ke set karo."
         val sj = s.json()
@@ -174,7 +174,7 @@ object DesignGen {
         val car = s.body == "car"
         val btUno = inst.any { it.type == "hc05" }
         val btEsp = !uno && car && (Regex("(?i)bluetooth|phone|mobile").containsMatchIn(s.idea + " " + s.title))
-        sb.append("// Friday custom design: ${s.title}\n// Board: ${if (uno) "Arduino Uno" else "ESP32 Dev Module"} · bana: Friday (Friday v1.29)\n")
+        sb.append("// Karen custom design: ${s.title}\n// Board: ${if (uno) "Arduino Uno" else "ESP32 Dev Module"} · bana: Karen (Karen v1.29)\n")
         if (servos.isNotEmpty()) sb.append(if (uno) "#include <Servo.h>\n" else "#include <ESP32Servo.h>\n")
         if (inst.any { it.type == "dht22" }) sb.append("#include <DHT.h>\n")
         if (inst.any { it.type == "oled" || it.type == "mpu6050" }) sb.append("#include <Wire.h>\n")
@@ -214,8 +214,8 @@ i.type == "sg90" || i.type == "mg996r" -> { val home = s.rules.firstOrNull { it.
         if (inst.any { it.type == "mpu6050" }) sb.append("  Wire.beginTransmission(0x68); Wire.write(0x6B); Wire.write(0); Wire.endTransmission();   // MPU6050 jagao\n")
         if (inst.any { it.type == "oled" }) sb.append("  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n")
         if (btUno) sb.append("  bt.begin(9600);\n")
-        if (btEsp) sb.append("  bt.begin(\"Friday-CAR\");   // phone ke Bluetooth mein \"Friday-CAR\" pair karo\n")
-        sb.append("  Serial.println(\"Friday: ${s.title.replace("\"", "'")} ready\");\n}\n")
+        if (btEsp) sb.append("  bt.begin(\"Karen-CAR\");   // phone ke Bluetooth mein \"Karen-CAR\" pair karo\n")
+        sb.append("  Serial.println(\"Karen: ${s.title.replace("\"", "'")} ready\");\n}\n")
         // loop
         sb.append("\nvoid loop() {\n")
         val reads = ArrayList<Pair<String, String>>()   // var → serial label

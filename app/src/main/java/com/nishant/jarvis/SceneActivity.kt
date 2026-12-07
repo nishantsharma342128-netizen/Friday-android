@@ -48,7 +48,7 @@ import kotlin.concurrent.thread
 class SceneActivity : Activity(), Assistant.SceneTarget {
     companion object {
         const val EXTRA_PROMPT = "prompt"; const val EXTRA_ID = "scene_id"; const val EXTRA_VIDEO = "video"; const val EXTRA_EDIT = "edit"
-        val EXAMPLES = listOf("ek desk pe laptop, lamp, plant, raat wala room", "space mein floating Friday logo", "ek ghar, do ped aur ek red car, din ka time",
+        val EXAMPLES = listOf("ek desk pe laptop, lamp, plant, raat wala room", "space mein floating Karen logo", "ek ghar, do ped aur ek red car, din ka time",
             "beach pe sunset, palm trees", "gaming setup with monitor, keyboard aur headphones, neon room", "pahad aur jungle")
         private const val REQ_MUSIC = 7151
         fun open(ctx: Context, prompt: String? = null, video: Boolean = false) = ctx.startActivity(Intent(ctx, SceneActivity::class.java)
@@ -293,7 +293,7 @@ class SceneActivity : Activity(), Assistant.SceneTarget {
                 val f = File(Creations.dir(this), "scene_${System.currentTimeMillis()}.png"); f.writeBytes(png)
                 val pub = PublicFiles.saveImage(this, f, f.name, "image/png")
                 main.post {
-                    toast(if (pub) "Photo Gallery › Pictures/Friday mein save" else "Photo bani (gallery save nahi hui)")
+                    toast(if (pub) "Photo Gallery › Pictures/Karen mein save" else "Photo bani (gallery save nahi hui)")
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, ShareProvider.uri(f))
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Scene photo bhejo"))
                 }
@@ -349,7 +349,7 @@ class SceneActivity : Activity(), Assistant.SceneTarget {
         q.addView(RadioButton(this).apply { id = 300; text = "1080p HD"; setTextColor(UiKit.TEXT); isChecked = quality != "low" })
         q.addView(RadioButton(this).apply { id = 301; text = "720p fast"; setTextColor(UiKit.TEXT); isChecked = quality == "low" })
         col.addView(q)
-        col.addView(UiKit.helper(this, "Vertical reel 9:16, 30 fps. Phone pe hi banti hai (internet nahi chahiye). Gallery › Movies/Friday + Meri Videos mein milegi."))
+        col.addView(UiKit.helper(this, "Vertical reel 9:16, 30 fps. Phone pe hi banti hai (internet nahi chahiye). Gallery › Movies/Karen + Meri Videos mein milegi."))
         fun chosenMove() = SceneCamera.MOVES[(moves.checkedRadioButtonId - 100).coerceIn(0, 3)]
         AlertDialog.Builder(this).setTitle("🎥 Scene ki reel").setView(ScrollView(this).apply { addView(col) })
             .setNeutralButton("👀 Preview") { _, _ -> s.camera.move = chosenMove(); s.camera.seconds = (sec.progress + 6).toDouble(); preview() }
@@ -452,7 +452,7 @@ class SceneActivity : Activity(), Assistant.SceneTarget {
             "▶ Play" to { lastVideoItem?.let { VideoLibrary.playIntent(it) }?.let { startActivity(it) } ?: toast("Meri Videos se kholo") },
             "📤 Share" to { lastVideoItem?.let { VideoLibrary.shareIntent(it, false) }?.let { startActivity(it) } ?: toast("Meri Videos se share karo") },
             "🎬 Meri Videos" to { startActivity(Intent(this, PowerActivity::class.java).putExtra(PowerActivity.EXTRA_SCREEN, PowerActivity.S_VIDEOS)) },
-            "✂️ Friday se edit karo" to { fridayEdit(f) })
+            "✂️ Karen se edit karo" to { fridayEdit(f) })
         // (an AlertDialog with a message hides setItems, so the actions are real buttons in a custom view)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(Ui.dp(this@SceneActivity, 20), Ui.dp(this@SceneActivity, 4), Ui.dp(this@SceneActivity, 20), 0) }
         box.addView(UiKit.text(this, "${f.name}\n$where\n\nFRIDAY se captions / music / effects daal sakte ho.", 14f, UiKit.DIM))
@@ -462,8 +462,8 @@ class SceneActivity : Activity(), Assistant.SceneTarget {
     }
     /** Handoff to FRIDAY's auto editor with this reel as the source (her persona takes over in that screen). */
     private fun fridayEdit(f: File) {
-        try { AutoEditJob(f.absolutePath).save(this); startActivity(Intent(this, AutoEditActivity::class.java)); say("Ye reel Friday ko de di") }
-        catch (e: Exception) { toast("Friday editor nahi khula: ${e.javaClass.simpleName}") }
+        try { AutoEditJob(f.absolutePath).save(this); startActivity(Intent(this, AutoEditActivity::class.java)); say("Ye reel Karen ko de di") }
+        catch (e: Exception) { toast("Karen editor nahi khula: ${e.javaClass.simpleName}") }
     }
 
     // ------------------------------------------------------------------ bridge (called on the WebView's JS thread)

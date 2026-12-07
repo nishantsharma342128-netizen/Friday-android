@@ -177,7 +177,7 @@ object EdithServer {
         if (path.split('/').any { it == ".." }) return Triple("403 Forbidden", "text/plain", "no".toByteArray())
         site.first[path]?.let { return Triple("200 OK", mime(path), it.toByteArray(Charsets.UTF_8)) }
         site.second[path]?.let { return Triple("200 OK", mime(path), it) }
-        return Triple("404 Not Found", "text/plain; charset=utf-8", "Friday: $path nahi mila".toByteArray())
+        return Triple("404 Not Found", "text/plain; charset=utf-8", "Karen: $path nahi mila".toByteArray())
     }
 
     fun mime(path: String): String = when (path.substringAfterLast('.').lowercase(Locale.ROOT)) {

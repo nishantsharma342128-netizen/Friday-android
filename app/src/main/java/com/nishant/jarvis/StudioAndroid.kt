@@ -94,7 +94,7 @@ object StudioNet {
 
 /** ONE Gemini call per pack (quota-friendly), merged with the local pack; any failure keeps the local pack + Hinglish reason. */
 object StudioAi {
-    private const val SYS = "You are Friday, a careful YouTube/Instagram content assistant. Follow the JSON format exactly. Never invent analytics."
+    private const val SYS = "You are Karen, a careful YouTube/Instagram content assistant. Follow the JSON format exactly. Never invent analytics."
     fun polishVideo(p: StudioPacks.VideoPack, ch: StudioChannels.Channel): Pair<StudioPacks.VideoPack, String?> = try {
         StudioPacks.mergeVideo(p, Gemini.raw(SYS, StudioPacks.aiPrompt(p.topic, ch, false), Gemini.CHAT_MODELS, 1400, 0.6, null)) to null
     } catch (e: NetError) { p to GeminiErr.hinglish(e) } catch (e: Exception) { p to "AI polish nahi hua, local pack ready hai." }
@@ -174,12 +174,12 @@ object CarouselRender {
             val name = "carousel_${base.take(24).replace(Regex("[^A-Za-z0-9]+"), "_")}_${stamp}_${s.n}.png"
             try {
                 if (Build.VERSION.SDK_INT >= 29) {
-                    val cv = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png"); put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Friday") }
+                    val cv = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png"); put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Karen") }
                     val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: continue
                     ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     out.add(uri)
                 } else {
-                    val d = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Friday").apply { mkdirs() }
+                    val d = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Karen").apply { mkdirs() }
                     val f = File(d, name); f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     out.add(android.net.Uri.fromFile(f))
                 }
@@ -207,11 +207,11 @@ object CarouselRender {
             val name = "carousel_${base.take(24).replace(Regex("[^A-Za-z0-9]+"), "_")}_${stamp}_${s.n}.png"
             try {
                 if (Build.VERSION.SDK_INT >= 29) {
-                    val cv = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png"); put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Friday") }
+                    val cv = ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png"); put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Karen") }
                     val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: continue
                     ctx.contentResolver.openOutputStream(uri)?.use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 } else {
-                    val d = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Friday").apply { mkdirs() }
+                    val d = File(ctx.getExternalFilesDir(Environment.DIRECTORY_PICTURES), "Karen").apply { mkdirs() }
                     File(d, name).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 }
                 out.add(name)

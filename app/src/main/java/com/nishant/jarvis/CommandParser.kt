@@ -90,10 +90,8 @@ enum class EditOp { COPY, PASTE, CUT, SELECT_ALL, CLEAR, ENTER }
 
 object CommandParser {
 
-    val WAKE_WORDS = listOf(
-        "jarvis", "jaarvis", "jarvish", "jarwis", "jervis", "jarvees", "jarviz", "jarbis",
-        "javis", "charvis", "garvis", "travis jarvis", "jarvi", "jaarvees", "jaarvish"
-    )
+    /** v1.68: the only wake word is "Karen". */
+    val WAKE_WORDS = KarenName.ROMAN.toList()
 
     private val LEAD = Regex("^(?:(?:hey|hi|hello|ok|okay|oye|arey|haan|and|then|acha|achha|accha)\\s+)*")
     private val FILLER_END = Regex("(?:\\s+(?:please|plz|pls|yaar|yar|bhai|boss|na|jaldi|zara|jara|abhi|now|for me|mere liye))+$")
@@ -101,36 +99,15 @@ object CommandParser {
 
     /** Returns text after the wake word, or null when no wake word is present. */
     fun afterWakeWord(raw: String): String? {
-        val t = TextUtil.normalize(raw)
-        val words = t.split(" ")
-        for ((i, w) in words.withIndex()) {
-            if (isWakeToken(w)) {
-                val rest = words.drop(i + 1).joinToString(" ").trim()
-                // v1.4: "Friday ..." wakes too and hands the sentence to FRIDAY
-                return if (VideoParser.isFridayToken(w)) ("friday $rest").trim() else if (EdithParser.isEdithToken(w)) ("edith $rest").trim() else rest
-            }
-        }
+        val words = KarenName.romanize(raw).lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotEmpty() }
+        for ((i, w) in words.withIndex()) if (isWakeToken(w)) return words.drop(i + 1).joinToString(" ").trim()
         return null
     }
 
-    /** v1.4: which name woke us ("jarvis" / "friday"), or null. */
-    fun wakeName(raw: String): String? {
-        for (w in TextUtil.normalize(raw).split(" ")) {
-            if (VideoParser.isFridayToken(w)) return "friday"
-            if (EdithParser.isEdithToken(w)) return "edith"
-            if (isWakeToken(w)) return "jarvis"
-        }
-        return null
-    }
+    /** v1.68: "karen" when the name was said, else null. */
+    fun wakeName(raw: String): String? = if (afterWakeWord(raw) != null) "karen" else null
 
-    fun isWakeToken(w: String): Boolean {
-        if (w.length < 4) return false
-        if (VideoParser.isFridayToken(w)) return true
-        if (EdithParser.isEdithToken(w)) return true
-        if (WAKE_WORDS.contains(w)) return true
-        if (w.startsWith("jarv") || w.startsWith("jaarv")) return true
-        return TextUtil.ratio(w, "jarvis") >= 0.8
-    }
+    fun isWakeToken(w: String): Boolean = KarenName.isKaren(w)
 
     fun clean(raw: String): String {
         var t = TextUtil.normalize(raw)

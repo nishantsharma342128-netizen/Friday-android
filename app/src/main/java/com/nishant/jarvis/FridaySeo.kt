@@ -6,7 +6,7 @@ import org.json.JSONObject
 /** Optional Gemini assist using the user's existing in-app key, never logged or stored in draft history. */
 object FridaySeo {
     fun enhance(d: FridayDraft, key: String = Prefs.apiKey): FridayDraft {
-        require(key.isNotBlank()) { "Add your optional Gemini key in Friday Settings first, or keep the free offline draft." }
+        require(key.isNotBlank()) { "Add your optional Gemini key in Karen Settings first, or keep the free offline draft." }
         val source = if (d.sourceTime == 0L) "manual topic; NO trend evidence" else
             "YouTube public search suggestion seen ${FridayCore.date(d.sourceTime)} IST; search demand clue, NOT verified trending"
         val prompt = """You are writing an editable short-form video metadata draft, not publishing anything.

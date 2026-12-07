@@ -103,15 +103,15 @@ object CameraVision {
         val name = "JARVIS_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US).format(java.util.Date()) + ".jpg"
         val v = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Friday")
+            if (Build.VERSION.SDK_INT >= 29) put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Karen")
         }
         val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v) ?: throw IllegalStateException("no uri")
         ctx.contentResolver.openOutputStream(uri)?.use { it.write(jpg) } ?: throw IllegalStateException("no stream")
-        "Photo save ho gayi, Pictures / Friday mein."
+        "Photo save ho gayi, Pictures / Karen mein."
     } catch (e: Exception) { "Photo save nahi hui: ${e.message?.take(40)}" }
 
     /** Telegram: the camera never opens remotely (privacy + Android blocks background camera). */
-    const val TELEGRAM_REPLY = "📷 Camera sirf phone pe khulta hai. Phone pe bolo \"Jarvis mere samne kya hai\". Privacy ke liye Telegram se camera on nahi hota."
+    const val TELEGRAM_REPLY = "📷 Camera sirf phone pe khulta hai. Phone pe bolo \"Karen mere samne kya hai\". Privacy ke liye Telegram se camera on nahi hota."
 }
 
 /** JARVIS HUD camera screen: preview slot + reticle + glass answer card + chips + controls. Built separately so tests can render it. */
@@ -145,7 +145,7 @@ class CameraHud(val ctx: Context) {
             background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xE6000000.toInt(), 0x99000000.toInt(), 0x00000000)) }
         btnClose = round("✕", 44, 0x99051B21.toInt(), 0xFF2FD3E0.toInt(), 18f)
         val title = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL }
-        title.addView(TextView(ctx).apply { text = "Friday · CAMERA VISION"; textSize = 14f; letterSpacing = 0.12f; setTextColor(0xFF7FF3FF.toInt()); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER })
+        title.addView(TextView(ctx).apply { text = "Karen · CAMERA VISION"; textSize = 14f; letterSpacing = 0.12f; setTextColor(0xFF7FF3FF.toInt()); typeface = Typeface.DEFAULT_BOLD; gravity = Gravity.CENTER })
         status = TextView(ctx).apply { text = "● Cheez ko frame mein rakho, hilao mat…"; textSize = 13f; setTextColor(0xFFFCC565.toInt()); gravity = Gravity.CENTER; setPadding(0, dp(2), 0, 0) }
         title.addView(status)
         btnFlip = round("🔄", 44, 0x99051B21.toInt(), 0xFF2FD3E0.toInt(), 18f)
@@ -155,7 +155,7 @@ class CameraHud(val ctx: Context) {
         val bottom = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(12), dp(28), dp(12), dp(18))
             background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(0xCC000000.toInt(), 0x66000000, 0x00000000)) }
         cardBox = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(12)); background = UiKit.bg(ctx, 0xD90A343F.toInt(), 22, 0xFF2FD3E0.toInt(), 1.2f) }
-        cardBox.addView(TextView(ctx).apply { text = "Friday"; textSize = 11f; letterSpacing = 0.2f; setTextColor(0xFF7FF3FF.toInt()); typeface = Typeface.DEFAULT_BOLD })
+        cardBox.addView(TextView(ctx).apply { text = "Karen"; textSize = 11f; letterSpacing = 0.2f; setTextColor(0xFF7FF3FF.toInt()); typeface = Typeface.DEFAULT_BOLD })
         card = TextView(ctx).apply { text = "Steady rakho, main khud dekh lunga. Ya 📸 dabao."; textSize = 16f; setTextColor(Color.WHITE); setLineSpacing(0f, 1.15f) }
         val sc = object : ScrollView(ctx) {
             override fun onMeasure(w: Int, h: Int) { super.onMeasure(w, View.MeasureSpec.makeMeasureSpec(dp(250), View.MeasureSpec.AT_MOST)) }
@@ -294,8 +294,8 @@ class CameraVisionActivity : Activity(), LifecycleOwner {
         if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) { if (registry.currentState.isAtLeast(Lifecycle.State.RESUMED)) startCamera() }
         else {
             hud.status.text = "Camera permission nahi mili"
-            hud.card.text = "🔒 Camera permission nahi mili\nSettings → Apps → Friday → Permissions → Camera → Allow. Phir \"Friday mere samne kya hai\" bolo."
-            Assistant.say("Camera permission nahi mili. Settings mein Friday ko camera allow karo.")
+            hud.card.text = "🔒 Camera permission nahi mili\nSettings → Apps → Karen → Permissions → Camera → Allow. Phir \"Karen mere samne kya hai\" bolo."
+            Assistant.say("Camera permission nahi mili. Settings mein Karen ko camera allow karo.")
         }
     }
 

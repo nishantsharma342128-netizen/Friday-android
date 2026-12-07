@@ -449,7 +449,7 @@ object JarvisHud : Assistant.Lips {
             PixelFormat.TRANSLUCENT
         )
         p.gravity = Gravity.TOP or Gravity.START
-        p.title = "Friday HUD"
+        p.title = "Karen HUD"
         p.windowAnimations = 0
         installTouch(v, p, dm.density)
         return try {

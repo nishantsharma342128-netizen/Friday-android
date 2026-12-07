@@ -70,7 +70,7 @@ class ModesActivity : Activity() {
             hidden.forEach { store.resetToDefault(it.id) }; ModesAndroid.changed(); render() })
         body.addView(UiKit.box(this).apply {
             addView(UiKit.label(this@ModesActivity, "🎙️ Bolke bhi"))
-            addView(UiKit.helper(this@ModesActivity, "“coding mode on” · “Friday chill mode” · “work mode chalu karo”\n“mode band karo” · “kaunsa mode chal raha hai”\n“naya mode banao Gym: DND on, music chalao, brightness full”"))
+            addView(UiKit.helper(this@ModesActivity, "“coding mode on” · “Karen chill mode” · “work mode chalu karo”\n“mode band karo” · “kaunsa mode chal raha hai”\n“naya mode banao Gym: DND on, music chalao, brightness full”"))
         })
         footer.addView(UiKit.primary(this, "➕ Naya mode banao") { openEditor(null); render() }.apply { contentDescription = "Naya mode banao" })
     }
@@ -139,7 +139,7 @@ class ModesActivity : Activity() {
             minimumWidth = dp(48); minimumHeight = dp(48); layoutParams = android.view.ViewGroup.LayoutParams(dp(48), dp(48)); contentDescription = "Rang"
             setOnClickListener { keepName(); draft = draft?.copy(color = col); render() } } }))
         body.addView(UiKit.section(this, "Kaunsa AI"))
-        body.addView(UiKit.chips(this, listOf(Modes.KEEP to "Jaisa hai", Persona.JARVIS to "Friday").map { (id, lb) ->
+        body.addView(UiKit.chips(this, listOf(Modes.KEEP to "Jaisa hai", Persona.JARVIS to "Karen").map { (id, lb) ->
             pill(lb, d.persona == id, d.color) { keepName(); draft = draft?.copy(persona = id); render() } }))
         body.addView(UiKit.section(this, "Swabhaav"))
         body.addView(UiKit.chips(this, (listOf(Modes.KEEP to "Jaisa hai") + CharacterStore.TONES.map { it.id to "${it.emoji} ${it.label}" }).map { (id, lb) ->

@@ -16,7 +16,7 @@ object V148Studio : V146.Slice {
     val IDS = setOf("studio_open", "studio_enhance")
 
     override val TOOLS: List<HfTools.T> = listOf(
-        HfTools.T("studio_open", F, "✏️ Edit Studio kholo", "Open his last Friday auto-edit as an editable project in the Edit Studio: timeline with every caption, sticker, logo, code card, zoom beat, SFX and music as its own layer; edit, then export 1080p.",
+        HfTools.T("studio_open", F, "✏️ Edit Studio kholo", "Open his last Karen auto-edit as an editable project in the Edit Studio: timeline with every caption, sticker, logo, code card, zoom beat, SFX and music as its own layer; edit, then export 1080p.",
             emptyList(), S, SC, false, "n:studio_open",
             V146T.k("edit studio", "edit studio kholo", "studio mein kholo", "studio mein edit", "manual edit", "project kholo", "एडिट स्टूडियो"),
             V146T.k("last edit studio mein kholo", "video ko studio mein edit karna hai"), listOf("project")),

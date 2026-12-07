@@ -6,6 +6,8 @@ package com.nishant.jarvis
  * Never refuses: wrong persona addressed → one short line in the addressed persona's voice, then the owner does it.
  */
 object PersonaGate {
+    /** v1.68 "ONE AI NAMED KAREN": every job runs as Karen, no spoken hand-offs between personas. */
+    const val KAREN_ONLY = true
     /** Tests / the self-check can read the last decision. */
     @Volatile var last: PersonaOwner.Hand? = null
     /** Set while the owner already took the job (the second pass must not bounce it again). */
@@ -29,6 +31,7 @@ object PersonaGate {
 
     /** Pure parts wired to the phone: null = nothing to change. Chains are left to the chain runners (each step has its owner). */
     fun check(text: String): PersonaOwner.Hand? {
+        if (KAREN_ONLY) return null   // v1.68: one assistant (Karen) — nothing to hand off
         if (!local()) return null
         val named = try { PersonaRouter.explicit(text) } catch (_: Throwable) { null }
         if (!enabled() && named == null) return null
@@ -68,6 +71,7 @@ object PersonaGate {
 
     /** Used by every executor (ToolExec, Hands-free tools, Actions): run [then] as the owner of [tool]. */
     fun ensureTool(tool: String, heard: String, then: () -> Unit) {
+        if (KAREN_ONLY) { then(); return }
         val owner = try { if (!local() || !enabled() || settled()) null else PersonaOwner.target(tool, IshaBoss.swap(cur()), strict(), allot())?.let { IshaBoss.swap(it) } } catch (_: Throwable) { null }
         if (owner == null || owner == cur()) { then(); return }
         handoff(PersonaOwner.Hand(owner, cur(), cur(), heard, PersonaOwner.norm(tool), PersonaOwner.handoffLine(owner, tool, boss()), false), then)
@@ -80,7 +84,7 @@ object PersonaGate {
     /** Chains: each step silently becomes its owner (no line per step — the chain already said what it will do). */
     fun stepTo(tool: String) {
         try {
-            if (!local() || !enabled()) return
+            if (KAREN_ONLY || !local() || !enabled()) return
             val owner = PersonaOwner.target(tool, IshaBoss.swap(cur()), strict(), allot())?.let { IshaBoss.swap(it) } ?: return
             if (owner != cur()) { Assistant.addLog("SYS", "🔀 ${PersonaOwner.display(owner)} (${PersonaOwner.norm(tool)})"); if (IshaBoss.active()) { IshaBoss.noteHand(); settle(Persona.EDITH) } else { Persona.set(owner); settle(owner) } }
         } catch (_: Throwable) {}

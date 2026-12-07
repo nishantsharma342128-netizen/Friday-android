@@ -556,7 +556,7 @@ object MultiRender {
         if (Build.VERSION.SDK_INT >= 29) {
             val cv = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, name); put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Friday"); put(MediaStore.Video.Media.IS_PENDING, 1)
+                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Karen"); put(MediaStore.Video.Media.IS_PENDING, 1)
             }
             val uri = ctx.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv)
             if (uri != null) {
@@ -579,7 +579,7 @@ object MultiRender {
             }
             val shots = MPlan.retime(clips.mapIndexed { i, c -> MShot(c.id, 0, 1_500, 1f, 0, 0, if (i == 0) MTrans.CUT else MTrans.FADE, 1f, null, false, true) })
             val edl = MEdl(MType.MONTAGE, shots, 3_000, MAspect.P9_16, false, "loop_upbeat", -16f, false, emptyList(),
-                listOf(MText(0, 3_000, "Friday EDITOR TEST", MPlan.HOOK_Y, big = true)), listOf(SfxCue(1_400, "whoosh", -10f)), MTone.NONE, false, emptyList())
+                listOf(MText(0, 3_000, "Karen EDITOR TEST", MPlan.HOOK_Y, big = true)), listOf(SfxCue(1_400, "whoosh", -10f)), MTone.NONE, false, emptyList())
             val t0 = System.currentTimeMillis()
             val wav = soundtrack(ctx, clips, edl, dir)
             val out = File(dir, "editor_test.mp4")
@@ -697,7 +697,7 @@ class MultiEditService : Service() {
         fun stop(ctx: Context) { try { ctx.stopService(Intent(ctx, MultiEditService::class.java)) } catch (_: Throwable) {}; try { if (wake?.isHeld == true) wake?.release() } catch (_: Throwable) {}; wake = null }
 
         private fun channel(ctx: Context) {
-            ctx.getSystemService(NotificationManager::class.java)?.createNotificationChannel(NotificationChannel(CH, "Friday multi-clip editor", NotificationManager.IMPORTANCE_LOW))
+            ctx.getSystemService(NotificationManager::class.java)?.createNotificationChannel(NotificationChannel(CH, "Karen multi-clip editor", NotificationManager.IMPORTANCE_LOW))
         }
         private fun builder(ctx: Context): Notification.Builder { channel(ctx); return Notification.Builder(ctx, CH) }
         private fun openPi(ctx: Context) = PendingIntent.getActivity(ctx, 41, Intent(ctx, MultiEditActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -715,7 +715,7 @@ class MultiEditService : Service() {
         fun finished(ctx: Context, ok: Boolean, msg: String, output: String?) {
             stop(ctx)
             try {
-                val b = builder(ctx).setSmallIcon(android.R.drawable.ic_menu_slideshow).setContentTitle(if (ok) "Friday: video ready ✅" else "Friday: edit ruk gaya").setContentText(msg).setAutoCancel(true).setContentIntent(openPi(ctx))
+                val b = builder(ctx).setSmallIcon(android.R.drawable.ic_menu_slideshow).setContentTitle(if (ok) "Karen: video ready ✅" else "Karen: edit ruk gaya").setContentText(msg).setAutoCancel(true).setContentIntent(openPi(ctx))
                 if (ok && output != null) {
                     val send = Intent.createChooser(Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, Uri.parse(output)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share video").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     @Suppress("DEPRECATION") b.addAction(Notification.Action.Builder(null, "Share", PendingIntent.getActivity(ctx, 43, send, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)).build())
@@ -728,7 +728,7 @@ class MultiEditService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == "cancel") { MultiFlow.cancel(this); return START_NOT_STICKY }
-        val n = progress(this, intent?.getStringExtra("msg") ?: "FRIDAY kaam kar rahi hai…", 0, -1)
+        val n = progress(this, intent?.getStringExtra("msg") ?: "Karen kaam kar rahi hai…", 0, -1)
         try {
             if (Build.VERSION.SDK_INT >= 35) startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING)
             else if (Build.VERSION.SDK_INT >= 29) startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
@@ -765,7 +765,7 @@ object MultiFlow {
         MultiJob.analyses.keys.retainAll(clips.map { it.id }.toSet())
         MultiJob.startedAt = System.currentTimeMillis()
         MultiJob.set(MultiJob.Phase.ANALYZING, 0f, "Scenes dekh rahi hoon…")
-        MultiEditService.start(app, "Friday: scenes dekh rahi hai")
+        MultiEditService.start(app, "Karen: scenes dekh rahi hai")
         worker = Thread {
             try {
                 val todo = clips.filter { it.id !in MultiJob.analyses }
@@ -778,7 +778,7 @@ object MultiFlow {
                         val el = (System.currentTimeMillis() - MultiJob.startedAt) / 1000f
                         val eta = if (pr > 0.03f) (el / pr * (1 - pr)).toInt() else -1
                         MultiJob.progress = pr; MultiJob.etaSec = eta; MultiJob.message = "Clip ${k + 1}/${todo.size}: ${c.name.take(24)}"
-                        MultiJob.changed(); MultiEditService.update(app, "Friday: scenes dekh rahi hai", (pr * 100).toInt(), eta)
+                        MultiJob.changed(); MultiEditService.update(app, "Karen: scenes dekh rahi hai", (pr * 100).toInt(), eta)
                     }
                     MultiJob.analyses[c.id] = a; doneW += w
                 }
@@ -824,7 +824,7 @@ object MultiFlow {
         MultiJob.cancel.set(false)
         MultiJob.startedAt = System.currentTimeMillis()
         MultiJob.set(MultiJob.Phase.RENDERING, 0f, "Plan bana rahi hoon…")
-        MultiEditService.start(app, "Friday: video bana rahi hai")
+        MultiEditService.start(app, "Karen: video bana rahi hai")
         val notes = ArrayList<String>()
         worker = Thread {
             try {
@@ -847,7 +847,7 @@ object MultiFlow {
                         override fun onProgress(p: Float, etaSec: Int) {
                             val pr = 0.1f + 0.9f * p
                             MultiJob.progress = pr; MultiJob.etaSec = etaSec; MultiJob.message = "Render ${(pr * 100).toInt()}% (${edl.size.first}×${edl.size.second})"
-                            MultiJob.changed(); MultiEditService.update(app, "Friday: video bana rahi hai", (pr * 100).toInt(), etaSec)
+                            MultiJob.changed(); MultiEditService.update(app, "Karen: video bana rahi hai", (pr * 100).toInt(), etaSec)
                         }
                         override fun onDone(out: File) {
                             MultiJob.transformer = null
@@ -856,7 +856,7 @@ object MultiFlow {
                             val shown = uri?.toString() ?: Uri.fromFile(out).toString()
                             MultiJob.output = shown; MultiStore.lastOut = shown; MultiStore.lastOutAt = System.currentTimeMillis(); MultiStore.lastSummary = used.summary(); MultiStore.save()
                             val secs = (System.currentTimeMillis() - MultiJob.startedAt) / 1000
-                            val msg = "${used.summary()} · ${secs}s mein bana" + (if (uri != null) " · Movies/Friday" else "") + (if (notes.isNotEmpty()) "\n" + notes.joinToString("; ") else "")
+                            val msg = "${used.summary()} · ${secs}s mein bana" + (if (uri != null) " · Movies/Karen" else "") + (if (notes.isNotEmpty()) "\n" + notes.joinToString("; ") else "")
                             MultiJob.set(MultiJob.Phase.DONE, 1f, msg)
                             MultiEditService.finished(app, true, used.summary(), shown)
                             HomeCards.video(used.summary(), shown, "", fromMulti = true)   // v1.24 chat card

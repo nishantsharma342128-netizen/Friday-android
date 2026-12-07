@@ -11,7 +11,7 @@ import android.graphics.Typeface
 object PersonaCard {
     data class Col(val who: String, val title: String, val color: Int, val items: List<String>)
     val COLS = listOf(
-        Col(Persona.JARVIS, "Phone control", Color.rgb(0, 229, 255), listOf("Apps kholna / band", "Call, WhatsApp, SMS", "Torch, wifi, volume, DND", "Alarm, timer, reminder", "Notes, memory (yaad)", "Maps, rasta, mausam", "Remote Friday", "General baat-cheet")),
+        Col(Persona.JARVIS, "Phone control", Color.rgb(0, 229, 255), listOf("Apps kholna / band", "Call, WhatsApp, SMS", "Torch, wifi, volume, DND", "Alarm, timer, reminder", "Notes, memory (yaad)", "Maps, rasta, mausam", "Remote Karen", "General baat-cheet")),
         Col(Persona.FRIDAY, "YouTube / Insta / video", Color.rgb(255, 138, 61), listOf("Auto edit, Edit Anything", "Export, reels, Studio", "Thumbnail, captions", "Post queue, auto-post", "Content ideas, script", "Channel stats, latest video", "Video reminder", "Image / 3D banana")),
         Col(Persona.EDITH, "Coding", Color.rgb(168, 85, 247), listOf("Code likhna, bug fix", "Website / web app", "Android app builder", "Code Studio, run", "Site publish", "Tab build", "Gadget designer", "App Idea Lab")))
 
@@ -24,7 +24,7 @@ object PersonaCard {
         p.color = Color.WHITE; p.textSize = 60f; p.typeface = Typeface.DEFAULT_BOLD
         c.drawText("Kaun kya karega", pad, 120f, p)
         p.typeface = Typeface.DEFAULT; p.textSize = 32f; p.color = Color.rgb(150, 165, 185)
-        c.drawText("Friday v1.54 · jiska kaam, wahi karega", pad, 172f, p)
+        c.drawText("Karen v1.54 · jiska kaam, wahi karega", pad, 172f, p)
         var x = pad; val top = 230f; val bottom = 1180f
         for (col in COLS) {
             val r = RectF(x, top, x + colW, bottom)
@@ -47,9 +47,9 @@ object PersonaCard {
         // example handoff chip
         p.textSize = 30f; p.color = Color.rgb(150, 165, 185); p.typeface = Typeface.DEFAULT
         c.drawText("Galat AI ko bola? Wo khud sahi wale ko de dega:", pad, 1250f, p)
-        val you = "Tum: \"Friday, Rahul ko WhatsApp bhejo\""
+        val you = "Tum: \"Karen, Rahul ko WhatsApp bhejo\""
         chip(c, p, pad, 1280f, you, Color.rgb(40, 48, 62), Color.WHITE)
-        chip(c, p, pad, 1370f, "Friday: Ye Friday ka kaam hai — Friday bhej raha hai.", Color.rgb(255, 138, 61), Color.rgb(20, 12, 4))
+        chip(c, p, pad, 1370f, "Karen: Ye Karen ka kaam hai — Karen bhej raha hai.", Color.rgb(255, 138, 61), Color.rgb(20, 12, 4))
         return b
     }
     private fun chip(c: Canvas, p: Paint, x: Float, y: Float, s: String, bg: Int, fg: Int) {

@@ -41,9 +41,9 @@ class PowerActivity : Activity() {
         const val S_LOCK = "lock"; const val S_DASH = "dash"; const val S_REMIND = "remind"; const val S_FILES = "files"; const val S_WALL = "wall"
         const val S_GREET = "greet"; const val S_CHAIN = "chain"; const val S_VIDEOS = "videos"
         val HUB = listOf(
-            Triple(S_VIDEOS, "🎬", "Meri Videos" to "Friday ki saari edited videos: play, share, YouTube, re-edit"),
+            Triple(S_VIDEOS, "🎬", "Meri Videos" to "Karen ki saari edited videos: play, share, YouTube, re-edit"),
             Triple(S_CHAIN, "⛓️", "Multi-step commands" to "\"Instagram kholo aur screenshot lo\" — ek baar mein kai kaam"),
-            Triple(S_CHAR, "🧍", "Character mode" to "Full-body Friday, lip-sync + gestures"),
+            Triple(S_CHAR, "🧍", "Character mode" to "Full-body Karen, lip-sync + gestures"),
             Triple(S_VOICES, "🗣️", "36 voices" to "Hindi, Hinglish, Boss, Deep, Cute… ▶ sun ke chuno"),
             Triple(S_GREET, "👋", "Wake-up greeting" to "\"Good morning Boss…\" apne words mein"),
             Triple(S_HUD, "🌀", "16 HUD styles" to "Arc reactor, radar, galaxy, code rain… size + position"),
@@ -52,7 +52,7 @@ class PowerActivity : Activity() {
             Triple(S_LOCK, "🔒", "Voice app-lock" to "Apps ko passphrase / PIN / fingerprint se lock karo"),
             Triple(S_REMIND, "💧", "Health reminders" to "Paani, eye break, posture, custom"),
             Triple(S_FILES, "📁", "Files by voice" to "Downloads, search, open, share, delete"),
-            Triple(S_WALL, "🖼️", "Wallpaper" to "AI unique, live, 3D ya Friday HUD"),
+            Triple(S_WALL, "🖼️", "Wallpaper" to "AI unique, live, 3D ya Karen HUD"),
         )
         /** v1.33: the hub shows only phone-power cards; the rest have ONE home entry each now (voices/greeting → Awaaz, HUD/character → Look, …). */
         val HUB_SHOWN = setOf(S_DASH, S_LOCK, S_FILES, S_REMIND)   // v1.55: gestures → Settings › More › Jagana
@@ -85,7 +85,7 @@ class PowerActivity : Activity() {
         ticks.forEach { body.removeCallbacks(it) }; ticks.clear()
         JarvisNotifListener.listener = null
         body.removeAllViews(); foot.removeAllViews()
-        val title = HUB.firstOrNull { it.first == s }?.let { it.second + "  " + it.third.first } ?: "⚡ Friday Power Pack"
+        val title = HUB.firstOrNull { it.first == s }?.let { it.second + "  " + it.third.first } ?: "⚡ Karen Power Pack"
         body.addView(UiKit.appBar(this, title, { onBackPressed() }))
         when (s) {
             S_VOICES -> { if (arg in GeminiVoiceCore.PERSONAS) voiceFor = arg; voices() }; S_HUD -> hud(); S_CHAR -> character(); S_GEST -> gestures(); S_LOCK -> lock(arg); S_DASH -> dashboard()
@@ -128,9 +128,9 @@ class PowerActivity : Activity() {
     private fun hub() {
         body.addView(UiKit.helper(this, "Phone ke power tools. Bolke bhi khulte hain: \"dashboard dikhao\", \"app lock khol\", \"downloads dikhao\", \"screen dekh ke batao\"."))
         for ((id, emoji, t) in HUB) if (id in HUB_SHOWN) body.addView(UiKit.bigCard(this, emoji, t.first, t.second) { show(id) })
-        body.addView(UiKit.helper(this, "3D Scene, Trip, Remote, Wallpaper, Meri Videos: Settings › Friday. Awaaz, character, taali/hilana: Settings › More settings (ek hi jagah).").apply { setPadding(0, dp(14), 0, 0) })
-        body.addView(UiKit.helper(this, "👁 Screen analysis: kisi bhi app mein bolo \"Friday, screen dekh ke batao\" (Screen Control on hona chahiye).").apply { setPadding(0, dp(14), 0, 0) })
-        body.addView(UiKit.helper(this, "🟢 WhatsApp call: \"Rahul ko WhatsApp call karo\" — Friday pehle poochega, phir call."))
+        body.addView(UiKit.helper(this, "3D Scene, Trip, Remote, Wallpaper, Meri Videos: Settings › Karen. Awaaz, character, taali/hilana: Settings › More settings (ek hi jagah).").apply { setPadding(0, dp(14), 0, 0) })
+        body.addView(UiKit.helper(this, "👁 Screen analysis: kisi bhi app mein bolo \"Karen, screen dekh ke batao\" (Screen Control on hona chahiye).").apply { setPadding(0, dp(14), 0, 0) })
+        body.addView(UiKit.helper(this, "🟢 WhatsApp call: \"Rahul ko WhatsApp call karo\" — Karen pehle poochega, phir call."))
         body.addView(UiKit.helper(this, "⚙️ Settings ab 5 tab mein: Coding · Editing · Phone Control · 3D · More settings.").apply { setPadding(0, dp(14), 0, 0) })
     }
 
@@ -138,7 +138,7 @@ class PowerActivity : Activity() {
     private var voiceFor = Persona.JARVIS
     private fun voices() {
         body.addView(UiKit.helper(this, "36 free neural awaazein (internet chahiye). ▶ dabake suno, naam pe tap = us persona ki awaaz."))
-        body.addView(chips(listOf(Persona.JARVIS to "Friday"), voiceFor) { voiceFor = it; show(S_VOICES) })
+        body.addView(chips(listOf(Persona.JARVIS to "Karen"), voiceFor) { voiceFor = it; show(S_VOICES) })
         body.addView(V163VoicePicker.build(this, voiceFor))   // v1.63: this AI's live Gemini voice — 30 voices, ▶ sample (cached after the first play)
         body.addView(UiKit.section(this, "🌐 Backup awaaz (Gemini na chale to)"))
         body.addView(MastiUi.personaRow(this, voiceFor))   // v1.14.1: + rate +5% / pitch +5 Hz when ON
@@ -218,7 +218,7 @@ class PowerActivity : Activity() {
             val cv = CharacterView(this).apply { persona = p }
             frame.addView(cv, FrameLayout.LayoutParams(-1, -1)); views.add(cv)
             col.addView(frame, LinearLayout.LayoutParams(-1, dp(250)))
-            col.addView(UiKit.text(this, "Friday", 15f, UiKit.TEXT, bold = true).apply { gravity = Gravity.CENTER })
+            col.addView(UiKit.text(this, "Karen", 15f, UiKit.TEXT, bold = true).apply { gravity = Gravity.CENTER })
             row.addView(col, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(4) })
         }
         body.addView(row)
@@ -233,10 +233,10 @@ class PowerActivity : Activity() {
     // =========================================================== gestures
     private fun gestures() {
         body.addView(UiKit.section(this, "👏 Double clap"))
-        body.addView(UiKit.toggleRow(this, "👏", "Do baar taali = action", "Sirf jab Friday service chal rahi ho", Prefs.clap) { Prefs.clap = it; JarvisService.refresh(this) })
+        body.addView(UiKit.toggleRow(this, "👏", "Do baar taali = action", "Sirf jab Karen service chal rahi ho", Prefs.clap) { Prefs.clap = it; JarvisService.refresh(this) })
         body.addView(UiKit.valueRow(this, "🎯", "Clap action", null, GestureActions.summary(Prefs.clapAction, Prefs.clapArg)) { pickAction(true) })
         body.addView(seek("Clap sensitivity", Prefs.clapSensitivity, 0.5f, 2f) { Prefs.clapSensitivity = it })
-        body.addView(UiKit.helper(this, "Note: mic ek time pe ek hi kaam ache se karta hai. Clap ON + \"Friday\" wake word ON dono saath kuch phones pe ek-dusre ko kamzor kar sakte hain. Clap sirf tab sunta hai jab Friday khud sun/bol nahi raha."))
+        body.addView(UiKit.helper(this, "Note: mic ek time pe ek hi kaam ache se karta hai. Clap ON + \"Karen\" wake word ON dono saath kuch phones pe ek-dusre ko kamzor kar sakte hain. Clap sirf tab sunta hai jab Karen khud sun/bol nahi raha."))
         body.addView(UiKit.section(this, "📳 Shake"))
         body.addView(UiKit.toggleRow(this, "📳", "Phone hilao = action", null, Prefs.shake) { Prefs.shake = it; JarvisService.refresh(this) })
         body.addView(UiKit.valueRow(this, "🎯", "Shake action", null, GestureActions.summary(Prefs.shakeAction, Prefs.shakeArg)) { pickAction(false) })
@@ -413,7 +413,7 @@ class PowerActivity : Activity() {
             body.addView(chips(opts.map { it.toString() to if (it == 0) "Off" else if (it < 60) "$it min" else "${it / 60}${if (it % 60 != 0) ".5" else ""} ghanta" }, PowerPack.minutesFor(kind).toString()) { v ->
                 PowerPack.setMinutes(kind, v.toInt()); PowerPack.scheduleReminders(this); show(S_REMIND) })
         }
-        body.addView(UiKit.toggleRow(this, "🔊", "Bolke bhi yaad dilao", "Friday service chal rahi ho to awaaz mein", Prefs.remindSpeak) { Prefs.remindSpeak = it })
+        body.addView(UiKit.toggleRow(this, "🔊", "Bolke bhi yaad dilao", "Karen service chal rahi ho to awaaz mein", Prefs.remindSpeak) { Prefs.remindSpeak = it })
         body.addView(UiKit.helper(this, "Raat ${Prefs.quietStart}:00 se subah ${Prefs.quietEnd}:00 tak chup (quiet hours). Android battery saver kabhi-kabhi reminder thoda late kar sakta hai."))
         foot.addView(UiKit.secondary(this, "▶  Test reminder") { PowerPack.postReminder(this, "water") })
     }
@@ -470,19 +470,19 @@ class PowerActivity : Activity() {
     // =========================================================== wallpaper
     private var wallTarget = WallpaperManager.FLAG_SYSTEM
     private fun wallpaper() {
-        body.addView(UiKit.helper(this, "Naya wallpaper: tumhare words se AI unique wallpaper (2-3 option), live aur 3D bhi. Ya bina internet Friday HUD style."))
+        body.addView(UiKit.helper(this, "Naya wallpaper: tumhare words se AI unique wallpaper (2-3 option), live aur 3D bhi. Ya bina internet Karen HUD style."))
         body.addView(chips(listOf(WallpaperManager.FLAG_SYSTEM.toString() to "🏠 Home", WallpaperManager.FLAG_LOCK.toString() to "🔒 Lock", (WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK).toString() to "Dono"), wallTarget.toString()) { wallTarget = it.toInt(); show(S_WALL) })
         val prev = android.widget.ImageView(this).apply { scaleType = android.widget.ImageView.ScaleType.CENTER_CROP; setImageBitmap(PowerPack.gradientWallpaper(360, 720, 42)) }
         body.addView(prev, LinearLayout.LayoutParams(-1, dp(300)).apply { topMargin = dp(10) })
         body.addView(UiKit.helper(this, "Upar: HUD wallpaper ka ek sample (har baar naye rang)."))
         foot.addView(UiKit.primary(this, "✨  AI wallpaper (jo bolo wahi) + Live + 3D") { startActivity(Intent(this, WallpaperActivity::class.java)) })
-        foot.addView(UiKit.secondary(this, "🌀  Friday HUD wallpaper (offline)") { PowerPack.wallpaper(this, "gradient", wallTarget) { ok, m -> toast(m) } })
+        foot.addView(UiKit.secondary(this, "🌀  Karen HUD wallpaper (offline)") { PowerPack.wallpaper(this, "gradient", wallTarget) { ok, m -> toast(m) } })
     }
 
     // =========================================================== greeting
     private fun greeting() {
         body.addView(UiKit.toggleRow(this, "👋", "App khulte hi greeting", null, Prefs.greeting) { Prefs.greeting = it })
-        body.addView(UiKit.toggleRow(this, "🗣️", "Din ke pehle \"Friday\" pe bhi greeting", "Subah pehli baar wake word bolo to", Prefs.greetOnWake) { Prefs.greetOnWake = it })
+        body.addView(UiKit.toggleRow(this, "🗣️", "Din ke pehle \"Karen\" pe bhi greeting", "Subah pehli baar wake word bolo to", Prefs.greetOnWake) { Prefs.greetOnWake = it })
         body.addView(UiKit.section(this, "Apne words"))
         val f = UiKit.field(this, Greeting.DEFAULT_TEMPLATE, Prefs.greetText).apply { isSingleLine = false; minLines = 2 }
         body.addView(f)
@@ -499,7 +499,7 @@ class PowerActivity : Activity() {
 
     // =========================================================== Meri Videos (his 7:07 PM ask)
     private fun videos() {
-        body.addView(UiKit.helper(this, "Friday ki edit ki hui saari videos. Gallery: Movies/Friday (ya Download/Friday). \"Sirf app mein\" wali ko ek tap mein Gallery mein save karo."))
+        body.addView(UiKit.helper(this, "Karen ki edit ki hui saari videos. Gallery: Movies/Karen (ya Download/Karen). \"Sirf app mein\" wali ko ek tap mein Gallery mein save karo."))
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         body.addView(list)
         list.addView(UiKit.helper(this, "Videos dhund raha hoon…"))
@@ -536,7 +536,7 @@ class PowerActivity : Activity() {
             acts.add("📤 Share" to { VideoLibrary.shareIntent(it, false)?.let { i -> startActivity(i) } })
             acts.add("▶️ YouTube" to { VideoLibrary.shareIntent(it, true)?.let { i -> try { startActivity(i) } catch (_: Exception) { toast("YouTube app nahi mila") } } })
             acts.add("✏️ Studio mein re-edit" to { if (!VideoProjects.reedit(this, it.project, it.file ?: copyForEdit(it))) toast("Is video ka project/file nahi mila") })
-            acts.add("🔁 Friday se dobara edit" to { val f = it.file ?: copyForEdit(it); if (f == null) toast("File nahi mili") else { AutoEditJob(f.absolutePath).save(this); startActivity(Intent(this, AutoEditActivity::class.java)) } })
+            acts.add("🔁 Karen se dobara edit" to { val f = it.file ?: copyForEdit(it); if (f == null) toast("File nahi mili") else { AutoEditJob(f.absolutePath).save(this); startActivity(Intent(this, AutoEditActivity::class.java)) } })
             acts.add("🗑 Delete" to { AlertDialog.Builder(this).setTitle("Ye video delete karun?").setMessage(it.title + "\n\nWapas nahi aayegi.").setPositiveButton("Haan, delete") { _, _ -> toast(if (VideoLibrary.delete(this, it)) "Delete ho gayi" else "Delete nahi hui"); show(S_VIDEOS) }.setNegativeButton("Nahi", null).show() })
             card.addView(UiKit.chips(this, acts.map { (l, a) -> UiKit.chip(this, l).apply { isClickable = true; setOnClickListener { a() } } }))
             list.addView(card)
@@ -551,7 +551,7 @@ class PowerActivity : Activity() {
 
     // =========================================================== multi-step
     private fun chain() {
-        body.addView(UiKit.helper(this, "Ek line mein kai kaam bolo: \"aur\", \"phir\", \"then\" ya comma se jodo. Friday steps dikhata hai aur ek-ek karke karta hai (app khulne ka wait karke)."))
+        body.addView(UiKit.helper(this, "Ek line mein kai kaam bolo: \"aur\", \"phir\", \"then\" ya comma se jodo. Karen steps dikhata hai aur ek-ek karke karta hai (app khulne ka wait karke)."))
         for (ex in listOf("Instagram kholo aur screenshot lo", "Torch on karo phir volume full", "WiFi kholo, phir time batao", "YouTube kholo aur volume badhao"))
             body.addView(UiKit.text(this, "💬 \"$ex\"", 15f, UiKit.TEXT).apply { setPadding(0, dp(6), 0, 0) })
         body.addView(UiKit.section(this, "Try karo (pehle sirf steps dekho)"))

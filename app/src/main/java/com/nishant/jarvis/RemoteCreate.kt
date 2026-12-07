@@ -17,11 +17,11 @@ import kotlin.random.Random
 object RemotePersona {
     data class Routed(val persona: String?, val words: String)
     fun route(input: String): Routed {
-        val m = Regex("(?is)^\\s*(FRIDAY|ISHA|" + IshaAlias.OLD_TAG + "|JARVIS)[,:]?\\s+(.+?)\\s*$").matchEntire(input.take(1200))
+        val m = Regex("(?is)^\\s*(Karen|Karen|" + IshaAlias.OLD_TAG + "|Karen)[,:]?\\s+(.+?)\\s*$").matchEntire(input.take(1200))
         return if (m != null) Routed(m.groupValues[1].lowercase(Locale.ROOT).let { if (it == "isha") Persona.EDITH else it }, m.groupValues[2]) else Routed(null, input.trim())
     }
-    fun assistantReply(text: String) = listOf("🤖 Friday:", "🧡 Friday:", "💜 Friday:", "💜 " + IshaAlias.OLD_TAG + ":").any { text.trimStart().startsWith(it) }
-    fun prefix(p: String) = when (p) { Persona.FRIDAY -> "🧡 FRIDAY: "; Persona.EDITH -> "💜 Friday: "; else -> "🤖 Friday: " }
+    fun assistantReply(text: String) = listOf("🤖 Karen:", "🧡 Karen:", "💜 Karen:", "💜 " + IshaAlias.OLD_TAG + ":").any { text.trimStart().startsWith(it) }
+    fun prefix(p: String) = when (p) { Persona.FRIDAY -> "🧡 Karen: "; Persona.EDITH -> "💜 Karen: "; else -> "🤖 Karen: " }
 }
 
 /** A creation is never treated as a device command. Pure, conservative Hinglish classifier. */
@@ -94,7 +94,7 @@ object RemoteCreation {
                     val saved = PublicFiles.saveImage(c, f, "JARVIS_remote_${System.currentTimeMillis()}.${if (png) "png" else "jpg"}", if (png) "image/png" else "image/jpeg")
                     f.delete()
                     if (!RemoteSession.active(c, id)) return
-                    RemoteEngine.send(c, src, RemotePersona.prefix(who) + "Image bani${if (saved) ", Pictures/JARVIS mein save" else ", phone par save nahi hui"}: $url")
+                    RemoteEngine.send(c, src, RemotePersona.prefix(who) + "Image bani${if (saved) ", Pictures/Karen mein save" else ", phone par save nahi hui"}: $url")
                 } catch (_: Exception) { RemoteEngine.send(c, src, RemotePersona.prefix(who) + "Image server abhi nahi chal raha; baad mein try karo.") }
             }
             CreateIntent.Kind.TEXT -> {
@@ -116,13 +116,13 @@ object RemoteCreation {
         // Scene export samples WebGL frames from an Activity/WebView; Android cannot render that in a reliable locked-phone background service.
         val channel = "remote_creations"
         val mgr = c.getSystemService(NotificationManager::class.java)
-        if (Build.VERSION.SDK_INT >= 26) mgr.createNotificationChannel(NotificationChannel(channel, "Friday creations", NotificationManager.IMPORTANCE_DEFAULT))
+        if (Build.VERSION.SDK_INT >= 26) mgr.createNotificationChannel(NotificationChannel(channel, "Karen creations", NotificationManager.IMPORTANCE_DEFAULT))
         val video = Regex("(?i)\\b(?:reel|video|animation)\\b").containsMatchIn(prompt)
         val launch = Intent(c, SceneActivity::class.java).putExtra(SceneActivity.EXTRA_PROMPT, prompt).putExtra(SceneActivity.EXTRA_VIDEO, video).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val pending = PendingIntent.getActivity(c, 118, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         p(c).edit().putString("queued_scene", prompt.take(900)).apply()
-        try { mgr.notify(118, Notification.Builder(c, channel).setSmallIcon(android.R.drawable.ic_menu_slideshow).setContentTitle("Friday scene ready to make")
+        try { mgr.notify(118, Notification.Builder(c, channel).setSmallIcon(android.R.drawable.ic_menu_slideshow).setContentTitle("Karen scene ready to make")
             .setContentText("Unlock karke tap karo; 3D Studio mein export karna hoga").setContentIntent(pending).setAutoCancel(true).build()) } catch (_: Exception) {}
-        RemoteEngine.send(c, src, RemotePersona.prefix(who) + "3D/reel abhi background mein export nahi ho sakti (WebGL ko unlocked screen chahiye). Request queue ki hai; phone unlock karke notification tap karo, Studio mein export karke Movies/Friday mein save karo. Abhi video bani nahi hai.")
+        RemoteEngine.send(c, src, RemotePersona.prefix(who) + "3D/reel abhi background mein export nahi ho sakti (WebGL ko unlocked screen chahiye). Request queue ki hai; phone unlock karke notification tap karo, Studio mein export karke Movies/Karen mein save karo. Abhi video bani nahi hai.")
     }
 }

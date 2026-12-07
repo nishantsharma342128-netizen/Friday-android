@@ -173,9 +173,9 @@ object McuHooks {
             val v = RoleBook.enforce(IshaBossCore.swap(addressed), body, parsed, McuStore.roles, 0)
             val cmd = RoleBook.cmdFor(v.owner, body, parsed, parse)
             val owner = IshaBossCore.swap(v.owner)
-            McuStore.log(owner, body.take(80), if (owner != Persona.EDITH) "Friday se mila" else "")
+            McuStore.log(owner, body.take(80), if (owner != Persona.EDITH) "Karen se mila" else "")
             if (owner == Persona.EDITH || PersonaGate.settled()) { Actions.execute(cmd, body); return true }
-            Assistant.addLog("SYS", "💜 Friday → ${McuStyle.display(owner)} (${v.cat.label})")
+            Assistant.addLog("SYS", "💜 Karen → ${McuStyle.display(owner)} (${v.cat.label})")
             IshaBoss.hand(owner, cmd is Cmd.Edith || cmd is Cmd.GenImage) { Actions.execute(cmd, body) }
             return true
         }
@@ -325,7 +325,7 @@ object McuEco {
     fun notify(ctx: Context, id: Int, who: String, text: String, video: Boolean, planId: String? = null) {
         if (!canNotify(ctx)) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Friday yaad dilana", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Karen yaad dilana", NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(ctx, 2102 + id, Intent(ctx, if (video) VideoReminderActivity::class.java else McuHubActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val b = Notification.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(McuStyle.display(who))
             .setContentText(text).setStyle(Notification.BigTextStyle().bigText(text)).setContentIntent(open).setAutoCancel(true)

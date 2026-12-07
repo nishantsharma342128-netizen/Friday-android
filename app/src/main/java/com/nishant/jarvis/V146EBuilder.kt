@@ -108,7 +108,7 @@ object EdithVoice {
     @Volatile var inlineForTests = false
 
     private fun nm(ctx: Context): NotificationManager = ctx.getSystemService(NotificationManager::class.java).also {
-        try { it.createNotificationChannel(NotificationChannel(CH, "Friday app builder", NotificationManager.IMPORTANCE_LOW)) } catch (_: Throwable) {}
+        try { it.createNotificationChannel(NotificationChannel(CH, "Karen app builder", NotificationManager.IMPORTANCE_LOW)) } catch (_: Throwable) {}
     }
 
     fun progress(ctx: Context, title: String, step: Int, line: String) {
@@ -162,7 +162,7 @@ object EdithVoice {
         override fun done(p: Forge.Project?, msg: String, plan: Forge.Plan?, ok: Boolean) {
             val work = Runnable {
                 try { complete(p, msg, ok) } catch (e: Throwable) {
-                    finalNotif(ctx, "❌ Friday", msg, null, null)
+                    finalNotif(ctx, "❌ Karen", msg, null, null)
                     finish(HandsFree.show(tool, "❌ $msg", "App nahi ban paya. " + SpeakShort.of(msg, 25)))
                 }
             }
@@ -171,13 +171,13 @@ object EdithVoice {
         }
         private fun complete(p: Forge.Project?, msg: String, ok: Boolean) {
             if (p == null || (before != null && p.files == before.files && !ok)) {
-                finalNotif(ctx, "⚠️ Friday", msg, null, null)
+                finalNotif(ctx, "⚠️ Karen", msg, null, null)
                 finish(HandsFree.show(tool, "⚠️ $msg", SpeakShort.of(msg, 30), mapOf("ok" to "false")))
                 return
             }
             progress(ctx, title, EdithSteps.FILES, "${p.folder}.caproj + zip likh rahi hoon…")
             val (how, line) = try { ForgeCa.deliver(ctx, p, open = false) } catch (_: Throwable) { ForgeCa.How.SAVED_ONLY to "" }
-            progress(ctx, title, EdithSteps.CHECK, "Build check (Friday checker)…")
+            progress(ctx, title, EdithSteps.CHECK, "Build check (Karen checker)…")
             val errs = try { Forge.errors(ForgePro.allIssues(p.files, p.pkg, p.stack)) } catch (_: Throwable) { emptyList() }
             val check = if (errs.isEmpty()) "Build check ✅ 0 error" else "Build check ⚠️ ${errs.size} error: " + errs.take(2).joinToString("; ") { EdithSteps.short(it.path) + " " + it.msg }
             val d = before?.let { EdithSteps.diff(it.files, p.files) }
@@ -201,7 +201,7 @@ object EdithVoice {
     /** app_build: request + optional stack/palette/ui_style. Returns the "started" line at once; the final result comes later via HandsFree.show. */
     fun build(ctx: Context, request0: String, stack0: String?, palette0: String?, style0: String?): HfResults.R {
         if (AppCtx.ctx == null) AppCtx.ctx = ctx.applicationContext
-        if (ForgeEngine.busy || running) return HandsFree.show("app_build", "⏳ Friday abhi ek app pe kaam kar raha hai — notification mein progress dekho. Khatam hote hi Friday bata degi.", "Friday abhi ek app bana raha hai, thoda ruko.")
+        if (ForgeEngine.busy || running) return HandsFree.show("app_build", "⏳ Karen abhi ek app pe kaam kar raha hai — notification mein progress dekho. Khatam hote hi Karen bata degi.", "Karen abhi ek app bana raha hai, thoda ruko.")
         val request = ForgeHub.parse(ctx, request0)?.idea?.takeIf { it.isNotBlank() } ?: request0
         val stack = EdithSteps.stack(request0, stack0)
         val pal = EdithSteps.palette(request0, palette0); val sty = EdithSteps.uiStyle(request0, style0)
@@ -210,23 +210,23 @@ object EdithVoice {
             ForgeStore.setKitChoice(ctx, DesignKit.choice(pal ?: cur.palette, sty ?: cur.style))
         } else ForgeStore.kitChoice(ctx)
         val st = stack ?: ForgeEngine.stackFor(ctx, request0)
-        val title = "📱 Friday: \"${request.take(40)}\" app"
+        val title = "📱 Karen: \"${request.take(40)}\" app"
         running = true
         progress(ctx, title, EdithSteps.PLAN, "Plan: ${st.label}" + (if (ForgeEngine.hasKey()) "" else " · ready template (bina AI key)"))
         val ui = Headless(ctx, "app_build", title, null, request0)
         try { ForgeEngine.build(ctx, request0, null, ui, st) } catch (e: Throwable) { running = false; return HandsFree.show("app_build", "❌ App Builder: ${e.message?.take(80)}") }
         if (!running) return lastFinished ?: HfResults.R("app_build", "done")      // template path finished synchronously
-        return HandsFree.show("app_build", "📱 Friday \"$request\" app ${st.label} mein bana raha hai — app kholne ki zaroorat nahi. Progress notification mein: Plan → Code → Files → Build check → Done.",
-            "Theek hai, Friday ${st.badge} mein app bana raha hai. Ho jaane pe bataunga.", mapOf("stack" to st.id, "status" to "started"))
+        return HandsFree.show("app_build", "📱 Karen \"$request\" app ${st.label} mein bana raha hai — app kholne ki zaroorat nahi. Progress notification mein: Plan → Code → Files → Build check → Done.",
+            "Theek hai, Karen ${st.badge} mein app bana raha hai. Ho jaane pe bataunga.", mapOf("stack" to st.id, "status" to "started"))
     }
 
     /** app_edit on the LAST project: offline colour change, else the AI edit path (undo kept by Forge.commit). */
     fun edit(ctx: Context, change0: String): HfResults.R {
         if (AppCtx.ctx == null) AppCtx.ctx = ctx.applicationContext
         val p = ForgeStore.current(ctx) ?: return HandsFree.show("app_edit", "📱 Abhi koi app project nahi hai. Pehle bolo: \"ek todo app banao\".", "Pehle koi app banwao, phir badlav bolo.")
-        if (ForgeEngine.busy || running) return HandsFree.show("app_edit", "⏳ Friday abhi ek app pe kaam kar raha hai — notification dekho.", "Friday abhi busy hai, thoda ruko.")
+        if (ForgeEngine.busy || running) return HandsFree.show("app_edit", "⏳ Karen abhi ek app pe kaam kar raha hai — notification dekho.", "Karen abhi busy hai, thoda ruko.")
         val change = change0.trim().ifBlank { "is app ko behtar karo" }
-        val title = "✏️ Friday: ${p.name}"
+        val title = "✏️ Karen: ${p.name}"
         EdithSteps.colorOnly(change)?.let { hex -> return recolor(ctx, p, hex, change, title) }
         running = true
         progress(ctx, title, EdithSteps.PLAN, "\"${change.take(50)}\" samajh rahi hoon…")

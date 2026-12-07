@@ -36,7 +36,7 @@ object RepoNet {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
             c.connectTimeout = 15000; c.readTimeout = 25000; c.instanceFollowRedirects = true
-            c.setRequestProperty("User-Agent", "Friday-Android-RepoAI/1.49")
+            c.setRequestProperty("User-Agent", "Karen-Android-RepoAI/1.49")
             if (url.contains("api.github.com")) { c.setRequestProperty("Accept", "application/vnd.github+json"); c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28") }
             val code = c.responseCode
             val h = HashMap<String, String>(); c.headerFields.forEach { (k, v) -> if (k != null && v != null && v.isNotEmpty()) h[k.lowercase()] = v.first() }
@@ -118,7 +118,7 @@ object RepoNet {
         if (f.exists() && a.size > 0 && f.length() == a.size) return f
         val c = URL(a.url).openConnection() as HttpURLConnection
         try {
-            c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 60000; c.setRequestProperty("User-Agent", "Friday-Android-RepoAI/1.49")
+            c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 60000; c.setRequestProperty("User-Agent", "Karen-Android-RepoAI/1.49")
             if (c.responseCode !in 200..299) throw RepoErr("APK download fail (${c.responseCode})")
             val total = c.contentLengthLong.takeIf { it > 0 } ?: a.size
             if (total > 150L * 1_048_576) throw RepoErr("APK bahut bada hai (${total / 1_048_576} MB)")
@@ -198,7 +198,7 @@ class RepoAiActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val (root, b0, f0) = UiKit.screen(this); body = b0; footer = f0
-        body.addView(UiKit.appBar(this, "🔎 Repo AI (Friday)", { finish() }))
+        body.addView(UiKit.appBar(this, "🔎 Repo AI (Karen)", { finish() }))
         body.addView(UiKit.helper(this, "GitHub repo ka link do: kya hai, kaam ka ya hype, safe hai ya nahi, phone pe kaise chalega."))
         linkF = UiKit.field(this, "github.com/owner/repo (ya Insta reel link)", "").apply { isSingleLine = false; maxLines = 3 }
         body.addView(linkF, UiKit.lp(this, 8))
@@ -298,8 +298,8 @@ class RepoAiActivity : Activity() {
         cc.addView(UiKit.secondary(this, "💬 Poocho") { val s = qf.text.toString().trim(); if (s.isNotBlank()) { ask(s); qf.setText("") } }, UiKit.lp(this, 6))
         chatBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; cc.addView(chatBox)
         // add to JARVIS
-        val ac = card("➕ Friday mein add karo")
-        ac.addView(UiKit.helper(this, "Is repo ka kaunsa kaam Friday mein chahiye? Tab bana ke naya version bhejega."))
+        val ac = card("➕ Karen mein add karo")
+        ac.addView(UiKit.helper(this, "Is repo ka kaunsa kaam Karen mein chahiye? Tab bana ke naya version bhejega."))
         val ff = UiKit.field(this, "Jaise: offline commands samajhna", "")
         ac.addView(ff)
         ac.addView(UiKit.secondary(this, "📲 Tab ko bhejo (WhatsApp)") { openUrl(RepoHandoff.url(d.ref, ff.text.toString(), k.firstOrNull())) }, UiKit.lp(this, 6))
@@ -323,7 +323,7 @@ class RepoAiActivity : Activity() {
         if (v.redFlags.isNotEmpty()) sc.addView(UiKit.text(this, "❌ Red flags: " + v.redFlags.joinToString(", ") + ". Aise repo ka code/APK mat chalao.", 14.5f, UiKit.ACCENT, bold = true))
         val apks = RepoKinds.apks(d)
         if (apks.isEmpty()) { sc.addView(UiKit.helper(this, if (v.redFlags.isEmpty()) "Release mein koi APK nahi. Code chalane se pehle README padho, unknown script ko phone ki files/permissions mat do." else "")); return }
-        sc.addView(UiKit.helper(this, "Install se PEHLE Friday APK ki permissions padhta hai (APK download karke uska manifest)."))
+        sc.addView(UiKit.helper(this, "Install se PEHLE Karen APK ki permissions padhta hai (APK download karke uska manifest)."))
         val sameRel = apks.count { it.first.tag == apks.first().first.tag }
         if (sameRel > 1) sc.addView(UiKit.helper(this, "Tere phone (arm64) wala APK chuna. Is release mein ${sameRel - 1} aur APK bhi hain (GitHub pe)."))
         for ((r, a) in apks.take(1)) {
@@ -359,7 +359,7 @@ class RepoAiActivity : Activity() {
         try {
             val uri = Uri.parse("content://${AnyFileProvider.AUTHORITY}/" + Uri.encode(f.canonicalPath, "/"))
             startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e: Throwable) { toast("Installer nahi khula: Settings › Apps › Friday › Install unknown apps allow karo") }
+        } catch (e: Throwable) { toast("Installer nahi khula: Settings › Apps › Karen › Install unknown apps allow karo") }
     }
 
     fun ask(q: String) {
@@ -378,7 +378,7 @@ object V149Repo : V146.Slice {
     const val ID = "repo_ai"
     @Volatile var enabled = true
     override val TOOLS: List<HfTools.T> = listOf(
-        HfTools.T(ID, V146T.E, "🔎 Repo AI", "Friday Repo AI: explains a GitHub repo in Hinglish (what it is, type, worth it or hype from stars/age/updates/license, APK permission safety scan, how to run on the phone with Termux/Colab/APK, chat with the repo, send to Tab to add into Friday). Uses the link in the command, the last shared GitHub link, or the last repo.",
+        HfTools.T(ID, V146T.E, "🔎 Repo AI", "Karen Repo AI: explains a GitHub repo in Hinglish (what it is, type, worth it or hype from stars/age/updates/license, APK permission safety scan, how to run on the phone with Termux/Colab/APK, chat with the repo, send to Tab to add into Karen). Uses the link in the command, the last shared GitHub link, or the last repo.",
             listOf(V146T.s("url", "GitHub repo link or owner/repo (optional)")), V146T.S, V146T.H, false, "n:$ID",
             V146T.k("github repo", "repo samjhao", "repo check", "repo ai", "github link samjha", "repository explain"),
             V146T.k("is repo ko samjhao", "github repo check karo"), listOf("opened")),

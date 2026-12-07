@@ -79,7 +79,7 @@ object FridayCore {
     fun report(clues: List<TrendClue>, now: Long): String {
         val recent = clues.filter { isRecent(it, now) }.take(3)
         return buildString {
-            append("Friday · ").append(date(now)).append(" IST\n")
+            append("Karen · ").append(date(now)).append(" IST\n")
             append("India coding/tech search clues (not verified trends):\n")
             if (recent.isEmpty()) append("No fresh evidence. Open Trends and tap Refresh; no topics invented.\n")
             else recent.forEachIndexed { i, e -> append("${i + 1}. ${e.topic} — YouTube autocomplete IN (seed: ${e.seed}), ${date(e.observedAt)} IST\n${e.sourceUrl}\n") }

@@ -25,7 +25,7 @@ object WakeStatus {
         out += when {
             !i.wakeOn || !i.serviceRunning -> Line(false, if (i.bgStartBlocked) "✗ Wake word band (Android ne background mein rok diya)" else "✗ Wake word service band hai", Fix.START, "Start karo")
             i.micBlocked -> Line(false, "✗ Mic kisi aur app ke paas hai (call / recorder / \"Hey Google\")", Fix.RETRY, "Dobara try")
-            i.loopAliveMs in 0..30_000 -> Line(true, "✓ Listening — bolo \"Friday\" (Hey Friday)")
+            i.loopAliveMs in 0..30_000 -> Line(true, "✓ Listening — bolo \"Karen\" (Hey Karen)")
             else -> Line(false, "✗ Listening loop ruka hua hai", Fix.RETRY, "Restart")
         }
         if (!i.recognizerAvailable) out += Line(false, "✗ Speech recognizer nahi mila (Google app chahiye)", Fix.RECOGNIZER, "Voice input settings")
@@ -62,13 +62,13 @@ object WakeStatus {
             bgStartBlocked = WakeWord.foregroundBlockedAt > 0 && now - WakeWord.foregroundBlockedAt < 6 * 3600_000L,
             loopAliveMs = loopAlive,
             lastHeard = WakeWord.lastHeard,
-            lastWake = if (w != null) "Friday ("  + ((now - WakeWord.lastWakeAt) / 1000) + " s ago)" else ""
+            lastWake = if (w != null) "Karen ("  + ((now - WakeWord.lastWakeAt) / 1000) + " s ago)" else ""
         )
     }
 
-    const val SAMSUNG_BATTERY_STEPS = "Samsung (One UI) steps:\n1) Settings → Apps → Friday → Battery → Unrestricted\n" +
-        "2) Settings → Battery → Background usage limits → Never sleeping apps → + → Friday\n" +
-        "3) Recent apps mein Friday ke icon pe tap → \"Lock this app\" (swipe se band nahi hoga)"
-    const val A11Y_STEPS = "Screen control ON karne ke steps:\n1) Settings → Apps → Friday → ⋮ (upar right) → Allow restricted settings\n" +
-        "2) Settings → Accessibility → Installed apps → Friday Screen Control → ON"
+    const val SAMSUNG_BATTERY_STEPS = "Samsung (One UI) steps:\n1) Settings → Apps → Karen → Battery → Unrestricted\n" +
+        "2) Settings → Battery → Background usage limits → Never sleeping apps → + → Karen\n" +
+        "3) Recent apps mein Karen ke icon pe tap → \"Lock this app\" (swipe se band nahi hoga)"
+    const val A11Y_STEPS = "Screen control ON karne ke steps:\n1) Settings → Apps → Karen → ⋮ (upar right) → Allow restricted settings\n" +
+        "2) Settings → Accessibility → Installed apps → Karen Screen Control → ON"
 }

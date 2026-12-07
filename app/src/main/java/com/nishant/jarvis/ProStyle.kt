@@ -155,7 +155,7 @@ object StylePresets {
 
 /** Gemini prompts for v1.5 (plan extras + reference style), and the extras parser. */
 object ProAi {
-    const val PLAN_SYS = """You are Friday, Nishant's professional YouTube Shorts editor. Nishant makes Hinglish coding-tips Shorts (talking head). You get the raw audio of one video. Reply with ONLY one JSON object, no markdown:
+    const val PLAN_SYS = """You are Karen, Nishant's professional YouTube Shorts editor. Nishant makes Hinglish coding-tips Shorts (talking head). You get the raw audio of one video. Reply with ONLY one JSON object, no markdown:
 {"segments":[{"s":0.52,"e":1.84,"t":"Aaj main aapko"}],"hook":"","emphasis":[""],"beats":[{"t":3.2,"word":"","emoji":""}],"icons":[{"t":3.2,"icon":"code"}],"cards":[{"t":9.1,"text":"STEP 1","sub":""}],"broll":[{"t":12.4,"dur":2.0,"query":""}],"fillers":[{"s":4.1,"e":4.5}],"title":"","description":"","hashtags":["#shorts"]}
 Rules:
 - segments: transcribe EVERYTHING he says, in order, in Hinglish ROMAN script (Hindi words in Latin letters, e.g. "aaj main aapko batata hoon"; English/tech words in English). NEVER use Devanagari. Each segment is a short phrase of 1-6 words with its start s and end e as plain JSON NUMBERS in SECONDS from the start of the audio (2 decimals, e.g. 63.40): never "mm:ss" strings, never milliseconds or frames. Every time must be between 0 and the audio duration given in the user message; the last segment ends where his last word ends. Times must be accurate to the speech. Include filler sounds (umm, aa, matlab used as filler) as their own segments.

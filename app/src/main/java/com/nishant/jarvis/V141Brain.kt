@@ -138,7 +138,7 @@ object FreeAi {
         Kind.GEMINI -> mapOf("x-goog-api-key" to key, "Content-Type" to "application/json; charset=utf-8")
         Kind.OPENAI -> LinkedHashMap<String, String>().apply {
             put("Authorization", "Bearer $key"); put("Content-Type", "application/json; charset=utf-8")
-            if (p.id == "openrouter") { put("HTTP-Referer", "https://github.com/nishant/jarvis"); put("X-Title", "JARVIS app") }
+            if (p.id == "openrouter") { put("HTTP-Referer", "https://github.com/nishant/jarvis"); put("X-Title", "Karen app") }
         }
     }
     fun modelsUrl(p: Prov, base: String): String = if (p.kind == Kind.GEMINI) "$base/models?pageSize=200" else "$base/models"
@@ -391,7 +391,7 @@ object TabAsk {
     fun text(idea: String, plan: String?): String {
         val i = idea.trim().ifBlank { "(app ka idea yahan likho)" }
         val p = plan?.trim()?.takeIf { it.isNotBlank() }
-        return ("Friday request: $i" + (if (p != null) "\n\nJARVIS ka plan:\n$p" else "")).take(1800)
+        return ("Karen request: $i" + (if (p != null) "\n\nJARVIS ka plan:\n$p" else "")).take(1800)
     }
     fun url(idea: String, plan: String?): String = "https://wa.me/$WA_NUMBER?text=" + URLEncoder.encode(text(idea, plan), "UTF-8").replace("+", "%20")
     private val TAB = "(?:tab|taab|tab\\.bot|टैब)"

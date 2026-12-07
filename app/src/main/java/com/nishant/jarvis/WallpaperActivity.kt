@@ -127,7 +127,7 @@ class WallpaperActivity : Activity() {
     fun render() {
         ensureGallery(tab)
         val c = body; c.removeAllViews(); grid = null
-        c.addView(UiKit.appBar(this, "🖼️ Friday Wallpaper", { finish() }))
+        c.addView(UiKit.appBar(this, "🖼️ Karen Wallpaper", { finish() }))
         c.addView(tabRow())
         when (tab) {
             "ready" -> renderReady(c)
@@ -157,12 +157,12 @@ class WallpaperActivity : Activity() {
         c.addView(UiKit.helper(this, "Jo bolo wahi banega — har baar naya, unique (AI abhi banata hai, koi random photo nahi). 2–3 option, tum chuno."))
         val f = UiKit.field(this, "Kya chahiye? jaise: neon Iron Man helmet", prompt)
         c.addView(f)
-        c.addView(UiKit.chips(this, listOf("neon Iron Man helmet", "dark space with planets", "Krishna minimal art", "cyberpunk city in rain", "Friday arc reactor blue").map { ex ->
+        c.addView(UiKit.chips(this, listOf("neon Iron Man helmet", "dark space with planets", "Krishna minimal art", "cyberpunk city in rain", "Karen arc reactor blue").map { ex ->
             UiKit.chip(this, ex).apply { isClickable = true; setOnClickListener { prompt = ex; generate() } } }))
         c.addView(UiKit.chips(this, listOf(WallTarget.HOME, WallTarget.LOCK, WallTarget.BOTH).map { t ->
             UiKit.chip(this, (if (t == target) "● " else "") + WallTarget.label(t), if (t == target) UiKit.ChipKind.WARN else UiKit.ChipKind.NORMAL).apply { isClickable = true; setOnClickListener { target = t; render() } } }))
         c.addView(UiKit.primary(this, "✨ Banao (AI, unique)") { prompt = f.text.toString().trim(); if (prompt.isBlank()) prompt = "wallpaper"; generate() }.apply { layoutParams = UiKit.lp(this@WallpaperActivity, 8) })
-        spec?.let { c.addView(UiKit.text(this, "Friday ne samjha: " + it.prompt.substringBefore(", vertical phone"), 13f, UiKit.DIM)) }
+        spec?.let { c.addView(UiKit.text(this, "Karen ne samjha: " + it.prompt.substringBefore(", vertical phone"), 13f, UiKit.DIM)) }
         busy?.let { c.addView(UiKit.text(this, it, 15f, UiKit.ACCENT, bold = true)) }
         if (previews.isNotEmpty()) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -214,8 +214,8 @@ class WallpaperActivity : Activity() {
         c.addView(UiKit.text(this, LivePreviewActivity.LOCK_NOTE, 12f, UiKit.DIM).apply { setPadding(0, UiKit.dp(a, 6), 0, 0) })
         c.addView(UiKit.section(this, "Apna live wallpaper"))
         c.addView(UiKit.secondary(this, "🎬 Apni video chuno (loop, bina awaaz)") { pickVideo() }.apply { layoutParams = UiKit.lp(this@WallpaperActivity, 8) })
-        c.addView(UiKit.secondary(this, "🎞️ Friday ki last edit video") {
-            val v = LiveWall.fridayVideo(this); if (v == null) { note = "Friday ki koi edit video nahi mili."; render() } else Thread { val m = LiveWall.useVideo(this, v); runOnUiThread { note = m; render() } }.start() }.apply { layoutParams = UiKit.lp(this@WallpaperActivity, 8) })
+        c.addView(UiKit.secondary(this, "🎞️ Karen ki last edit video") {
+            val v = LiveWall.fridayVideo(this); if (v == null) { note = "Karen ki koi edit video nahi mili."; render() } else Thread { val m = LiveWall.useVideo(this, v); runOnUiThread { note = m; render() } }.start() }.apply { layoutParams = UiKit.lp(this@WallpaperActivity, 8) })
         c.addView(UiKit.toggleRow(this, "🔋", "Low-power mode", "15 fps + sensor dheema. Screen band = sab band (hamesha).", WallStore.lowPower(this)) { WallStore.setLowPower(this, it) })
     }
 
@@ -262,14 +262,14 @@ class WallpaperActivity : Activity() {
                     if (src == null) { note = "Pehle ek wallpaper lagao/banao, phir \"3D depth\" dabao."; render() } else { busy = "🪟 3D depth bana raha hoon…"; render(); Thread { val m = LiveWall.parallax(this@WallpaperActivity, src); runOnUiThread { busy = null; note = m; render() } }.start() } }
                 else { note = LiveWall.set(this@WallpaperActivity, k); render() } } } }))
         c.addView(UiKit.toggleRow(this, "🔋", "Low-power mode", "Kam FPS + sensor dheema. Screen band = sab band (hamesha).", WallStore.lowPower(this)) { WallStore.setLowPower(this, it) })
-        c.addView(UiKit.helper(this, "Bolke bhi: \"Friday 3D wallpaper laga\", \"4K wallpaper dikhao\"."))
+        c.addView(UiKit.helper(this, "Bolke bhi: \"Karen 3D wallpaper laga\", \"4K wallpaper dikhao\"."))
     }
 
     private fun history(c: LinearLayout) {
         c.addView(UiKit.section(this, "History"))
         val hist = WallStore.history(this)
         if (hist.size >= 2) c.addView(UiKit.secondary(this, "↩️ Pichla wallpaper wapas") { busy = "Wapas laga raha hoon…"; render(); Thread { val r = WallApply.previous(this); runOnUiThread { busy = null; note = r.second; render() } }.start() })
-        if (hist.isEmpty()) c.addView(UiKit.helper(this, "Abhi koi wallpaper Friday ne nahi lagaya."))
+        if (hist.isEmpty()) c.addView(UiKit.helper(this, "Abhi koi wallpaper Karen ne nahi lagaya."))
         else {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             hist.reversed().take(8).forEach { e -> val iv = ImageView(this).apply { scaleType = ImageView.ScaleType.CENTER_CROP; setImageBitmap(WallImg.load(File(e.path), 200)); contentDescription = e.prompt
@@ -310,7 +310,7 @@ class WallpaperActivity : Activity() {
         if (readyLoading) c.addView(UiKit.text(this, "⏳ Wallpapers aa rahe hain…", 14f, UiKit.ACCENT, bold = true).apply { setPadding(0, UiKit.dp(a, 10), 0, 0) })
         else if (readyMore && readyItems.isNotEmpty()) c.addView(UiKit.ghost(this, "⬇️ Aur dikhao") { loadReady(false) })
         if (readyItems.isEmpty() && !readyLoading && readyPage == 0 && autoLoad) c.post { loadReady(true) }
-        c.addView(UiKit.helper(this, "Bolke bhi: \"anime wallpaper laga do\", \"dark wallpaper lock screen pe\", \"favourite wallpaper laga\", \"Friday wallpaper badlo\". Apna unique chahiye? ✨ AI tab."))
+        c.addView(UiKit.helper(this, "Bolke bhi: \"anime wallpaper laga do\", \"dark wallpaper lock screen pe\", \"favourite wallpaper laga\", \"Karen wallpaper badlo\". Apna unique chahiye? ✨ AI tab."))
         if (WallStore.history(this).size >= 2) c.addView(UiKit.ghost(this, "↩️ Pichla wallpaper wapas") { Thread { val r = WallApply.previous(this); runOnUiThread { readyNote = r.second; render() } }.start() })
     }
 

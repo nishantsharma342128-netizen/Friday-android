@@ -228,7 +228,7 @@ class AiBrainActivity : Activity() {
     fun render() {
         body.removeAllViews(); footer.removeAllViews()
         body.addView(UiKit.appBar(this, "🧠 AI Brain", { finish() }, if (demo != null) UiKit.chip(this, "SIMULATED", UiKit.ChipKind.WARN) else null))
-        body.addView(UiKit.helper(this, "Friday ab sirf Gemini pe nahi chalti. Free AI ki apni key daalo — ek ki limit khatam to Friday khud agle pe shift. Keys sirf is phone pe, encrypted. Kisi ko bhejna mat."))
+        body.addView(UiKit.helper(this, "Karen ab sirf Gemini pe nahi chalti. Free AI ki apni key daalo — ek ki limit khatam to Karen khud agle pe shift. Keys sirf is phone pe, encrypted. Kisi ko bhejna mat."))
         GroqBrain.hint(this)?.let { body.addView(UiKit.text(this, it, 14.5f, UiKit.ACCENT, bold = true).apply { tag = "groq_hint" }, UiKit.lp(this, 8)) }   // v1.57
         body.addView(keylessBox(), UiKit.lp(this, 8))   // v1.43
         body.addView(UiKit.section(this, "Free AI providers"))
@@ -237,7 +237,7 @@ class AiBrainActivity : Activity() {
         body.addView(UiKit.helper(this, "Chip tap karo → wo us kaam mein sabse pehle. Sirf jinki key hai wahi chalte hain."))
         for (r in FreeAi.Role.values()) body.addView(roleRow(r), UiKit.lp(this, 6))
         body.addView(UiKit.ghost(this, "↺ Default order") { AiBrainStore.resetOrders(this); render() })
-        body.addView(UiKit.helper(this, "GitHub Models band ho chuka hai (Jul 2026), isliye list mein nahi. Bada/mushkil app? Friday App Builder mein \"📨 Tab se banwao\"."))
+        body.addView(UiKit.helper(this, "GitHub Models band ho chuka hai (Jul 2026), isliye list mein nahi. Bada/mushkil app? Karen App Builder mein \"📨 Tab se banwao\"."))
         // v1.53: every other key (Pixabay, HF, Telegram, Kaggle) lives here too — one place for all keys
         val kb = KeyHome.box(this, focusKey) { render() }
         body.addView(kb, UiKit.lp(this, 8))
@@ -295,13 +295,13 @@ class AiBrainActivity : Activity() {
                 AlertDialog.Builder(this).setMessage("${p.name} ki key hata du?").setPositiveButton("Haan") { _, _ -> AiKeys.set(this, p.id, null); AiBrainStore.setLastTest(this, p.id, ""); testMsg.remove(p.id); render() }.setNegativeButton("Nahi", null).show()
             }, LinearLayout.LayoutParams(0, -2, 1f))
             box.addView(row, UiKit.lp(this, 6))
-            box.addView(UiKit.toggleRow(this, "⚡", "Friday isko use kare", null, AiBrainStore.enabled(this, p.id)) { AiBrainStore.setEnabled(this, p.id, it) })
+            box.addView(UiKit.toggleRow(this, "⚡", "Karen isko use kare", null, AiBrainStore.enabled(this, p.id)) { AiBrainStore.setEnabled(this, p.id, it) })
         } else {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             row.addView(UiKit.secondary(this, if (AiKeys.has(this, p.id) || (d != null && st != AiBrainRuntime.Status.NONE)) "⚙️ Key / model" else "➕ Key daalo") { open = p.id; render() }, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = UiKit.dp(this@AiBrainActivity, 6) })
             if (AiKeys.has(this, p.id)) row.addView(UiKit.secondary(this, "🧪 Test") { runTest(p) }, LinearLayout.LayoutParams(0, -2, 1f))
             box.addView(row, UiKit.lp(this, 6))
-            box.addView(UiKit.toggleRow(this, "⚡", "Friday isko use kare", null, AiBrainStore.enabled(this, p.id)) { AiBrainStore.setEnabled(this, p.id, it) })   // v0.9.4: switch on every API
+            box.addView(UiKit.toggleRow(this, "⚡", "Karen isko use kare", null, AiBrainStore.enabled(this, p.id)) { AiBrainStore.setEnabled(this, p.id, it) })   // v0.9.4: switch on every API
         }
         return box
     }

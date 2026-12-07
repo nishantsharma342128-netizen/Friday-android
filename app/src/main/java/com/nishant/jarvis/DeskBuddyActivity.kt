@@ -93,7 +93,7 @@ class DeskBuddyActivity : Activity(), LifecycleOwner {
     private var teaseAlt = false
     /** Her reply's mood → the eyes (tease → wink / smirk, praise → happy). */
     private val logL: (LogEntry) -> Unit = { e ->
-        if (e.who == "Friday" && registry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+        if (e.who == "Karen" && registry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
             val m = DeskBuddyPersona.replyMood(e.text, teaseAlt)
             if (m == DeskBuddy.Mood.WINK || m == DeskBuddy.Mood.SMIRK) teaseAlt = !teaseAlt
             brain.react(m, System.currentTimeMillis(), (2500L + e.text.length * 55L).coerceAtMost(9000L))
@@ -115,7 +115,7 @@ class DeskBuddyActivity : Activity(), LifecycleOwner {
         // landscape cutout sits on a short edge: draw under it so the eyes stay centred on the whole glass and the glow reaches every corner
         if (Build.VERSION.SDK_INT >= 28) try { window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES } } catch (_: Throwable) {}
         view = DeskBuddyView(this)
-        view.contentDescription = "Friday Desk Buddy — tap: baat, double tap: mood, upar swipe: band"
+        view.contentDescription = "Karen Desk Buddy — tap: baat, double tap: mood, upar swipe: band"
         view.frameSource = { nextFrame() }
         setContentView(view)
         val gd = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
@@ -295,7 +295,7 @@ class DeskBuddyActivity : Activity(), LifecycleOwner {
 
     private fun hint(): String? {
         val wakeOk = try { JarvisService.running && Prefs.wakeWord } catch (_: Throwable) { false }
-        return if (!wakeOk) "Tap = baat · “Friday” wake ke liye Friday ka wake word chalu karo" else null
+        return if (!wakeOk) "Tap = baat · “Karen” bolke jagane ke liye wake word chalu karo" else null
     }
 
     private fun refreshInfo() {
@@ -387,16 +387,16 @@ class DeskBuddyActivity : Activity(), LifecycleOwner {
         val pad = (16 * resources.displayMetrics.density).toInt()
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad / 2, pad, 0) }
         val cam = CheckBox(this).apply { text = "📷 Chehra follow (front camera, sirf jab ye screen khuli ho)"; isChecked = settings.camera }
-        val chg = CheckBox(this).apply { text = "🔌 Charging pe apne aap kholo (Friday service chalu honi chahiye)"; isChecked = settings.chargeAutoStart }
-        val glw = CheckBox(this).apply { text = "💜 Friday glow (bolte / sunte waqt screen ke corners pe purple light)"; isChecked = settings.glow }
-        val pwr = CheckBox(this).apply { text = "⏻ Power button hold → Friday Desk Buddy"; isChecked = settings.powerButton }
+        val chg = CheckBox(this).apply { text = "🔌 Charging pe apne aap kholo (Karen service chalu honi chahiye)"; isChecked = settings.chargeAutoStart }
+        val glw = CheckBox(this).apply { text = "💜 Karen glow (bolte / sunte waqt screen ke corners pe purple light)"; isChecked = settings.glow }
+        val pwr = CheckBox(this).apply { text = "⏻ Power button hold → Karen Desk Buddy"; isChecked = settings.powerButton }
         box.addView(cam); box.addView(chg); box.addView(glw); box.addView(pwr)
         box.addView(TextView(this).apply { text = DeskBuddy.POWER_HELP; setPadding(0, pad / 2, 0, 0); textSize = 13f })
         box.addView(TextView(this).apply { text = "Tap = baat · Double tap = mood · Upar swipe / back = band\nBattery 20% se kam: camera band, 30fps."; setPadding(0, pad / 2, 0, 0) })
         // 🎙️ Desk Buddy ki apni awaaz — the same v1.63 picker (▶ samples), its own setting ("deskbuddy"; default Achernar = "soft")
         try { box.addView(V163VoicePicker.build(this, GeminiVoiceCore.DESK)) } catch (_: Throwable) {}
         val scroll = android.widget.ScrollView(this).apply { addView(box) }
-        AlertDialog.Builder(this).setTitle("👀 Friday Desk Buddy").setView(scroll)
+        AlertDialog.Builder(this).setTitle("👀 Karen Desk Buddy").setView(scroll)
             .setPositiveButton("Theek hai") { _, _ -> DeskBuddyAndroid.setGlow(this, glw.isChecked); DeskBuddyAndroid.setPowerButton(this, pwr.isChecked); setCameraWanted(cam.isChecked); DeskBuddyAndroid.setChargeAuto(this, chg.isChecked) }
             .setNegativeButton("Band karo") { _, _ -> finish() }.show()
     }

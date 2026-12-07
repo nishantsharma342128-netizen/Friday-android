@@ -153,8 +153,8 @@ object DesignKit {
     // ------------------------------------------------------------------ AI prompts: the kit is MANDATORY
     fun promptRules(stack: AppStack): String = when (stack) {
         AppStack.COMPOSE -> """
-JARVIS DESIGN KIT (mandatory — Nishant wants every app to look like a polished Play Store app, NOT basic):
-- EdithKit.kt is already in the project (same package, JARVIS writes it — never write or redefine it, never declare KitTheme/Kit/AppCard/ListRow/PrimaryButton etc. yourself). Use it:
+Karen DESIGN KIT (mandatory — Nishant wants every app to look like a polished Play Store app, NOT basic):
+- EdithKit.kt is already in the project (same package, Karen writes it — never write or redefine it, never declare KitTheme/Kit/AppCard/ListRow/PrimaryButton etc. yourself). Use it:
   KitTheme(dark) { … } instead of MaterialTheme(...) — start value kitDark(LocalContext.current), save "dark" in SharedPreferences("app") when the ◐/🌙 HeaderAction is tapped.
   GradientHeader(title, subtitle, emoji, actions = { HeaderAction("🌙") { … } }) { optional StatChip(value, label, onHeader = true) row } on the main screen; KitTopBar(title, onBack) on inner screens.
   AppCard(modifier, onClick, onLongClick) { … } for every content block; FeatureCard(emoji, title, subtitle) { } for home grids (LazyVerticalGrid 2 columns, spacedBy 12.dp).
@@ -183,8 +183,8 @@ fun HomeScreen(items: List<Habit>, dark: Boolean, onDark: () -> Unit, onOpen: (H
             val code = if (stack == AppStack.KOTLIN_XML) "override fun onCreate(savedInstanceState: Bundle?) { UiKit.theme(this); super.onCreate(savedInstanceState); setContentView(R.layout.activity_main); …; UiKit.polish(this) }"
                 else "protected void onCreate(Bundle b) { UiKit.theme(this); super.onCreate(b); setContentView(R.layout.activity_main); …; UiKit.polish(this); }"
             """
-JARVIS DESIGN KIT (mandatory — Nishant wants every app to look like a polished Play Store app, NOT basic):
-- Already in the project (JARVIS writes them, never write/redefine them): res/values/kit_*.xml + res/drawable/kit_*.xml + $ui. Themes AppTheme/AppTheme.Dark come from the kit.
+Karen DESIGN KIT (mandatory — Nishant wants every app to look like a polished Play Store app, NOT basic):
+- Already in the project (Karen writes them, never write/redefine them): res/values/kit_*.xml + res/drawable/kit_*.xml + $ui. Themes AppTheme/AppTheme.Dark come from the kit.
 - Every Activity: $code. Theme/◐ button: UiKit.toggleDark(this). Messages: UiKit.snack(this, "Saved ✅") instead of Toast. List rows first shown: UiKit.enter(view, 30L * position). Changing numbers: UiKit.pop(view). Build rows in code with UiKit.row(ctx, emoji, title, subtitle, true) and empty states with UiKit.empty(ctx, emoji, title, text) if you like.
 - Layouts use ONLY kit styles + colours: root style="@style/Kit.Screen"; main screen starts with a gradient header <LinearLayout style="@style/Kit.Header"> (Kit.HeaderTitle + Kit.HeaderSubtitle, a <Button style="@style/Kit.HeaderAction" android:text="🌙"/> for dark mode; stats/ProgressBar style Kit.HeaderProgress inside); inner screens start with <LinearLayout style="@style/Kit.TopBar"> (Button Kit.HeaderAction "←" that finish()es + TextView Kit.TopBarTitle).
   Content in cards: <LinearLayout style="@style/Kit.Card"> (or Kit.Card.Clickable) with 16dp side margins; a card may overlap the header by android:layout_marginTop="-24dp" + android:elevation="6dp".
@@ -274,15 +274,15 @@ object UiLint {
 
     /** Design findings appended to the review call (no extra AI call). Empty when the UI is already fine. */
     fun reviewAddon(fs: List<Finding>, stack: AppStack): String = if (fs.isEmpty() || score(fs) >= 85) "" else buildString {
-        append("\n\nALSO — DESIGN (Friday's UI check, score ").append(score(fs)).append("/100): restyle with the Friday Design Kit while you are at it (keep every id, class, behaviour):\n")
+        append("\n\nALSO — DESIGN (Karen's UI check, score ").append(score(fs)).append("/100): restyle with the Karen Design Kit while you are at it (keep every id, class, behaviour):\n")
         fs.take(10).forEach { append("- ").append(it.msg).append('\n') }
         append(DesignKit.promptRules(stack).lines().take(14).joinToString("\n")).append('\n')
     }
 
     fun restylePrompt(fs: List<Finding>, stack: AppStack): String = buildString {
-        append("Friday's UI check: the app works but looks too basic / does not use the Friday Design Kit. Restyle ONLY the UI (keep every id, class, behaviour, saved data key):\n")
+        append("Karen's UI check: the app works but looks too basic / does not use the Karen Design Kit. Restyle ONLY the UI (keep every id, class, behaviour, saved data key):\n")
         fs.take(14).forEach { append("- ").append(it.msg).append('\n') }
-        append("Send the changed files (complete files or patches) in the same format. Follow the Friday DESIGN KIT rules exactly.\n")
+        append("Send the changed files (complete files or patches) in the same format. Follow the Karen DESIGN KIT rules exactly.\n")
         append(DesignKit.promptRules(stack).substringBefore("\nExample"))
     }
 }

@@ -23,7 +23,7 @@ object StudioLoad {
         /** Visible Hinglish line for the Studio hint. */
         fun line(): String = when {
             job == null -> "⚠️ Video editor mein load nahi hui (${problems.joinToString("; ").take(120).ifBlank { "koi video nahi mili" }}). \"📂 Video chuno\" dabao."
-            route == "video" -> "Project nahi mila, isliye video ek clip ki tarah khuli hai — cuts/captions FRIDAY se dobara lagao ya khud edit karo."
+            route == "video" -> "Project nahi mila, isliye video ek clip ki tarah khuli hai — cuts/captions Karen se dobara lagao ya khud edit karo."
             else -> ""
         }
     }

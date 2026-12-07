@@ -49,7 +49,7 @@ class ImageActivity : Activity() {
         })
         bar.addView(btn("Gallery") { startActivity(android.content.Intent(this, GalleryActivity::class.java)) })
         bar.addView(btn("Delete") {
-            AlertDialog.Builder(this).setMessage("Ye image delete karu? (Pictures/Friday wali copy rahegi)")
+            AlertDialog.Builder(this).setMessage("Ye image delete karu? (Pictures/Karen wali copy rahegi)")
                 .setPositiveButton("Delete") { _, _ -> Creations.delete(c); finish() }
                 .setNegativeButton("Cancel", null).show()
         })

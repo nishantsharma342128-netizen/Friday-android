@@ -156,7 +156,7 @@ class ArcReactorView(ctx: Context) : View(ctx) {
     var flashStart = -1L
     var clock: () -> Long = { SystemClock.uptimeMillis() }
     var animate = true
-    init { contentDescription = "Friday orb" }
+    init { contentDescription = "Karen orb" }
 
     fun flash() { flashStart = clock() }
 

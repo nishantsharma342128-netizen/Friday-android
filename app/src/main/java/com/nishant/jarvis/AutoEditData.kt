@@ -9,7 +9,7 @@ import java.io.File
 
 /** v1.4: FRIDAY's Gemini call: Hinglish (Roman) transcript with timings + hook, emphasis, beats, title, description, tags. */
 object FridayAi {
-    const val SYS = """You are Friday, Nishant's YouTube Shorts editor. Nishant makes Hinglish coding-tips Shorts (talking head). You get the raw audio of one video. Reply with ONLY one JSON object, no markdown:
+    const val SYS = """You are Karen, Nishant's YouTube Shorts editor. Nishant makes Hinglish coding-tips Shorts (talking head). You get the raw audio of one video. Reply with ONLY one JSON object, no markdown:
 {"segments":[{"s":0.52,"e":1.84,"t":"Aaj main aapko"}],"hook":"","emphasis":[""],"beats":[{"t":3.2,"word":"","emoji":""}],"title":"","description":"","hashtags":["#shorts"]}
 Rules:
 - segments: transcribe EVERYTHING he says, in order, in Hinglish ROMAN script (Hindi words in Latin letters, e.g. "aaj main aapko batata hoon"; English/tech words in English). NEVER use Devanagari. Each segment is a short phrase of 1-6 words with its start s and end e in seconds from the start of the audio (2 decimals). Times must be accurate to the speech.

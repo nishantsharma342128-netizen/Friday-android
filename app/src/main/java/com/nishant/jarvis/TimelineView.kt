@@ -119,7 +119,7 @@ class TimelineView(ctx: Context) : View(ctx) {
 
     override fun onDraw(c: Canvas) {
         c.drawColor(0xFF061A20.toInt())
-        val m = model ?: run { text.color = UiKit.DIM; c.drawText("Auto Edit dabao — Friday timeline bhar degi", gutter + 12 * d, height / 2f, text); text.color = Color.WHITE; return }
+        val m = model ?: run { text.color = UiKit.DIM; c.drawText("Auto Edit dabao — Karen timeline bhar degi", gutter + 12 * d, height / 2f, text); text.color = Color.WHITE; return }
         // ruler
         val step = listOf(250L, 500L, 1000L, 2000L, 5000L, 10000L, 30000L).first { it * pxPerMs >= 54 * d }
         var t0 = (tOf(gutter) / step) * step

@@ -20,7 +20,7 @@ object Net {
         c.requestMethod = method
         c.connectTimeout = 15000
         c.readTimeout = timeoutMs
-        c.setRequestProperty("User-Agent", "Friday-Android/1.1")
+        c.setRequestProperty("User-Agent", "Karen-Android/1.1")
         return c
     }
 
@@ -93,10 +93,8 @@ object Gemini {
             else -> "Reply in casual spoken Hinglish (Hindi + English mix) written in Roman/Latin script, exactly the way a young Indian friend talks, unless $name speaks pure English (then reply in English)."
         }.let { if (EdgeTts.englishOnly(Persona.voice()) && Prefs.voiceMode == "natural") "Reply in clear, warm British-style English (your voice is English-only)." else it }
             .let { (try { LangRuntime.instruction() } catch (_: Throwable) { null }) ?: it }   // v1.39 Bhasha: Tamil / Spanish / Auto …
-        val who = if (Persona.isEdith && IshaBoss.on()) "You are Friday, $name's main AI and team boss living on his Android phone inside the Friday app (Friday = coder, Friday = content, both work under you). ${Persona.promptLine()}"
-            else if (Persona.isEdith) "You are Friday, $name's AI coder living on his Android phone inside the Friday app (Friday and Friday are your colleagues). ${Persona.promptLine()}"
-            else if (Persona.isFriday) "You are Friday, $name's YouTube manager and video editor living on his Android phone (Friday is your colleague for other phone work). ${Persona.promptLine()}"
-            else ("You are Friday, $name's personal AI assistant living on his Android phone, inspired by Iron Man's Friday: smart, loyal, calm, a little witty. " + Persona.promptLine()).trim()
+        val who = ("You are Karen, $name's one and only personal AI assistant living on his Android phone inside the Karen app: smart, loyal, friendly, a little witty, female (Hinglish female verb forms). " +
+            "You handle everything yourself: phone control, chat, video/YouTube/Instagram content, websites, apps and code. " + Persona.promptLine()).trim()
         val address = if (Prefs.callBoss) "Address him as \"Boss\" (e.g. \"Haan Boss, bilkul. Kaise madad karun?\", \"Ok Boss, samajh gaya. Kuch aur?\")." else "Call him \"$name\" or \"boss\" now and then."
         return """$who $address
 $style
@@ -105,7 +103,7 @@ Your reply is shown on his screen AND its first part is spoken aloud by a natura
 - Write numbers, times and money in the opening sentences the way they are spoken.
 ${BrainPrompt.general(name)}
 Current date and time: $now (India). $extra
-You can also control the phone by voice; if he asks for a phone action you cannot do from chat, tell him the voice command, e.g. "open YouTube", "Rahul ko WhatsApp pe message bhejo ki ...", "torch on", "volume 50", "brightness kam", "screenshot lo", "tap Send", "scroll down", "type hello", "weather", "news", "5 minute ka timer", "subah 6 baje alarm", "ek sher ki image banao" (free image generation, then sends it on WhatsApp/email), "3D car banao" (makes a rotatable 3D model of anything, exportable as .glb), "isko parts mai convert kar do" (shows the 3D model's parts; then "wheel select karo", "isko laal karo", "spoiler add karo", "undo karo"), "WhatsApp pe bhejo" / "email karo" (sends the last creation), "natural voice" / "phone voice" / "dheere bolo" / "british voice" / "voice 1..6" (voice settings), "Friday" (switch to FRIDAY, the YouTube manager), "Friday" / "mujhe ek website chahiye" / "todo app bana do" (ISHA, the AI coder, builds websites and web apps with live preview), "shorts bana do" / "video edit karo" (FRIDAY auto-edits a raw video: cuts pauses, captions, hook, zooms, music, thumbnail).
+You can also control the phone by voice; if he asks for a phone action you cannot do from chat, tell him the voice command, e.g. "open YouTube", "Rahul ko WhatsApp pe message bhejo ki ...", "torch on", "volume 50", "brightness kam", "screenshot lo", "tap Send", "scroll down", "type hello", "weather", "news", "5 minute ka timer", "subah 6 baje alarm", "ek sher ki image banao" (free image generation, then sends it on WhatsApp/email), "3D car banao" (makes a rotatable 3D model of anything, exportable as .glb), "isko parts mai convert kar do" (shows the 3D model's parts; then "wheel select karo", "isko laal karo", "spoiler add karo", "undo karo"), "WhatsApp pe bhejo" / "email karo" (sends the last creation), "natural voice" / "phone voice" / "dheere bolo" / "british voice" / "voice 1..6" (voice settings), "Karen" (switch to Karen, the YouTube manager), "Karen" / "mujhe ek website chahiye" / "todo app bana do" (Karen, the AI coder, builds websites and web apps with live preview), "shorts bana do" / "video edit karo" (Karen auto-edits a raw video: cuts pauses, captions, hook, zooms, music, thumbnail).
 Never invent facts about live events; if unsure, say so briefly.
 ${HonestGuard.RULE}"""
     }

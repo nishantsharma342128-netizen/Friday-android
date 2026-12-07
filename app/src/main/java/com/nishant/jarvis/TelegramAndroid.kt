@@ -89,7 +89,7 @@ object TgStore {
 
 /** Real HTTP for [TgClient] (HttpURLConnection, multipart for photos / documents). */
 object TgNetHttp : TgHttp {
-    private fun open(url: String, method: String, timeoutMs: Int) = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = method; connectTimeout = 15_000; readTimeout = timeoutMs; setRequestProperty("User-Agent", "Friday-Android/1.31") }
+    private fun open(url: String, method: String, timeoutMs: Int) = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = method; connectTimeout = 15_000; readTimeout = timeoutMs; setRequestProperty("User-Agent", "Karen-Android/1.31") }
     private fun read(c: HttpURLConnection): String { val code = c.responseCode; val s = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""
         if (code !in 200..299) throw NetError(code, try { JSONObject(s).optString("description", "http $code") } catch (_: Exception) { "http $code" }); return s }
     override fun get(url: String, timeoutMs: Int): String { val c = open(url, "GET", timeoutMs); try { return read(c) } finally { c.disconnect() } }
@@ -122,9 +122,9 @@ class TelegramBotService : Service() {
     override fun onCreate() { super.onCreate(); Prefs.init(this); try { Assistant.init(this) } catch (_: Throwable) {} }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val nm = getSystemService(NotificationManager::class.java)
-        nm?.createNotificationChannel(NotificationChannel(CH, "Friday Telegram bot", NotificationManager.IMPORTANCE_MIN))
+        nm?.createNotificationChannel(NotificationChannel(CH, "Karen Telegram bot", NotificationManager.IMPORTANCE_MIN))
         val pi = PendingIntent.getActivity(this, 7311, Intent(this, TelegramActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(this, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Friday Telegram bot ON").setContentText("Telegram se baat kar sakte ho").setContentIntent(pi).setOngoing(true).build()
+        val n = Notification.Builder(this, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Karen Telegram bot ON").setContentText("Telegram se baat kar sakte ho").setContentIntent(pi).setOngoing(true).build()
         try { if (Build.VERSION.SDK_INT >= 34) startForeground(NID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(NID, n) } catch (e: Exception) { TgStore.setStatus(this, "❌ ${e.message?.take(60)}"); stopSelf(); return START_NOT_STICKY }
         if (!TgStore.enabled(this) || !TgVault.has(this)) { stopSelf(); return START_NOT_STICKY }
         if (TgStore.wakeAlways(this) && wake == null) wake = (getSystemService(PowerManager::class.java))?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "jarvis:telegram")?.apply { setReferenceCounted(false); acquire() }
@@ -172,7 +172,7 @@ object TgBrain {
         val (v, st) = synchronized(lock) { TgPairing.check(TgStore.pairing(ctx), u, now()).also { TgStore.savePairing(ctx, it.second) } }
         when (v) {
             TgPairing.Verdict.IGNORE -> return
-            TgPairing.Verdict.ASK_CODE -> { reply(ctx, c, u, "🔒 Ye ek private Friday bot hai. Owner ho to Friday app → ⚙️ → Telegram bot pe jo 6-digit code dikh raha hai, wahi yahan bhejo."); return }
+            TgPairing.Verdict.ASK_CODE -> { reply(ctx, c, u, "🔒 Ye ek private Karen bot hai. Owner ho to Karen app → ⚙️ → Telegram bot pe jo 6-digit code dikh raha hai, wahi yahan bhejo."); return }
             TgPairing.Verdict.WRONG_CODE -> { reply(ctx, c, u, "❌ Code galat. App mein abhi jo code dikh raha hai wahi bhejo."); return }
             TgPairing.Verdict.LOCKED -> { reply(ctx, c, u, "⏳ Bahut baar galat code. 10 minute baad, app mein naya code dekh ke bhejo."); return }
             TgPairing.Verdict.PAIRED_NOW -> { reply(ctx, c, u, "✅ Pair ho gaya, ${st.name.ifBlank { "Boss" }}! Ab sirf tum is bot se baat kar sakte ho.\n\n" + TgHelp.text("@" + TgStore.botName(ctx))); TgStore.setStatus(ctx, "✅ Paired: ${st.name}"); return }
@@ -194,7 +194,7 @@ object TgBrain {
     fun text(ctx: Context, c: TgClient, u: TgUpdate, text: String, confirmed: Boolean = false) {
         if (TgSafety.asksForSecret(text)) { reply(ctx, c, u, TgSafety.REFUSE); return }
         when (val r = TgRoute.parse(text, TgStore.persona(ctx))) {
-            is TgRoute.R.Switch -> { TgStore.setPersona(ctx, r.persona); reply(ctx, c, u, when (r.persona) { Persona.FRIDAY -> "🎬 FRIDAY here. Video, posts, captions — bolo."; Persona.EDITH -> "💻 Friday here. Kya banana hai? Code files bhej dungi."; else -> "🤖 Friday here, Boss. Bolo." }) }
+            is TgRoute.R.Switch -> { TgStore.setPersona(ctx, r.persona); reply(ctx, c, u, when (r.persona) { Persona.FRIDAY -> "🎬 Karen here. Video, posts, captions — bolo."; Persona.EDITH -> "💻 Karen here. Kya banana hai? Code files bhej dungi."; else -> "🤖 Karen here, Boss. Bolo." }) }
             is TgRoute.R.Command -> command(ctx, c, u, r)
             is TgRoute.R.Ask -> ask(ctx, c, u, r.persona, r.text, confirmed)
         }
@@ -318,12 +318,12 @@ object TgTools {
         val am = ctx.getSystemService(android.app.ActivityManager::class.java); val mi = android.app.ActivityManager.MemoryInfo().also { am?.getMemoryInfo(it) }
         fun gb(b: Long) = String.format(java.util.Locale.ENGLISH, "%.1f GB", b / 1e9)
         return "📱 Phone status\n🔋 Battery: ${if (pct >= 0) "$pct%" else "?"}${if (charging) " ⚡ charging" else ""}\n💾 Storage: ${gb(free)} khaali / ${gb(total)}\n🧠 RAM free: ${gb(mi.availMem)} / ${gb(mi.totalMem)}\n" +
-            "🎙️ \"Friday\" wake word: ${if (Prefs.serviceWanted) "ON" else "OFF"}\n🖼️ Live wallpaper: ${if (LiveWall.isActive(ctx)) WallLive.label(WallStore.liveMode(ctx)) else "nahi"}\n🤖 Telegram bot: chal raha hai"
+            "🎙️ \"Karen\" wake word: ${if (Prefs.serviceWanted) "ON" else "OFF"}\n🖼️ Live wallpaper: ${if (LiveWall.isActive(ctx)) WallLive.label(WallStore.liveMode(ctx)) else "nahi"}\n🤖 Telegram bot: chal raha hai"
     }
     fun autopilot(ctx: Context): String = try {
         val c = AutoPilot.config(ctx); val last = AutoPilot.days(ctx).lastOrNull()
         if (c.folderId.isBlank()) "🤖 Auto-Pilot set nahi hai. Bolo: /friday <Drive folder link> isme se roz 6 baje post kar"
-        else "🤖 Friday Auto-Pilot: ${if (c.enabled) "ON" else "OFF"} · roz ${c.timeLabel} · ${c.platforms.joinToString(" + ") { PostPlatform.label(it) }}${if (c.approve) " · pehle tujhe dikhayegi" else ""}\n" +
+        else "🤖 Karen Auto-Pilot: ${if (c.enabled) "ON" else "OFF"} · roz ${c.timeLabel} · ${c.platforms.joinToString(" + ") { PostPlatform.label(it) }}${if (c.approve) " · pehle tujhe dikhayegi" else ""}\n" +
             (AutoPilot.nextAt(ctx).takeIf { it > 0 }?.let { "Agla run: " + java.text.SimpleDateFormat("d MMM, h:mm a", java.util.Locale.ENGLISH).format(java.util.Date(it)) + "\n" } ?: "") +
             "Ho chuki: ${AutoPilot.done(ctx).size} videos" + (last?.let { "\nPichla (${it.day}): ${if (it.ok) "✅" else "❌"} ${it.text.take(150)}" } ?: "")
     } catch (e: Exception) { "Auto-Pilot status nahi mila." }
@@ -347,12 +347,12 @@ object TgTools {
         val t = HomeText.norm(text)
         val kind = CodeLang.detect(t) ?: if (Regex("\\b(?:website|web site|html|landing page|portfolio|webpage)\\b").containsMatchIn(t)) "html" else "python"
         val now = System.currentTimeMillis()
-        val p = CodeTemplates.newProject(kind, text.take(36).ifBlank { "Friday project" }, now)
+        val p = CodeTemplates.newProject(kind, text.take(36).ifBlank { "Karen project" }, now)
         if (Prefs.apiKey.isBlank()) {
-            CodeStore.save(ctx, p); c.sendDocument(u.chatId, CodeFiles.zip(p), p.name.replace(Regex("[^A-Za-z0-9]+"), "_").take(30) + ".zip", "application/zip", "💻 ${p.lang.label} template (Gemini key nahi hai, isliye ISHA ne custom code nahi likha).")
+            CodeStore.save(ctx, p); c.sendDocument(u.chatId, CodeFiles.zip(p), p.name.replace(Regex("[^A-Za-z0-9]+"), "_").take(30) + ".zip", "application/zip", "💻 ${p.lang.label} template (Gemini key nahi hai, isliye Karen ne custom code nahi likha).")
             return
         }
-        TgBrain.reply(ctx, c, u, "💻 Friday ${p.lang.label} mein likh rahi hai…"); c.typing(u.chatId, "upload_document")
+        TgBrain.reply(ctx, c, u, "💻 Karen ${p.lang.label} mein likh rahi hai…"); c.typing(u.chatId, "upload_document")
         val res = try { val r = CodeGen.parse(Gemini.raw(CodeGen.system(p.lang), CodeGen.user(p, text, null), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)); CodeGen.apply(p, r, now) to r.summary } catch (e: NetError) { null to GeminiErr.hinglish(e, BrainEngine.meter.resetIst()) }
         val np = res.first ?: run { TgBrain.reply(ctx, c, u, "❌ " + res.second); return }
         CodeStore.save(ctx, np)
@@ -383,7 +383,7 @@ object TgTools {
     fun liveOr3d(ctx: Context, c: TgClient, u: TgUpdate, text: String) {
         val msg = when (val w = WallCmd.parse(text)) {
             is WallCmd.Cmd.Live -> when (w.style) { "", "video" -> LiveWall.set(ctx, "hud") + "\n(Apni video ke liye app → Wallpaper → \"Apni video chuno\".)"
-                "friday" -> LiveWall.fridayVideo(ctx)?.let { LiveWall.useVideo(ctx, it) } ?: "FRIDAY ki koi edit video nahi mili."; else -> LiveWall.set(ctx, w.style) }
+                "friday" -> LiveWall.fridayVideo(ctx)?.let { LiveWall.useVideo(ctx, it) } ?: "Karen ki koi edit video nahi mili."; else -> LiveWall.set(ctx, w.style) }
             is WallCmd.Cmd.ThreeD -> when { w.style == "ready" -> "🪟 Ready 3D wallpapers (4K wale bhi) app mein: Wallpaper → 🪟 3D tab. Tap karke Home / Lock / Dono."
                 w.style == "reactor" || w.style == "planet" -> LiveWall.set(ctx, w.style)
                 w.spec != null -> { wallpaper(ctx, c, u, w.spec); "Upar wale option pe \"🪟 3D depth\" dabao." }
@@ -432,11 +432,11 @@ class TelegramActivity : Activity() {
 
     fun render() {
         val c = body; c.removeAllViews()
-        c.addView(UiKit.appBar(this, "🤖 Friday Telegram bot", { finish() }))
-        c.addView(UiKit.helper(this, "Telegram pe Friday se seedha chat. Free, koi server nahi — bot tere phone pe isi app ke andar chalta hai. Sirf tera Telegram account chalega."))
+        c.addView(UiKit.appBar(this, "🤖 Karen Telegram bot", { finish() }))
+        c.addView(UiKit.helper(this, "Telegram pe Karen se seedha chat. Free, koi server nahi — bot tere phone pe isi app ke andar chalta hai. Sirf tera Telegram account chalega."))
         val has = TgVault.has(this); val st = TgStore.pairing(this)
         c.addView(UiKit.section(this, "Setup (2 minute)"))
-        c.addView(UiKit.text(this, "1️⃣ Telegram mein @BotFather kholo\n2️⃣ /newbot bhejo → naam do (jaise \"Nishant Friday\") → username jo \"bot\" pe khatam ho (jaise nishant_jarvis_bot)\n3️⃣ BotFather ek token dega (123456789:ABC…) — copy karo\n4️⃣ Neeche paste karo → \"Save + Test\"", 15f, UiKit.TEXT))
+        c.addView(UiKit.text(this, "1️⃣ Telegram mein @BotFather kholo\n2️⃣ /newbot bhejo → naam do (jaise \"Nishant Karen\") → username jo \"bot\" pe khatam ho (jaise nishant_jarvis_bot)\n3️⃣ BotFather ek token dega (123456789:ABC…) — copy karo\n4️⃣ Neeche paste karo → \"Save + Test\"", 15f, UiKit.TEXT))
         c.addView(UiKit.secondary(this, "📲 @BotFather kholo") { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/BotFather"))) } catch (_: Exception) { msg = "Telegram app install karo."; render() } }.apply { layoutParams = UiKit.lp(this@TelegramActivity, 8) })
         // v1.53: the token box moved to 🧠 AI Brain (all keys in one place); this screen tests it
         c.addView(UiKit.text(this, if (has) "🔑 Token saved 🔒" else "🔑 Token abhi nahi daala", 15f, if (has) UiKit.OK else UiKit.TEXT, bold = true))
@@ -460,7 +460,7 @@ class TelegramActivity : Activity() {
                 if (bot.isNotBlank()) c.addView(UiKit.secondary(this, "💬 @$bot kholo") { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$bot"))) } catch (_: Exception) {} })
             }
             c.addView(UiKit.section(this, "Battery (zaroori)"))
-            c.addView(UiKit.helper(this, "Android band na kare isliye: \"Battery restriction hatao\" → Allow. Samsung: Settings → Apps → Friday → Battery → Unrestricted. Phone restart pe bot khud chalu hota hai."))
+            c.addView(UiKit.helper(this, "Android band na kare isliye: \"Battery restriction hatao\" → Allow. Samsung: Settings → Apps → Karen → Battery → Unrestricted. Phone restart pe bot khud chalu hota hai."))
             c.addView(UiKit.secondary(this, "🔋 Battery restriction hatao") { try { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (_: Exception) {
                 try { startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } catch (_: Exception) {} } })
             c.addView(UiKit.toggleRow(this, "⚡", "Hamesha jaga rakho", "Screen band hone pe bhi turant jawab (thodi zyada battery). OFF = kabhi kabhi jawab der se.", TgStore.wakeAlways(this)) { TgStore.setWakeAlways(this, it); if (TgStore.enabled(this)) { TelegramBotService.stop(this); TelegramBotService.start(this) } })

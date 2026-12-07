@@ -50,8 +50,8 @@ object DeskBuddyAndroid {
         if (handoff) { prevPersona = cur; try { Persona.set(DeskBuddy.PERSONA) } catch (_: Throwable) {} }
         val i = intent(ctx).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(DeskBuddyActivity.EXTRA_QUIET, speak)
         val ok = launchOverride?.invoke(i) ?: try { Actions.launch(i) } catch (_: Throwable) { false }
-        lastLine = if (!ok) "Desk Buddy ki screen nahi khul paayi — Friday app khol ke home pe “👀 Friday Desk Buddy” card dabao."
-            else (if (handoff) "${PersonaOwner.display(cur)} → Friday. " else "") + "Desk Buddy on 👀 Tap karo ya “Friday” bolo. Band: upar swipe ya back."
+        lastLine = if (!ok) "Desk Buddy ki screen nahi khul paayi — Karen app khol ke home pe “👀 Karen Desk Buddy” card dabao."
+            else (if (handoff) "${PersonaOwner.display(cur)} → Karen. " else "") + "Desk Buddy on 👀 Tap karo ya “Karen” bolo. Band: upar swipe ya back."
         if (speak) try { Assistant.say(lastLine) } catch (_: Throwable) {}
         return ok
     }
@@ -109,11 +109,11 @@ object DeskBuddyAndroid {
 
     private fun notifyCharge(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CH, "Friday Desk Buddy", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Charging pe Desk Buddy (sirf jab tum ON karo)"; setShowBadge(false) })
+        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CH, "Karen Desk Buddy", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Charging pe Desk Buddy (sirf jab tum ON karo)"; setShowBadge(false) })
         val pi = PendingIntent.getActivity(ctx, NOTIF_ID, intent(ctx).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         @Suppress("DEPRECATION")
         val b = (if (Build.VERSION.SDK_INT >= 26) android.app.Notification.Builder(ctx, CH) else android.app.Notification.Builder(ctx))
-            .setSmallIcon(R.mipmap.ic_launcher).setContentTitle("👀 Friday Desk Buddy").setContentText("Charging shuru — tap karke Desk Buddy kholo")
+            .setSmallIcon(R.mipmap.ic_launcher).setContentTitle("👀 Karen Desk Buddy").setContentText("Charging shuru — tap karke Desk Buddy kholo")
             .setAutoCancel(true).setContentIntent(pi)
         try { nm.notify(NOTIF_ID, b.build()) } catch (_: Throwable) {}
     }
@@ -205,7 +205,7 @@ object DeskBuddyBubble {
                 val st = try { Assistant.state } catch (_: Throwable) { JState.IDLE }
                 val mood = when (st) { JState.SPEAKING -> DeskBuddy.Mood.TALKING; JState.LISTENING -> DeskBuddy.Mood.LISTENING; JState.THINKING -> DeskBuddy.Mood.THINKING; else -> DeskBuddy.Mood.NEUTRAL }
                 eyes.frame(now, dt, mood, null, DeskBuddy.mouth(st, BuddyLevel.level, BuddyLevel.age(now), now), 1f) to DeskBuddyPainter.Hud() }
-            contentDescription = "Friday — tap karke Desk Buddy pe wapas"
+            contentDescription = "Karen — tap karke Desk Buddy pe wapas"
             setOnClickListener { DeskBuddyRunner.returnNow(context) }
         }
         val lp = android.view.WindowManager.LayoutParams((150 * d).toInt(), (68 * d).toInt(),

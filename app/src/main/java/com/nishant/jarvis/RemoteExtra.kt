@@ -119,7 +119,7 @@ object RemoteMore {
             if (found != null) RemoteEngine.send(c, src, RemotePersona.prefix(who) + found) else RemoteEngine.send(c, src, RemotePersona.prefix(who) + "Live score abhi kisi source se nahi mila — andaza nahi lagaunga.")
         }; return }
         if (s in listOf("bye", "band", "stop chat", "session band", "logout")) {
-            RemoteSession.close(c, sender); RemoteEngine.send(c, src, "🤖 Friday: Session band. Agli baar PIN lagega."); return
+            RemoteSession.close(c, sender); RemoteEngine.send(c, src, "🤖 Karen: Session band. Agli baar PIN lagega."); return
         }
         if (s in listOf("haan", "yes", "confirm", "kar do")) {
             val pending = RemoteSession.pending(c, sender)
@@ -127,61 +127,61 @@ object RemoteMore {
             if (pending.startsWith("sms|")) {
                 val fields = pending.split('|', limit = 3)
                 if (fields.size == 3 && RemoteSession.active(c, sender)) sendSms(c, src, fields[1], fields[2])
-                else RemoteEngine.send(c, src, "🤖 Friday: Request expire ho gayi, dobara bhejo.")
+                else RemoteEngine.send(c, src, "🤖 Karen: Request expire ho gayi, dobara bhejo.")
             } else if (pending.startsWith("torch|")) {
                 val on = pending.substringAfter('|') == "on"
                 try { ActionLog.add(ActionLog.Entry(System.currentTimeMillis(), ActionSource.REMOTE, "🔦 Torch " + if (on) "ON" else "OFF", "remote")) } catch (_: Throwable) {}
                 val result = try { val cm = c.getSystemService(CameraManager::class.java); val id = cm.cameraIdList.firstOrNull { cm.getCameraCharacteristics(it).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }; if (id != null) { cm.setTorchMode(id, on); "Torch ${if (on) "ON" else "OFF"}." } else "Torch nahi mila." } catch (_: Exception) { "Torch change nahi ho saka." }
-                RemoteEngine.send(c, src, "🤖 Friday: $result")
+                RemoteEngine.send(c, src, "🤖 Karen: $result")
             } else if (pending.startsWith("note|")) {
                 val note = pending.substringAfter('|').take(300)
                 val file = java.io.File(c.filesDir, "remote_notes.txt")
-                try { file.appendText("${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(java.util.Date())}: $note\n"); RemoteEngine.send(c, src, "🤖 Friday: Note save kiya.") }
-                catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Friday: Note save nahi ho saka.") }
+                try { file.appendText("${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(java.util.Date())}: $note\n"); RemoteEngine.send(c, src, "🤖 Karen: Note save kiya.") }
+                catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Karen: Note save nahi ho saka.") }
             } else if (pending.startsWith("volume|")) {
                 val level = pending.substringAfter('|').toIntOrNull()
                 if (level != null) try { val am = c.getSystemService(android.media.AudioManager::class.java); val max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC)
-                    am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, max * level / 100, 0); RemoteEngine.send(c, src, "🤖 Friday: Media volume $level% kiya.") }
-                    catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Friday: Volume change allowed nahi hua.") }
+                    am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, max * level / 100, 0); RemoteEngine.send(c, src, "🤖 Karen: Media volume $level% kiya.") }
+                    catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Karen: Volume change allowed nahi hua.") }
             } else if (pending.startsWith("alarm|")) {
                 val parts = pending.split('|'); val h = parts.getOrNull(1)?.toIntOrNull(); val m = parts.getOrNull(2)?.toIntOrNull()
                 if (h != null && m != null) try {
                     RemoteAlarm.schedule(c, h, m)
-                    RemoteEngine.send(c, src, "🤖 Friday: Agla ${"%02d:%02d".format(h,m)} alarm set hai.")
-                } catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Friday: Alarm set nahi ho saka.") }
-            } else RemoteEngine.send(c, src, "🤖 Friday: Confirm karne ke liye koi pending request nahi.")
+                    RemoteEngine.send(c, src, "🤖 Karen: Agla ${"%02d:%02d".format(h,m)} alarm set hai.")
+                } catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Karen: Alarm set nahi ho saka.") }
+            } else RemoteEngine.send(c, src, "🤖 Karen: Confirm karne ke liye koi pending request nahi.")
             return
         }
-        if (s in listOf("nahi", "no", "cancel")) { RemoteSession.setPending(c, sender, ""); RemoteEngine.send(c, src, "🤖 Friday: Cancelled."); return }
+        if (s in listOf("nahi", "no", "cancel")) { RemoteSession.setPending(c, sender, ""); RemoteEngine.send(c, src, "🤖 Karen: Cancelled."); return }
         when (val a = RemoteNatural.parse(words)) {
             RemoteAction.Calls -> {
-                if (c.checkSelfPermission(Manifest.permission.READ_CALL_LOG) != PackageManager.PERMISSION_GRANTED) { RemoteEngine.send(c, src, "🤖 Friday: Call log permission chahiye; Remote permissions screen kholo."); return }
+                if (c.checkSelfPermission(Manifest.permission.READ_CALL_LOG) != PackageManager.PERMISSION_GRANTED) { RemoteEngine.send(c, src, "🤖 Karen: Call log permission chahiye; Remote permissions screen kholo."); return }
                 val out = ArrayList<String>()
                 try { c.contentResolver.query(CallLog.Calls.CONTENT_URI, arrayOf(CallLog.Calls.NUMBER, CallLog.Calls.CACHED_NAME, CallLog.Calls.DATE), "${CallLog.Calls.TYPE}=?", arrayOf(CallLog.Calls.MISSED_TYPE.toString()), "${CallLog.Calls.DATE} DESC")?.use { cr ->
                     while (cr.moveToNext() && out.size < 5) out.add("${cr.getString(1)?.takeIf { it.isNotBlank() } ?: cr.getString(0)} ${DateFormat.format("dd MMM HH:mm", cr.getLong(2))}")
                 } } catch (_: Exception) {}
-                RemoteEngine.send(c, src, "🤖 Friday: Missed calls: ${out.joinToString("; ").ifBlank { "koi nahi / permission nahi" }}")
+                RemoteEngine.send(c, src, "🤖 Karen: Missed calls: ${out.joinToString("; ").ifBlank { "koi nahi / permission nahi" }}")
             }
             is RemoteAction.Notifications -> {
                 val ns = JarvisNotifListener.recent().filter { it.pkg != c.packageName }.take(10)
                 val lines = ns.map { "${it.app}: ${it.title.take(35)}${if (a.full) " — ${it.text.take(75)}" else ""}" }
-                RemoteEngine.send(c, src, "🤖 Friday: ${lines.joinToString("; ").ifBlank { "recent notifications nahi dikh rahi" }}")
+                RemoteEngine.send(c, src, "🤖 Karen: ${lines.joinToString("; ").ifBlank { "recent notifications nahi dikh rahi" }}")
             }
             is RemoteAction.Contact -> {
                 val number = lookup(c, a.who)
-                RemoteEngine.send(c, src, "🤖 Friday: ${if (number == null) "${a.who.take(35)} ka number nahi mila / contacts permission chahiye." else "${a.who.take(35)}: $number"}")
+                RemoteEngine.send(c, src, "🤖 Karen: ${if (number == null) "${a.who.take(35)} ka number nahi mila / contacts permission chahiye." else "${a.who.take(35)}: $number"}")
             }
             is RemoteAction.Sms -> {
                 val number = RemoteCore.normalizedNumber(a.who) ?: lookup(c, a.who)
-                if (number == null) RemoteEngine.send(c, src, "🤖 Friday: '${a.who.take(35)}' ka verified contact/number nahi mila.")
+                if (number == null) RemoteEngine.send(c, src, "🤖 Karen: '${a.who.take(35)}' ka verified contact/number nahi mila.")
                 else { RemoteSession.setPending(c, sender, "sms|$number|${a.body.take(400).replace('|', ' ')}")
-                    RemoteEngine.send(c, src, "🤖 Friday: SMS $number ko '${a.body.take(80)}' bhejun? 'haan' ya 'nahi' (15 min session).") }
+                    RemoteEngine.send(c, src, "🤖 Karen: SMS $number ko '${a.body.take(80)}' bhejun? 'haan' ya 'nahi' (15 min session).") }
             }
-            is RemoteAction.Torch -> { RemoteSession.setPending(c, sender, "torch|${if (a.on) "on" else "off"}"); RemoteEngine.send(c, src, "🤖 Friday: Torch ${if (a.on) "ON" else "OFF"} karun? 'haan' likho.") }
-            is RemoteAction.Note -> { RemoteSession.setPending(c, sender, "note|${a.text.replace('|',' ')}"); RemoteEngine.send(c, src, "🤖 Friday: Note '${a.text.take(90)}' save karun? 'haan' likho.") }
-            is RemoteAction.Volume -> { RemoteSession.setPending(c, sender, "volume|${a.level}"); RemoteEngine.send(c, src, "🤖 Friday: Media volume ${a.level}% karun? 'haan' likho.") }
-            is RemoteAction.Alarm -> { RemoteSession.setPending(c, sender, "alarm|${a.hour}|${a.minute}"); RemoteEngine.send(c, src, "🤖 Friday: ${a.hour}:${"%02d".format(a.minute)} alarm set karun? 'haan' likho. Android confirm karna pad sakta hai.") }
-            is RemoteAction.Unsupported -> RemoteEngine.send(c, src, "🤖 Friday: ${a.what}")
+            is RemoteAction.Torch -> { RemoteSession.setPending(c, sender, "torch|${if (a.on) "on" else "off"}"); RemoteEngine.send(c, src, "🤖 Karen: Torch ${if (a.on) "ON" else "OFF"} karun? 'haan' likho.") }
+            is RemoteAction.Note -> { RemoteSession.setPending(c, sender, "note|${a.text.replace('|',' ')}"); RemoteEngine.send(c, src, "🤖 Karen: Note '${a.text.take(90)}' save karun? 'haan' likho.") }
+            is RemoteAction.Volume -> { RemoteSession.setPending(c, sender, "volume|${a.level}"); RemoteEngine.send(c, src, "🤖 Karen: Media volume ${a.level}% karun? 'haan' likho.") }
+            is RemoteAction.Alarm -> { RemoteSession.setPending(c, sender, "alarm|${a.hour}|${a.minute}"); RemoteEngine.send(c, src, "🤖 Karen: ${a.hour}:${"%02d".format(a.minute)} alarm set karun? 'haan' likho. Android confirm karna pad sakta hai.") }
+            is RemoteAction.Unsupported -> RemoteEngine.send(c, src, "🤖 Karen: ${a.what}")
             is RemoteAction.Ask -> ai.execute { ask(c, src, a.question, who) }
             RemoteAction.Chat -> {
                 val q = words.trim()
@@ -191,7 +191,7 @@ object RemoteMore {
                         val detected = RemoteIntentFallback.detect(q)
                         if (!RemoteSession.active(c, sender)) return@execute
                         if (detected != null) RemoteEngine.dispatch(c, src, detected)
-                        else RemoteEngine.send(c, src, "🤖 Friday: Kaunsa phone kaam chahiye? location/ring/battery/missed calls/notifications bolo; sawaal ho to 'pucho ...' likho.")
+                        else RemoteEngine.send(c, src, "🤖 Karen: Kaunsa phone kaam chahiye? location/ring/battery/missed calls/notifications bolo; sawaal ho to 'pucho ...' likho.")
                     }
                 }
             }
@@ -211,14 +211,14 @@ object RemoteMore {
         return found
     }
     private fun sendSms(c: Context, src: RemoteEngine.Source, number: String, body: String) {
-        if (c.checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) { RemoteEngine.send(c, src, "🤖 Friday: SEND_SMS permission nahi; SMS nahi gaya."); return }
+        if (c.checkSelfPermission(Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) { RemoteEngine.send(c, src, "🤖 Karen: SEND_SMS permission nahi; SMS nahi gaya."); return }
         try {
             val m = if (Build.VERSION.SDK_INT >= 31) c.getSystemService(SmsManager::class.java) else @Suppress("DEPRECATION") SmsManager.getDefault()
             val segments = m.divideMessage(body)
             if (segments.size > 1) m.sendMultipartTextMessage(number, null, segments, null, null) else m.sendTextMessage(number, null, body, null, null)
             RemoteState.log(c, src.sender, "Outgoing SMS submitted to network")
-            RemoteEngine.send(c, src, "🤖 Friday: SMS $number ko network par diya; delivery confirm nahi hui.")
-        } catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Friday: SMS bhejna fail hua; Android restrictions/permission check karo.") }
+            RemoteEngine.send(c, src, "🤖 Karen: SMS $number ko network par diya; delivery confirm nahi hui.")
+        } catch (_: Exception) { RemoteEngine.send(c, src, "🤖 Karen: SMS bhejna fail hua; Android restrictions/permission check karo.") }
     }
     private fun ask(c: Context, src: RemoteEngine.Source, question: String, who: String) {
         val sender = "${src.channel}:${src.sender}"

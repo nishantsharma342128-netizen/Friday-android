@@ -28,7 +28,7 @@ class GalleryActivity : Activity() {
         setContentView(scroll)
         Perms.applyInsets(scroll)
 
-        c.addView(Ui.title(this, "Friday CREATIONS", 24f))
+        c.addView(Ui.title(this, "Karen CREATIONS", 24f))
         c.addView(Ui.body(this, "Bolo: \"ek sher ki image banao\" ya \"3D car banao\". Ya yahan likho:", dim = true, size = 12f))
         val input = Ui.field(this, "e.g. sunset pe udta hua dragon", "")
         input.imeOptions = EditorInfo.IME_ACTION_DONE

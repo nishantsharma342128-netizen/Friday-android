@@ -168,8 +168,8 @@ object ReadyBundle {
     const val SCHEME = "asset://ready/"
     data class B(val file: String, val category: String, val credit: String)
     val ALL = listOf(
-        B("b_nature_10.jpg", "nature", "Photo: Paul Friday · Unsplash"),
-        B("b_nature_15.jpg", "nature", "Photo: Paul Friday · Unsplash"),
+        B("b_nature_10.jpg", "nature", "Photo: Paul Karen · Unsplash"),
+        B("b_nature_15.jpg", "nature", "Photo: Paul Karen · Unsplash"),
         B("b_nature_28.jpg", "nature", "Photo: Jerry Adney · Unsplash"),
         B("b_nature_29.jpg", "nature", "Photo: Go Wild · Unsplash"),
         B("b_nature_82.jpg", "nature", "Photo: Rula Sibai · Unsplash"),
@@ -177,12 +177,12 @@ object ReadyBundle {
         B("b_minimal_54.jpg", "minimal", "Photo: Nicholas Swanson · Unsplash"),
         B("b_dark_184.jpg", "dark", "Photo: Tim de Groot · Unsplash"),
         B("b_dark_56.jpg", "dark", "Photo: Sebastian Muller · Unsplash"),
-        B("o_dark_arcreactor.jpg", "dark", "Friday original art (CC0)"),
-        B("o_space_nebula.jpg", "space", "Friday original art (CC0)"),
-        B("o_minimal_sunset.jpg", "minimal", "Friday original art (CC0)")
+        B("o_dark_arcreactor.jpg", "dark", "Karen original art (CC0)"),
+        B("o_space_nebula.jpg", "space", "Karen original art (CC0)"),
+        B("o_minimal_sunset.jpg", "minimal", "Karen original art (CC0)")
     )
     fun items(category: String? = null): List<ReadyItem> = ALL.filter { category == null || category == ReadyCats.OFFLINE || category == ReadyCats.TRENDING || it.category == category }
-        .map { ReadyItem("asset_" + it.file.substringBeforeLast('.'), "Friday offline", SCHEME + it.file, SCHEME + it.file, it.credit, "", 720, 1600, it.category) }
+        .map { ReadyItem("asset_" + it.file.substringBeforeLast('.'), "Karen offline", SCHEME + it.file, SCHEME + it.file, it.credit, "", 720, 1600, it.category) }
         .ifEmpty { if (category != null) items(null) else emptyList() }
     fun assetPath(url: String) = "ready/" + url.removePrefix(SCHEME)
 }

@@ -30,7 +30,7 @@ class AiCreatorActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b); AiUi.init(this)
         val (root, c, f) = UiKit.screen(this); setContentView(root); Perms.applyInsets(root)
-        c.addView(UiKit.appBar(this, "🧪 AI Creator (Friday)", { finish() }))
+        c.addView(UiKit.appBar(this, "🧪 AI Creator (Karen)", { finish() }))
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; c.addView(body)
         f.addView(UiKit.primary(this, "➕ Nayi AI banao") { startActivity(Intent(this, AiFormActivity::class.java)) })
     }
@@ -38,9 +38,9 @@ class AiCreatorActivity : Activity() {
     fun render() {
         val c = body; c.removeAllViews()
         val list = AiStore.all()
-        c.addView(UiKit.helper(this, "Apni khud ki AI banao — naam, kaam, personality, awaaz. Phir bolo \"ROCKY, aaj ka workout\" ya \"ROCKY se baat karo\". Har AI sirf apna kaam karegi, baaki Friday ko degi."))
+        c.addView(UiKit.helper(this, "Apni khud ki AI banao — naam, kaam, personality, awaaz. Phir bolo \"ROCKY, aaj ka workout\" ya \"ROCKY se baat karo\". Har AI sirf apna kaam karegi, baaki Karen ko degi."))
         c.addView(UiKit.section(this, "Meri AI (${list.size}/${AiCreator.MAX})"))
-        if (list.isEmpty()) c.addView(UiKit.box(this).apply { addView(UiKit.text(this@AiCreatorActivity, "Abhi koi AI nahi. Bolo: \"Friday, ek AI bana jiska naam ROCKY ho, gym trainer, Hindi mein bole\"", 14.5f, UiKit.DIM)) })
+        if (list.isEmpty()) c.addView(UiKit.box(this).apply { addView(UiKit.text(this@AiCreatorActivity, "Abhi koi AI nahi. Bolo: \"Karen, ek AI bana jiska naam ROCKY ho, gym trainer, Hindi mein bole\"", 14.5f, UiKit.DIM)) })
         for (ai in list) {
             val box = UiKit.box(this)
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -60,7 +60,7 @@ class AiCreatorActivity : Activity() {
         c.addView(UiKit.section(this, "Share / backup"))
         c.addView(UiKit.valueRow(this, "📤", "Export (JSON)", "Saari AI ek JSON mein — dost ko bhejo ya backup", "Share") { StudioUi.share(this, AiCreator.exportJson(AiStore.all())) })
         c.addView(UiKit.valueRow(this, "📥", "Import (JSON)", "Kisi ki bheji AI JSON paste karo", "Paste") { importDialog() })
-        c.addView(UiKit.section(this, "🌐 AI wale web apps (Friday)"))
+        c.addView(UiKit.section(this, "🌐 AI wale web apps (Karen)"))
         c.addView(UiKit.helper(this, "Ye web apps ke andar AI hai. App use karne wala apni Gemini key daalta hai (uske phone mein hi save) — tumhari key kabhi code ya ZIP mein nahi jaati. Preview mein tumhari key safe bridge se chalti hai."))
         for (t in EdithAiApps.ALL) c.addView(UiKit.valueRow(this, t.emoji, t.name, t.helper, "Banao") { startActivity(Intent(this, EdithActivity::class.java).putExtra(EdithActivity.EXTRA_TEMPLATE, t.id)) })
         c.addView(AiUi.honesty(this).apply { layoutParams = UiKit.lp(this@AiCreatorActivity, 12) })
@@ -126,7 +126,7 @@ class AiFormActivity : Activity() {
         field("greet", "Greeting (pehli line)", greeting.ifBlank { AiCreator.greetingFor(name.ifBlank { "AI" }, kind, language) })
         field("dos", "Hamesha karo (har line ek rule)", dos, true)
         field("donts", "Kabhi mat karo (har line ek rule)", donts, true)
-        c.addView(UiKit.toggleRow(this, "🧠", "Mere baare mein jaanti ho (shared memory)", "On: Friday ne jo seekha (pasand, interests) wo is AI ko context mein milega", shared) { shared = it })
+        c.addView(UiKit.toggleRow(this, "🧠", "Mere baare mein jaanti ho (shared memory)", "On: Karen ne jo seekha (pasand, interests) wo is AI ko context mein milega", shared) { shared = it })
         editing?.let { e ->
             c.addView(UiKit.secondary(this, "💬 ${e.name} se chat") { startActivity(Intent(this, AiChatActivity::class.java).putExtra("id", e.id)) }.apply { layoutParams = UiKit.lp(this@AiFormActivity, 12) })
             c.addView(UiKit.ghost(this, "🗑️ Delete ${e.name}") { AlertDialog.Builder(this).setTitle("${e.name} delete karein?").setPositiveButton("Delete") { _, _ -> AiStore.delete(e.id); finish() }.setNegativeButton("Cancel", null).show() })
@@ -173,7 +173,7 @@ class AiChatActivity : Activity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(UiKit.BG) }
         setContentView(root); Perms.applyInsets(root)
         val bar = UiKit.appBar(this, "${ai.emoji} ${ai.name}", { finish() }); root.addView(bar)
-        root.addView(UiKit.text(this, "${ai.role} · ${ai.language} · sirf apna kaam, baaki Friday ko", 13.5f, UiKit.DIM).apply { setPadding(UiKit.dp(this@AiChatActivity, 18), 0, UiKit.dp(this@AiChatActivity, 18), UiKit.dp(this@AiChatActivity, 6)) })
+        root.addView(UiKit.text(this, "${ai.role} · ${ai.language} · sirf apna kaam, baaki Karen ko", 13.5f, UiKit.DIM).apply { setPadding(UiKit.dp(this@AiChatActivity, 18), 0, UiKit.dp(this@AiChatActivity, 18), UiKit.dp(this@AiChatActivity, 6)) })
         scroll = ScrollView(this); list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(UiKit.dp(this@AiChatActivity, 14), 0, UiKit.dp(this@AiChatActivity, 14), UiKit.dp(this@AiChatActivity, 10)) }
         scroll.addView(list); root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         val tools = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(UiKit.dp(this@AiChatActivity, 14), 0, UiKit.dp(this@AiChatActivity, 14), 0) }
@@ -197,7 +197,7 @@ class AiChatActivity : Activity() {
         list.addView(bubble(false, ai.greeting))
         for ((w, t) in chat) list.addView(bubble(w == "you", t))
         if (waiting) list.addView(bubble(false, "…"))
-        list.addView(UiKit.helper(this, "Sach: ${ai.name} ek AI hai (Gemini), zinda nahi. Free limit Friday ke saath share hoti hai.").apply { setPadding(0, UiKit.dp(this@AiChatActivity, 10), 0, 0) })
+        list.addView(UiKit.helper(this, "Sach: ${ai.name} ek AI hai (Gemini), zinda nahi. Free limit Karen ke saath share hoti hai.").apply { setPadding(0, UiKit.dp(this@AiChatActivity, 10), 0, 0) })
         scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
     }
     private fun bubble(you: Boolean, t: String): View = LinearLayout(this).apply {

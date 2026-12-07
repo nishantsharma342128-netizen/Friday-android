@@ -29,15 +29,15 @@ object Modes {
         BLUETOOTH("bluetooth", "🎧", "Bluetooth panel kholo", "Android khud toggle nahi karne deta — settings khulegi, ek tap tum karo", Arg.NONE, ""),
         OPEN_APP("open_app", "📱", "App kholo", "Koi bhi app ka naam", Arg.TEXT, "YouTube", act = RiskPolicy.Act.APP_OPEN),
         CAMERA("camera", "📷", "Camera kholo", "Photo / video camera", Arg.NONE, "", act = RiskPolicy.Act.CAMERA),
-        SCREEN("screen", "🖥️", "Friday screen kholo", "App ke andar ki screen", Arg.CHOICE, "code_studio",
-            listOf("code_studio" to "Friday Code Studio", "video_editor" to "Friday Video Editor", "friday_studio" to "Friday Creator Studio", "music" to "Friday Music",
+        SCREEN("screen", "🖥️", "Karen screen kholo", "App ke andar ki screen", Arg.CHOICE, "code_studio",
+            listOf("code_studio" to "Karen Code Studio", "video_editor" to "Karen Video Editor", "friday_studio" to "Karen Creator Studio", "music" to "Karen Music",
                 "power" to "Phone power (reminders)", "app_builder" to "App Builder"), act = RiskPolicy.Act.APP_OPEN),
         MUSIC("music", "🎵", "Gaana chalao", "Kya chalana hai (khaali = jo chal raha tha)", Arg.TEXT, "lofi", act = RiskPolicy.Act.MEDIA),
         MUSIC_STOP("music_stop", "⏸️", "Gaana roko", "Jo chal raha hai wo pause", Arg.NONE, "", act = RiskPolicy.Act.MEDIA),
         TIMER("timer", "⏳", "Focus timer", "Kitne minute ka timer", Arg.MINUTES, "25", act = RiskPolicy.Act.ALARM),
         REMINDERS("reminders", "📋", "Aaj ke reminders sunao", "Aaj ke bache hue reminders padhke bolega", Arg.NONE, "", act = RiskPolicy.Act.READ_ALOUD),
         ALARM_CHECK("alarm_check", "⏰", "Agla alarm check karo", "Kal ka alarm laga hai ya nahi, bolke batayega", Arg.NONE, "", act = RiskPolicy.Act.ALARM),
-        SAY("say", "🗣️", "Ek line bolo", "Friday kya bole", Arg.TEXT, "Mode ready hai, Boss.", act = RiskPolicy.Act.READ_ALOUD);
+        SAY("say", "🗣️", "Ek line bolo", "Karen kya bole", Arg.TEXT, "Mode ready hai, Boss.", act = RiskPolicy.Act.READ_ALOUD);
 
         companion object { fun of(id: String): Kind? = values().firstOrNull { it.id == id } }
     }
@@ -154,7 +154,7 @@ object Modes {
         /** Save a new or edited mode. Returns null when OK, else a plain reason. */
         fun save(m: Mode): String? {
             if (m.name.isBlank()) return "Naam likho"
-            if (reserved(m.name)) return "“${m.name}” naam pehle se Friday ka command hai — koi aur naam rakho"
+            if (reserved(m.name)) return "“${m.name}” naam pehle se Karen ka command hai — koi aur naam rakho"
             val clash = all().firstOrNull { it.id != m.id && norm(it.name) == norm(m.name) }
             if (clash != null) return "“${m.name}” naam ka mode pehle se hai"
             if (m.steps.isEmpty() && m.persona.isBlank() && m.nature.isBlank()) return "Kam se kam ek step jodo"
@@ -253,8 +253,8 @@ object Modes {
         Kind.DND -> listOf("dnd"); Kind.RINGER -> if (s.arg == "silent") listOf("dnd") else emptyList()
         Kind.BRIGHTNESS, Kind.TIMEOUT -> listOf("write"); else -> emptyList() } }.toSet()
     fun permReason(p: String): String = when (p) {
-        "dnd" -> "DND aur silent ke liye Android ek permission maangta hai (“Do Not Disturb access”). Agli screen pe Friday ko ON karo — bas ek baar."
-        else -> "Brightness aur screen-timeout badalne ke liye “Modify system settings” permission chahiye. Agli screen pe Friday ko allow karo — bas ek baar."
+        "dnd" -> "DND aur silent ke liye Android ek permission maangta hai (“Do Not Disturb access”). Agli screen pe Karen ko ON karo — bas ek baar."
+        else -> "Brightness aur screen-timeout badalne ke liye “Modify system settings” permission chahiye. Agli screen pe Karen ko allow karo — bas ek baar."
     }
     fun permSkipLine(p: String, s: Step): String = "${s.kind.emoji} ${s.kind.label} skip — " + if (p == "dnd") "DND permission nahi mili" else "“Modify system settings” permission nahi mili"
 }

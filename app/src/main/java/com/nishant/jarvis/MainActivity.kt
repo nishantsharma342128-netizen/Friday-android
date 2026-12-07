@@ -177,7 +177,7 @@ class MainActivity : Activity() {
                 window.decorView.postDelayed({
                     if (JarvisAccessibilityService.instance == null && !isFinishing) {
                         sp.edit().putInt("a11y_note_vc", AppVersion.CODE).apply()
-                        Assistant.addLog("SYS", "⚠️ Screen Control (Accessibility) band hai — update ke baad Android ise band kar deta hai. Iske bina WhatsApp msg sirf likha aayega, Send tumhe dabana hoga. On karo: Settings › Accessibility › Installed apps › Friday › On")
+                        Assistant.addLog("SYS", "⚠️ Screen Control (Accessibility) band hai — update ke baad Android ise band kar deta hai. Iske bina WhatsApp msg sirf likha aayega, Send tumhe dabana hoga. On karo: Settings › Accessibility › Installed apps › Karen › On")
                     } else if (JarvisAccessibilityService.instance != null) sp.edit().putInt("a11y_note_vc", AppVersion.CODE).apply()
                 }, 3000)
             }
@@ -349,8 +349,8 @@ class MainActivity : Activity() {
         headSub = TextView(ctx).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END }
         names.addView(headName); names.addView(headSub)
         head.addView(names, android.widget.LinearLayout.LayoutParams(0, -2, 1f))
-        backToJarvis = TextView(ctx).apply { text = "↩ Friday"; gravity = android.view.Gravity.CENTER; setPadding(UiKit.dp(ctx, 12), 0, UiKit.dp(ctx, 12), 0)
-            contentDescription = "Friday wapas"; setOnClickListener { Assistant.handleText("Friday wapas aao", fromVoice = false) } }
+        backToJarvis = TextView(ctx).apply { text = "↩ Karen"; gravity = android.view.Gravity.CENTER; setPadding(UiKit.dp(ctx, 12), 0, UiKit.dp(ctx, 12), 0)
+            contentDescription = "Karen wapas"; setOnClickListener { Assistant.handleText("Karen wapas aao", fromVoice = false) } }
         head.addView(backToJarvis, android.widget.LinearLayout.LayoutParams(-2, UiKit.dp(ctx, 40)).apply { marginEnd = UiKit.dp(ctx, 6) })
         gear = TextView(ctx).apply { text = "⚙️"; textSize = 22f; gravity = android.view.Gravity.CENTER; contentDescription = "Settings"
             setOnClickListener { startActivity(SettingsActivity.page(ctx, SettingsTree.TOP))   /* v1.55: Saare features → the 4-card Settings */ } }
@@ -375,9 +375,9 @@ class MainActivity : Activity() {
         modeRow.addView(modeChip, android.widget.LinearLayout.LayoutParams(-2, UiKit.dp(ctx, 44)))
         root.addView(modeRow, 1)
         // v1.66 ISHA Desk Buddy: one slim card at the top (tap = the eyes open; nothing starts by itself)
-        val buddyCard = TextView(ctx).apply { text = "👀  Friday Desk Buddy  ·  phone ko desk robot banao"; textSize = 14f; typeface = android.graphics.Typeface.DEFAULT_BOLD
+        val buddyCard = TextView(ctx).apply { text = "👀  Karen Desk Buddy  ·  phone ko desk robot banao"; textSize = 14f; typeface = android.graphics.Typeface.DEFAULT_BOLD
             setTextColor(android.graphics.Color.rgb(216, 180, 254)); gravity = android.view.Gravity.CENTER_VERTICAL; maxLines = 1; tag = "desk_buddy_card"
-            setPadding(UiKit.dp(ctx, 14), 0, UiKit.dp(ctx, 14), 0); contentDescription = "Friday Desk Buddy kholo"
+            setPadding(UiKit.dp(ctx, 14), 0, UiKit.dp(ctx, 14), 0); contentDescription = "Karen Desk Buddy kholo"
             background = android.graphics.drawable.GradientDrawable().apply { cornerRadius = UiKit.dp(ctx, 14).toFloat(); setColor(android.graphics.Color.argb(40, 168, 85, 247)); setStroke(UiKit.dp(ctx, 1), android.graphics.Color.argb(150, 168, 85, 247)) }
             setOnClickListener { DeskBuddyAndroid.open(ctx, speak = false) }; visibility = android.view.View.GONE }   // v2.1: Desk Buddy mode removed from the app (code kept, see TEST_REPORT)
         root.addView(buddyCard, 2, android.widget.LinearLayout.LayoutParams(-1, UiKit.dp(ctx, 44)).apply { setMargins(UiKit.dp(ctx, 12), UiKit.dp(ctx, 2), UiKit.dp(ctx, 12), UiKit.dp(ctx, 4)) })
@@ -393,7 +393,7 @@ class MainActivity : Activity() {
         logScroll.background = null
         (logScroll.layoutParams as? android.widget.LinearLayout.LayoutParams)?.let { it.setMargins(0, 0, 0, 0) }
         // quick chips (one tap = send) above the input
-        val chips = listOf(if (IshaBoss.on()) "Friday kya kar raha hai" else "Friday kaha hai", "App dark kar de", "Self check karo", "Kya kya kar sakte ho").map { t ->
+        val chips = listOf(if (IshaBoss.on()) "Karen kya kar raha hai" else "Karen kaha hai", "App dark kar de", "Self check karo", "Kya kya kar sakte ho").map { t ->
             UiKit.chip(ctx, t).apply { minHeight = UiKit.dp(ctx, 40); gravity = android.view.Gravity.CENTER_VERTICAL; setOnClickListener { Assistant.handleText(t, fromVoice = false) } } }
         chipsRow = android.widget.HorizontalScrollView(ctx).apply { isHorizontalScrollBarEnabled = false
             addView(android.widget.LinearLayout(ctx).apply { orientation = android.widget.LinearLayout.HORIZONTAL; setPadding(UiKit.dp(ctx, 10), 0, UiKit.dp(ctx, 10), 0)
@@ -407,7 +407,7 @@ class MainActivity : Activity() {
         mini = MusicUi.Mini(this).also { m -> root.addView(m.view, root.indexOfChild(inputRow), android.widget.LinearLayout.LayoutParams(-1, -2).apply { setMargins(UiKit.dp(ctx, 12), UiKit.dp(ctx, 4), UiKit.dp(ctx, 12), UiKit.dp(ctx, 4)) }) }
         // bottom: the wake ON/OFF pill under the input + mic
         wakePill = TextView(ctx).apply { gravity = android.view.Gravity.CENTER; textSize = 15f; typeface = android.graphics.Typeface.DEFAULT_BOLD
-            setPadding(UiKit.dp(ctx, 14), 0, UiKit.dp(ctx, 14), 0); contentDescription = "Friday bolke jagana on off"
+            setPadding(UiKit.dp(ctx, 14), 0, UiKit.dp(ctx, 14), 0); contentDescription = "Karen bolke jagana on off"
             setOnClickListener { toggleWake() } }
         root.addView(wakePill, root.indexOfChild(inputRow) + 1, android.widget.LinearLayout.LayoutParams(-1, UiKit.dp(ctx, 48)).apply {
             setMargins(UiKit.dp(ctx, 12), UiKit.dp(ctx, 2), UiKit.dp(ctx, 12), UiKit.dp(ctx, 8)) })
@@ -422,13 +422,13 @@ class MainActivity : Activity() {
                 if (!round) cornerRadius = UiKit.dp(ctx, 22).toFloat()
                 setColor(android.graphics.Color.argb(if (round) 90 else 40, 0, 229, 255)); setStroke(UiKit.dp(ctx, 2), android.graphics.Color.argb(170, 0, 229, 255)) }
             setOnClickListener { onTap() } }
-        barRow.addView(barBtn("SLEEP", "Friday ko sulao ya jagao", false) { toggleWake() }, android.widget.LinearLayout.LayoutParams(0, UiKit.dp(ctx, 44), 1f).apply { marginEnd = UiKit.dp(ctx, 6) })
+        barRow.addView(barBtn("SLEEP", "Karen ko sulao ya jagao", false) { toggleWake() }, android.widget.LinearLayout.LayoutParams(0, UiKit.dp(ctx, 44), 1f).apply { marginEnd = UiKit.dp(ctx, 6) })
         barRow.addView(barBtn("VISION", "Camera se dekho", false) { startActivity(Intent(ctx, CameraVisionActivity::class.java)) }, android.widget.LinearLayout.LayoutParams(0, UiKit.dp(ctx, 44), 1f).apply { marginEnd = UiKit.dp(ctx, 6) })
-        barRow.addView(barBtn("🎙", "Friday se bolo", true) { listen() }, android.widget.LinearLayout.LayoutParams(UiKit.dp(ctx, 68), UiKit.dp(ctx, 68)).apply { marginStart = UiKit.dp(ctx, 4); marginEnd = UiKit.dp(ctx, 4) })
+        barRow.addView(barBtn("🎙", "Karen se bolo", true) { listen() }, android.widget.LinearLayout.LayoutParams(UiKit.dp(ctx, 68), UiKit.dp(ctx, 68)).apply { marginStart = UiKit.dp(ctx, 4); marginEnd = UiKit.dp(ctx, 4) })
         barRow.addView(barBtn("HISTORY", "Purani baatein dekho", false) { logScroll.post { logScroll.fullScroll(View.FOCUS_UP) } }, android.widget.LinearLayout.LayoutParams(0, UiKit.dp(ctx, 44), 1f).apply { marginStart = UiKit.dp(ctx, 6) })
         root.addView(barRow, root.indexOfChild(wakePill) + 1, android.widget.LinearLayout.LayoutParams(-1, -2))
         root.addView(hidden)
-        input.hint = "Friday se bolo ya likho…"
+        input.hint = "Karen se bolo ya likho…"
         applyLook()
     }
 
@@ -442,7 +442,7 @@ class MainActivity : Activity() {
     private fun renderWake() {
         if (!::wakePill.isInitialized) return
         val on = WakeToggle.isOn()
-        wakePill.text = if (on) "🎙️  “Friday” bolke jagao    ●  ON" else "🎙️  “Friday” bolke jagao    ○  OFF"
+        wakePill.text = if (on) "🎙️  “Karen” bolke jagao    ●  ON" else "🎙️  “Karen” bolke jagao    ○  OFF"
         wakePill.setTextColor(if (on) UiKit.ON_ACCENT else HomeLook.text)
         wakePill.background = UiKit.bg(this, if (on) UiKit.OK else HomeLook.surface, 24, if (on) UiKit.OK else HomeLook.stroke, 1.5f)
         wakePill.textSize = HomeLook.sp(15f)
@@ -471,9 +471,9 @@ class MainActivity : Activity() {
         val p = Prefs.persona
         val (name, role, color, emoji) = if (ai != null) Quad(ai.name, ai.role.ifBlank { "Custom AI" }, ai.color or 0xFF000000.toInt(), ai.emoji)
             else when (p) {
-                Persona.FRIDAY -> Quad("Friday", "Video, YouTube, Insta", personaColor(p), "F")
-                Persona.EDITH -> Quad("Friday", if (IshaBoss.on()) "Boss · phone, baat-cheet, coding, video" else "Coding, website, app", personaColor(p), "E")
-                else -> Quad("Friday", if (IshaBoss.on()) "Coding · video · phone" else "Aapka main AI", personaColor(p), "J")
+                Persona.FRIDAY -> Quad("Karen", "Video, YouTube, Insta", personaColor(p), "F")
+                Persona.EDITH -> Quad("Karen", if (IshaBoss.on()) "Boss · phone, baat-cheet, coding, video" else "Coding, website, app", personaColor(p), "E")
+                else -> Quad("Karen", if (IshaBoss.on()) "Coding · video · phone" else "Aapka main AI", personaColor(p), "J")
             }
         headName.text = name; headName.setTextColor(color); headName.textSize = HomeLook.sp(22f)
         val listening = JarvisService.running && WakeToggle.isOn()
@@ -506,7 +506,7 @@ class MainActivity : Activity() {
         val c = android.widget.LinearLayout(this).apply { orientation = android.widget.LinearLayout.VERTICAL; gravity = android.view.Gravity.CENTER_HORIZONTAL; setPadding(0, UiKit.dp(context, 12), 0, 0) }
         val nm = Prefs.userName.ifBlank { "" }
         c.addView(TextView(this).apply { text = "Namaste${if (nm.isNotBlank()) " $nm" else ""} 👋"; textSize = HomeLook.sp(22f); setTextColor(HomeLook.text); typeface = android.graphics.Typeface.DEFAULT_BOLD; gravity = android.view.Gravity.CENTER })
-        c.addView(TextView(this).apply { text = "Bas bol ya likh. Jo bhi kaam ho, main sahi AI ko de dunga.\n“Friday kaha hai” bolo to control Friday ke paas.\nBaaki sab ⚙️ mein."; textSize = HomeLook.sp(15f); setTextColor(HomeLook.dim); gravity = android.view.Gravity.CENTER; setPadding(0, UiKit.dp(context, 6), 0, 0) })
+        c.addView(TextView(this).apply { text = "Bas bol ya likh. Jo bhi kaam ho, Karen khud sambhaal legi.\n“Karen” ya “Hey Karen” bolke jagao.\nBaaki sab ⚙️ mein."; textSize = HomeLook.sp(15f); setTextColor(HomeLook.dim); gravity = android.view.Gravity.CENTER; setPadding(0, UiKit.dp(context, 6), 0, 0) })
         if (Prefs.apiKey.isBlank()) c.addView(TextView(this).apply { text = "🔑 Gemini key abhi nahi daali — ⚙️ › Saari settings"; textSize = HomeLook.sp(14f); setTextColor(UiKit.ACCENT); gravity = android.view.Gravity.CENTER; setPadding(0, UiKit.dp(context, 10), 0, 0)
             setOnClickListener { KeyHome.open(this@MainActivity, "gemini") } })
         else if (Perms.missingAny(this) > 0) c.addView(TextView(this).apply { text = "🔐 ${Perms.missingAny(this@MainActivity)} permission baaki — tap karo"; textSize = HomeLook.sp(14f); setTextColor(UiKit.ACCENT); gravity = android.view.Gravity.CENTER; setPadding(0, UiKit.dp(context, 10), 0, 0)
@@ -515,7 +515,7 @@ class MainActivity : Activity() {
     }
 
     private fun whoColor(who: String): Int = when (IshaAlias.shownTag(who).uppercase(Locale.ROOT)) {
-        "JARVIS", "FRIDAY", "ISHA", "EDITH", "FRIDAY" -> personaColor(Persona.JARVIS)
+        "Karen", "Karen", "Karen", "Karen", "Karen" -> personaColor(Persona.JARVIS)
         else -> try { AiStore.all().firstOrNull { it.name.equals(who, true) }?.color?.or(0xFF000000.toInt()) } catch (_: Throwable) { null } ?: UiKit.ACCENT
     }
 
@@ -570,9 +570,9 @@ class MainActivity : Activity() {
         showIntroStep(0)
     }
     private val INTRO = listOf(
-        Triple("💜", "App khulte hi Friday", "Ye aapki main AI aur boss hai. Jo bhi kaam bolo ya likho, wo sahi AI (Friday / aapki AI) ko de degi."),
-        Triple("🧩", "“Ek website bana” bolo", "Friday Friday ko de degi, kaam background mein chalega. Ready hote hi Friday batayegi, “open karo” bolo."),
-        Triple("⚙️", "Baaki sab ek jagah", "Upar kone ka ⚙️: saare features aur settings. Ya bas bolo: “Friday studio khol”, “app dark kar de”."))
+        Triple("💜", "App khulte hi Karen", "Ye aapki main AI aur boss hai. Jo bhi kaam bolo ya likho, wo sahi AI (Karen / aapki AI) ko de degi."),
+        Triple("🧩", "“Ek website bana” bolo", "Karen ko de degi, kaam background mein chalega. Ready hote hi Karen batayegi, “open karo” bolo."),
+        Triple("⚙️", "Baaki sab ek jagah", "Upar kone ka ⚙️: saare features aur settings. Ya bas bolo: “Karen studio khol”, “app dark kar de”."))
     private fun showIntroStep(i: Int) {
         val frame = chatPanel.parent as? android.widget.FrameLayout ?: return
         introLayer?.let { frame.removeView(it) }
@@ -581,7 +581,7 @@ class MainActivity : Activity() {
         val card = UiKit.column(ctx, 20, 18).apply { background = UiKit.bg(ctx, UiKit.SURFACE, 24, UiKit.STROKE2, 1.5f) }
         val s = INTRO[i]
         card.addView(UiKit.text(ctx, s.first, 56f).apply { gravity = android.view.Gravity.CENTER })
-        card.addView(UiKit.text(ctx, "NAYA SIMPLE Friday · ${i + 1}/3", 13f, UiKit.ACCENT, bold = true).apply { gravity = android.view.Gravity.CENTER; letterSpacing = 0.08f; setPadding(0, UiKit.dp(ctx, 8), 0, 0) })
+        card.addView(UiKit.text(ctx, "NAYA SIMPLE Karen · ${i + 1}/3", 13f, UiKit.ACCENT, bold = true).apply { gravity = android.view.Gravity.CENTER; letterSpacing = 0.08f; setPadding(0, UiKit.dp(ctx, 8), 0, 0) })
         card.addView(UiKit.text(ctx, s.second, 22f, UiKit.TEXT, black = true).apply { gravity = android.view.Gravity.CENTER })
         card.addView(UiKit.text(ctx, s.third, 15f, UiKit.DIM).apply { gravity = android.view.Gravity.CENTER; setPadding(0, UiKit.dp(ctx, 6), 0, UiKit.dp(ctx, 14)) })
         fun done() { Prefs.v124IntroSeen = true; frame.removeView(layer); introLayer = null }
@@ -631,7 +631,7 @@ class MainActivity : Activity() {
         syncingSwitch = true; wakeSwitch.isChecked = on; syncingSwitch = false
         val parts = ArrayList<String>()
         parts.add(if (on) "ONLINE" else "STANDBY")
-        if (on && Prefs.wakeWord) parts.add("WAKE:Friday")
+        if (on && Prefs.wakeWord) parts.add("WAKE:Karen")
         if (on && Prefs.shake) parts.add("SHAKE")
         parts.add(if (Prefs.apiKey.isNotBlank()) "AI:OK" else "AI:NO KEY")
         parts.add(if (Perms.a11yEnabled(this)) "SCREEN:OK" else "SCREEN:OFF")
@@ -645,8 +645,8 @@ class MainActivity : Activity() {
     private fun renderState(s: JState) {
         face.state(s)
         stateText.text = when (s) {
-            JState.IDLE -> if (JarvisService.running && Prefs.wakeWord) (if (Persona.isFriday) "◦ SAY “Friday” OR “Friday”" else if (Persona.isEdith) "◦ SAY “Friday” OR “Friday”" else "◦ SAY “Friday” OR “Friday”") else (if (Prefs.faceMode) "◦ TAP FACE OR MIC" else "◦ TAP ORB OR MIC")
-            JState.WAKE -> "◦ WAITING FOR “Friday”"
+            JState.IDLE -> if (JarvisService.running && Prefs.wakeWord) (if (Persona.isFriday) "◦ SAY “Karen” / “Hey Karen”" else if (Persona.isEdith) "◦ SAY “Karen” / “Hey Karen”" else "◦ SAY “Karen” / “Hey Karen”") else (if (Prefs.faceMode) "◦ TAP FACE OR MIC" else "◦ TAP ORB OR MIC")
+            JState.WAKE -> "◦ WAITING FOR “Karen”"
             JState.LISTENING -> "● LISTENING…"
             JState.THINKING -> "◆ THINKING…"
             JState.SPEAKING -> "◉ SPEAKING"
@@ -657,7 +657,7 @@ class MainActivity : Activity() {
     private fun renderAllLog() {
         logText.text = ""
         if (Assistant.log.isEmpty()) {
-            appendLog(LogEntry("SYS", "Systems ready. Mic dabao ya bolo \"Friday\". Try: \"YouTube kholo\", \"torch on\", \"aaj ka mausam\", \"news sunao\"."))
+            appendLog(LogEntry("SYS", "Systems ready. Mic dabao ya bolo \"Karen\". Try: \"YouTube kholo\", \"torch on\", \"aaj ka mausam\", \"news sunao\"."))
         }
         Assistant.log.forEach { appendLog(it) }
         scrollLog()
@@ -670,7 +670,7 @@ class MainActivity : Activity() {
         val sb = SpannableStringBuilder()
         val (tag, color) = when (IshaAlias.shownTag(e.who).uppercase(Locale.ROOT)) {
             "YOU" -> "YOU" to getColor(R.color.text)
-            "JARVIS", "FRIDAY", "ISHA", "EDITH" -> "Friday" to getColor(R.color.cyan)
+            "Karen", "Karen", "Karen", "Karen" -> "Karen" to getColor(R.color.cyan)
             else -> "SYS" to getColor(R.color.text_dim)
         }
         val head = "[${logTime.format(Date(e.time))}] $tag › "

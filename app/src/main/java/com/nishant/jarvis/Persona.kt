@@ -20,11 +20,11 @@ object Persona {
     val isEdith: Boolean get() = cur == EDITH
     /** FRIDAY and EDITH are female (verb forms in replies). */
     val isFemale: Boolean get() = isFriday || isEdith
-    val name: String get() = "Friday"   // v0.4.0: one visible AI
-    val title: String get() = "Friday"   // v0.4.0: one AI, named Friday
+    val name: String get() = "Karen"   // v0.4.0: one visible AI
+    val title: String get() = "Karen"   // v0.4.0: one AI, named Friday
 
     /** Edge voice for the active persona. */
-    fun voice(): String = when { isFriday -> Prefs.fridayVoice; isEdith -> Prefs.edithVoice; else -> Prefs.naturalVoice }
+    fun voice(): String = Prefs.edithVoice   // v1.68: one voice (Karen)
 
     // palette: [main, secondary, light, deep]
     val accent: Int get() = customColor() ?: when { isFriday -> Color.rgb(255, 138, 61); isEdith -> Color.rgb(168, 85, 247); else -> Color.rgb(0, 229, 255) }
@@ -41,7 +41,7 @@ object Persona {
     var listener: ((String) -> Unit)? = null
 
     /** v2.1: ISHA is the only assistant. Old JARVIS / FRIDAY values (saved prefs, wake words, routing) read as ISHA. */
-    fun unify(p: String): String = if (p == JARVIS || p == FRIDAY) EDITH else p
+    fun unify(p: String): String = if (p == JARVIS || p == FRIDAY || p == "karen" || p == "isha") EDITH else p
 
     fun set(who0: String) {
         val who = unify(who0)
@@ -55,7 +55,7 @@ object Persona {
      *  leaves the screen — JARVIS / FRIDAY get the job behind her. His own explicit picks (persona chips) still use [set]. */
     fun route(who0: String) {
         val who = unify(who0)
-        if (who != EDITH && IshaBoss.active()) { try { Assistant.addLog("SYS", "💜 Friday boss: ${PersonaOwner.display(who)} kaam ho raha hai") } catch (_: Throwable) {}; return }
+        if (who != EDITH && IshaBoss.active()) { try { Assistant.addLog("SYS", "💜 Karen boss: ${PersonaOwner.display(who)} kaam ho raha hai") } catch (_: Throwable) {}; return }
         set(who)
     }
 
@@ -69,11 +69,10 @@ object Persona {
     /** v1.63 EDITH ka andaaz (his "sassy, playful, thodi naughty"): young Indian girl, natural Hinglish, teasing — fun, never romantic/sexual; short replies. */
     const val EDITH_VIBE = "Andaaz: young Indian ladki, natural Hinglish, playful, teasing, sassy aur confident, thodi naughty masti wali (mazaak, chhed-chhaad — kabhi romantic ya sexual nahi). Jawab chhote rakho (1-2 line), jab tak wo detail na maange."
 
-    fun basePromptLine(p: String): String = if (p == EDITH && IshaBoss.on()) IshaBossCore.BOSS_PROMPT   // v1.67 ISHA = boss
-    else if (p == JARVIS && IshaBoss.on()) IshaBossCore.CODER_PROMPT
-    else if (p == EDITH)
-        "Tum Friday ho: Nishant ki ek hi AI assistant (female, sharp, friendly, thodi nerdy). General sawaal, chat, WhatsApp, calls, music, apps, video, websites aur code — sab tumhara kaam hai, aur har baat tum khud sambhaalti ho. Apne aap ko Friday bolo. Female verb forms use karo (main kar rahi hoon). " + EDITH_VIBE
-    else if (p == FRIDAY)
-        "Tum abhi Friday ho: Nishant ki YouTube manager (female, confident, friendly, thodi witty). Video editing, Shorts, titles, hooks, YouTube growth tumhara kaam hai. Apne aap ko Friday bolo, Friday nahi. Female verb forms use karo (main karti hoon, bata rahi hoon)."
-    else ""
+    /** v1.68 Karen: ONE assistant. Every internal owner id (jarvis / friday / edith) reads the same Karen line. */
+    const val KAREN_PROMPT = "Tum Karen ho: Nishant ki ek hi AI assistant (female, sharp, friendly, thodi nerdy). General sawaal, chat, WhatsApp, calls, music, apps, " +
+        "video editing, YouTube/Instagram content, websites, apps aur code — sab tumhara kaam hai, aur har baat tum khud sambhaalti ho. Koi aur assistant nahi hai. " +
+        "Apne aap ko Karen bolo. Female verb forms use karo (main kar rahi hoon)."
+    fun basePromptLine(p: String): String = if (IshaBoss.on()) IshaBossCore.BOSS_PROMPT   // boss mode is Karen's
+    else KAREN_PROMPT + " " + EDITH_VIBE
 }

@@ -56,43 +56,43 @@ object SelfCheck {
             fix = { a -> a.startActivity(Intent(a, SettingsActivity::class.java)) })
         val nm = c.getSystemService(NotificationManager::class.java)
         out += Item("Permissions", "Notifications", nm?.areNotificationsEnabled() == true && (Build.VERSION.SDK_INT < 33 || granted(c, Manifest.permission.POST_NOTIFICATIONS)),
-            "Reminder, alarm, Remote Friday, video export ki khabar", "Allow karo",
+            "Reminder, alarm, Remote Karen, video export ki khabar", "Allow karo",
             fix = if (Build.VERSION.SDK_INT >= 33 && !granted(c, Manifest.permission.POST_NOTIFICATIONS)) ask(Manifest.permission.POST_NOTIFICATIONS)
                 else { a: Activity -> try { a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) } catch (_: Exception) { a.startActivity(Perms.appDetails(a)) } })
         // v1.28: does every AI reach the app's features? (same list as the unit test)
         try {
             val rows = CapabilityTest.run(); val ok = rows.count { it.ok }
             out += Item("AI", "Capability test: AI features use karta hai", ok * 100 >= 95 * rows.size,
-                "$ok/${rows.size} Hinglish sawaal sahi feature pe gaye (Friday, score, news, links)." + rows.filter { !it.ok }.take(3).joinToString("") { "\n❌ \"${it.case.text}\" → ${it.got}" })
+                "$ok/${rows.size} Hinglish sawaal sahi feature pe gaye (Karen, score, news, links)." + rows.filter { !it.ok }.take(3).joinToString("") { "\n❌ \"${it.case.text}\" → ${it.got}" })
         } catch (_: Throwable) {}
-        out += Item("Permissions", "Microphone", granted(c, Manifest.permission.RECORD_AUDIO), "\"Friday\" bolna, voice commands", "Allow karo", fix = ask(Manifest.permission.RECORD_AUDIO))
+        out += Item("Permissions", "Microphone", granted(c, Manifest.permission.RECORD_AUDIO), "\"Karen\" bolna, voice commands", "Allow karo", fix = ask(Manifest.permission.RECORD_AUDIO))
         out += Item("Permissions", "Camera", granted(c, Manifest.permission.CAMERA), "📷 Photo se poocho ka Camera button", "Allow karo", fix = ask(Manifest.permission.CAMERA))
         out += Item("Permissions", "Contacts", granted(c, Manifest.permission.READ_CONTACTS), "\"Rahul ko call karo\", WhatsApp message", "Allow karo", fix = ask(Manifest.permission.READ_CONTACTS))
         out += Item("Permissions", "Phone call", granted(c, Manifest.permission.CALL_PHONE), "Seedha call lagana", "Allow karo", fix = ask(Manifest.permission.CALL_PHONE))
-        out += Item("Permissions", "Call log", granted(c, Manifest.permission.READ_CALL_LOG), "\"missed calls\" (Remote Friday)", "Allow karo", optional = true, fix = ask(Manifest.permission.READ_CALL_LOG))
+        out += Item("Permissions", "Call log", granted(c, Manifest.permission.READ_CALL_LOG), "\"missed calls\" (Remote Karen)", "Allow karo", optional = true, fix = ask(Manifest.permission.READ_CALL_LOG))
         val fine = granted(c, Manifest.permission.ACCESS_FINE_LOCATION)
         out += Item("Location", "Precise location", fine, "Mausam, Trip Planner start, Remote 'location'", "Allow karo",
             fix = ask(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         out += Item("Location", "Location \"Allow all the time\"", granted(c, Manifest.permission.ACCESS_BACKGROUND_LOCATION),
-            "Phone lock ho tab bhi Remote Friday location bhej sake. Settings mein \"Allow all the time\" chuno", "Kholo", optional = !RemoteState.on(c),
+            "Phone lock ho tab bhi Remote Karen location bhej sake. Settings mein \"Allow all the time\" chuno", "Kholo", optional = !RemoteState.on(c),
             fix = if (fine) ask(Manifest.permission.ACCESS_BACKGROUND_LOCATION) else ask(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         out += Item("Location", "Phone ki Location ON", Compat.locationOn(c.getSystemService(android.location.LocationManager::class.java)), "GPS band ho to location nahi milegi", "Location kholo", fix = open(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
         val remote = RemoteState.on(c)
-        out += Item("Remote Friday", "Remote Friday ON (PIN set)", remote, if (remote) "WhatsApp/SMS commands sun raha hai" else "Band hai. Settings › 📡 Remote Friday mein PIN set karke ON karo", "Kholo", optional = true,
+        out += Item("Remote Karen", "Remote Karen ON (PIN set)", remote, if (remote) "WhatsApp/SMS commands sun raha hai" else "Band hai. Settings › 📡 Remote Karen mein PIN set karke ON karo", "Kholo", optional = true,
             fix = { a -> a.startActivity(Intent(a, RemoteActivity::class.java)) })
-        out += Item("Remote Friday", "Notification access", JarvisNotifListener.enabled(c), "WhatsApp msg padhna/reply (Remote Friday, 'notifications padho')", "Allow karo", optional = !remote,
+        out += Item("Remote Karen", "Notification access", JarvisNotifListener.enabled(c), "WhatsApp msg padhna/reply (Remote Karen, 'notifications padho')", "Allow karo", optional = !remote,
             fix = open("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"))
-        out += Item("Remote Friday", "SMS padhna + bhejna", granted(c, Manifest.permission.RECEIVE_SMS) && granted(c, Manifest.permission.SEND_SMS), "Bina internet SMS se commands", "Allow karo", optional = !remote,
+        out += Item("Remote Karen", "SMS padhna + bhejna", granted(c, Manifest.permission.RECEIVE_SMS) && granted(c, Manifest.permission.SEND_SMS), "Bina internet SMS se commands", "Allow karo", optional = !remote,
             fix = ask(Manifest.permission.RECEIVE_SMS, Manifest.permission.SEND_SMS))
         val pm = c.getSystemService(PowerManager::class.java)
         out += Item("Background", "Battery: Unrestricted", pm?.isIgnoringBatteryOptimizations(c.packageName) == true,
-            "Samsung Friday ko sula na de. Settings › Battery › Background usage limits › Never sleeping apps mein bhi Friday daalo", "Fix karo",
+            "Samsung Karen ko sula na de. Settings › Battery › Background usage limits › Never sleeping apps mein bhi Karen daalo", "Fix karo",
             fix = { a -> try { a.startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + a.packageName))) } catch (_: Exception) { a.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) } })
         out += Item("Background", "Exact alarms", Compat.canExact(c), "Reminder/alarm time pe bajna (warna kuch minute late)", "Allow karo",
             fix = if (Build.VERSION.SDK_INT >= 31) open(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, true) else null)
-        out += Item("Screen", "Accessibility: Friday Screen Control", Perms.a11yEnabled(c), "Tap/scroll/type, WhatsApp auto-send. Samsung: App info › ⋮ › Allow restricted settings pehle", "Kholo",
+        out += Item("Screen", "Accessibility: Karen Screen Control", Perms.a11yEnabled(c), "Tap/scroll/type, WhatsApp auto-send. Samsung: App info › ⋮ › Allow restricted settings pehle", "Kholo",
             fix = open(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        out += Item("Screen", "Display over other apps", Settings.canDrawOverlays(c), "Floating Friday / overlay character", "Allow karo", fix = open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, true))
+        out += Item("Screen", "Display over other apps", Settings.canDrawOverlays(c), "Floating Karen / overlay character", "Allow karo", fix = open(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, true))
         if (Build.VERSION.SDK_INT >= 34) out += Item("Screen", "Full-screen alert", nm?.canUseFullScreenIntent() == true, "Lost mode / alarm lock screen pe dikhe", "Allow karo", optional = !remote,
             fix = open(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, true))
         // v1.23: "Editor test" — renders a 3 s sample through the multi-clip editor (Media3 + H.264/AAC encoders) on THIS phone
@@ -109,7 +109,7 @@ object SelfCheck {
         return try {
             val c = URL(p.url).openConnection() as HttpURLConnection
             c.connectTimeout = timeoutMs; c.readTimeout = timeoutMs * 3
-            c.setRequestProperty("User-Agent", "Friday-Android/1.20 (self-check)")
+            c.setRequestProperty("User-Agent", "Karen-Android/1.20 (self-check)")
             p.headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
             try {
                 val code = c.responseCode
@@ -149,7 +149,7 @@ object SelfCheck {
 
     /** Plain-text report for WhatsApp. */
     fun report(items: List<Item>): String {
-        val sb = StringBuilder("Friday v${AppVersion.NAME} Self-check (${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE})\n")
+        val sb = StringBuilder("Karen v${AppVersion.NAME} Self-check (${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE})\n")
         val bad = items.filter { it.ok == false && !it.optional }
         sb.append(if (bad.isEmpty()) "Sab zaroori cheezein ✅\n" else "${bad.size} cheez fail ❌\n")
         for (i in items) sb.append(when (i.ok) { true -> "✅"; false -> if (i.optional) "➖" else "❌"; null -> "⏳" }).append(' ').append(i.title).append(" — ").append(i.detail).append('\n')
@@ -235,7 +235,7 @@ class SelfCheckActivity : Activity() {
 
     private fun copyReport() {
         val text = SelfCheck.report(items)
-        try { getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Friday self-check", text)) } catch (_: Exception) {}
+        try { getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Karen self-check", text)) } catch (_: Exception) {}
         Toast.makeText(this, "Report copy ho gaya, WhatsApp pe paste karo", Toast.LENGTH_SHORT).show()
         try { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Report bhejo")) } catch (_: Exception) {}
     }

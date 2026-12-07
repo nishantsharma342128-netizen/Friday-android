@@ -50,9 +50,9 @@ object EdgeTts {
 
     /** id -> label (Hinglish-friendly) for the Settings picker. */
     val VOICES = listOf(
-        "boss:ava" to "★ Ava Boss (Hindi + English, female, confident) — Friday default",
+        "boss:ava" to "★ Ava Boss (Hindi + English, female, confident) — Karen default",
         "boss:swara" to "Swara Boss (Hindi/Hinglish, female, confident)",
-        "boss:emma" to "Emma Boss (Hindi + English, female) — Friday ★",
+        "boss:emma" to "Emma Boss (Hindi + English, female) — Karen ★",
         "hi-IN-MadhurNeural" to "Madhur (Hindi/Hinglish, male) ★",
         "en-IN-PrabhatNeural" to "Prabhat (Indian English, male)",
         "hi-IN-SwaraNeural" to "Swara (Hindi/Hinglish, female)",
@@ -62,9 +62,9 @@ object EdgeTts {
         "en-US-AndrewMultilingualNeural" to "1 · Andrew (Hindi + English, male)",
         "en-US-BrianMultilingualNeural" to "2 · Brian (Hindi + English, male)",
         "en-AU-WilliamMultilingualNeural" to "3 · William (Hindi + English, male)",
-        "en-GB-RyanNeural" to "4 · Ryan — Friday British (English only)",
-        "en-GB-ThomasNeural" to "5 · Thomas — Friday British (English only)",
-        "en-US-AvaMultilingualNeural" to "6 · Ava (Hindi + English, female) — Friday ★"
+        "en-GB-RyanNeural" to "4 · Ryan — Karen British (English only)",
+        "en-GB-ThomasNeural" to "5 · Thomas — Karen British (English only)",
+        "en-US-AvaMultilingualNeural" to "6 · Ava (Hindi + English, female) — Karen ★"
     )
 
     /** v1.4: "voice 1..6" = the numbered samples he heard. */

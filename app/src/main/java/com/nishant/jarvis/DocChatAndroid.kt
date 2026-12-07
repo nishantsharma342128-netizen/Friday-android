@@ -196,7 +196,7 @@ class DocChatActivity : Activity() {
         meta = null
         val c = body; c.removeAllViews(); footer.removeAllViews()
         c.addView(UiKit.appBar(this, "📄 PDF se baat", { finish() }))
-        c.addView(UiKit.helper(this, "Koi bhi PDF, notes (.txt/.md), Word (.docx) ya web page daalo — phir sawaal poocho. Friday sirf sahi pages padh ke jawab dega, page number ke saath (\"page 12 pe\")."))
+        c.addView(UiKit.helper(this, "Koi bhi PDF, notes (.txt/.md), Word (.docx) ya web page daalo — phir sawaal poocho. Karen sirf sahi pages padh ke jawab dega, page number ke saath (\"page 12 pe\")."))
         busy?.let { c.addView(UiKit.box(this).apply { addView(UiKit.label(this@DocChatActivity, "⏳ $it")) }) }
         val docs = DocStore.list(this)
         c.addView(UiKit.section(this, if (docs.isEmpty()) "Abhi koi document nahi" else "Mere documents (${docs.size})"))
@@ -207,7 +207,7 @@ class DocChatActivity : Activity() {
             })
         }
         c.addView(UiKit.section(this, "Kaise kaam karta hai"))
-        c.addView(UiKit.helper(this, "1. File ke pages padh ke chhote tukde (har tukde pe page number)\n2. Tumhare sawaal se milte 6 tukde dhoondhe (offline search hamesha; Gemini key ho to AI search bhi)\n3. Gemini sirf un tukdon se jawab likhe, page number ke saath\nKey/internet nahi? Sabse milte hisse page number ke saath dikha dega.\nShare → \"Friday: PDF se baat\" se bhi daal sakte ho."))
+        c.addView(UiKit.helper(this, "1. File ke pages padh ke chhote tukde (har tukde pe page number)\n2. Tumhare sawaal se milte 6 tukde dhoondhe (offline search hamesha; Gemini key ho to AI search bhi)\n3. Gemini sirf un tukdon se jawab likhe, page number ke saath\nKey/internet nahi? Sabse milte hisse page number ke saath dikha dega.\nShare → \"Karen: PDF se baat\" se bhi daal sakte ho."))
         footer.addView(UiKit.primary(this, "📂 PDF / file chuno") { pick() })
     }
 
@@ -286,7 +286,7 @@ class DocChatActivity : Activity() {
         val me = who == "you"
         setPadding(UiKit.dp(context, 12), UiKit.dp(context, 10), UiKit.dp(context, 12), UiKit.dp(context, 10))
         background = UiKit.bg(context, if (me) UiKit.SURFACE2 else UiKit.SURFACE, 14)
-        addView(UiKit.text(context, (if (me) "Tum" else "Friday"), 12f, if (me) UiKit.DIM else UiKit.ACCENT, bold = true))
+        addView(UiKit.text(context, (if (me) "Tum" else "Karen"), 12f, if (me) UiKit.DIM else UiKit.ACCENT, bold = true))
         addView(UiKit.text(context, text, 15f).apply { setTextIsSelectable(true) })
         if (pages.isNotEmpty()) addView(UiKit.chips(context, pages.take(8).map { p -> UiKit.chip(context, "📄 page $p").apply { setOnClickListener { showPage(p) } } }))
         layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = UiKit.dp(context, 8); if (me) marginStart = UiKit.dp(context, 40) else marginEnd = UiKit.dp(context, 20) }

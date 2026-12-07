@@ -124,7 +124,7 @@ object SceneCompose {
         Regex("([a-z0-9]+) (?:ka |ki |wala |wali )?(?:logo|naam|name|text)").find(p)?.groupValues?.get(1)?.let { w ->
             if (w !in setOf("ek", "a", "floating", "3d", "bada", "chhota", "glowing", "mera", "apna", "the", "my")) return w.uppercase() }
         Regex("(?:logo|naam|name|text) ([a-z0-9]+)").find(p)?.groupValues?.get(1)?.let { w -> if (w !in setOf("ka", "ki", "ke", "banao", "bana", "wala", "do", "hai", "mein", "me")) return w.uppercase() }
-        return "Friday"
+        return "Karen"
     }
     private fun colorNear(prompt: String, word: String): String? {
         val p = SceneCatalog.norm(prompt).split(' '); val i = p.indexOfFirst { it == word.split(' ').first() }

@@ -52,11 +52,11 @@ object BuildSheet {
     fun blocks(d: Design): List<Block> {
         val b = ArrayList<Block>()
         b += Block("h1", "${d.title}")
-        b += Block("p", "Friday Build Sheet · ${d.board} · ${d.parts.size} parts · ${DesignText.rupees(d.totalMin)}–${DesignText.rupees(d.totalMax)} (approx)")
+        b += Block("p", "Karen Build Sheet · ${d.board} · ${d.parts.size} parts · ${DesignText.rupees(d.totalMin)}–${DesignText.rupees(d.totalMax)} (approx)")
         b += Block("h2", "1. Parts list")
         b += Block("head", "", listOf("#", "Part", "Qty", "Price (₹, approx)", "Kaam"))
         d.parts.forEachIndexed { i, p -> b += Block("row", "", listOf("${i + 1}", p.name, "${p.qty}", if (p.inrMax == 0) "kit mein" else "${p.inrMin * p.qty}–${p.inrMax * p.qty}", p.role)) }
-        b += Block("p", "Kul (estimate): ${DesignText.rupees(d.totalMin)}–${DesignText.rupees(d.totalMax)}. Kharidne ke links: Robu.in / Amazon.in / Flipkart pe part ka naam search karo (Friday: \"parts kahan milenge\").")
+        b += Block("p", "Kul (estimate): ${DesignText.rupees(d.totalMin)}–${DesignText.rupees(d.totalMax)}. Kharidne ke links: Robu.in / Amazon.in / Flipkart pe part ka naam search karo (Karen: \"parts kahan milenge\").")
         b += Block("h2", "2. Wiring")
         DesignText.wiringList(d).lines().filter { it.isNotBlank() }.forEach { b += Block("p", it) }
         b += Block("h2", "3. Build steps")
@@ -98,7 +98,7 @@ object BuildSheet {
         val width = (W - 2 * M).toFloat()
         var n = 0; var c: Canvas = page(n); var y = M.toFloat()
         fun newPage() { n++; c = page(n); y = M.toFloat() }
-        fun footer() = c.drawText("Friday · Friday — $title · page ${n + 1}", M.toFloat(), (H - 18).toFloat(), foot)
+        fun footer() = c.drawText("Karen — $title · page ${n + 1}", M.toFloat(), (H - 18).toFloat(), foot)
         fun need(h: Float) { if (y + h > H - M) { footer(); newPage() } }
         var rowI = 0
         for (b in blocks) when (b.kind) {
@@ -183,7 +183,7 @@ object EdithGadget {
         if (tpl != null) return DesignTemplates.build(tpl)
         return DesignStore.current(ctx)
     }
-    private fun copy(ctx: Context, s: String) = try { android.os.Handler(android.os.Looper.getMainLooper()).post { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday parts", s)) } catch (_: Throwable) {} } } catch (_: Throwable) {}
+    private fun copy(ctx: Context, s: String) = try { android.os.Handler(android.os.Looper.getMainLooper()).post { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen parts", s)) } catch (_: Throwable) {} } } catch (_: Throwable) {}
     private const val NONE = "🤖 Abhi koi gadget design nahi hai. Pehle bolo jaise \"smart dustbin design karo\" ya \"line follower robot banao\", phir \"iske parts kahan milenge\"."
 
     fun shop(ctx: Context, idea: String?): HfResults.R {
@@ -198,8 +198,8 @@ object EdithGadget {
         val (f, pages) = BuildSheet.write(ctx, d)
         val saved = try { PublicFiles.saveDownload(ctx, f, f.name, "application/pdf") } catch (_: Throwable) { false }
         if (share) try { PowerPack.shareFile(ctx, f) } catch (_: Throwable) {} else try { PowerPack.openFile(ctx, f) } catch (_: Throwable) {}
-        val where = if (saved) "Download/Friday/${f.name}" else f.name
+        val where = if (saved) "Download/Karen/${f.name}" else f.name
         return HandsFree.show(if (share) "design_pdf_share" else "design_pdf", "📄 ${d.title} — build sheet PDF ($pages page): parts table + daam, wiring, steps, code.\n💾 $where" + if (share) "\n📤 Share sheet khula — app chuno." else "\n📤 Bhejna ho to bolo \"build sheet share karo\".",
-            if (share) "Build sheet PDF ready, share sheet khol diya." else "Build sheet PDF ban gayi, $pages page. Download Friday folder mein hai.", mapOf("title" to d.title, "file" to f.absolutePath, "pages" to pages.toString()))
+            if (share) "Build sheet PDF ready, share sheet khol diya." else "Build sheet PDF ban gayi, $pages page. Download Karen folder mein hai.", mapOf("title" to d.title, "file" to f.absolutePath, "pages" to pages.toString()))
     }
 }

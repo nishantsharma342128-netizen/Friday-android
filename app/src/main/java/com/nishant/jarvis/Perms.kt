@@ -39,9 +39,9 @@ object Perms {
     fun appDetails(ctx: Context) = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + ctx.packageName))
 
     val steps: List<Step> = buildList {
-        add(Step("Microphone", "Aapki awaaz sunne ke liye (wake word \"Friday\" aur commands).", true,
+        add(Step("Microphone", "Aapki awaaz sunne ke liye (wake word \"Karen\" aur commands).", true,
             { has(it, Manifest.permission.RECORD_AUDIO) }, arrayOf(Manifest.permission.RECORD_AUDIO)))
-        if (Build.VERSION.SDK_INT >= 33) add(Step("Notifications", "\"Friday online\" notification dikhane ke liye, isse background mein zinda rehta hai.", true,
+        if (Build.VERSION.SDK_INT >= 33) add(Step("Notifications", "\"Karen online\" notification dikhane ke liye, isse background mein zinda rehta hai.", true,
             { has(it, Manifest.permission.POST_NOTIFICATIONS) }, arrayOf(Manifest.permission.POST_NOTIFICATIONS)))
         add(Step("Contacts", "\"Rahul ko call karo\" / WhatsApp message ke liye naam se number dhoondhna.", false,
             { has(it, Manifest.permission.READ_CONTACTS) }, arrayOf(Manifest.permission.READ_CONTACTS)))
@@ -49,18 +49,18 @@ object Perms {
             { has(it, Manifest.permission.CALL_PHONE) }, arrayOf(Manifest.permission.CALL_PHONE)))
         add(Step("Location (approx)", "Aapke area ka mausam batane ke liye. Chaho toh skip karke Settings mein city likh do.", false,
             { has(it, Manifest.permission.ACCESS_COARSE_LOCATION) }, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION)))
-        add(Step("Accessibility: Friday Screen Control", "Screen pe tap/scroll/type, screenshot, home/back, lock screen, WhatsApp auto-send aur background se apps kholne ke liye.", true,
+        add(Step("Accessibility: Karen Screen Control", "Screen pe tap/scroll/type, screenshot, home/back, lock screen, WhatsApp auto-send aur background se apps kholne ke liye.", true,
             { a11yEnabled(it) }, null, { Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
-            "Samsung pe pehle \"Restricted setting\" aa sakta hai: niche wala \"App info\" button dabao → upar right ⋮ → \"Allow restricted settings\" → phir yahan wapas aake Accessibility kholo → Installed apps → Friday Screen Control → On."))
-        add(Step("Display over other apps", "Floating Friday orb aur background se apps kholne ke liye.", false,
+            "Samsung pe pehle \"Restricted setting\" aa sakta hai: niche wala \"App info\" button dabao → upar right ⋮ → \"Allow restricted settings\" → phir yahan wapas aake Accessibility kholo → Installed apps → Karen Screen Control → On."))
+        add(Step("Display over other apps", "Floating Karen orb aur background se apps kholne ke liye.", false,
             { Settings.canDrawOverlays(it) }, null, { Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + it.packageName)) }))
         add(Step("Modify system settings", "Voice se brightness kam/zyada karne ke liye.", false,
             { Settings.System.canWrite(it) }, null, { Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:" + it.packageName)) }))
-        add(Step("Battery: Unrestricted", "Samsung background apps band kar deta hai. Isse \"Friday\" wake word chalta rahega.", true,
+        add(Step("Battery: Unrestricted", "Samsung background apps band kar deta hai. Isse \"Karen\" wake word chalta rahega.", true,
             { batteryExempt(it) }, null,
             { @Suppress("BatteryLife") Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + it.packageName)) },
-            "Extra (Samsung): App info → Battery → \"Unrestricted\" choose karo, aur Settings → Battery → Background usage limits → \"Never auto sleeping apps\" mein Friday add karo."))
-        add(Step("Gemini API key (AI answers)", "Free key: 1) aistudio.google.com/apikey kholo  2) Google se sign in → \"Create API key\"  3) Key copy karke Friday Settings mein paste karo.", false,
+            "Extra (Samsung): App info → Battery → \"Unrestricted\" choose karo, aur Settings → Battery → Background usage limits → \"Never auto sleeping apps\" mein Karen add karo."))
+        add(Step("Gemini API key (AI answers)", "Free key: 1) aistudio.google.com/apikey kholo  2) Google se sign in → \"Create API key\"  3) Key copy karke Karen Settings mein paste karo.", false,
             { Prefs.apiKey.isNotBlank() }, null, { Intent(it, SettingsActivity::class.java) }))
     }
 

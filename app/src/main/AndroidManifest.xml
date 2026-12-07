@@ -186,7 +186,7 @@
         <activity
             android:name=".LinkShareActivity"
             android:exported="true"
-            android:label="Friday: link samjho"
+            android:label="Karen: link samjho"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
@@ -197,7 +197,7 @@
         </activity>
         <!-- v1.49 EDITH Repo AI: share a GitHub link (or an Insta reel whose caption has one) → "EDITH: repo samjho" -->
         <activity android:name=".AutoManageActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".RepoAiActivity" android:exported="true" android:label="Friday: repo samjho" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
+        <activity android:name=".RepoAiActivity" android:exported="true" android:label="Karen: repo samjho" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -206,7 +206,7 @@
         </activity>
         <activity android:name=".EarthActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize" android:hardwareAccelerated="true" android:launchMode="singleTop" />
         <!-- v1.47: location links (geo:, Google Maps links, shared map text) offer "JARVIS Earth". Alias so only the link is read (EarthActivity.handle ignores extras for VIEW/SEND). -->
-        <activity-alias android:name=".EarthLinkActivity" android:targetActivity=".EarthActivity" android:exported="true" android:label="Friday Earth">
+        <activity-alias android:name=".EarthLinkActivity" android:targetActivity=".EarthActivity" android:exported="true" android:label="Karen Earth">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -265,9 +265,9 @@
         <!-- v1.40 EDITH App Builder (CodeAssist). Share a build error (text) to it → "error theek karo". -->
         <activity android:name=".AiBrainActivity" android:exported="false" android:label="AI Brain" />
         <activity android:name=".AppMixerActivity" android:exported="false" android:label="App Mixer" />
-        <activity android:name=".IdeaPlanActivity" android:exported="false" android:label="Friday Idea Lab" />
+        <activity android:name=".IdeaPlanActivity" android:exported="false" android:label="Karen Idea Lab" />
         <activity android:name=".CodeLibraryActivity" android:exported="false" android:label="Code Library" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".AppForgeActivity" android:exported="true" android:launchMode="singleTop" android:label="Friday: error theek karo"
+        <activity android:name=".AppForgeActivity" android:exported="true" android:launchMode="singleTop" android:label="Karen: error theek karo"
             android:windowSoftInputMode="adjustResize" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
@@ -282,7 +282,7 @@
         <receiver android:name=".FridayReportReceiver" android:exported="false" />
         <!-- v1.14 Power Pack -->
         <!-- v1.16 brain: photo Q&A (also Share → JARVIS for images) and Settings › Memory -->
-        <activity android:name=".ImageAskActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait" android:label="Friday se poocho">
+        <activity android:name=".ImageAskActivity" android:exported="true" android:launchMode="singleTop" android:screenOrientation="portrait" android:label="Karen se poocho">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -388,7 +388,7 @@
         <activity
             android:name=".RefShareActivity"
             android:exported="true"
-            android:label="Friday: Reference add karo"
+            android:label="Karen: Reference add karo"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
@@ -512,7 +512,7 @@
         <activity
             android:name=".DocShareActivity"
             android:exported="true"
-            android:label="Friday: PDF se baat"
+            android:label="Karen: PDF se baat"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
@@ -538,19 +538,19 @@
         <!-- v1.37 ready live wallpapers: animated preview + set -->
         <activity android:name=".ConnectionsActivity" android:exported="false" android:label="Connect apps" />
         <activity android:name=".BhashaActivity" android:exported="false" android:label="Bhasha" />
-        <activity android:name=".CameraVisionActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:label="Friday Camera" />
+        <activity android:name=".CameraVisionActivity" android:exported="false" android:screenOrientation="portrait" android:launchMode="singleTop" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:label="Karen Camera" />
         <activity android:name=".LivePreviewActivity" android:exported="false" android:screenOrientation="portrait" android:theme="@android:style/Theme.Material.NoActionBar" />
         <service android:name=".ReadyAutoService" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <activity android:name=".TelegramActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
-        <service android:name=".JarvisLiveWallpaper" android:exported="true" android:label="Friday Live" android:permission="android.permission.BIND_WALLPAPER">
+        <service android:name=".JarvisLiveWallpaper" android:exported="true" android:label="Karen Live" android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
         </service>
-        <service android:name=".JarvisVideoWallpaper" android:exported="true" android:label="Friday Video" android:permission="android.permission.BIND_WALLPAPER">
+        <service android:name=".JarvisVideoWallpaper" android:exported="true" android:label="Karen Video" android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
         </service>
-        <service android:name=".Jarvis3DWallpaper" android:exported="true" android:label="Friday 3D" android:permission="android.permission.BIND_WALLPAPER">
+        <service android:name=".Jarvis3DWallpaper" android:exported="true" android:label="Karen 3D" android:permission="android.permission.BIND_WALLPAPER">
             <intent-filter><action android:name="android.service.wallpaper.WallpaperService" /></intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/jarvis_wallpaper" />
         </service>
@@ -583,7 +583,7 @@
         <activity
             android:name=".V146J2WallShareActivity"
             android:exported="true"
-            android:label="Friday: Wallpaper banao"
+            android:label="Karen: Wallpaper banao"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>

@@ -163,7 +163,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         for ((k, v) in files.entries.sortedBy { (if (it.key.endsWith(".java")) "0" else "1") + it.key }) {
             val s = Forge.shortPath(k) ?: continue
             if (s == "res/values/forge_app.xml" || s == "res/drawable/ic_launcher.xml") continue
-            if (DesignKit.isKitPath(k)) { append("<<<FILE $s>>> (Friday Design Kit — exists and is correct, do not review or resend)\n"); continue }
+            if (DesignKit.isKitPath(k)) { append("<<<FILE $s>>> (Karen Design Kit — exists and is correct, do not review or resend)\n"); continue }
             append("<<<FILE ").append(s).append(">>>\n").append(v.trimEnd()).append("\n<<<END>>>\n")
         }
     }
@@ -179,7 +179,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         val by = ArrayList<String>()
         status("Design bana rahi hoon (files + ids, ${stack.label})…")
         val contract = try {
-            val a = caller.call(FreeAi.Role.PLAN, "You are Friday, a senior Android architect. Reply with JSON only.", contractPrompt(request, plan, pkg, stack), 2500) { parseContract(it) != null }
+            val a = caller.call(FreeAi.Role.PLAN, "You are Karen, a senior Android architect. Reply with JSON only.", contractPrompt(request, plan, pkg, stack), 2500) { parseContract(it) != null }
             by.add("Plan: " + a.by()); parseContract(a.text)
         } catch (e: EdithGen.Cancelled) { throw e } catch (_: Exception) { null }
         var name = plan?.name ?: contract?.name?.takeIf { it.isNotBlank() } ?: project0.name
@@ -189,7 +189,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         var nChunks = 0
         val sys = system(pkg, name, stack)
         if (contract == null) {
-            status("Friday likh raha hai…")
+            status("Karen likh raha hai…")
             val a = caller.call(FreeAi.Role.CODE, sys, (if (example.isNotBlank()) example + "\n" else "") + Forge.buildPrompt(request, plan, stack), 16000) { Forge.parseReply(it, pkg).ops.isNotEmpty() || it.contains("<<<ASK") }
             by.add("Code: " + a.by()); nChunks = 1
             val r = Forge.parseReply(a.text, pkg)
@@ -200,7 +200,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         } else {
             val cs = chunks(contract)
             for ((ci, want) in cs.withIndex()) {
-                status("Friday likh raha hai ${ci + 1}/${cs.size}: ${want.joinToString(", ") { it.substringAfterLast('/') }.take(60)}")
+                status("Karen likh raha hai ${ci + 1}/${cs.size}: ${want.joinToString(", ") { it.substringAfterLast('/') }.take(60)}")
                 val a = caller.call(FreeAi.Role.CODE, sys, chunkPrompt(request, contract, want, files, if (want.any { it.endsWith(".java") || it.endsWith(".kt") }) example else ""), if (want.size > 1) 12000 else 9000) { Forge.parseReply(it, pkg).ops.isNotEmpty() }
                 by.add("Code ${ci + 1}/${cs.size}: " + a.by()); nChunks++
                 val r = Forge.parseReply(a.text, pkg)
@@ -241,7 +241,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         var files = tidy(files0)
         var reviewed = false; var reviewChanged = false
         if (review) {
-            status("Friday apna code khud check kar raha hai (self-review)…")
+            status("Karen apna code khud check kar raha hai (self-review)…")
             try {
                 val a = caller.call(FreeAi.Role.FIX, system(pkg, name, stack), reviewPrompt(files, pkg, stack) + UiLint.reviewAddon(UiLint.check(files, stack), stack), 9000) { it.contains("<<<OK") || Forge.parseReply(it, pkg).ops.isNotEmpty() }
                 by.add("Review: " + a.by()); reviewed = true
@@ -260,7 +260,7 @@ Rules: paths exactly kotlin/<Name>.kt (or res/values/<name>.xml). 1-8 files. No 
         var rounds = 0
         while (issues.isNotEmpty() && rounds < maxRounds) {
             rounds++
-            status("Friday galti theek kar raha hai (round $rounds/$maxRounds, ${issues.size} cheez)…")
+            status("Karen galti theek kar raha hai (round $rounds/$maxRounds, ${issues.size} cheez)…")
             try {
                 val tmp = Forge.Project("tmp", name, pkg, accent, files, perms, null, emptyList(), emptyList(), 0L, 0L, stack = stack)
                 val a = caller.call(FreeAi.Role.FIX, system(pkg, name, stack), Forge.filesForPrompt(tmp) + "\n" + Forge.repairPrompt(issues), 9000) { Forge.parseReply(it, pkg).ops.isNotEmpty() }
@@ -565,7 +565,7 @@ buildTypes = [{ name = "debug", debuggable = true, minifyEnabled = false, shrink
     fun manifestJson(p: Forge.Project, tree: Map<String, String>, now: Long): String {
         val bytes = tree.mapValues { it.value.toByteArray(Charsets.UTF_8).size.toLong() }
         val app = bytes.filterKeys { it.startsWith("app/") }
-        return "{\n  \"format\": 1,\n  \"kind\": \"project\",\n  \"name\": ${jsonStr(p.name)},\n  \"description\": \"Made by Friday in Friday\",\n  \"author\": \"Friday (Friday)\",\n" +
+        return "{\n  \"format\": 1,\n  \"kind\": \"project\",\n  \"name\": ${jsonStr(p.name)},\n  \"description\": \"Made by Karen in Karen\",\n  \"author\": \"Karen\",\n" +
             "  \"createdBy\": \"CodeAssist\",\n  \"exportedAt\": $now,\n  \"isAndroid\": true,\n  \"packageName\": ${jsonStr(p.pkg)},\n  \"moduleCount\": 1,\n  \"modules\": [\n    \"app\"\n  ],\n" +
             "  \"moduleInfos\": [\n    {\n      \"name\": \"app\",\n      \"path\": \"app\",\n      \"type\": \"android-app\",\n      \"files\": ${app.size},\n      \"size\": ${app.values.sum()}\n    }\n  ],\n" +
             "  \"fileCount\": ${tree.size},\n  \"uncompressedSize\": ${bytes.values.sum()},\n  \"hasBundledDeps\": false,\n  \"iconEntry\": null,\n  \"store\": null\n}"

@@ -114,7 +114,7 @@ object CameraCtx {
 
 /** The Hinglish Gemini prompt for one camera frame (first look) and for follow-ups on the same frame. */
 object CameraPrompt {
-    const val SYSTEM = "Tum Friday ho, ek Hinglish phone assistant. User ne apne phone ke back camera se samne rakhi cheez ki photo li hai (ye screenshot nahi hai). " +
+    const val SYSTEM = "Tum Karen ho, ek Hinglish phone assistant. User ne apne phone ke back camera se samne rakhi cheez ki photo li hai (ye screenshot nahi hai). " +
         "Sach bolo: jo photo mein dikh raha hai wahi batao, andaza ho to 'shayad' bolo, brand/model sirf tab jab logo/likha hua dikh raha ho. Markdown mat use karo."
     fun first(question: String, ocrHint: String = "", labelsHint: List<String> = emptyList()): String {
         val hints = (if (ocrHint.isNotBlank()) "\nPhoto pe padha gaya text (on-device OCR, galat ho sakta hai): " + ocrHint.take(400) else "") +
@@ -123,7 +123,7 @@ object CameraPrompt {
             "{\"naam\": \"ye kya hai (2-5 shabd)\", \"brand\": \"brand/model agar dikh raha ho, warna khali\", \"kaam\": \"kis kaam aata hai (1 line)\", " +
             "\"khaas\": [\"2-4 kaam ki baatein\"], \"daam\": \"agar product hai to India mein approx price range rupees mein (jaise ₹20-₹30), warna khali\", " +
             "\"savdhani\": \"khana/dawai/paudha/janwar/chemical/bijli ho to safety baat (dawai ki dose kabhi mat batao, doctor bolo), warna khali\", " +
-            "\"label\": \"label/packet pe jo zaroori likha hai (naam, quantity, expiry, MRP) warna khali\", \"bol\": \"2-3 chhote sentences jo Friday bolega\"}" + hints
+            "\"label\": \"label/packet pe jo zaroori likha hai (naam, quantity, expiry, MRP) warna khali\", \"bol\": \"2-3 chhote sentences jo Karen bolega\"}" + hints
     }
     fun followUp(kind: CameraVisionParser.Kind, question: String, previous: String): String {
         val focus = when (kind) {

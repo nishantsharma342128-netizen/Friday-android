@@ -19,7 +19,7 @@ object StockClient {
     private fun get(url: String, headers: Map<String, String> = emptyMap(), timeout: Int = 15000): String {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = timeout; c.readTimeout = timeout
-        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 16) Friday/1.5")
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 16) Karen/1.5")
         headers.forEach { (k, v) -> c.setRequestProperty(k, v) }
         val code = c.responseCode
         if (code !in 200..299) throw NetError(code, "stock $code")
@@ -75,7 +75,7 @@ object StockClient {
     fun download(url: String, to: File, maxBytes: Long = 40L shl 20): File {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 30000
-        c.setRequestProperty("User-Agent", "Mozilla/5.0 Friday/1.5")
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 Karen/1.5")
         if (c.responseCode !in 200..299) throw NetError(c.responseCode, "download")
         to.parentFile?.mkdirs()
         c.inputStream.use { inp -> to.outputStream().use { out ->

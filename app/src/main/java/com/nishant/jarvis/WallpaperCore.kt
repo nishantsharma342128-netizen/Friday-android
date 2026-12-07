@@ -74,7 +74,7 @@ object WallPrompt {
         Regex("\\biron ?man helmet\\b") to "Iron Man helmet (Marvel), red and gold armor mask, glowing eyes",
         Regex("\\biron ?man\\b") to "Iron Man (Marvel) in red and gold armor",
         Regex("\\barc ?reactor\\b") to "close-up of a glowing arc reactor, circular sci-fi energy core with concentric metal rings and a bright triangle centre, no person",
-        Regex("\\bjarvis\\b") to "Friday AI holographic HUD interface",
+        Regex("\\bjarvis\\b") to "Karen AI holographic HUD interface",
         Regex("\\breactor\\b") to "close-up of a glowing arc reactor energy core, no person",
         Regex("\\bspider ?man\\b") to "Spider-Man (Marvel)", Regex("\\bbat ?man\\b") to "Batman (DC)", Regex("\\bcaptain america\\b") to "Captain America (Marvel) shield",
         Regex("\\bthor\\b") to "Thor (Marvel) with lightning hammer", Regex("\\bhulk\\b") to "Hulk (Marvel)", Regex("\\bthanos\\b") to "Thanos (Marvel)",
@@ -125,7 +125,7 @@ object WallPrompt {
         "badiya", "badhiya", "zabardast", "op", "lit", "op wala", "theme", "thoda", "jyada", "zyada", "bilkul", "abhi", "turant", "jaldi", "now", "ab")
     const val NEGATIVE = "text, letters, words, watermark, logo, signature, blurry, low quality, deformed, extra limbs, cropped subject, frame, border"
     private val SURPRISE = listOf(
-        "Iron Man arc reactor glowing in darkness, cinematic", "Friday AI holographic HUD interface over a night city", "lone astronaut on a cliff watching a giant ringed planet",
+        "Iron Man arc reactor glowing in darkness, cinematic", "Karen AI holographic HUD interface over a night city", "lone astronaut on a cliff watching a giant ringed planet",
         "misty Himalayan mountains at sunrise", "neon cyberpunk street in the rain at night", "minimal gradient mountains under a starry sky",
         "glowing jellyfish in a deep blue ocean", "Lord Krishna silhouette with flute under a full moon, minimal", "futuristic supercar in a neon tunnel",
         "aurora borealis over a frozen lake", "Saturn rising over a desert dune at night", "ancient Indian temple at golden hour")
@@ -310,7 +310,7 @@ object OfflineArt {
 
 /** Live wallpaper styles (the WallpaperService reads [WallLive.mode]). */
 object WallLive {
-    val STYLES = listOf("hud" to "🌀 Friday HUD", "particles" to "✨ Particles", "clock" to "🕒 Digital clock", "matrix" to "🟩 Matrix rain", "video" to "🎬 Meri video", "friday" to "🎞️ Friday render")
+    val STYLES = listOf("hud" to "🌀 Karen HUD", "particles" to "✨ Particles", "clock" to "🕒 Digital clock", "matrix" to "🟩 Matrix rain", "video" to "🎬 Meri video", "friday" to "🎞️ Karen render")
     val THREE_D = listOf("parallax" to "🪟 3D depth (photo)", "reactor" to "⚛️ 3D arc reactor", "planet" to "🪐 3D planet")
     fun label(mode: String) = (STYLES + THREE_D).firstOrNull { it.first == mode }?.second ?: LivePresets.of(mode)?.chip ?: LiveVideos.of(mode)?.let { "${it.emoji} ${it.label}" } ?: mode
     fun fps(mode: String, lowPower: Boolean): Int = if (LivePresets.isPreset(mode) && mode !in setOf("clock", "hud", "particles", "matrix")) LivePresets.fps(mode, lowPower) else when (mode) { "clock" -> if (lowPower) 1 else 2; "video" -> 0; "parallax" -> if (lowPower) 20 else 40; else -> if (lowPower) 15 else 30 }

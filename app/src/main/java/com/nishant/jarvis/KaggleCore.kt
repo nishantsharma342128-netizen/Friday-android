@@ -103,7 +103,7 @@ object KaggleSay {
     const val LIVE = "☁️ Kaggle GPU: live ✅"
     const val OFF = "☁️ Kaggle GPU: off"
     const val NO_CODE = "☁️ Kaggle GPU: code nahi"
-    const val HOW = "Kaggle pe apna 'Friday Kaggle PhotoEdit' notebook kholo → Save Version → 'Save & Run All' (ya Run All). ~10 min mein Friday khud link pakad lega."
+    const val HOW = "Kaggle pe apna 'Karen Kaggle PhotoEdit' notebook kholo → Save Version → 'Save & Run All' (ya Run All). ~10 min mein Karen khud link pakad lega."
     const val OFF_FORCED = "☁️ Kaggle notebook abhi band hai, isliye free HF se kiya. " + HOW
     const val FAILED = "☁️ Kaggle se edit nahi hua"
     fun live(k: KaggleLive, nowS: Long): String {

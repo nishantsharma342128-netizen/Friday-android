@@ -71,7 +71,7 @@ object LivePresets {
     const val LOW_POWER_FPS = 15
     /** The first four are the v1.31 styles (same ids, so his current live wallpaper keeps working). */
     val ALL = listOf(
-        LivePreset("hud", "🌀", "Friday HUD"),
+        LivePreset("hud", "🌀", "Karen HUD"),
         LivePreset("particles", "✨", "Particles"),
         LivePreset("clock", "🕒", "Clock HUD", fps = 2),
         LivePreset("matrix", "🟩", "Matrix code"),
@@ -287,7 +287,7 @@ object ScreenReadEngine {
     }
 
     fun answer(i: Input, ocr: (() -> String?)?, gemini: ((String) -> String)?): Answer {
-        if (!i.accessOn) return Answer("Screen padhne ke liye Screen Control (accessibility) ON karna hoga. Settings khol raha hoon, Friday ko ON kar do.", "🔒 Screen Control OFF", Source.NO_ACCESS)
+        if (!i.accessOn) return Answer("Screen padhne ke liye Screen Control (accessibility) ON karna hoga. Settings khol raha hoon, Karen ko ON kar do.", "🔒 Screen Control OFF", Source.NO_ACCESS)
         if (i.secure) return Answer("Ye screen protected hai (bank, password ya private type ki). Android iski photo nahi lene deta, isliye maine ise nahi padha.",
             "🔒 ${i.app.ifBlank { "Ye app" }}: protected screen\nAndroid is screen ka screenshot block karta hai. Maine kuch nahi padha.", Source.BLOCKED)
         val local = ScreenSummary.summarize(i.app, i.nodes)

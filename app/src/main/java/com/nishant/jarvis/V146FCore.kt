@@ -311,7 +311,7 @@ object V146FComment {
         Mood.REQUEST -> listOf("Noted bhai! ✅ Ispe video jald aayegi.", "Great idea 💡 List mein daal diya, jald banata hoon!", "Sure! 🙌 Aur kya topic chahiye comment karo.")
         Mood.OTHER -> listOf("Thanks for watching bhai! 🙌", "Shukriya comment ke liye ❤️", "Support ke liye thanks! 🔥")
     }
-    fun aiSystem() = "You are Friday, writing replies to YouTube/Instagram comments for an Indian creator (Nishant). Write 3 short replies (max 20 words each) in friendly Hinglish (Roman script) with 1 emoji each. Polite even to hate. Reply ONLY with the 3 replies, one per line, no numbering."
+    fun aiSystem() = "You are Karen, writing replies to YouTube/Instagram comments for an Indian creator (Nishant). Write 3 short replies (max 20 words each) in friendly Hinglish (Roman script) with 1 emoji each. Polite even to hate. Reply ONLY with the 3 replies, one per line, no numbering."
     fun parseAi(raw: String): List<String> = raw.lines().map { it.trim().replace(Regex("^(?:\\d+[.)]|[-*•])\\s*"), "").trim('"', ' ') }.filter { it.length in 3..200 }.take(3)
 }
 
@@ -368,7 +368,7 @@ object V146FInsta {
         if (j != null) return Embed(Regex("\"username\":\"([^\"]+)\"").find(html)?.groupValues?.get(1).orEmpty(), try { JSONObject("{\"t\":\"$j\"}").getString("t") } catch (_: Throwable) { j })
         return null
     }
-    fun honest(e: Embed?): String = if (e == null) "📸 Instagram ne bina login ke is reel ka caption bhi nahi diya (private ya login wall). Reel ki awaaz (transcript) Instagram public nahi deta — reel download karke Friday mein daaloge to captions bana dungi."
+    fun honest(e: Embed?): String = if (e == null) "📸 Instagram ne bina login ke is reel ka caption bhi nahi diya (private ya login wall). Reel ki awaaz (transcript) Instagram public nahi deta — reel download karke Karen mein daaloge to captions bana dungi."
         else "📸 @${e.user.ifBlank { "creator" }} ka caption:\n${e.caption.take(1200)}\n\nSach: reel mein jo bola gaya (transcript) Instagram bina login nahi deta — ye sirf caption hai."
 }
 

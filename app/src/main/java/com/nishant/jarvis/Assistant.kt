@@ -31,7 +31,7 @@ data class LogEntry(val who: String, val text: String, val time: Long = System.c
  * All public methods must be called on the main thread (use [post] otherwise).
  */
 object Assistant {
-    private const val TAG = "Friday"
+    private const val TAG = "Karen"
     lateinit var app: Context
         private set
     val main = Handler(Looper.getMainLooper())
@@ -274,7 +274,7 @@ object Assistant {
             if (wakeMachine.onReplyDone(System.currentTimeMillis()).any { it is WakeMachine.Fx.DoneTick }) flow("done")
             // v1.61.1: no own follow-up mic while a chain / team plan runs (it stalled the steps and heard the app's own sound); wake word stays on
             if (VoiceRoute.followUpAllowed(PowerPack.chainRunning)) sessionFx(OverlaySession.m.speakDone(System.currentTimeMillis()))
-            else { val sfx = OverlaySession.m.speakDone(System.currentTimeMillis()); if (sfx.any { it is OverlaySession.Fx.Listen }) { trace("overlay follow-up", "chain chal raha hai → mic band, \"Friday\" bolke roko"); resumeWake() } else sessionFx(sfx) }
+            else { val sfx = OverlaySession.m.speakDone(System.currentTimeMillis()); if (sfx.any { it is OverlaySession.Fx.Listen }) { trace("overlay follow-up", "chain chal raha hai → mic band, \"Karen\" bolke roko"); resumeWake() } else sessionFx(sfx) }
             return
         }
         if (utteranceDone.isEmpty() && state == JState.IDLE) {
@@ -742,7 +742,7 @@ object Assistant {
         // talk to the real recognizer directly instead.
         if (Recognizers.defaultIsUs(app)) {
             // v0.9.3: no other recognizer = the pass-through would answer ERROR_CLIENT silently; say so instead
-            val comp = Recognizers.best(app) ?: throw IllegalStateException("recognizer nahi mila (Friday voice input, no other service)")
+            val comp = Recognizers.best(app) ?: throw IllegalStateException("recognizer nahi mila (Karen voice input, no other service)")
             return SpeechRecognizer.createSpeechRecognizer(app, comp)
         }
         return SpeechRecognizer.createSpeechRecognizer(app)
@@ -1265,7 +1265,7 @@ object Assistant {
                 if (ca != null) { try { RouteProbe.hit("tool", "camera_look"); CameraVision.handle(app, ca); return@post } catch (_: Throwable) {} } }
             // v1.40 EDITH × CodeAssist: "EDITH ek calculator app bana", "is app mein button add karo", "error theek karo", "mere apps dikhao" (websites stay EDITH web)
             if (editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
-                routeStage = "Friday forge"   // v1.49.2 trace
+                routeStage = "Karen forge"   // v1.49.2 trace
                 val fa = try { ForgeHub.parse(app, text) } catch (_: Throwable) { null }
                 if (fa != null) { try { RouteProbe.hit("tool", HfRouter.forgeTool(fa, text)); ForgeHub.handle(app, fa, text); return@post } catch (_: Throwable) {} } }
             // v1.39 Connect apps: "WhatsApp connect karo", "kaunse apps connected hain", "Drive mein meri video save kar", "kal ka schedule batao", "mera latest video"

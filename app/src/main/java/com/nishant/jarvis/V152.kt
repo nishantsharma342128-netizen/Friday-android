@@ -294,7 +294,7 @@ object StockNet {
     const val MAX_CLIP_BYTES = 8L shl 20        // mobile data: one clip <= 8 MB
     const val MAX_TOTAL_BYTES = 30L shl 20      // all clips of one edit <= 30 MB
     const val API_TIMEOUT_MS = 8000
-    const val UA = "Friday/1.52 (Android; Friday video editor)"
+    const val UA = "Karen/1.52 (Android; Karen video editor)"
 
     fun pixabayUrl(key: String, q: String) = "https://pixabay.com/api/videos/?key=" + URLEncoder.encode(key, "UTF-8") +
         "&q=" + URLEncoder.encode(q, "UTF-8") + "&safesearch=true&per_page=10&video_type=film"

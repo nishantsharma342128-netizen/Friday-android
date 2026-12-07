@@ -46,12 +46,12 @@ object EdithPublish {
     }
     fun records(ctx: Context) = SitePick.records(ctx.getSharedPreferences("jarvis_v130", 0).getString("published", "[]"))
 
-    private fun copy(ctx: Context, s: String) = try { android.os.Handler(android.os.Looper.getMainLooper()).post { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday site", s)) } catch (_: Throwable) {} } } catch (_: Throwable) {}
+    private fun copy(ctx: Context, s: String) = try { android.os.Handler(android.os.Looper.getMainLooper()).post { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen site", s)) } catch (_: Throwable) {} } } catch (_: Throwable) {}
 
     private fun notif(ctx: Context, p: SitePick.Pub) {
         try {
             val nm = ctx.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel(EdithVoice.CH, "Friday app builder", NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(EdithVoice.CH, "Karen app builder", NotificationManager.IMPORTANCE_LOW))
             val open = PendingIntent.getActivity(ctx, 4611, Intent(Intent.ACTION_VIEW, Uri.parse(p.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             nm.notify(4610, Notification.Builder(ctx, EdithVoice.CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("🚀 ${p.name} live hai").setContentText(p.url + " (link copy ho gaya)")
                 .setContentIntent(open).setAutoCancel(true).build())
@@ -66,7 +66,7 @@ object EdithPublish {
     }
 
     fun publishLast(ctx: Context): HfResults.R {
-        val site = lastSite(ctx) ?: return HandsFree.show("site_publish", "🚀 Abhi koi website project nahi hai. Pehle bolo \"Friday ek portfolio website banao\", phir \"last site publish karo\".", "Pehle koi website banwao.")
+        val site = lastSite(ctx) ?: return HandsFree.show("site_publish", "🚀 Abhi koi website project nahi hai. Pehle bolo \"Karen ek portfolio website banao\", phir \"last site publish karo\".", "Pehle koi website banwao.")
         SitePick.liveFor(site, records(ctx))?.let { return live(ctx, it, fresh = false) }
         SitePublish.canPublish(site.files)?.let { return HandsFree.show("site_publish", "🚀 \"${site.name}\": $it", it) }
         val since = System.currentTimeMillis()
@@ -75,7 +75,7 @@ object EdithPublish {
             return HandsFree.show("site_publish", "❌ Publish shuru nahi hua: ${e.message?.take(80)}")
         }
         watch(ctx.applicationContext ?: ctx, site, since)
-        return HandsFree.show("site_publish", "🚀 \"${site.name}\" publish kar rahi hoon — Friday Browser mein Netlify Drop khula hai, ZIP main khud daal rahi hoon. Link milte hi bolungi aur copy kar dungi.",
+        return HandsFree.show("site_publish", "🚀 \"${site.name}\" publish kar rahi hoon — Karen Browser mein Netlify Drop khula hai, ZIP main khud daal rahi hoon. Link milte hi bolungi aur copy kar dungi.",
             "${site.name} publish kar rahi hoon. Link aate hi bataungi.", mapOf("title" to site.name, "status" to "started"))
     }
 
@@ -87,7 +87,7 @@ object EdithPublish {
                 SitePick.newSince(site.ref, since, records(ctx))?.let { live(ctx, it, fresh = true); return@Thread }
                 try { Thread.sleep(pollMs) } catch (_: InterruptedException) { return@Thread }
             }
-            HandsFree.show("site_publish", "⏳ \"${site.name}\" ka link 4 minute mein nahi aaya. Friday Browser mein dekho (Netlify page) — publish wahin chal raha hai. Link aaye to \"last site publish karo\" dobara bolo, main copy kar dungi.",
+            HandsFree.show("site_publish", "⏳ \"${site.name}\" ka link 4 minute mein nahi aaya. Karen Browser mein dekho (Netlify page) — publish wahin chal raha hai. Link aaye to \"last site publish karo\" dobara bolo, main copy kar dungi.",
                 "Link abhi nahi aaya, browser mein dekh lo.")
         }.apply { isDaemon = true }.start()
     }

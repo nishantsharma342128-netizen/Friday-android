@@ -31,12 +31,12 @@ object ToolBook {
         Tool("trip", Persona.JARVIS, "🧳 Trip planner", "Plan a trip (place, days, budget).", listOf(Q)),
         // phone
         Tool("phone_command", Persona.JARVIS, "📱 Phone control", "Phone actions: call, WhatsApp message, torch, volume, brightness, alarm, timer, open an app, screenshot, wifi/bluetooth panels.", listOf(Q)),
-        Tool("music", Persona.JARVIS, "🎵 Friday Music", "Play a song/artist, next/pause, favourites.", listOf(Q)),
+        Tool("music", Persona.JARVIS, "🎵 Karen Music", "Play a song/artist, next/pause, favourites.", listOf(Q)),
         Tool("lost_phone", Persona.JARVIS, "📍 Phone kho gaya mode", "Lost-phone mode (ring loud, location by SMS).", phrase = "lost mode khol"),
-        Tool("remote", Persona.JARVIS, "📡 Remote Friday", "Control this phone from another phone by SMS/WhatsApp.", phrase = "remote jarvis khol"),
+        Tool("remote", Persona.JARVIS, "📡 Remote Karen", "Control this phone from another phone by SMS/WhatsApp.", phrase = "remote jarvis khol"),
         Tool("self_check", Persona.JARVIS, "🩺 Self-check", "Check that every feature works (net, keys, permissions, capability test).", phrase = "self check karo"),
         Tool("wake_test", Persona.JARVIS, "🎙️ Wake test", "Wake word test screen: live mic level, every wake with its score and reason, sensitivity."),
-        Tool("open_screen", Persona.JARVIS, "🧭 Screen kholo", "Open any Friday screen/setting by name.", listOf(Param("name", "screen name"))),
+        Tool("open_screen", Persona.JARVIS, "🧭 Screen kholo", "Open any Karen screen/setting by name.", listOf(Param("name", "screen name"))),
         // FRIDAY
         Tool("auto_edit", Persona.FRIDAY, "✂️ Auto edit", "Edit one video automatically (jump cuts, captions, zooms, music).", phrase = "friday video edit kar"),
         Tool("edit_anything", Persona.FRIDAY, "🎞️ Edit Anything", "Edit up to 10 videos/photos together into one reel.", phrase = "edit anything khol"),
@@ -45,32 +45,32 @@ object ToolBook {
         Tool("content_calendar", Persona.FRIDAY, "📅 Content calendar", "Weekly posting plan.", phrase = "content calendar khol"),
         Tool("post_schedule", Persona.FRIDAY, "📤 Post schedule", "Schedule a video to post on YouTube Shorts / Instagram Reels at a date+time.", listOf(Param("when", "date/time in his words"), Param("platform", "youtube, instagram or both"))),
         Tool("post_queue", Persona.FRIDAY, "🗓️ Post queue", "Show today's / upcoming scheduled posts and the posted/failed log."),
-        Tool("autopilot", Persona.FRIDAY, "🤖 FRIDAY Auto-Pilot", "Every day take the next video from his public Google Drive folder, edit it and post it.", listOf(Param("url", "Drive folder link"), Param("when", "daily time"))),
+        Tool("autopilot", Persona.FRIDAY, "🤖 Karen Auto-Pilot", "Every day take the next video from his public Google Drive folder, edit it and post it.", listOf(Param("url", "Drive folder link"), Param("when", "daily time"))),
         // links (any persona; FRIDAY owns reference-for-edit)
         Tool("link_summary", Persona.JARVIS, "🔗 Link summary", "Summarise a YouTube video / article / reel link in Hinglish.", listOf(Param("url", "the link"))),
         Tool("link_points", Persona.JARVIS, "🔗 Key points + timestamps", "Key points of a YouTube video with timestamps.", listOf(Param("url", "the link"))),
         Tool("link_caption", Persona.FRIDAY, "🔗 Caption / details", "Title, caption, description, channel of a link (YouTube / Instagram).", listOf(Param("url", "the link"))),
         Tool("link_script", Persona.FRIDAY, "🔗 Script like this", "Write a script / hook breakdown like this video.", listOf(Param("url", "the link"))),
-        Tool("link_reference", Persona.FRIDAY, "🔗 Reference for edit", "Take this video as the editing reference/style for his next Friday edit.", listOf(Param("url", "the link"))),
+        Tool("link_reference", Persona.FRIDAY, "🔗 Reference for edit", "Take this video as the editing reference/style for his next Karen edit.", listOf(Param("url", "the link"))),
         // EDITH
         Tool("design", Persona.EDITH, "🤖 Robot/Gadget Designer", "Design a robot/gadget/electronics project in 3D with wiring, code and parts (any idea: smart dustbin, robotic hand, drone…).", listOf(Param("idea", "what to design"))),
         Tool("design_picker", Persona.EDITH, "🗂️ Saare designs", "Show the list of all ready designs to pick from."),
-        Tool("edith_code", Persona.EDITH, "💻 Friday coder", "Build a website/app/game/code project.", listOf(Param("request", "what to build"))),
+        Tool("edith_code", Persona.EDITH, "💻 Karen coder", "Build a website/app/game/code project.", listOf(Param("request", "what to build"))),
         // v1.30
-        Tool("code_studio", Persona.EDITH, "💻 Code Studio (har language)", "Multi-file coding workspace in any language — Python, AI/ML (pandas/scikit), C, C++, Java, Kotlin, Go, Rust, SQL, JavaScript, Node/Express or Flask/FastAPI backend, React, Android app; Friday writes/edits whole projects, runs code, explains errors, exports ZIP.", listOf(Param("language", "language/template if he said one"), Param("request", "what to build or change"))),
-        Tool("site_publish", Persona.EDITH, "🚀 Website publish", "Put his Friday website live on the internet (free Netlify link, no key; he logs in on Netlify's page once)."),
+        Tool("code_studio", Persona.EDITH, "💻 Code Studio (har language)", "Multi-file coding workspace in any language — Python, AI/ML (pandas/scikit), C, C++, Java, Kotlin, Go, Rust, SQL, JavaScript, Node/Express or Flask/FastAPI backend, React, Android app; Karen writes/edits whole projects, runs code, explains errors, exports ZIP.", listOf(Param("language", "language/template if he said one"), Param("request", "what to build or change"))),
+        Tool("site_publish", Persona.EDITH, "🚀 Website publish", "Put his Karen website live on the internet (free Netlify link, no key; he logs in on Netlify's page once)."),
         Tool("pdf_chat", Persona.JARVIS, "📄 PDF se baat", "Open a PDF / notes / Word doc / web page and answer questions from it with page numbers; summary of a document.", listOf(Param("question", "his question about the document, blank to just open"))),
-        Tool("browser", Persona.JARVIS, "🌐 Friday Browser", "Open a website in Friday's own browser (tabs, bookmarks, history, downloads, desktop mode).", listOf(Param("url", "website or search words"))),
-        Tool("browser_agent", Persona.JARVIS, "🕹️ Browser agent", "Friday operates the browser himself: search a shopping site with a price limit (Flipkart/Amazon/Myntra…), compare, read results, click, fill forms — asks him before buying/sending, never types passwords.", listOf(Param("task", "the task in his words"))),
-        Tool("page_summary", Persona.JARVIS, "📰 Page summary", "Summary of the page open in Friday Browser."),
+        Tool("browser", Persona.JARVIS, "🌐 Karen Browser", "Open a website in Karen's own browser (tabs, bookmarks, history, downloads, desktop mode).", listOf(Param("url", "website or search words"))),
+        Tool("browser_agent", Persona.JARVIS, "🕹️ Browser agent", "Karen operates the browser himself: search a shopping site with a price limit (Flipkart/Amazon/Myntra…), compare, read results, click, fill forms — asks him before buying/sending, never types passwords.", listOf(Param("task", "the task in his words"))),
+        Tool("page_summary", Persona.JARVIS, "📰 Page summary", "Summary of the page open in Karen Browser."),
         Tool("scene3d", Persona.FRIDAY, "🧊 3D scene", "Make a 3D scene.", listOf(Q)),
         Tool("image", Persona.FRIDAY, "🖼️ Image banao", "Generate an image.", listOf(Q)),
         // v1.31
         Tool("wallpaper", Persona.JARVIS, "🖼️ Wallpaper (Ready + AI)", "Phone wallpaper. READY gallery (instant, free HD): set 'ready' to a category (trending, today, anime, cars, nature, space, dark, minimal, superhero, fav) when he names only a category or just says change/badlo. AI (unique): give 'prompt' when he DESCRIBES a new picture (subject, style, colours, mood): 2-4 AI previews, he picks. Sets home / lock / both.", listOf(Param("prompt", "what the wallpaper should show, in his words (AI)"), Param("ready", "ready gallery category: trending, today, anime, cars, nature, space, dark, minimal, superhero, fav"), Param("target", "home, lock or both"))),
-        Tool("live_wallpaper", Persona.JARVIS, "🌀 Live wallpaper", "Animated live wallpaper: Friday HUD, particles, digital clock, matrix rain, his own video or a Friday render (looped, muted).", listOf(Param("style", "hud, particles, clock, matrix, video or friday"))),
+        Tool("live_wallpaper", Persona.JARVIS, "🌀 Live wallpaper", "Animated live wallpaper: Karen HUD, particles, digital clock, matrix rain, his own video or a Karen render (looped, muted).", listOf(Param("style", "hud, particles, clock, matrix, video or friday"))),
         Tool("wallpaper_3d", Persona.JARVIS, "🪟 3D wallpaper", "3D wallpaper that moves with phone tilt: depth layers from a picture, or a 3D arc reactor / planet.", listOf(Param("style", "parallax, reactor or planet"), Param("prompt", "picture to make 3D, blank = current"))),
         Tool("wallpaper_undo", Persona.JARVIS, "↩️ Pichla wallpaper", "Put the previous wallpaper back."),
-        Tool("telegram", Persona.JARVIS, "🤖 Telegram bot", "Set up / open the Friday Telegram bot so he can chat with Friday and Friday from Telegram.", phrase = "telegram bot khol"),
+        Tool("telegram", Persona.JARVIS, "🤖 Telegram bot", "Set up / open the Karen Telegram bot so he can chat with Karen from Telegram.", phrase = "telegram bot khol"),
         Tool("chat", Persona.JARVIS, "💬 Baat", "Normal conversation / general knowledge.")
     )
     fun byId(id: String) = ALL.firstOrNull { it.id == id }
@@ -157,7 +157,7 @@ object ToolRouter {
                 return Call("autopilot", mapOf("url" to url, "when" to (WHEN.find(t)?.value ?: "")), "Drive folder link", raw)
             val instr = n(raw.replace(url, " "))
             if (BrowserAgent.looksPdf(url)) return Call("pdf_chat", mapOf("url" to url, "question" to stripName(instr)), "PDF link", raw)
-            if (Regex("\\b(?:browser|browser mein|browser me)\\b").containsMatchIn(instr) && !Regex("\\b(?:summary|saar|points|script|reference|caption)\\b").containsMatchIn(instr)) return Call("browser", mapOf("url" to url), "link in JARVIS Browser", raw)
+            if (Regex("\\b(?:browser|browser mein|browser me)\\b").containsMatchIn(instr) && !Regex("\\b(?:summary|saar|points|script|reference|caption)\\b").containsMatchIn(instr)) return Call("browser", mapOf("url" to url), "link in Karen Browser", raw)
             return Call(linkAction(instr), mapOf("url" to url, "instruction" to stripName(instr)), "link + \"${instr.take(40)}\"", raw)
         }
         if (ctx.designOpen && Regex("\\b(?:isme|ismein|is me|is design|jod|jodo|hata|hatao|laga|lagao|add|remove|badal)\\b").containsMatchIn(t)) return null   // the open design keeps its edits
@@ -190,7 +190,7 @@ object ToolRouter {
         if (Regex("\\b(?:comments?|comment ka|comment ke) (?:ka |ke |ko )?(?:reply|jawab|javab|uttar)\\b").containsMatchIn(t)) return Call("comment_reply", emptyMap(), "comment reply", raw)
         if (Regex("\\b(?:\\d+|das|dus|kai|saari|sari|multiple|bahut saari) (?:videos?|clips?)\\b.*\\b(?:edit|reel|jod|mila)\\b").containsMatchIn(t)) return Call("edit_anything", emptyMap(), "kai videos", raw)
         if ((who == "friday" || ctx.persona == Persona.FRIDAY) && Regex("\\b(?:title|titles|hashtags?|description|caption|tags)\\b").containsMatchIn(t) && Regex("\\b(?:bata|batao|de|do|likh|likho|bana|banao|suggest|chahiye)\\b").containsMatchIn(t) && !Regex("\\bcaptions? (?:hata|laga|on|off|bada|chhota)").containsMatchIn(t))
-            return Call("video_pack", mapOf("topic" to t.replace(Regex("\\b(?:youtube|yt|instagram|insta|ke liye|ka|ki|ke|title|titles|hashtags?|description|caption|tags|bata|batao|de|do|likh|likho|bana|banao|suggest|chahiye|ek|acha|achha|mast|video)\\b"), " ").replace(Regex("\\s+"), " ").trim()), "FRIDAY SEO", raw)
+            return Call("video_pack", mapOf("topic" to t.replace(Regex("\\b(?:youtube|yt|instagram|insta|ke liye|ka|ki|ke|title|titles|hashtags?|description|caption|tags|bata|batao|de|do|likh|likho|bana|banao|suggest|chahiye|ek|acha|achha|mast|video)\\b"), " ").replace(Regex("\\s+"), " ").trim()), "Karen SEO", raw)
         if (Regex("\\b(?:saare|sare|sab|all|list|kaun kaun se|kon kon se|kitne)\\b.*\\b(?:designs?|templates?|robots?)\\b|\\b(?:designs?|templates?) (?:ki list|list|dikha|dikhao)\\b|\\bdesign picker\\b").containsMatchIn(t) && !Regex("\\b(?:website|web|app|logo|thumbnail|poster)\\b").containsMatchIn(t))
             return Call("design_picker", emptyMap(), "designs ki list", raw)
         DesignIdea.parse(t)?.let { idea -> return Call("design", mapOf("idea" to idea), "design idea", raw) }
@@ -328,34 +328,34 @@ object CapabilityTest {
         Case("self check karo", "self_check"), Case("wake word test khol", "wake_test"), Case("mera phone kho gaya", "lost_phone"), Case("app lock khol", "app_lock"),
         Case("photo se poocho", "image_ask"), Case("3d scene banao jungle ka", "scene3d"),
         // FRIDAY
-        Case("Friday, meri video edit kar", "auto_edit", Persona.FRIDAY), Case("Friday, kal 6 baje ye video Instagram pe daal", "post_schedule", Persona.FRIDAY),
-        Case("aaj ki queue dikha", "post_queue", Persona.FRIDAY), Case("Friday, content calendar dikha", "content_calendar", Persona.FRIDAY),
-        Case("Friday, comment ka reply likh", "comment_reply", Persona.FRIDAY), Case("Friday, YouTube ke liye title bata", "video_pack", Persona.FRIDAY),
-        Case("Friday, cricket score bata", "cricket_score", Persona.FRIDAY), Case("Friday, aaj ki news", "news", Persona.FRIDAY), Case("10 videos ek saath edit kar", "edit_anything", Persona.FRIDAY),
+        Case("Karen, meri video edit kar", "auto_edit", Persona.FRIDAY), Case("Karen, kal 6 baje ye video Instagram pe daal", "post_schedule", Persona.FRIDAY),
+        Case("aaj ki queue dikha", "post_queue", Persona.FRIDAY), Case("Karen, content calendar dikha", "content_calendar", Persona.FRIDAY),
+        Case("Karen, comment ka reply likh", "comment_reply", Persona.FRIDAY), Case("Karen, YouTube ke liye title bata", "video_pack", Persona.FRIDAY),
+        Case("Karen, cricket score bata", "cricket_score", Persona.FRIDAY), Case("Karen, aaj ki news", "news", Persona.FRIDAY), Case("10 videos ek saath edit kar", "edit_anything", Persona.FRIDAY),
         // EDITH
-        Case("Friday, smart dustbin design kar", "design", Persona.EDITH), Case("Friday, saare designs dikha", "design_picker", Persona.EDITH), Case("Friday, robotic hand bana", "design", Persona.EDITH),
-        Case("Friday, line follower design karo", "design", Persona.EDITH), Case("Friday, ek calculator website bana", "edith_code", Persona.EDITH),
-        Case("Friday, live score kya hai", "cricket_score", Persona.EDITH), Case("Friday, news bata", "news", Persona.EDITH), Case("robot car bana", "design"),
+        Case("Karen, smart dustbin design kar", "design", Persona.EDITH), Case("Karen, saare designs dikha", "design_picker", Persona.EDITH), Case("Karen, robotic hand bana", "design", Persona.EDITH),
+        Case("Karen, line follower design karo", "design", Persona.EDITH), Case("Karen, ek calculator website bana", "edith_code", Persona.EDITH),
+        Case("Karen, live score kya hai", "cricket_score", Persona.EDITH), Case("Karen, news bata", "news", Persona.EDITH), Case("robot car bana", "design"),
         // v1.30 — PDF se baat, Code Studio (har language), publish, JARVIS Browser
         Case("PDF se baat karni hai", "pdf_chat"), Case("meri pdf mein article 21 kya kehta hai", "pdf_chat"), Case("is document ka summary do", "pdf_chat"),
         Case("notes se sawaal poochna hai", "pdf_chat"), Case("https://www.example.com/syllabus.pdf ye pdf padh", "pdf_chat"),
-        Case("Friday, python mein quiz game likh", "code_studio", Persona.EDITH), Case("C++ mein calculator program bana", "code_studio", Persona.EDITH),
-        Case("Friday, flask api bana notes ke liye", "code_studio", Persona.EDITH), Case("node express backend bana", "code_studio", Persona.EDITH),
+        Case("Karen, python mein quiz game likh", "code_studio", Persona.EDITH), Case("C++ mein calculator program bana", "code_studio", Persona.EDITH),
+        Case("Karen, flask api bana notes ke liye", "code_studio", Persona.EDITH), Case("node express backend bana", "code_studio", Persona.EDITH),
         Case("machine learning model bana pandas se", "code_studio", Persona.EDITH), Case("java program likh", "code_studio", Persona.EDITH),
         Case("react app bana todo list", "code_studio", Persona.EDITH), Case("sql query likh students ke liye", "code_studio", Persona.EDITH), Case("code studio khol", "code_studio", Persona.EDITH),
-        Case("Friday, meri website publish kar do", "site_publish", Persona.EDITH), Case("website ko live kar do", "site_publish", Persona.EDITH),
+        Case("Karen, meri website publish kar do", "site_publish", Persona.EDITH), Case("website ko live kar do", "site_publish", Persona.EDITH),
         Case("Flipkart pe 500 ke andar earphones dhoondh", "browser_agent"), Case("amazon pe sabse sasta charger dikhao", "browser_agent"),
-        Case("Friday browser khol", "browser"), Case("is page ka summary de", "page_summary"),
+        Case("Karen browser khol", "browser"), Case("is page ka summary de", "page_summary"),
         // links (Part 5)
         Case("https://youtu.be/dQw4w9WgXcQ iska summary bata", "link_summary"), Case("is video ke key points timestamps ke saath do https://www.youtube.com/watch?v=dQw4w9WgXcQ", "link_points"),
         Case("https://www.instagram.com/reel/C9abcDEF/ iska caption kya hai", "link_caption"), Case("ye article padh ke short mein bata https://www.thehindu.com/news/national/article1.ece", "link_summary"),
         Case("https://youtu.be/dQw4w9WgXcQ isse reference le ke meri video edit kar", "link_reference", Persona.FRIDAY), Case("is video jaisa script likh https://youtube.com/shorts/dQw4w9WgXcQ", "link_script", Persona.FRIDAY),
         Case("https://drive.google.com/drive/folders/1AbCdEfGh isme se roz 6 baje post kar", "autopilot", Persona.FRIDAY),
         // v1.31 — wallpaper from his words, live, 3D, undo; Telegram bot
-        Case("Friday, neon Iron Man wallpaper laga", "wallpaper"), Case("dark space with planets wala wallpaper bana", "wallpaper"), Case("Krishna minimal art wallpaper lock screen pe laga", "wallpaper"),
+        Case("Karen, neon Iron Man wallpaper laga", "wallpaper"), Case("dark space with planets wala wallpaper bana", "wallpaper"), Case("Krishna minimal art wallpaper lock screen pe laga", "wallpaper"),
         Case("cyberpunk city in rain wallpaper chahiye", "wallpaper"), Case("wallpaper badlo", "wallpaper"), Case("live wallpaper laga", "live_wallpaper"), Case("matrix wala live wallpaper set kar", "live_wallpaper"),
         Case("meri video ko live wallpaper bana", "live_wallpaper"), Case("3D wallpaper laga", "wallpaper_3d"), Case("arc reactor 3d wallpaper laga", "wallpaper_3d"), Case("pichla wallpaper wapas", "wallpaper_undo"),
-        Case("Friday, wallpaper laga neela samundar", "wallpaper", Persona.FRIDAY), Case("telegram bot setup kar", "telegram"), Case("Friday, telegram bot khol", "telegram", Persona.EDITH),
+        Case("Karen, wallpaper laga neela samundar", "wallpaper", Persona.FRIDAY), Case("telegram bot setup kar", "telegram"), Case("Karen, telegram bot khol", "telegram", Persona.EDITH),
         // must stay chat / not stolen
         Case("tum kaise ho", "chat"), Case("3d scene mein background blue kar", "scene3d|chat"), Case("credit score kaise badhaye", "chat"), Case("video mein match cut laga", "chat|auto_edit")
     )

@@ -177,7 +177,7 @@ object HookWords {
     private val STOP = setOf("mere", "meri", "mera", "ek", "ne", "apne", "apni", "apna", "kar", "diye", "diya", "hai", "hain", "ho", "ka", "ki", "ke", "ko",
         "se", "me", "mein", "aur", "toh", "to", "ye", "yeh", "wo", "woh", "is", "us", "iss", "bhi", "hi", "na", "jo", "main", "hum", "tum", "aap",
         "aapko", "the", "a", "an", "and", "of", "in", "my", "your", "i", "you", "dosto", "doston", "bhai", "guys", "video", "thumbnail", "text", "likho", "likh", "do", "karo", "kar", "lagao")
-    private val POWER = setOf("FREE", "SECRET", "AI", "BEST", "NEVER", "STOP", "WOW", "APP", "JARVIS", "HACK", "TRICK", "PRO", "FAST", "NEW", "ZERO",
+    private val POWER = setOf("FREE", "SECRET", "AI", "BEST", "NEVER", "STOP", "WOW", "APP", "Karen", "HACK", "TRICK", "PRO", "FAST", "NEW", "ZERO",
         "VIRAL", "FAIL", "WIN", "RICH", "PAISA", "PAISE", "KAMAO", "SIRF", "PHONE", "CODE", "CODING", "PYTHON", "MAGIC", "SHOCK", "REAL", "FAKE", "MONEY")
     const val DEFAULT = "YE DEKHO!"
 

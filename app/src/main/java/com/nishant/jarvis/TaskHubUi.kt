@@ -31,11 +31,11 @@ class TeamPanel(ctx: Context) : LinearLayout(ctx) {
         tag = "isha_team_panel"
         setPadding(dp(14), dp(10), dp(14), dp(10))
         background = GradientDrawable().apply { cornerRadius = dp(16).toFloat(); setColor(Color.argb(46, 168, 85, 247)); setStroke(dp(1), Color.argb(120, 168, 85, 247)) }
-        addView(TextView(ctx).apply { text = "💜 Friday ki team"; textSize = 15f; typeface = Typeface.DEFAULT_BOLD; setTextColor(Color.rgb(216, 180, 254)) })
+        addView(TextView(ctx).apply { text = "💜 Karen ki team"; textSize = 15f; typeface = Typeface.DEFAULT_BOLD; setTextColor(Color.rgb(216, 180, 254)) })
         for ((p, emoji, role) in listOf(Triple(Persona.EDITH, "💜", "Boss · phone, baat-cheet, Desk Buddy"), Triple(Persona.JARVIS, "🔵", "Coding · website, app, Idea Lab, hacker guard"),
                 Triple(Persona.FRIDAY, "🧡", "YouTube, Insta, video, image, 3D"))) {
             val r = LinearLayout(ctx).apply { orientation = HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(4), 0, 0) }
-            val name = TextView(ctx).apply { text = "$emoji ${TaskHubCore.display(p)}" + if (p != Persona.EDITH) "  ↳ Friday ke under" else ""; textSize = 13.5f; typeface = Typeface.DEFAULT_BOLD
+            val name = TextView(ctx).apply { text = "$emoji ${TaskHubCore.display(p)}" + if (p != Persona.EDITH) "  ↳ Karen ke under" else ""; textSize = 13.5f; typeface = Typeface.DEFAULT_BOLD
                 setTextColor(when (p) { Persona.JARVIS -> Color.rgb(127, 246, 255); Persona.FRIDAY -> Color.rgb(255, 190, 130); else -> Color.rgb(216, 180, 254) }) }
             val st = TextView(ctx).apply { textSize = 12.5f; setTextColor(Color.argb(200, 230, 230, 240)); gravity = Gravity.END }
             r.addView(name, LayoutParams(0, -2, 1f)); r.addView(st, LayoutParams(-2, -2))
@@ -72,19 +72,19 @@ class TeamPanel(ctx: Context) : LinearLayout(ctx) {
         when (j.state) {
             TaskHubCore.State.DONE -> {
                 title.text = "✅ $n: ${j.kind.noun} ready"; bar.progress = 100
-                line.text = "Friday: " + say.ifBlank { TaskHubCore.doneLine(j) }
+                line.text = "Karen: " + say.ifBlank { TaskHubCore.doneLine(j) }
                 if (j.target.isNotBlank()) {
                     btns.addView(pill("👁 Open", Color.rgb(124, 58, 237)) { onOpen(j, 1) })
                     if (j.target.startsWith("edith:")) btns.addView(pill("</> Code", Color.rgb(14, 116, 144)) { onOpen(j, 2) }, LayoutParams(-2, -2).apply { marginStart = dp(8) })
                 }
             }
-            TaskHubCore.State.FAILED -> { title.text = "⚠️ $n ka kaam ruk gaya"; bar.progress = j.pct; line.text = "Friday: " + say.ifBlank { TaskHubCore.failLine(j, j.error) } }
-            TaskHubCore.State.ASK -> { title.text = "❓ $n ko ek jawab chahiye"; bar.progress = j.pct; line.text = "Friday: " + say.ifBlank { TaskHubCore.askLine(j, j.ask) } }
+            TaskHubCore.State.FAILED -> { title.text = "⚠️ $n ka kaam ruk gaya"; bar.progress = j.pct; line.text = "Karen: " + say.ifBlank { TaskHubCore.failLine(j, j.error) } }
+            TaskHubCore.State.ASK -> { title.text = "❓ $n ko ek jawab chahiye"; bar.progress = j.pct; line.text = "Karen: " + say.ifBlank { TaskHubCore.askLine(j, j.ask) } }
             TaskHubCore.State.CANCELLED -> { title.text = "⏹ $n ka kaam roka"; bar.progress = j.pct; line.text = "" }
             else -> {
                 title.text = "⚙️ $n background mein ${j.kind.noun} bana ${if (j.owner == Persona.JARVIS) "raha" else "rahi"} hai · ${j.pct}%"
                 bar.progress = j.pct
-                line.text = "Friday: " + say.ifBlank { TaskHubCore.startLine(j.kind) }
+                line.text = "Karen: " + say.ifBlank { TaskHubCore.startLine(j.kind) }
             }
         }
     }

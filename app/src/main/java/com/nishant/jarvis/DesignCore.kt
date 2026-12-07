@@ -92,7 +92,7 @@ object DesignTemplates {
             "Frame print karo (STL) ya acrylic kit kholo. Base servo neeche, upar turntable, phir shoulder, elbow, aur aage gripper.",
             "Servo ke laal taar adapter ke +5V pe, bhure/kaale GND pe, signal (orange) diagram wale pin pe. Adapter GND ko board GND se zaroor jodo.",
             "Capacitor (+ lamba pair) adapter ke +5V/GND ke paas lagao — jhatke kam honge.",
-            if (board == "UNO") "Uno: Serial Monitor (9600) kholo aur likho \"b 120\" (base 120°), \"s 60\", \"e 90\", \"g 30\"." else "Phone ka WiFi kholo → \"FRIDAY-ARM\" (password isha1234) → browser mein 192.168.4.1 → sliders se haath chalao.",
+            if (board == "UNO") "Uno: Serial Monitor (9600) kholo aur likho \"b 120\" (base 120°), \"s 60\", \"e 90\", \"g 30\"." else "Phone ka WiFi kholo → \"Karen-ARM\" (password isha1234) → browser mein 192.168.4.1 → sliders se haath chalao.",
             "Dheere chalao, pehle chhote angle. Koi servo garam ho ya ghurr kare to code mein MIN/MAX angle kam karo.")
         val safety = listOf("Servo ko kabhi board ke 3.3V/5V pin se mat chalao — board reset ya kharaab ho sakta hai.", "Adapter ka + aur − ulta mat jodo; pehle multimeter se check karo.",
             "Chalte gripper mein ungli mat do.")
@@ -144,7 +144,7 @@ object DesignTemplates {
             "Battery + switch se L298N ke 12V terminal pe, − GND pe. L298N GND ko board GND se bhi jodo.",
             "Control pins diagram ke hisaab se jodo" + if (ultrasonic && !uno) "; HC-SR04 ka ECHO resistor divider se hi ESP32 pe." else ".",
             "Pahiye hawa mein utha ke test karo. Koi motor ulta ghoome to uske dono taar aapas mein badlo.",
-            if (uno) "Uno: Serial (9600) se 'f' aage, 'b' peeche, 'l' left, 'r' right, 's' ruko." else "Phone WiFi → \"Friday-CAR\" (isha1234) → 192.168.4.1 → ▲ ◀ ■ ▶ ▼ buttons." + if (ultrasonic) " 20 cm se paas deewar = khud ruk jayegi." else "")
+            if (uno) "Uno: Serial (9600) se 'f' aage, 'b' peeche, 'l' left, 'r' right, 's' ruko." else "Phone WiFi → \"Karen-CAR\" (isha1234) → 192.168.4.1 → ▲ ◀ ■ ▶ ▼ buttons." + if (ultrasonic) " 20 cm se paas deewar = khud ruk jayegi." else "")
         val safety = listOf("18650 ko short mat karo; phooli/kati battery use mat karo, sirf proper charger.", "Charging pe battery akela mat chhodo.", "Pehli testing pahiye hawa mein utha ke.")
         val notes = listOf("Prices approx (Robu.in/Amazon India, Oct 2026) — estimates hain.", "L298N ~2V gira deta hai; zyada speed chahiye to TB6612FNG lo (logic same).",
             "STL: simple chassis plate (motor clamp/holes nahi) — kit ki acrylic plate bhi chalegi.")
@@ -193,7 +193,7 @@ object DesignTemplates {
         val wires = pins.mapIndexed { i, p -> DWire("board:GPIO$p", "relay4:IN${i + 1}", COLORS[i], "PIN_R${i + 1}") } +
             listOf(DWire("psu:+5V", "relay4:VCC", "#FF3B3B"), DWire("psu:GND", "relay4:GND", "#222222"), DWire("psu:+5V", "board:VIN", "#FF3B3B"), DWire("psu:GND", "board:GND", "#222222"))
         return Design("home", "home", title("home"), "🏠", "ESP32", parts, wires, listOf(DRail("5V", "5V 2A adapter", 2000, "psu")), DesignSrc.HOME_ESP32,
-            listOf("Pehle bina bulb ke test: button dabane pe relay 'click' kare.", "Phone WiFi → \"Friday-HOME\" (isha1234) → 192.168.4.1 → 4 buttons.", "230V jodna ho to electrician ki madad lo, sab band dibbe mein."),
+            listOf("Pehle bina bulb ke test: button dabane pe relay 'click' kare.", "Phone WiFi → \"Karen-HOME\" (isha1234) → 192.168.4.1 → 4 buttons.", "230V jodna ho to electrician ki madad lo, sab band dibbe mein."),
             listOf("⚠️ 230V AC jaan le sakta hai: MCB band karke hi kaam, AC side khuli mat chhodo, beginner ho to electrician ke saath.", "Heater/geyser/AC jaise bhaari load relay pe mat jodo."),
             listOf("Prices approx — estimates hain."), DesignShapes.home("ESP32"))
     }
@@ -438,7 +438,7 @@ object Stl {
     fun binary(solids: List<DSolid>, name: String): ByteArray {
         val tris = solids.filter { it.printable }.flatMap { triangles(it) }
         val bb = ByteBuffer.allocate(84 + 50 * tris.size).order(ByteOrder.LITTLE_ENDIAN)
-        bb.put("Friday Designer: $name".toByteArray().copyOf(80)); bb.putInt(tris.size)
+        bb.put("Karen Designer: $name".toByteArray().copyOf(80)); bb.putInt(tris.size)
         tris.forEach { (a, b, c) ->
             val n = (b - a).cross(c - a).norm()
             listOf(n, a, b, c).forEach { v -> bb.putFloat(v.x.toFloat()); bb.putFloat(v.y.toFloat()); bb.putFloat(v.z.toFloat()) }
@@ -504,7 +504,7 @@ object DesignText {
     fun sub(d: Design) = "${d.board} · ${d.parts.size} parts · ${rupees(d.totalMin)}–${rupees(d.totalMax)} (approx)"
     fun say(d: Design): String {
         val p = DesignCheck.power(d).filter { it.peakMa > 0 }.maxByOrNull { it.pct }
-        return "Friday ne ${d.title} design kar diya: ${d.parts.size} parts, lagbhag ${rupees(d.totalMin)} se ${rupees(d.totalMax)}. 3D model, wiring, code aur STL taiyaar." +
+        return "Karen ne ${d.title} design kar diya: ${d.parts.size} parts, lagbhag ${rupees(d.totalMin)} se ${rupees(d.totalMax)}. 3D model, wiring, code aur STL taiyaar." +
             (if (p != null && p.level != "OK") " Dhyan do: ${p.rail.label} pe peak load ${p.pct}% hai." else "") + (if (d.template == "drone") " Drone ke liye ready flight controller hi lagega, uska code khud nahi likhte." else "")
     }
 }

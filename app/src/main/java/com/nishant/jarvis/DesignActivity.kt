@@ -57,9 +57,9 @@ object DesignStore {
         val local = File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "designs").apply { mkdirs() }.let { File(it, name) }
         local.writeBytes(bytes)
         if (Build.VERSION.SDK_INT >= 29) try {
-            val cv = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, name); put(MediaStore.MediaColumns.MIME_TYPE, "model/stl"); put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Friday") }
+            val cv = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, name); put(MediaStore.MediaColumns.MIME_TYPE, "model/stl"); put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Karen") }
             val uri = ctx.contentResolver.insert(MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), cv)
-            if (uri != null) { ctx.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }; return "Download/JARVIS/$name" to local }
+            if (uri != null) { ctx.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }; return "Download/Karen/$name" to local }
         } catch (_: Throwable) {}
         return local.absolutePath to local
     }
@@ -179,16 +179,16 @@ class DesignActivity : Activity() {
     private var busyNote = ""
     private fun picker(): View {
         val col = column()
-        col.addView(text("✨ Koi bhi gadget — Friday design karega (3D + wiring + code + parts):", false))
+        col.addView(text("✨ Koi bhi gadget — Karen design karega (3D + wiring + code + parts):", false))
         val f = android.widget.EditText(this).apply { hint = "jaise: smart dustbin, robotic hand, robot dog…"; setTextColor(UiKit.TEXT); setHintTextColor(UiKit.DIM); textSize = 15f; isSingleLine = true
             background = UiKit.bg(this@DesignActivity, UiKit.SURFACE, 12, UiKit.PRIMARY, 1f); setPadding(dp(12), dp(10), dp(12), dp(10)) }
         col.addView(f)
-        col.addView(row(listOf("✨ Friday, bana" to { val idea = f.text.toString().trim(); if (idea.isNotBlank()) create(idea) })))
+        col.addView(row(listOf("✨ Karen, bana" to { val idea = f.text.toString().trim(); if (idea.isNotBlank()) create(idea) })))
         if (busyNote.isNotBlank()) col.addView(text(busyNote, false))
         col.addView(text("\n🗂️ Ready designs (${DesignTemplates.IDS.size}):", false))
         DesignTemplates.IDS.forEach { id -> val d0 = DesignTemplates.build(id); col.addView(pickRow("${d0.emoji} ${d0.title}", DesignText.sub(d0)) { load(d0, "Ready design") }) }
-        col.addView(text("\n📒 Friday recipe book (${DesignAi.RECIPES.size}):", false))
-        DesignAi.RECIPES.forEach { r -> col.addView(pickRow("${r.spec.emoji} ${r.spec.title}", r.spec.parts.filter { DesignLib.get(it.type)!!.cat !in setOf("power", "mech") }.joinToString(" · ") { DesignLib.get(it.type)!!.name.substringBefore(" (").take(18) + if (it.qty > 1) " ×${it.qty}" else "" }) { load(DesignBuild.build(r.spec), "Friday recipe") }) }
+        col.addView(text("\n📒 Karen recipe book (${DesignAi.RECIPES.size}):", false))
+        DesignAi.RECIPES.forEach { r -> col.addView(pickRow("${r.spec.emoji} ${r.spec.title}", r.spec.parts.filter { DesignLib.get(it.type)!!.cat !in setOf("power", "mech") }.joinToString(" · ") { DesignLib.get(it.type)!!.name.substringBefore(" (").take(18) + if (it.qty > 1) " ×${it.qty}" else "" }) { load(DesignBuild.build(r.spec), "Karen recipe") }) }
         col.addView(text("\nℹ️ Library ke ${DesignLib.PARTS.size} parts se banta hai (servo, motor, sensors, ESP32/Uno, relay, OLED…). Free-form shapes nahi — simple blocks. AI ke liye Settings mein apni free Gemini key.", false))
         return col
     }
@@ -200,9 +200,9 @@ class DesignActivity : Activity() {
         setOnClickListener { onClick() }
     }
     private fun load(d: Design, how: String) { DesignStore.save(this, d); design = d; ready = false; web?.let { try { it.destroy() } catch (_: Throwable) {} }; web = null; show("3d")
-        try { Assistant.say(DesignText.say(d), "Friday", null) } catch (_: Throwable) {}; Toast.makeText(this, "${d.emoji} $how", Toast.LENGTH_SHORT).show() }
+        try { Assistant.say(DesignText.say(d), "Karen", null) } catch (_: Throwable) {}; Toast.makeText(this, "${d.emoji} $how", Toast.LENGTH_SHORT).show() }
     fun create(idea: String) {
-        busyNote = "⏳ Friday \"$idea\" design kar raha hai…"; show("pick")
+        busyNote = "⏳ Karen \"$idea\" design kar raha hai…"; show("pick")
         Thread { val r = try { DesignAi.create(idea) } catch (e: Throwable) { null }
             runOnUiThread { busyNote = ""; if (r == null) { busyNote = "❌ Design nahi bana — dobara try karo"; show("pick") } else load(r.design, r.how) } }.start()
     }

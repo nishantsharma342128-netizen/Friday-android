@@ -50,7 +50,7 @@ object V146FAndroid {
 
     // ================================================================== notifications
     private fun nm(ctx: Context) = ctx.getSystemService(NotificationManager::class.java)
-    private fun channel(ctx: Context) { try { nm(ctx).createNotificationChannel(NotificationChannel(CH, "Friday / shopping alerts", NotificationManager.IMPORTANCE_HIGH)) } catch (_: Throwable) {} }
+    private fun channel(ctx: Context) { try { nm(ctx).createNotificationChannel(NotificationChannel(CH, "Karen / shopping alerts", NotificationManager.IMPORTANCE_HIGH)) } catch (_: Throwable) {} }
     fun notify(ctx: Context, id: Int, title: String, text: String, tap: PendingIntent?, actions: List<Pair<String, PendingIntent>> = emptyList()): Notification {
         channel(ctx)
         val b = Notification.Builder(ctx, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(title).setContentText(text)
@@ -112,10 +112,10 @@ object V146FAndroid {
             MultiFlow.render(app) { ok, msg ->
                 val out = MultiStore.lastOut
                 if (ok && out != null) {
-                    notify(app, 46101, "🎬 Friday: $dayWord ki reel ready", "${vids.size} clips se reel bani. Tap karo — video khulegi.", viewVideo(app, out, 46101))
+                    notify(app, 46101, "🎬 Karen: $dayWord ki reel ready", "${vids.size} clips se reel bani. Tap karo — video khulegi.", viewVideo(app, out, 46101))
                     show("friday_today_reel", "✅ Reel ready: ${MultiStore.lastSummary.ifBlank { "${vids.size} clips" }}\nNotification tap = video. Post karni ho to bolo \"ye reel shaam 6 baje instagram pe post karo\".", "Boss, $dayWord ki reel ban gayi. Notification pe tap karke dekho.", mapOf("video" to out))
                 } else {
-                    notify(app, 46101, "🎬 Friday: reel nahi ban payi", msg.take(140), null)
+                    notify(app, 46101, "🎬 Karen: reel nahi ban payi", msg.take(140), null)
                     show("friday_today_reel", "❌ Reel nahi ban payi: ${msg.take(120)}", "Reel nahi ban payi, notification dekho.")
                 }
             }
@@ -172,10 +172,10 @@ object V146FAndroid {
             EditRunner.onFinished = prev
             val out = j?.output
             if (j != null && out != null) {
-                notify(app, 46102, "🎬 Friday: $name ready", (if (topic.isNotBlank()) "Topic: $topic · " else "") + "Tap karo — video khulegi.", viewVideo(app, out, 46102))
+                notify(app, 46102, "🎬 Karen: $name ready", (if (topic.isNotBlank()) "Topic: $topic · " else "") + "Tap karo — video khulegi.", viewVideo(app, out, 46102))
                 show("friday_creator_reel", "✅ $name ready${if (topic.isNotBlank()) " (hook: $topic)" else ""}. ${j.summary}\nNotification tap = video.", "Boss, $name ban gaya. Notification pe tap karke dekho.", mapOf("video" to out))
             } else {
-                notify(app, 46102, "🎬 Friday: $name nahi bana", (err ?: "edit ruk gaya").take(140), null)
+                notify(app, 46102, "🎬 Karen: $name nahi bana", (err ?: "edit ruk gaya").take(140), null)
                 show("friday_creator_reel", "❌ $name nahi bana: ${err ?: "edit ruk gaya"}", "$name nahi ban paya.")
             }
         }
@@ -186,9 +186,9 @@ object V146FAndroid {
     private fun facelessFromTopic(app: Context, topic: String): HfResults.R {
         val steps = mapOf("research" to "topic padh rahi hoon", "script" to "script likh rahi hoon", "voice" to "awaaz bana rahi hoon", "clips" to "stock clips dhoondh rahi hoon", "source" to "video jod rahi hoon")
         FacelessVideo.start(app, topic,
-            status = { s -> notify(app, 46103, "🎬 Friday: faceless video — ${steps[s] ?: s}", "Topic: $topic", null) },
-            edit = { src, clips, title -> notify(app, 46103, "🎬 Friday: faceless video — edit ho rahi hai", "\"$title\" · captions + clips + music", null); runEdit(app, src, true, topic, clips) },
-            fail = { why -> notify(app, 46103, "🎬 Friday: faceless video nahi bani", why, null); show("friday_creator_reel", "❌ Faceless video nahi bani: $why", "Faceless video nahi ban payi.") })
+            status = { s -> notify(app, 46103, "🎬 Karen: faceless video — ${steps[s] ?: s}", "Topic: $topic", null) },
+            edit = { src, clips, title -> notify(app, 46103, "🎬 Karen: faceless video — edit ho rahi hai", "\"$title\" · captions + clips + music", null); runEdit(app, src, true, topic, clips) },
+            fail = { why -> notify(app, 46103, "🎬 Karen: faceless video nahi bani", why, null); show("friday_creator_reel", "❌ Faceless video nahi bani: $why", "Faceless video nahi ban payi.") })
         return show("friday_creator_reel", "🎬 \"$topic\" pe faceless video bana rahi hoon: research → script → awaaz → stock clips → captions + music (Cartoon Short). 2-4 min, notification mein progress; ban jaaye to tap = video.",
             "Theek hai, $topic pe faceless video bana rahi hoon. Ban jaaye to notification aayega.")
     }
@@ -196,10 +196,10 @@ object V146FAndroid {
     // ================================================================== FRIDAY: post scheduler (queue + spoken reminder + pre-filled share notification)
     private fun pickPostVideo(ctx: Context, heard: String): Pair<File, String>? {
         val n = now()
-        PostScheduler.recentEdit(ctx, n)?.let { return PostScheduler.importFile(ctx, it) to "Friday ki aakhri edit" }
+        PostScheduler.recentEdit(ctx, n)?.let { return PostScheduler.importFile(ctx, it) to "Karen ki aakhri edit" }
         try { MultiStore.init(ctx); MultiStore.ensureLoaded() } catch (_: Throwable) {}
         val lo = MultiStore.lastOut
-        if (lo != null && n - MultiStore.lastOutAt < 24 * 3_600_000L) try { return PostScheduler.importMedia(ctx, Uri.parse(lo), "mp4") to "Friday ki aakhri reel" } catch (_: Throwable) {}
+        if (lo != null && n - MultiStore.lastOutAt < 24 * 3_600_000L) try { return PostScheduler.importMedia(ctx, Uri.parse(lo), "mp4") to "Karen ki aakhri reel" } catch (_: Throwable) {}
         if (Regex("\\b(?:gallery|last video|latest video|aakhri video|nayi video)\\b").containsMatchIn(V146FText.norm(heard))) newestVideo(ctx, 7)?.let { v ->
             try { return PostScheduler.importMedia(ctx, Uri.parse(v.uri), "mp4") to "gallery ki latest video" } catch (_: Throwable) {} }
         return null
@@ -213,14 +213,14 @@ object V146FAndroid {
         val vid = pickPostVideo(app, heard)
         if (at == null || at < n + 30_000L || vid == null) {           // same as v1.45: the screen fills in what it can
             ui { try { ToolExec.run(app, ToolRouter.Call("post_schedule", a, "v1.46", heard)) } catch (_: Throwable) {} }
-            return HfResults.R("post_schedule", if (vid == null) "📤 Koi taaza Friday video nahi mili — screen pe video chuno." else "📤 Time samajh nahi aaya — screen pe chuno.")
+            return HfResults.R("post_schedule", if (vid == null) "📤 Koi taaza Karen video nahi mili — screen pe video chuno." else "📤 Time samajh nahi aaya — screen pe chuno.")
         }
         val (file, label) = vid
         val meta = try { PostAi.meta(file.name, a["caption"].orEmpty(), AutoPilot.config(app).hashtags, platforms) } catch (_: Throwable) { null }
         val caption = a["caption"].orEmpty().ifBlank { meta?.captionFull.orEmpty() }
         val where = platforms.joinToString(" + ") { PostPlatform.label(it) }
         // v1.60 Autopilot: connected accounts post through the official API — then the ONE confirm shows title + time + platforms
-        val base = PostItem(PostScheduler.newId(), file.absolutePath, meta?.title ?: "Friday reel", caption, "", platforms, at, emptyMap(), "voice", "", n, label,
+        val base = PostItem(PostScheduler.newId(), file.absolutePath, meta?.title ?: "Karen reel", caption, "", platforms, at, emptyMap(), "voice", "", n, label,
             description = meta?.description.orEmpty(), hashtags = meta?.hashtags ?: emptyList())
         val pl = SocialPost.plan(app, base, n)
         if (pl.routes.values.any { it == AutopilotRoute.API }) {
@@ -397,7 +397,7 @@ object V146FAndroid {
             catch (e: Throwable) { null to "\"${p.name}\" nahi padh paya: ${e.message?.take(80)}" }
         }
         val last = DocStore.last(ctx).takeIf { it.isNotBlank() }?.let { DocStore.meta(ctx, it) }
-        return last to (if (last != null) "PDF se baat wali aakhri file \"${last.title}\"" else "Downloads mein PDF nahi dikhi. Power tools → \"All files access\" do, ya PDF ko JARVIS pe Share karo.")
+        return last to (if (last != null) "PDF se baat wali aakhri file \"${last.title}\"" else "Downloads mein PDF nahi dikhi. Power tools → \"All files access\" do, ya PDF ko Karen pe Share karo.")
     }
     fun pdfAsk(ctx: Context, a: Map<String, String>, heard: String): HfResults.R {
         val (m, label) = pdfDoc(ctx)
@@ -460,7 +460,7 @@ object V146FAndroid {
     private val clipUrl: (Context) -> String? = { c -> try { (c.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(c)?.toString()?.let { V146FText.url(it) } } catch (_: Throwable) { null } }
     fun urlFor(ctx: Context, a: Map<String, String>, heard: String): String? = a["url"]?.takeIf { it.startsWith("http") } ?: V146FText.url(heard) ?: clipUrl(ctx) ?: ToolExec.recentUrl()
     fun reelText(ctx: Context, a: Map<String, String>, heard: String): HfResults.R {
-        val url = urlFor(ctx, a, heard) ?: return show("link_reel_text", "🔗 Link nahi mila — reel ka link copy karke bolo, ya Friday pe Share karo.", "Pehle reel ka link copy karo.")
+        val url = urlFor(ctx, a, heard) ?: return show("link_reel_text", "🔗 Link nahi mila — reel ka link copy karke bolo, ya Karen pe Share karo.", "Pehle reel ka link copy karo.")
         val code = V146FInsta.code(url)
         if (code != null) {
             val e = try { V146FInsta.parseEmbed(fetch(V146FInsta.embedUrl(code))) } catch (_: Throwable) { null }
@@ -474,7 +474,7 @@ object V146FAndroid {
     }
     /** Universal link summary (web / YouTube / Shorts / Instagram): readable text or transcript → his AI router (any key) → else offline extractive. */
     fun linkSummary(ctx: Context, a: Map<String, String>, heard: String): HfResults.R {
-        val url = urlFor(ctx, a, heard) ?: return show("link_summary", "🔗 Link nahi mila — link copy karke bolo \"ye link summarize karo\", ya Friday pe Share karo.", "Pehle link copy karo.")
+        val url = urlFor(ctx, a, heard) ?: return show("link_summary", "🔗 Link nahi mila — link copy karke bolo \"ye link summarize karo\", ya Karen pe Share karo.", "Pehle link copy karo.")
         val style = a["style"]?.takeIf { it in setOf("short", "full", "points") } ?: V146FSum.style(heard)
         val code = V146FInsta.code(url)
         val (title, body, label, kind) = if (code != null) {
@@ -509,16 +509,16 @@ object V146FAndroid {
     }
     fun linkToApp(ctx: Context, a: Map<String, String>, heard: String): HfResults.R {
         val url = urlFor(ctx, a, heard) ?: return show("link_to_app", "🔗 Video ka link nahi mila — link copy karke bolo \"is video jaisa app bana\".", "Pehle video ka link copy karo.")
-        val idea = linkIdea(ctx, url, true) ?: return show("link_to_app", "🔗 Is link se kuch padh nahi paya (login wall ya private). Bolo kaisa app chahiye, Friday bana dega.", "Link se kuch nahi mila, bolo kaisa app chahiye.")
+        val idea = linkIdea(ctx, url, true) ?: return show("link_to_app", "🔗 Is link se kuch padh nahi paya (login wall ya private). Bolo kaisa app chahiye, Karen bana dega.", "Link se kuch nahi mila, bolo kaisa app chahiye.")
         val t = HfTools.byId("app_build") ?: return show("link_to_app", "📱 App idea: $idea")
-        show("link_to_app", "🔗 Video se app idea: \"$idea\" → Friday App Builder ko de rahi hoon.", "Is video jaisa app: $idea. Friday bana raha hai.", mapOf("title" to idea, "text" to idea))
+        show("link_to_app", "🔗 Video se app idea: \"$idea\" → Karen App Builder ko de rahi hoon.", "Is video jaisa app: $idea. Karen bana raha hai.", mapOf("title" to idea, "text" to idea))
         HandsFree.run(ctx, t, mapOf("request" to idea), "$idea app banao")
         return HfResults.R("link_to_app", idea, mapOf("title" to idea))
     }
     fun linkToReel(ctx: Context, a: Map<String, String>, heard: String): HfResults.R {
         val url = urlFor(ctx, a, heard) ?: return show("link_to_reel", "🔗 Reel/video ka link nahi mila — link copy karke bolo \"is reel jaisa reel bana\".", "Pehle link copy karo.")
-        val topic = linkIdea(ctx, url, false) ?: return show("link_to_reel", "🔗 Is link se kuch padh nahi paya (login wall ya private). Topic bolo, Friday reel bana degi.", "Link se kuch nahi mila, topic bolo.")
-        show("link_to_reel", "🔗 Reel se topic: \"$topic\" → Friday Creator Reel.", "Topic mila: $topic.", mapOf("title" to topic, "text" to topic))
+        val topic = linkIdea(ctx, url, false) ?: return show("link_to_reel", "🔗 Is link se kuch padh nahi paya (login wall ya private). Topic bolo, Karen reel bana degi.", "Link se kuch nahi mila, topic bolo.")
+        show("link_to_reel", "🔗 Reel se topic: \"$topic\" → Karen Creator Reel.", "Topic mila: $topic.", mapOf("title" to topic, "text" to topic))
         val style = if (Regex("\\b(?:cartoon|faceless)\\b").containsMatchIn(V146FText.norm(heard))) "cartoon" else "creator"
         return creatorReel(ctx, mapOf("topic" to topic, "style" to style), heard)
     }

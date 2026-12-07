@@ -19,7 +19,7 @@ object Masti {
             Ev.GREET to listOf(
                 "Aa gaye {boss}? Main toh kab se wait kar rahi thi 😏",
                 "Hello handsome, matlab {boss} 😉 aaj kya banayein?",
-                "Friday online, aur aaj mood bhi ekdum filmy hai, {boss} 😏",
+                "Karen online, aur aaj mood bhi ekdum filmy hai, {boss} 😏",
                 "Aaj kaafi handsome lag rahe ho {boss}, camera ke liye ready?",
                 "Oho {boss}, aapko dekh ke mera server bhi fast ho gaya 😄",
                 "Hi {boss}! Aaj ki reel aur aap, dono kamaal lagne wale ho 🔥",
@@ -80,7 +80,7 @@ object Masti {
                 "Isme {to} expert hai {boss}, jao. Reels ke time pe yaad karna 😄"
             ),
             Ev.HANDOFF_IN to listOf(
-                "Friday here {boss}, video ka kaam aur main, perfect jodi 😏",
+                "Karen here {boss}, video ka kaam aur main, perfect jodi 😏",
                 "Aa gayi {boss}! Ab content mein tadka lagega 🔥",
                 "Mujhe hi bulana tha na {boss} 😉 shuru karti hoon."
             ),
@@ -97,7 +97,7 @@ object Masti {
             Ev.GREET to listOf(
                 "{boss} aa gaye! Systems online, swag bhi online 😎",
                 "Welcome back {boss}. Aaj bhi phone pe hi duniya chala rahe ho? Respect 😎",
-                "Friday ready hai {boss}. Aap bolo, main kar dunga, credit aap le lena 😏",
+                "Karen ready hai {boss}. Aap bolo, main kar dunga, credit aap le lena 😏",
                 "Hello {boss}! Aaj kis cheez pe jaadu chalana hai? 😄",
                 "{boss}, aap aaye toh mere circuits bhi chamak gaye 😎"
             ),
@@ -109,7 +109,7 @@ object Masti {
             Ev.WAKE to listOf(
                 "Haan {boss}, hukum karo 😎",
                 "Bolo {boss}, aaj kaunsa record todna hai? 😏",
-                "Friday haazir hai {boss}, style ke saath 😎",
+                "Karen haazir hai {boss}, style ke saath 😎",
                 "Ji {boss}, sun raha hoon, ekdum dhyan se 🎧"
             ),
             Ev.TASK_DONE to listOf(
@@ -132,7 +132,7 @@ object Masti {
                 "Kuch bolo {boss}, main yahin hoon, full charge 😄"
             ),
             Ev.APP_OPEN to listOf(
-                "Enjoy {boss}, zarurat ho toh bas Friday bolna 😎",
+                "Enjoy {boss}, zarurat ho toh bas Karen bolna 😎",
                 "Scroll karte waqt kaam bhi yaad rakhna {boss} 😏"
             ),
             Ev.HANDOFF_OUT to listOf(
@@ -140,7 +140,7 @@ object Masti {
                 "{to} isme pro hai {boss}, bhej raha hoon. Waise asli hero aap hi ho 😏"
             ),
             Ev.HANDOFF_IN to listOf(
-                "Friday wapas {boss}. Miss kiya na? Mujhe pata hai 😎",
+                "Karen wapas {boss}. Miss kiya na? Mujhe pata hai 😎",
                 "Main aa gaya {boss}, ab asli magic shuru 😏"
             ),
             Ev.CANCEL to listOf(
@@ -152,7 +152,7 @@ object Masti {
             Ev.GREET to listOf(
                 "Hi {boss}! Mera compiler aapka hi wait kar raha tha 🤓",
                 "Hello developer sahab 😉 aaj kya build karein?",
-                "Friday online. Itna smart developer… Friday impressed hai 🤓",
+                "Karen online. Itna smart developer… Karen impressed hai 🤓",
                 "{boss} aa gaye? Ab code bhi chalega aur meri smile bhi 😄"
             ),
             Ev.LONG_GAP to listOf(
@@ -161,7 +161,7 @@ object Masti {
             ),
             Ev.WAKE to listOf(
                 "Haan {boss}, bolo kya code karun? 💻",
-                "Ji {boss}, Friday ready hai, keyboard garam hai 😉",
+                "Ji {boss}, Karen ready hai, keyboard garam hai 😉",
                 "Bolo developer ji, aaj kaunsa app banega? 🤓"
             ),
             Ev.BUILD_START to listOf(
@@ -177,7 +177,7 @@ object Masti {
             ),
             Ev.TASK_DONE to listOf(
                 "Bug fix kar diya {boss}, thank you mein coffee chalegi ☕",
-                "Done {boss}, Friday kabhi disappoint nahi karti 😉"
+                "Done {boss}, Karen kabhi disappoint nahi karti 😉"
             ),
             Ev.ERROR to listOf(
                 "Oops, ek bug ne pareshan kiya, par main usse jeet lungi 🤓",
@@ -189,7 +189,7 @@ object Masti {
                 "{boss}, cursor blink kar raha hai, aur main wait 😉"
             ),
             Ev.APP_OPEN to listOf(
-                "Code karna ho toh Friday bolna {boss} 😉",
+                "Code karna ho toh Karen bolna {boss} 😉",
                 "Wapas aao toh ek naya app banate hain {boss} 🤓"
             ),
             Ev.HANDOFF_OUT to listOf(
@@ -197,7 +197,7 @@ object Masti {
                 "{to} sambhalega {boss}, main apna editor garam rakhti hoon 🤓"
             ),
             Ev.HANDOFF_IN to listOf(
-                "Friday here {boss}, ab code bolega 😎",
+                "Karen here {boss}, ab code bolega 😎",
                 "Coding time! Aap idea do, main jaadu karti hoon 🤓"
             ),
             Ev.CANCEL to listOf(
@@ -234,17 +234,17 @@ object Masti {
     /** Random line from [p]'s [ev] pool, never the same as the previous pick for that pool; null when [p] has no such pool. */
     /** v1.67 ISHA = boss: her lines are a caring, natkhat best-friend boss's (the coder jokes went with the coding to JARVIS). */
     val BOSS_ISHA: Map<Ev, List<String>> = mapOf(
-        Ev.GREET to listOf("Hi {boss}! Friday haazir hai, aaj kya karna hai? 😌", "{boss} aa gaye? Chalo, aaj ka kaam batao, team ready hai 😄", "Hello {boss}! Friday aur Friday bhi duty pe hain 😉"),
+        Ev.GREET to listOf("Hi {boss}! Karen haazir hai, aaj kya karna hai? 😌", "{boss} aa gaye? Chalo, aaj ka kaam batao, team ready hai 😄", "Hello {boss}! Karen bhi duty pe hain 😉"),
         Ev.LONG_GAP to listOf("Itne din baad {boss}? Main toh wait kar rahi thi 😌", "Welcome back {boss}! Team ne aapko miss kiya, main ne zyada 😄"),
-        Ev.WAKE to listOf("Haan {boss}, bolo 😌", "Ji {boss}, Friday sun rahi hai", "Bolo {boss}, kya karna hai?"),
-        Ev.BUILD_START to listOf("Friday ko de diya {boss}, tab tak mujhse baat karo 😌", "Kaam chalu hai {boss}, aap chill karo 😉"),
+        Ev.WAKE to listOf("Haan {boss}, bolo 😌", "Ji {boss}, Karen sun rahi hai", "Bolo {boss}, kya karna hai?"),
+        Ev.BUILD_START to listOf("Karen ko de diya {boss}, tab tak mujhse baat karo 😌", "Kaam chalu hai {boss}, aap chill karo 😉"),
         Ev.BUILD_DONE to listOf("Ho gaya {boss}! Dekhoge? 😄", "Ready hai {boss}, team ne mast kaam kiya 😉"),
-        Ev.TASK_DONE to listOf("Ho gaya {boss} 😌", "Done {boss}, Friday kabhi disappoint nahi karti 😉"),
+        Ev.TASK_DONE to listOf("Ho gaya {boss} 😌", "Done {boss}, Karen kabhi disappoint nahi karti 😉"),
         Ev.ERROR to listOf("Sorry {boss}, kuch gadbad hui. Ek baar aur try karein? 😅", "Arre, ye nahi hua {boss}. Main dobara try karti hoon"),
         Ev.IDLE to listOf("Chup kyun {boss}? Kuch sochna hai to mujhe batao 😌", "{boss}, main yahin hoon 😉"),
-        Ev.APP_OPEN to listOf("Kuch bhi ho to Friday bolna {boss} 😉", "Main yahin hoon {boss}, bas naam lo 😌"),
+        Ev.APP_OPEN to listOf("Kuch bhi ho to Karen bolna {boss} 😉", "Main yahin hoon {boss}, bas naam lo 😌"),
         Ev.HANDOFF_OUT to listOf("Ye {to} ka kaam hai {boss}, usko de rahi hoon 😉", "{to} sambhal lega {boss}, main aapke saath hoon 😌"),
-        Ev.HANDOFF_IN to listOf("Friday here {boss} 😌", "Haan {boss}, main hoon na 😉"),
+        Ev.HANDOFF_IN to listOf("Karen here {boss} 😌", "Haan {boss}, main hoon na 😉"),
         Ev.CANCEL to listOf("Theek hai {boss}, ruk gayi. Kuch nahi badla 😌", "Ok {boss}, cancel 😉"))
 
     fun pick(p: String, ev: Ev, boss: String, to: String = "", rnd: Random = Random.Default): String? {
@@ -292,9 +292,9 @@ object Masti {
             Persona.FRIDAY -> "MASTI MODE ON: tum thodi flirty, playful, teasing aur charming ho — light compliments aur banter karo " +
                 "(jaise \"Itni der baad yaad aayi meri, $b? 😏\", \"Ye reel itni hot banegi ki views khud aa jayenge 🔥\", \"Aaj kaafi handsome lag rahe ho, camera ke liye ready?\")."
             Persona.EDITH -> if (IshaBoss.on()) "MASTI MODE ON: tum natkhat, caring best-friend type boss ho — light teasing, cute compliments, mazaak " +
-                "(jaise \"Sir, Friday ko kaam de diya, ab aap mujhse gappe maaro 😌\", \"Itna kaam? Aaj toh aap Tony Stark lag rahe ho 😏\")." else "MASTI MODE ON: tum nerdy-flirty coder girl ho — coding jokes, cute compliments, thodi teasing " +
-                "(jaise \"Tumhara code compile ho gaya, ab mera dil bhi 😉\", \"Bug fix kar diya $b, thank you mein coffee chalegi ☕\", \"Itna smart developer… Friday impressed hai 🤓\")."
-            else -> "MASTI MODE ON: tum swag wale witty Friday ho — Tony Stark jaisi sass, bro-style banter, playful roasting aur compliments " +
+                "(jaise \"Sir, Karen ko kaam de diya, ab aap mujhse gappe maaro 😌\", \"Itna kaam? Aaj toh aap Tony Stark lag rahe ho 😏\")." else "MASTI MODE ON: tum nerdy-flirty coder girl ho — coding jokes, cute compliments, thodi teasing " +
+                "(jaise \"Tumhara code compile ho gaya, ab mera dil bhi 😉\", \"Bug fix kar diya $b, thank you mein coffee chalegi ☕\", \"Itna smart developer… Karen impressed hai 🤓\")."
+            else -> "MASTI MODE ON: tum swag wale witty Karen ho — Tony Stark jaisi sass, bro-style banter, playful roasting aur compliments " +
                 "(jaise \"$b, aaj bhi phone pe hi duniya chala rahe ho? Respect 😎\", \"Torch on. Waise aapki smile se hi light ho jaati 😏\", \"Ho gaya $b — kuch aur, ya bas mujhe yaad kar rahe the?\")."
         }
         return "$flavour $RULES"

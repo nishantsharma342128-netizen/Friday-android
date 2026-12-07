@@ -148,7 +148,7 @@ object WallApply {
 
     fun previous(ctx: Context): Pair<Boolean, String> {
         val h = WallStore.history(ctx)
-        val prev = WallHistory.previous(h) ?: return false to "Pichla wallpaper history mein nahi hai (Friday se laga hua sirf ek hi hai)."
+        val prev = WallHistory.previous(h) ?: return false to "Pichla wallpaper history mein nahi hai (Karen se laga hua sirf ek hi hai)."
         val f = File(prev.path); if (!f.isFile) return false to "Pichli file mil nahi rahi."
         return try {
             val b = WallImg.load(f) ?: throw IllegalStateException("image")
@@ -246,7 +246,7 @@ object LiveWall {
             ctx.startActivity(Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER).putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, component(ctx, mode)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             "${WallLive.label(mode)} ka preview khul gaya — neeche \"Set wallpaper\" dabao (Android ek baar khud poochta hai)."
         } catch (_: Exception) {
-            try { ctx.startActivity(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); "Live wallpaper list khuli — \"JARVIS Live\" chuno." } catch (_: Exception) { "Is phone pe live wallpaper screen nahi khuli." }
+            try { ctx.startActivity(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); "Live wallpaper list khuli — \"Karen Live\" chuno." } catch (_: Exception) { "Is phone pe live wallpaper screen nahi khuli." }
         }
     }
     fun useVideo(ctx: Context, src: File): String { src.copyTo(WallStore.videoFile(ctx), overwrite = true); return set(ctx, "video") }
@@ -269,7 +269,7 @@ object WallExec {
             is WallCmd.Cmd.Live -> when (cmd.style) {
                 "" -> { open(ctx, Intent(ctx, WallpaperActivity::class.java).putExtra(WallpaperActivity.EXTRA_SECTION, "live")); say("Ready live wallpapers: nebula, aurora, baarish, galaxy, neon grid aur video wale. Tap karke dekho, phir lagao.") }
                 "video" -> { open(ctx, Intent(ctx, WallpaperActivity::class.java).putExtra(WallpaperActivity.EXTRA_SECTION, "live").putExtra(WallpaperActivity.EXTRA_PICK_VIDEO, true)); say("Video chuno, wahi loop mein chalegi, bina awaaz.") }
-                "friday" -> { val f = LiveWall.fridayVideo(ctx); if (f == null) say("FRIDAY ki koi edit ki hui video nahi mili. Pehle ek video edit karwao.") else Thread { val r = LiveWall.useVideo(ctx, f); Assistant.post { say(r) } }.start() }
+                "friday" -> { val f = LiveWall.fridayVideo(ctx); if (f == null) say("Karen ki koi edit ki hui video nahi mili. Pehle ek video edit karwao.") else Thread { val r = LiveWall.useVideo(ctx, f); Assistant.post { say(r) } }.start() }
                 else -> say(LiveWall.set(ctx, cmd.style))
             }
             is WallCmd.Cmd.ThreeD -> when {

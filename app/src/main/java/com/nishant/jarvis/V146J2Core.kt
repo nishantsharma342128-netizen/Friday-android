@@ -224,7 +224,7 @@ object J2Wa {
     private fun ago(ms: Long): String { val m = ms / 60_000L; return if (m < 1) "abhi" else if (m < 60) "$m min pehle" else if (m < 24 * 60) "${m / 60} ghante pehle" else "${m / 1440} din pehle" }
     fun format(msgs: List<Msg>, sender: String?, now: Long, max: Int = 5): Pair<String, String> {
         val pool = if (sender == null) msgs else msgs.filter { it.sender.lowercase(Locale.ROOT).contains(sender.lowercase(Locale.ROOT)) || sender.lowercase(Locale.ROOT).contains(it.sender.lowercase(Locale.ROOT).substringBefore(' ')) }
-        if (pool.isEmpty()) return if (sender == null) "💬 WhatsApp pe abhi koi naya message nahi dikha (Friday sirf notification se padhta hai)." to "WhatsApp pe abhi koi naya message nahi hai."
+        if (pool.isEmpty()) return if (sender == null) "💬 WhatsApp pe abhi koi naya message nahi dikha (Karen sirf notification se padhta hai)." to "WhatsApp pe abhi koi naya message nahi hai."
             else "💬 $sender ka koi naya WhatsApp message nahi dikha." to "${sender.replaceFirstChar { it.uppercase() }} ka koi naya message nahi dikha."
         val last = pool.sortedByDescending { it.time }.take(max)
         val card = "💬 WhatsApp" + (if (sender != null) " — ${last.first().sender}" else " — last ${last.size}") + ":\n" +

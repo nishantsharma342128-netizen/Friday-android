@@ -96,7 +96,7 @@ object AutoPilotErr {
     const val TOO_BIG = "Video 700 MB se badi hai — phone pe edit ke liye bahut badi. Chhoti (1080p, 3 min tak) daalo."
     const val NO_SPACE = "Phone mein jagah kam hai (1 GB se kam). Kuch purani videos hatao."
     const val NET = "Internet nahi mila — net chalu karo, 20 min baad phir try karungi."
-    const val BUSY = "Friday pehle se koi aur video edit kar rahi thi — 20 min baad phir try karungi."
+    const val BUSY = "Karen pehle se koi aur video edit kar rahi thi — 20 min baad phir try karungi."
     fun of(e: Throwable): String = when {
         e is java.net.UnknownHostException || e is java.net.SocketTimeoutException || e is java.net.ConnectException -> NET
         e.message?.startsWith("ERR:") == true -> e.message!!.removePrefix("ERR:")

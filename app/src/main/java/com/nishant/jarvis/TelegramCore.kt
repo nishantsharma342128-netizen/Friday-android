@@ -150,21 +150,21 @@ object TgRoute {
         val m = Regex("^/([a-zA-Z_]+)(?:@\\w+)?\\s*([\\s\\S]*)$").find(t)
         if (m != null) {
             val cmd = m.groupValues[1].lowercase(Locale.ROOT); val arg = m.groupValues[2].trim()
-            val p = when (cmd) { "jarvis" -> Persona.JARVIS; "friday" -> Persona.FRIDAY; "edith", "isha", "ishaa" -> Persona.EDITH; else -> null }
+            val p = when (cmd) { "jarvis" -> Persona.JARVIS; "friday" -> Persona.FRIDAY; "karen", "edith", "isha", "ishaa" -> Persona.EDITH; else -> null }
             if (p != null) return if (arg.isBlank()) R.Switch(p) else R.Ask(p, arg)
             if (cmd in COMMANDS) return R.Command(cmd, arg)
             return R.Ask(current, arg.ifBlank { cmd })
         }
-        val who = Regex("^(?:hey |ok |oye )?(jarvis|friday|edith|isha|ishaa)\\b[\\s,:!-]*", RegexOption.IGNORE_CASE).find(t)
+        val who = Regex("^(?:hey |ok |oye )?(karen|jarvis|friday|edith|isha|ishaa)\\b[\\s,:!-]*", RegexOption.IGNORE_CASE).find(t)
         if (who != null) {
-            val p = when (who.groupValues[1].lowercase(Locale.ROOT)) { "friday" -> Persona.FRIDAY; "edith", "isha", "ishaa" -> Persona.EDITH; else -> Persona.JARVIS }
+            val p = when (who.groupValues[1].lowercase(Locale.ROOT)) { "friday" -> Persona.FRIDAY; "karen", "edith", "isha", "ishaa" -> Persona.EDITH; else -> Persona.JARVIS }
             val rest = t.substring(who.range.last + 1).trim()
             return if (rest.isBlank()) R.Switch(p) else R.Ask(p, rest)
         }
         return R.Ask(current, t)
     }
     /** Text handed to the app's normal chat pipeline: persona name in front so FRIDAY/EDITH answer as themselves. */
-    fun pipelineText(persona: String, text: String): String = when (persona) { Persona.FRIDAY -> "FRIDAY, $text"; Persona.EDITH -> "Friday, $text"; else -> text }
+    fun pipelineText(persona: String, text: String): String = when (persona) { Persona.FRIDAY -> "Karen, $text"; Persona.EDITH -> "Karen, $text"; else -> text }
 }
 
 /** Risky phone actions need a ✅ tap in Telegram first (then the app's own confirm rules still apply). */
@@ -221,7 +221,7 @@ object TgVoice {
 }
 
 object TgHelp {
-    fun text(bot: String): String = """🤖 JARVIS Telegram ($bot)
+    fun text(bot: String): String = """🤖 Karen Telegram ($bot)
 Seedha likho jaise app mein bolte ho:
 • "live score kya hai", "aaj ki news", "aaj mausam"
 • link bhejo + "iska summary"

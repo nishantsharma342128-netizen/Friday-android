@@ -131,7 +131,7 @@ class StudioActivity : Activity(), TimelineView.Listener {
         if (j == null) { showLoadProblem(lr); return }
         try { retriever = MediaMetadataRetriever().apply { setDataSource(j.source) } } catch (_: Throwable) {}
         preview.open(j.source)
-        if (j.planRaw != null || j.plan != null || lr.route == "video") loadSession(false) else hint.text = "⚡ \"Auto Edit (FRIDAY)\" dabao — cuts, captions, B-roll, music sab timeline pe aa jayega."
+        if (j.planRaw != null || j.plan != null || lr.route == "video") loadSession(false) else hint.text = "⚡ \"Auto Edit (Karen)\" dabao — cuts, captions, B-roll, music sab timeline pe aa jayega."
         // v1.48 "from gallery": a video with no FRIDAY analysis gets it now (plan only, no export) and opens as an editable project
         if (j.planRaw == null && j.plan == null && intent?.getBooleanExtra(V148Project.EXTRA_AUTO, false) == true) main.postDelayed({ autoEdit() }, 400)
         lr.line().takeIf { it.isNotBlank() }?.let { msg -> main.postDelayed({ hint.text = msg; toast(msg.take(90)) }, 1200) }
@@ -194,7 +194,7 @@ class StudioActivity : Activity(), TimelineView.Listener {
         bar.addView(savedChip, LinearLayout.LayoutParams(-2, -2).apply { leftMargin = dp(8) })
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         bar.addView(pill("📂", UiKit.SURFACE2) { pickVideo() }.also { it.contentDescription = "Gallery se video"; it.textSize = 18f }, LinearLayout.LayoutParams(dp(48), dp(44)).apply { rightMargin = dp(6) })
-        bar.addView(pill("⚡ Auto", UiKit.ACCENT, UiKit.ON_ACCENT) { autoEdit() }.also { it.contentDescription = "Auto Edit (Friday)" }, LinearLayout.LayoutParams(-2, dp(44)))
+        bar.addView(pill("⚡ Auto", UiKit.ACCENT, UiKit.ON_ACCENT) { autoEdit() }.also { it.contentDescription = "Auto Edit (Karen)" }, LinearLayout.LayoutParams(-2, dp(44)))
         col.addView(bar)
         // v1.61.2 his ask "wo kahi chapa na ho, uper hi hona chahiye": ONE big button right under the top bar (not in a menu) —
         // his edited video → the same Cartoon Short (faceless) engine as the Video Editor chip; cuts, captions, voice stay his
@@ -909,8 +909,8 @@ class StudioActivity : Activity(), TimelineView.Listener {
     // ------------------------------------------------------------------ auto edit + export
     private fun autoEdit() {
         val j = job ?: run { startActivity(Intent(this, AutoEditActivity::class.java).putExtra(AutoEditActivity.EXTRA_PICK, true)); finish(); return }
-        if (EditRunner.busy) return toast("Friday abhi kaam kar rahi hai…")
-        hint.text = "⚡ Friday sun rahi hai: pauses, retakes, captions, hook, B-roll, music…"
+        if (EditRunner.busy) return toast("Karen abhi kaam kar rahi hai…")
+        hint.text = "⚡ Karen sun rahi hai: pauses, retakes, captions, hook, B-roll, music…"
         val ok = EditRunner.planOnly(this, j) { e, err ->
             if (e == null) { hint.text = "Auto Edit nahi hua: ${err ?: "?"}"; return@planOnly }
             job = AutoEditJob.last(this) ?: j
@@ -938,7 +938,7 @@ class StudioActivity : Activity(), TimelineView.Listener {
         val j = job ?: return toast("Pehle 📂 video chuno")
         if (CartoonShort.isOn(j.pro)) return toast("Ye video already cartoon hai ✅ — badlo, phir 📤 Export")
         if (session == null || edl == null) return toast("Pehle ⚡ Auto dabao (cuts + captions), phir 🎨 Cartoon mein badlo")
-        if (EditRunner.busy) return toast("Friday abhi kaam kar rahi hai…")
+        if (EditRunner.busy) return toast("Karen abhi kaam kar rahi hai…")
         preview.pause()
         save(j)                                              // his own project keeps his latest edits, untouched by the cartoon
         val c = CartoonShort.fork(j, edl?.keep)
@@ -996,14 +996,14 @@ class StudioActivity : Activity(), TimelineView.Listener {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL; setBackgroundColor(0xF0041419.toInt()); setPadding(dp(26), dp(60), dp(26), dp(30)); isClickable = true
         }
         val toon = EditRunner.job?.pro?.let { CartoonShort.isOn(it) } == true && job?.pro?.let { CartoonShort.isOn(it) } != true
-        panel.addView(UiKit.text(this, if (toon) "Friday cartoon bana rahi hai 🎨" else "Friday video bana rahi hai 🎬", 22f, UiKit.TEXT, black = true))
+        panel.addView(UiKit.text(this, if (toon) "Karen cartoon bana rahi hai 🎨" else "Karen video bana rahi hai 🎬", 22f, UiKit.TEXT, black = true))
         val pb = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 1000; progressTintList = android.content.res.ColorStateList.valueOf(UiKit.ACCENT) }
         panel.addView(pb, LinearLayout.LayoutParams(-1, dp(14)).apply { topMargin = dp(22); bottomMargin = dp(10) })
         val msg = UiKit.text(this, EditRunner.status, 14f, UiKit.DIM)
         panel.addView(msg)
         val rows = STAGES.mapIndexed { i, s -> UiKit.text(this, "○  ${i + 1}. $s", 17f, UiKit.DIM, bold = true).apply { setPadding(0, dp(12), 0, 0) } }
         rows.forEach { panel.addView(it, LinearLayout.LayoutParams(-1, -2)) }
-        panel.addView(UiKit.helper(this, "Screen band karo ya app chhodo — edit chalta rahega (notification mein %). Har stage fail ho toh Friday halka version banati hai aur report mein wajah likhti hai.").apply { setPadding(0, dp(22), 0, dp(16)) })
+        panel.addView(UiKit.helper(this, "Screen band karo ya app chhodo — edit chalta rahega (notification mein %). Har stage fail ho toh Karen halka version banati hai aur report mein wajah likhti hai.").apply { setPadding(0, dp(22), 0, dp(16)) })
         panel.addView(pill("Cancel", UiKit.SURFACE2) { EditRunner.cancel(this); root.removeView(panel); progressPanel = null })
         root.addView(panel, FrameLayout.LayoutParams(-1, -1))
         progressPanel = panel; progressBar = pb; progressMsg = msg; stageViews = rows

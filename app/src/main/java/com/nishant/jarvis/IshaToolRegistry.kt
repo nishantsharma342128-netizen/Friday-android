@@ -103,7 +103,7 @@ object IshaToolRegistry {
                 Param("percentage", "INTEGER", "Target percentage level from 0 to 100 if specified."))),
         Spec("builtin_chrome_search", "Background web research with no browser UI: use for a question, a topic, news, weather or live information the assistant does not know off-hand.",
             listOf(Param("query", "STRING", "Search query or topic to look up on the web.", true))),
-        Spec("go_to_background", "Sends Friday to the background and minimizes the app to the home screen. Use for 'go to background', 'minimize', 'background me jao', 'go to home screen'.", emptyList()),
+        Spec("go_to_background", "Sends Karen to the background and minimizes the app to the home screen. Use for 'go to background', 'minimize', 'background me jao', 'go to home screen'.", emptyList()),
         Spec("set_flashlight", "Turns the phone's torch on or off.",
             listOf(Param("enabled", "BOOLEAN", "True to turn the torch on, false to turn it off.", true))),
         Spec("click_ui_element", "Clicks or toggles a specific button, chat, contact, switch, link, icon, tab or menu item visible on screen. Look at the screen first; do not search if the item is already visible.",
@@ -147,14 +147,14 @@ object IshaToolRegistry {
     class Dispatcher(private val handlers: Map<String, IshaHandler>, private val sleep: (Long) -> Unit = {}) {
 
         fun invoke(name: String, raw: Map<String, Any?>, viaFallback: String? = null): Result {
-            val spec = spec(name) ?: return Result(name, Status.UNKNOWN_TOOL, "Ye kaam Friday ke paas abhi nahi hai.")
+            val spec = spec(name) ?: return Result(name, Status.UNKNOWN_TOOL, "Ye kaam Karen ke paas abhi nahi hai.")
             val a = Args(raw)
             val missing = spec.params.firstOrNull { it.required && !a.has(it.name) }
             if (missing != null) return Result(name, Status.MISSING_ARG, "${missing.name.replace('_', ' ')} batao.", via = viaFallback)
             if (spec.confirm && a.bool("confirmed") != true) {
                 return Result(name, Status.NEEDS_CONFIRM, confirmQuestion(name, a), via = viaFallback)
             }
-            val handler = handlers[name] ?: return Result(name, Status.NOT_BUILT, "${name.replace('_', ' ')} abhi Friday mein nahi bana.", via = viaFallback)
+            val handler = handlers[name] ?: return Result(name, Status.NOT_BUILT, "${name.replace('_', ' ')} abhi Karen mein nahi bana.", via = viaFallback)
 
             var last: Attempt? = null
             for (i in 1..spec.attempts.coerceAtLeast(1)) {

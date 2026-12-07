@@ -389,7 +389,7 @@ object AutoEditEngine {
         if (Build.VERSION.SDK_INT >= 29) {
             val cv = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, name); put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Friday"); put(MediaStore.MediaColumns.IS_PENDING, 1)
+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Karen"); put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
             val uri = ctx.contentResolver.insert(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), cv)
             uri?.also { u ->
@@ -398,7 +398,7 @@ object AutoEditEngine {
             }
         } else {
             @Suppress("DEPRECATION")
-            val d = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Friday").apply { mkdirs() }
+            val d = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Karen").apply { mkdirs() }
             val dst = File(d, name); f.copyTo(dst, overwrite = true); Uri.fromFile(dst)
         }
     } catch (e: Exception) { Assistant.addLog("SYS", "Gallery save failed: ${e.message?.take(80)}"); null }

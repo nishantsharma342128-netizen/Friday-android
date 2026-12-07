@@ -7,15 +7,15 @@ import kotlin.math.roundToInt
  * the log/report unchanged). Pure Kotlin, unit-tested (UiCopyTest): no output may contain engine jargon.
  */
 object UiCopy {
-    val JARGON = Regex("""\b(S1|S2|D[0-9]+|probe|ladder|overlay|pro 720p|master|media3|transcriptWhy|SFX|FRIDAY)\b""", RegexOption.IGNORE_CASE)
+    val JARGON = Regex("""\b(S1|S2|D[0-9]+|probe|ladder|overlay|pro 720p|master|media3|transcriptWhy|SFX|Karen)\b""", RegexOption.IGNORE_CASE)
 
     // home
     const val HOME_GREET = "Aaj kya banana hai?"
     val HOME_CARDS = listOf(
-        Triple("🎬", "Video Edit karo", "Raw video do, Friday cuts, captions, B-roll laga dega"),
-        Triple("🤖", "Friday se baat karo", "Bolo ya likho: call, WhatsApp, sawaal, image"),
+        Triple("🎬", "Video Edit karo", "Raw video do, Karen cuts, captions, B-roll laga dega"),
+        Triple("🤖", "Karen se baat karo", "Bolo ya likho: call, WhatsApp, sawaal, image"),
         Triple("📈", "YouTube / Insta", "Topic, title, hashtags aur post ka draft"),
-        Triple("🧊", "3D model banao", "Likho ya photo do, Friday 3D bana dega"),
+        Triple("🧊", "3D model banao", "Likho ya photo do, Karen 3D bana dega"),
     )
 
     fun progressLine(p: Float) = "Video ban rahi hai… ${(p.coerceIn(0f, 1f) * 100).roundToInt()}%"
@@ -46,7 +46,7 @@ object UiCopy {
         val reason = when {
             listOf("outofmemory", "oom", "memory", "mediacodec", "codec").any { m.contains(it) } -> "Phone ki memory beech mein kam pad gayi."
             listOf("enospc", "no space", "space", "storage").any { m.contains(it) } -> "Phone mein jagah kam hai. Kuch purani videos hatao."
-            listOf("permission", "denied", "securityexception").any { m.contains(it) } -> "Friday ko video padhne ki permission nahi mili."
+            listOf("permission", "denied", "securityexception").any { m.contains(it) } -> "Karen ko video padhne ki permission nahi mili."
             listOf("decode", "format", "unsupported").any { m.contains(it) } -> "Ye video format phone nahi padh paaya."
             listOf("network", "timeout", "unable to resolve", "internet").any { m.contains(it) } -> "Internet nahi mila. Captions/B-roll ke liye net chahiye."
             listOf("api key", "bad key", "403", "quota", "429").any { m.contains(it) } -> "Gemini key kaam nahi kar rahi (ya aaj ki limit khatam)."
@@ -87,7 +87,7 @@ object UiCopy {
     }
 
     const val NOTE_TRANSCRIPT = "ℹ️ Captions ki timing gadbad thi, isliye cuts sirf awaaz se lage."
-    const val NOTE_TRANSCRIPT_FIXED = "ℹ️ Captions ki timing video se thodi alag thi, Friday ne khud theek kar di."
+    const val NOTE_TRANSCRIPT_FIXED = "ℹ️ Captions ki timing video se thodi alag thi, Karen ne khud theek kar di."
     const val NOTE_DECODE = "ℹ️ Video ka kuch hissa phone padh nahi paaya, isliye wo rakha hai."
     const val DEEP_CUT = "⚠️ Ye bahut zyada kaat raha tha (aadhi se zyada baat), isliye roka. Sach mein itna kaatna hai?"
 

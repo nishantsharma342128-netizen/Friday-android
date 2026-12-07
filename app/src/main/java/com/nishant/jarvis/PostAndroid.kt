@@ -102,8 +102,8 @@ object PostScheduler {
     // ------------------------------------------------------------------ firing
     fun nm(ctx: Context) = ctx.getSystemService(NotificationManager::class.java)
     private fun channels(ctx: Context) {
-        nm(ctx).createNotificationChannel(NotificationChannel(CH, "Friday posts", NotificationManager.IMPORTANCE_DEFAULT))
-        nm(ctx).createNotificationChannel(NotificationChannel(CH_TAP, "Friday post: 1 tap", NotificationManager.IMPORTANCE_HIGH))
+        nm(ctx).createNotificationChannel(NotificationChannel(CH, "Karen posts", NotificationManager.IMPORTANCE_DEFAULT))
+        nm(ctx).createNotificationChannel(NotificationChannel(CH_TAP, "Karen post: 1 tap", NotificationManager.IMPORTANCE_HIGH))
     }
 
     fun shareIntent(ctx: Context, item: PostItem, platform: String): Intent? {
@@ -120,7 +120,7 @@ object PostScheduler {
     }
     fun isInstalled(ctx: Context, pkg: String) = try { ctx.packageManager.getPackageInfo(pkg, 0); true } catch (_: Throwable) { false }
 
-    fun copyCaption(ctx: Context, text: String) { try { ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Friday caption", text)) } catch (_: Throwable) {} }
+    fun copyCaption(ctx: Context, text: String) { try { ctx.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Karen caption", text)) } catch (_: Throwable) {} }
 
     private val running = HashSet<String>()
 
@@ -187,7 +187,7 @@ object PostScheduler {
         channels(ctx)
         val tap = tapIntent(ctx, item.id, platform)
         val b = Notification.Builder(ctx, CH_TAP).setSmallIcon(R.drawable.ic_stat_jarvis)
-            .setContentTitle("👆 Friday: ${PostPlatform.label(platform)} post — 1 tap kar de").setContentText(why)
+            .setContentTitle("👆 Karen: ${PostPlatform.label(platform)} post — 1 tap kar de").setContentText(why)
             .setStyle(Notification.BigTextStyle().bigText("${item.title.ifBlank { item.videoName }}\n$why\nCaption clipboard pe hai (long-press → Paste)."))
             .setContentIntent(tap).setAutoCancel(true).setFullScreenIntent(tap, false)
             .addAction(Notification.Action.Builder(null, "▶️ Post karo", tap).build())
@@ -347,7 +347,7 @@ class PostSchedulerActivity : Activity() {
         val c = body; c.removeAllViews()
         val now = System.currentTimeMillis()
         c.addView(UiKit.appBar(this, "📅 Autopilot", { finish() }))
-        c.addView(UiKit.helper(this, "Video/photo + time do. Account connect hai to Friday official tareeke se khud post karti hai (YouTube khud time pe publish karta hai). Connect nahi to time pe app kholke post karti hoon. Sirf wahi post hoga jo tum queue karoge."))
+        c.addView(UiKit.helper(this, "Video/photo + time do. Account connect hai to Karen official tareeke se khud post karti hai (YouTube khud time pe publish karta hai). Connect nahi to time pe app kholke post karti hoon. Sirf wahi post hoga jo tum queue karoge."))
         c.addView(AutopilotUi.build(this, AutopilotUi.state(this, now), full = true) { render() })   // v1.60 connect status + "bina pooche"
         // setup (only for platforms still on the old open-the-app route)
         val needsShare = platforms.any { p -> !((p == PostPlatform.YT && SocialStore.ytConnected(this)) || (p == PostPlatform.IG && SocialStore.igConnected(this))) }
@@ -357,7 +357,7 @@ class PostSchedulerActivity : Activity() {
         if (!a11y || !exact || !batt) {
             val box = UiKit.box(this, warn = true)
             box.addView(UiKit.label(this, "⚙️ Auto-post ke liye ye ON karo"))
-            if (!a11y) box.addView(UiKit.valueRow(this, "♿", "Friday Accessibility", "Iske bina caption/Post tap nahi hoga (sirf '1 tap' notification)", "ON karo") { try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {} })
+            if (!a11y) box.addView(UiKit.valueRow(this, "♿", "Karen Accessibility", "Iske bina caption/Post tap nahi hoga (sirf '1 tap' notification)", "ON karo") { try { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {} })
             if (!exact) box.addView(UiKit.valueRow(this, "⏰", "Exact time alarm", "Theek time pe chalane ke liye", "Allow") { try { startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName"))) } catch (_: Exception) {} })
             if (!batt) box.addView(UiKit.valueRow(this, "🔋", "Battery: Unrestricted", "Samsung raat mein app band na kare", "Kholo") { try { @Suppress("BatteryLife") startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) } catch (_: Exception) {} })
             c.addView(box)
@@ -366,7 +366,7 @@ class PostSchedulerActivity : Activity() {
         c.addView(UiKit.section(this, "Naya post"))
         c.addView(UiKit.valueRow(this, if (images.isEmpty()) "🎬" else "🖼️", "Video ya photo", when { images.size > 1 -> "Carousel: ${images.size} photos (sirf Instagram)"; images.size == 1 -> "Photo: ${images[0].name} (sirf Instagram)"; else -> video?.name ?: "Abhi nahi chuna (2–10 photos = carousel)" },
             if (video == null && images.isEmpty()) "Chuno" else "Badlo") { pick("video/*", REQ_VIDEO) })
-        PostScheduler.recentEdit(this)?.takeIf { video == null }?.let { r -> c.addView(UiKit.ghost(this, "⚡ Friday ki aakhri edit lo (${PostTime.label(r.lastModified(), now)})") { note = "Copy ho raha…"; Assistant.io.execute { val f = PostScheduler.importFile(this, r); runOnUiThread { video = f; note = ""; render() } } }) }
+        PostScheduler.recentEdit(this)?.takeIf { video == null }?.let { r -> c.addView(UiKit.ghost(this, "⚡ Karen ki aakhri edit lo (${PostTime.label(r.lastModified(), now)})") { note = "Copy ho raha…"; Assistant.io.execute { val f = PostScheduler.importFile(this, r); runOnUiThread { video = f; note = ""; render() } } }) }
         titleF = UiKit.field(this, "Title (YouTube)", intent.getStringExtra("t") ?: "").also { c.addView(it) }
         capF = UiKit.field(this, "Caption + #hashtags (Instagram / description)", intent.getStringExtra("c") ?: "").apply { isSingleLine = false; minLines = 3; maxLines = 6; minHeight = UiKit.dp(this@PostSchedulerActivity, 96) }.also { c.addView(it) }
         c.addView(UiKit.ghost(this, "✨ AI se title + caption + hashtags (English)") { aiFill() })
@@ -385,7 +385,7 @@ class PostSchedulerActivity : Activity() {
         // queue by day
         val up = PostScheduler.store(this).upcoming()
         c.addView(UiKit.section(this, "Queue (${up.size})"))
-        if (up.isEmpty()) c.addView(UiKit.helper(this, "Koi post queue mein nahi. Bolo: \"Friday, kal 6 baje ye video Instagram pe daal\"."))
+        if (up.isEmpty()) c.addView(UiKit.helper(this, "Koi post queue mein nahi. Bolo: \"Karen, kal 6 baje ye video Instagram pe daal\"."))
         up.groupBy { PostTime.dayLabel(it.at, now) }.forEach { (day, items) ->
             c.addView(UiKit.label(this, "📅 $day"))
             items.forEach { c.addView(card(it, now)) }
@@ -397,7 +397,7 @@ class PostSchedulerActivity : Activity() {
                 if (e.result == PostStatus.POSTED) UiKit.OK else if (e.result == PostStatus.FAILED || e.result == PostStatus.TAP) UiKit.ACCENT else UiKit.DIM).apply { setPadding(0, UiKit.dp(this@PostSchedulerActivity, 4), 0, 0) }) }
         }
         c.addView(UiKit.helper(this, "Sach: Instagram/YouTube app update se button badle to auto-tap atak sakta hai — tab \"1 tap kar de\" notification aayega. Time pe phone ON + net chahiye; lock ho to unlock karke tap. YouTube/Instagram ka cover (thumbnail) share se set nahi hota — thumbnail gallery mein save hoti hai, app mein chuno."))
-        c.addView(UiKit.ghost(this, "🤖 Friday Auto-Pilot (Drive folder se roz)") { startActivity(Intent(this, AutoPilotActivity::class.java)) })
+        c.addView(UiKit.ghost(this, "🤖 Karen Auto-Pilot (Drive folder se roz)") { startActivity(Intent(this, AutoPilotActivity::class.java)) })
     }
 
     private fun card(it: PostItem, now: Long): View {
@@ -509,7 +509,7 @@ object PostThumb {
     fun saveToGallery(ctx: Context, f: File): Boolean = try {
         if (Build.VERSION.SDK_INT >= 29) {
             val cv = android.content.ContentValues().apply { put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "FRIDAY_thumb_${System.currentTimeMillis()}.jpg"); put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
-                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Friday") }
+                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Karen") }
             val uri = ctx.contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv)
             if (uri != null) { ctx.contentResolver.openOutputStream(uri)?.use { o -> f.inputStream().use { it.copyTo(o) } }; true } else false
         } else false

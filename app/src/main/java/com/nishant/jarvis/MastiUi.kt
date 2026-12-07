@@ -7,9 +7,9 @@ import android.widget.LinearLayout
 /** v1.14.1 Masti mode settings rows: one master switch + a toggle per persona (shared by Settings, Power Pack, Voices). */
 object MastiUi {
     val FLAVOUR = mapOf(
-        Persona.JARVIS to ("😎" to "Friday: swag + witty banter (Tony Stark style)"),
-        Persona.FRIDAY to ("😏" to "Friday: thodi flirty + teasing"),
-        Persona.EDITH to ("🤓" to "Friday: nerdy-flirty coder girl"))
+        Persona.JARVIS to ("😎" to "Karen: swag + witty banter (Tony Stark style)"),
+        Persona.FRIDAY to ("😏" to "Karen: thodi flirty + teasing"),
+        Persona.EDITH to ("🤓" to "Karen: nerdy-flirty coder girl"))
 
     fun personaRow(ctx: Context, p: String): View {
         val (emoji, label) = FLAVOUR.getValue(p)

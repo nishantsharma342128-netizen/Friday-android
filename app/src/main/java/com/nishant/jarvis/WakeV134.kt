@@ -39,15 +39,11 @@ object WakeStrict {
     private val NOT_A_COMMAND = setOf("hey", "ok", "okay", "please", "plz", "hello", "hi", "ji", "haan", "han", "ha", "hmm", "hm", "um", "uh", "aa", "oh", "the", "a")
 
     /** True only for a real JARVIS spelling — a whole token, never a word that merely contains it. */
-    fun isJarvis(w: String): Boolean {
-        if (w in JARVIS) return true
-        if (w.length !in 5..7 || w[0] != 'j') return false
-        return TextUtil.ratio(w, "jarvis") >= 0.83
-    }
+    fun isJarvis(w: String): Boolean = KarenName.isKaren(w)   // v1.68: "the assistant's name" = Karen (kept name for callers)
     // v0.6.0: "Friday" is the only wake word. Jarvis / ISHA / Edith spellings do not wake any more.
-    fun personaOf(w: String, jarvisOnly: Boolean): String? = if (w in FRIDAY) Persona.FRIDAY else null
+    fun personaOf(w: String, jarvisOnly: Boolean): String? = if (KarenName.isKaren(w)) Persona.EDITH else null   // v1.68: only "Karen" wakes
     /** v1.67: ISHA-main wake — "ISHA" / "Hey ISHA" (every IshaAlias spelling, cleaned to "edith") always; JARVIS / FRIDAY only with [Settings.othersToo]. */
-    fun personaOf(w: String, s: Settings): String? = if (w in FRIDAY) Persona.FRIDAY else null
+    fun personaOf(w: String, s: Settings): String? = if (KarenName.isKaren(w)) Persona.EDITH else null
     fun hasCommand(rest: String): Boolean = rest.split(" ").any { it.length > 1 && it !in NOT_A_COMMAND }
 
     fun words(raw: String): List<String> = WakeWord.clean(raw).let { if (it.isBlank()) emptyList() else it.split(" ") }
@@ -62,8 +58,8 @@ object WakeStrict {
         // "jarvis jarvis torch on" → skip repeats of the name
         val who = personaOf(w[lead], s)
         if (who == null) {
-            val mid = w.indexOfFirst { isJarvis(it) || ((!s.jarvisOnly || s.ishaMain) && (it in FRIDAY || it in EDITH)) }
-            return if (mid > 0) Result.Discard("naam vaakya ke beech mein (\"${w[mid]}\") — baat Friday ke BAARE mein thi, use bulaya nahi", raw, nameSeen = true)
+            val mid = w.indexOfFirst { KarenName.isKaren(it) }
+            return if (mid > 0) Result.Discard("naam vaakya ke beech mein (\"${w[mid]}\") — baat Karen ke BAARE mein thi, use bulaya nahi", raw, nameSeen = true)
             else Result.Discard("naam nahi bola", raw)
         }
         var i = lead + 1
@@ -71,11 +67,7 @@ object WakeStrict {
         var rest = w.drop(i)
         while (rest.isNotEmpty() && rest[0] in POLITE) rest = rest.drop(1)
         // "jarvis friday ko bolo video edit kare" / "jarvis edith …" → that persona does the job (sirf-JARVIS mode keeps the others reachable)
-        var persona = who
-        if (rest.isNotEmpty() && (rest[0] in FRIDAY || rest[0] in EDITH)) {
-            persona = if (rest[0] in FRIDAY) Persona.FRIDAY else Persona.EDITH
-            rest = rest.drop(1); if (rest.firstOrNull() in setOf("ko", "se")) rest = rest.drop(1); if (rest.firstOrNull() in setOf("bolo", "bol", "kaho")) rest = rest.drop(1)
-        }
+        val persona = who   // v1.68: one assistant — no "<name> ko bolo" hand-off
         return Result.Wake(persona, rest.joinToString(" ").trim(), raw, lead)
     }
 
@@ -86,7 +78,7 @@ object WakeStrict {
     fun check(candidates: List<String>?, s: Settings = Settings(), lastTts: String? = null, msSinceTts: Long = Long.MAX_VALUE): Result {
         val list = candidates.orEmpty().filter { it.isNotBlank() }
         if (list.isEmpty()) return Result.Discard("khaali", "")
-        if (isEcho(list[0], lastTts, msSinceTts)) return Result.Discard("apni hi awaaz (Friday ka jawab mic mein wapas aaya)", list[0], nameSeen = words(list[0]).any { isJarvis(it) })
+        if (isEcho(list[0], lastTts, msSinceTts)) return Result.Discard("apni hi awaaz (Karen ka jawab mic mein wapas aaya)", list[0], nameSeen = words(list[0]).any { KarenName.isKaren(it) })
         var best: Result.Discard? = null
         for (c in list.take(5)) {
             when (val r = checkOne(c, s)) {

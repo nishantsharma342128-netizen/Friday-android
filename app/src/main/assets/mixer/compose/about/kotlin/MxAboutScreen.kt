@@ -86,7 +86,7 @@ fun MxAboutScreen() {
         }
         AppCard(padding = 4.dp) {
             val rows = listOf(
-                Triple("🧩", "ISHA App Mixer se bana", "JARVIS ke andar, bina AI ke"),
+                Triple("🧩", "Karen App Mixer se bana", "Karen ke andar, bina AI ke"),
                 Triple("⚡", "Bina internet chalta hai", "Koi server nahi, koi login nahi"),
                 Triple("🔒", "Data sirf aapke phone mein", "Kahin upload nahi hota"),
                 Triple("💜", "Kotlin + Jetpack Compose", "Modern Android, Material 3")
@@ -110,7 +110,7 @@ fun MxAboutScreen() {
                 val send = Intent(Intent.ACTION_SEND)
                 send.type = "text/plain"
                 send.putExtra(Intent.EXTRA_SUBJECT, name)
-                send.putExtra(Intent.EXTRA_TEXT, "Ye app try karo: $name ($version) — ISHA App Mixer (JARVIS) se bana 🚀")
+                send.putExtra(Intent.EXTRA_TEXT, "Ye app try karo: $name ($version) — Karen App Mixer (Karen) se bana 🚀")
                 val chooser = Intent.createChooser(send, "Share karo")
                 chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 ctx.startActivity(chooser)
@@ -118,6 +118,6 @@ fun MxAboutScreen() {
                 Toast.makeText(ctx, "Share nahi ho paya", Toast.LENGTH_SHORT).show()
             }
         }, modifier = Modifier.fillMaxWidth())
-        Text("Made with ISHA ✨", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
+        Text("Made with Karen ✨", style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
     }
 }

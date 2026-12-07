@@ -21,7 +21,7 @@ import kotlin.math.sqrt
 object DeskBuddy {
     /** The one persona Desk Buddy belongs to (internal id; shown as ISHA). */
     const val PERSONA = Persona.EDITH
-    const val NAME = "Friday Desk Buddy"
+    const val NAME = "Karen Desk Buddy"
 
     enum class Mood(val label: String) {
         NEUTRAL("normal"), HAPPY("khush"), ANGRY("gussa"), SLEEPY("neend"), THINKING("soch rahi"), TALKING("bol rahi"),
@@ -48,9 +48,9 @@ object DeskBuddy {
     /** v0.9.2: the assistant gesture (power button hold) opens the Friday orb; the Desk Buddy eyes are not opened from it. */
     fun assistOpensBuddy(s: Settings): Boolean = false
     const val POWER_HELP = "⏻ Power button se kholo (Samsung):\n" +
-        "1) Settings › Apps › Default apps › Digital assistant app › Device assistance app → Friday.\n" +
+        "1) Settings › Apps › Default apps › Digital assistant app › Device assistance app → Karen.\n" +
         "2) Settings › Advanced features › Side button › Press and hold → Digital assistant.\n" +
-        "Ab side button dabake rakho → Friday Desk Buddy. (Agar tumhare One UI mein ye option nahi hai: Side button › Double press › Open app → \"Friday Desk Buddy\" icon.)"
+        "Ab side button dabake rakho → Karen Desk Buddy. (Agar tumhare One UI mein ye option nahi hai: Side button › Double press › Open app → \"Karen Desk Buddy\" icon.)"
 
     // ------------------------------------------------------------------ power policy
     data class Power(val fps: Int, val camera: Boolean, val low: Boolean, val warning: String?)
@@ -117,7 +117,7 @@ object DeskBuddy {
 
     // ------------------------------------------------------------------ wake: inside Desk Buddy only ISHA wakes it
     fun wakes(persona: String): Boolean = persona == PERSONA
-    fun rejectLine(persona: String): String = "Desk Buddy khula hai — sirf “Friday” bolne pe jaagti hai (${PersonaOwner.display(persona)} nahi)"
+    fun rejectLine(persona: String): String = "Desk Buddy khula hai — sirf “Karen” bolne pe jaagti hai (${PersonaOwner.display(persona)} nahi)"
 
     // ------------------------------------------------------------------ face → where the eyes look
     /**
@@ -238,7 +238,7 @@ object DeskBuddyVoice {
     enum class Intent { ON, OFF }
     private const val NAME = "(?:desk\\s*buddy|desk\\s*baddy|desk\\s*badi|desk\\s*bady|desk\\s*buddi|desk\\s*buddhi|डेस्क\\s*बडी|डेस्क\\s*बड्डी|डेस्क\\s*बडडी|डेस्क\\s*बुडी)"
     private const val BUDDY_MODE = "(?:buddy|baddy|badi|बडी|बड्डी)\\s+(?:mode|mod|मोड)"
-    private const val PERSONA = "(?:(?:hey|ok|okay|oye|हे)\\s+)?(?:edith|isha|ishaa|ईशा|इशा|एडिथ|jarvis|friday|जार्विस|फ्राइडे)"
+    private const val PERSONA = "(?:(?:hey|ok|okay|oye|हे)\\s+)?(?:karen|कैरन|करेन|edith|isha|ishaa|ईशा|इशा|एडिथ|jarvis|friday|जार्विस|फ्राइडे)"
     private const val ONW = "(?:on|chalu|chaalu|shuru|start|open|kholo|khol|khol do|activate|enable|lagao|laga do|karo|kar do|kardo|kar de|karde|krdo|kro|do|de|please|plz|ban jao|bano|ban ja|banao|mode|chalao|chala do|ऑन|चालू|शुरू|खोलो|करो|कर|दो|दे|बनो|बन|जाओ|मोड|स्टार्ट)"
     private const val OFFW = "(?:off|band|bandh|stop|exit|close|hatao|hata do|khatam|nikalo|bahar|disable|ऑफ|बंद|हटाओ|बाहर|करो|कर|दो|दे|karo|kar do|kardo|kar de|karde|krdo|kro|do|de|mode|मोड)"
     private val ON_RX = Regex("^(?:$PERSONA\\s+)?(?:(?:$NAME)(?:\\s+(?:mode|mod|मोड))?|$BUDDY_MODE)((?:\\s+$ONW)*)$")
@@ -261,7 +261,7 @@ object DeskBuddyVoice {
  * added on top of ISHA's normal prompt ONLY while the Desk Buddy screen is open. Playful only — never sexual / romantic, no abuse. Pure.
  */
 object DeskBuddyPersona {
-    const val PROMPT = "DESK BUDDY MODE: Tum abhi Nishant ki desk pe baithi Friday ho — phone ki screen pe tumhari aankhen hain. " +
+    const val PROMPT = "DESK BUDDY MODE: Tum abhi Nishant ki desk pe baithi Karen ho — phone ki screen pe tumhari aankhen hain. " +
         "Andaaz: ek pyaari, sweet, young Indian ladki aur uski cheeky best friend. Hindi-first natural Hinglish (shuddh Hindi uchharan), use pyaar se 'sir' bulao " +
         "(kabhi 'Nishant sir', kabhi 'boss'), respectful par natkhat. 'Thodi naughty' ka matlab: halki teasing, witty nok-jhonk, mithi roasting, fake-hurt, pout, " +
         "dramatic 'uff', sharmili hansi ('hehe'), excited ho jaana. Saath mein sach mein achhi baatein: encourage karo, care dikhao, uska din / reel / coding kaisi gayi " +
@@ -292,9 +292,9 @@ object DeskBuddyPersona {
         "Welcome back! Aaj ka din kaisa gaya? Sach batana.",
         "Uff, itni smart buddy ko itna wait karwate ho? Chalo, bolo.",
         "Jaag gayi main! Reel, code, ya bas gossip? Haha",
-        "Aye aye boss! Friday ready hai — tum ready ho?",
+        "Aye aye boss! Karen ready hai — tum ready ho?",
         "Sir, phir se late? Main wait kar rahi thi 🙄",
-        "Aaiye aaiye Nishant sir, aapki Friday haazir hai. Hehe",
+        "Aaiye aaiye Nishant sir, aapki Karen haazir hai. Hehe",
         "Sir, aaj bhi coding ya sirf reels? Sach sach bataiye!",
         "Hmm, aapko meri yaad aayi? Chaliye, maan leti hoon.")
     /** Camera-aware lines (only when face follow is ON; simple on-phone heuristics, nothing is uploaded). */

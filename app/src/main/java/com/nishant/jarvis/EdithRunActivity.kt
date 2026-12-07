@@ -11,7 +11,7 @@ class EdithRunActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val p = intent.getStringExtra(EXTRA_ID)?.let { EdithStore.load(this, it) }
-        if (p == null || p.files.isEmpty()) { android.widget.Toast.makeText(this, "Ye project ab nahi hai (Friday mein delete hua?)", android.widget.Toast.LENGTH_LONG).show(); finish(); return }
+        if (p == null || p.files.isEmpty()) { android.widget.Toast.makeText(this, "Ye project ab nahi hai (Karen mein delete hua?)", android.widget.Toast.LENGTH_LONG).show(); finish(); return }
         title = p.name
         val w = EdithWebView(this)
         web = w

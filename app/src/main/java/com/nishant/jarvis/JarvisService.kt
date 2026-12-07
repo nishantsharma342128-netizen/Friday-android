@@ -72,12 +72,12 @@ class JarvisService : Service(), SensorEventListener {
         fun postRestartNotification(ctx: Context) {
             try {
                 val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-                nm.createNotificationChannel(NotificationChannel("jarvis_boot", "Friday start reminder", NotificationManager.IMPORTANCE_DEFAULT))
+                nm.createNotificationChannel(NotificationChannel("jarvis_boot", "Karen start reminder", NotificationManager.IMPORTANCE_DEFAULT))
                 val pi = PendingIntent.getActivity(ctx, 5, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
                 val n = Notification.Builder(ctx, "jarvis_boot")
                     .setSmallIcon(R.drawable.ic_stat_jarvis)
-                    .setContentTitle("Friday wake word ruk gaya")
-                    .setContentText("Tap karo, \"Friday\" wapas sunne lagegi")
+                    .setContentTitle("Karen wake word ruk gaya")
+                    .setContentText("Tap karo, \"Karen\" wapas sunne lagegi")
                     .setContentIntent(pi)
                     .setAutoCancel(true)
                     .build()
@@ -229,8 +229,8 @@ class JarvisService : Service(), SensorEventListener {
 
     private fun createChannel() {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        val ch = NotificationChannel(CHANNEL, "Friday active", NotificationManager.IMPORTANCE_LOW)
-        ch.description = "Shows while Friday listens for \"Friday\""
+        val ch = NotificationChannel(CHANNEL, "Karen active", NotificationManager.IMPORTANCE_LOW)
+        ch.description = "Shows while Karen listens for \"Karen\""
         ch.setShowBadge(false)
         nm.createNotificationChannel(ch)
     }
@@ -243,18 +243,18 @@ class JarvisService : Service(), SensorEventListener {
         // v1.45: inline reply needs a MUTABLE PendingIntent (Android fills in the typed text)
         val typed = PendingIntent.getService(this, 3, Intent(this, JarvisService::class.java).setAction(ACTION_TYPED), PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0))
         val text = buildString {
-            append(if (Prefs.wakeWord) "Bolo \"Friday\" (Hey Friday)" else "Wake word off")
+            append(if (Prefs.wakeWord) "Bolo \"Karen\" (Hey Karen)" else "Wake word off")
             if (Prefs.shake) append(" • shake to talk")
         }
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_jarvis)
-            .setContentTitle("Friday online")
+            .setContentTitle("Karen online")
             .setContentText(text)
             .setContentIntent(open)
             .setOngoing(true)
             .setColor(HudCore.OVL_GREY)
             .addAction(Notification.Action.Builder(null, "🎙 Listen", listen).build())
-            .addAction(Notification.Action.Builder(null, "⌨️ Likho", typed).addRemoteInput(android.app.RemoteInput.Builder(HfNotif.KEY_TEXT).setLabel("Friday ko likho…").build()).build())
+            .addAction(Notification.Action.Builder(null, "⌨️ Likho", typed).addRemoteInput(android.app.RemoteInput.Builder(HfNotif.KEY_TEXT).setLabel("Karen ko likho…").build()).build())
             .addAction(Notification.Action.Builder(null, "Stop", stop).build())
             .build()
     }

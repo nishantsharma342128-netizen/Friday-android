@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Friday</string>
-    <string name="wall_desc">Friday HUD, particles, clock, matrix, video, 3D depth, arc reactor, planet</string>
-    <string name="accessibility_label">Friday Screen Control</string>
-    <string name="accessibility_desc">Friday ko voice se screen control karne deta hai: tap, scroll, type, search, screenshot, back, home, lock screen, aur WhatsApp message ka Send button dabana. Friday screen ka text sirf tab padhta hai jab aap bolte ho (jaise \"tap Send\" ya \"screen padho\"). Kuch bhi save ya upload nahi hota, sirf \"screen padho\" par text AI (Gemini) ko summary ke liye jata hai.</string>
-    <string name="tile_label">Friday</string>
-    <string name="shortcut_listen_short">Talk to Friday</string>
-    <string name="shortcut_listen_long">Friday, sun lo</string>
-    <string name="shortcut_disabled">Friday khol ke try karo</string>
-    <string name="mic_desc">Mic: Friday se bolo</string>
+    <string name="app_name">Karen</string>
+    <string name="wall_desc">Karen HUD, particles, clock, matrix, video, 3D depth, arc reactor, planet</string>
+    <string name="accessibility_label">Karen Screen Control</string>
+    <string name="accessibility_desc">Karen ko voice se screen control karne deta hai: tap, scroll, type, search, screenshot, back, home, lock screen, aur WhatsApp message ka Send button dabana. Karen screen ka text sirf tab padhta hai jab aap bolte ho (jaise \"tap Send\" ya \"screen padho\"). Kuch bhi save ya upload nahi hota, sirf \"screen padho\" par text AI (Gemini) ko summary ke liye jata hai.</string>
+    <string name="tile_label">Karen</string>
+    <string name="shortcut_listen_short">Talk to Karen</string>
+    <string name="shortcut_listen_long">Karen, sun lo</string>
+    <string name="shortcut_disabled">Karen khol ke try karo</string>
+    <string name="mic_desc">Mic: Karen se bolo</string>
     <string name="settings_desc">Settings</string>
     <string name="send_desc">Send</string>
-    <string name="orb_desc">Friday orb</string>
-    <string name="face_desc">Friday 3D face</string>
-    <string name="face_mode_desc">Show Friday face</string>
+    <string name="orb_desc">Karen orb</string>
+    <string name="face_desc">Karen 3D face</string>
+    <string name="face_mode_desc">Show Karen face</string>
     <string name="orb_mode_desc">Back to orb</string>
-    <string name="gallery_desc">Friday gallery: images and 3D models</string>
-    <string name="edit_desc">Friday auto video editor (Shorts)</string>
+    <string name="gallery_desc">Karen gallery: images and 3D models</string>
+    <string name="edit_desc">Karen auto video editor (Shorts)</string>
 </resources>

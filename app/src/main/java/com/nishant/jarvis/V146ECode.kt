@@ -81,7 +81,7 @@ object PyVoice {
         val w = norm(ask).replace(Regex("\\b(?:python|py|mein|me|ka|ki|ke|code|program|chalao|chala|run|karo|kar|do|print|ek|likho|likh|bana|banao|edith|jarvis|tak|se)\\b"), " ").trim().split(' ').filter { it.isNotBlank() }.take(4)
         return ("Voice: " + w.joinToString(" ")).trim().ifBlank { "Voice Python" }.take(30)
     }
-    const val SYSTEM = "You are Friday, a Python teacher. Write ONE short Python 3 program (standard library only, no input(), no files, no network) that does exactly what is asked. Comments in simple Hinglish. Reply with only the code in one ```python block."
+    const val SYSTEM = "You are Karen, a Python teacher. Write ONE short Python 3 program (standard library only, no input(), no files, no network) that does exactly what is asked. Comments in simple Hinglish. Reply with only the code in one ```python block."
 }
 
 object EdithCode {
@@ -106,14 +106,14 @@ object EdithCode {
             HfResults.last()?.data?.get("code")?.takeIf { PyVoice.looksPython(it) }?.let { return it to "pichla code" }
             CodeStore.last(ctx)?.takeIf { it.kind == "python" }?.let { p -> p.files[p.mainFile]?.let { return it to "Code Studio ka \"${p.name}\"" } }
         }
-        PyVoice.offline(ask)?.let { return it to "Friday ka code (offline)" }
+        PyVoice.offline(ask)?.let { return it to "Karen ka code (offline)" }
         val ai = aiOverride
         val reply = when {
             ai != null -> ai(ask)
             ForgeEngine.hasKey() -> AiBrainRuntime.call(ctx, FreeAi.Role.CODE, PyVoice.SYSTEM, "Task (Hinglish): $ask", 2500, { PyVoice.extractCode(it) != null }).text
             else -> return null
         }
-        return PyVoice.extractCode(reply)?.let { it to "Friday ka code (AI)" }
+        return PyVoice.extractCode(reply)?.let { it to "Karen ka code (AI)" }
     }
 
     fun run(ctx: Context, ask: String, given: String?): HfResults.R {

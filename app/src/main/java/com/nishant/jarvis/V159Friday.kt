@@ -152,7 +152,7 @@ object ReelIdeas {
     }
 
     fun aiPrompt(uploads: List<StudioRss.Upload>, trends: List<TrendRadar.Item>, niche: String): String = buildString {
-        append("You are Friday, content strategist for Nishant (Hinglish coding-on-phone creator; niche: ").append(niche).append(").\n")
+        append("You are Karen, content strategist for Nishant (Hinglish coding-on-phone creator; niche: ").append(niche).append(").\n")
         val win = best(uploads, 5)
         if (win.isNotEmpty()) append("His best videos by views:\n").append(win.joinToString("\n") { "- ${clean(it.title)} (${it.views} views)" }).append('\n')
         if (trends.isNotEmpty()) append("Trending today:\n").append(trends.take(8).joinToString("\n") { "- ${it.title} [${it.source}]" }).append('\n')

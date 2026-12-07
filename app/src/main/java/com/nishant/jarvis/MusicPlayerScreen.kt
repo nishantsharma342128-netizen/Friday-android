@@ -235,7 +235,7 @@ class MusicPlayerActivity : Activity() {
         status = TextView(this).apply { textSize = sp(13f); setTextColor(UiKit.DIM); gravity = Gravity.CENTER; maxLines = 1; ellipsize = TextUtils.TruncateAt.END }
         mid.addView(status)
         bar.addView(mid, LinearLayout.LayoutParams(0, -2, 1f))
-        bar.addView(iconBtn("mic", 46, 22, UiKit.TEXT, UiKit.SURFACE, "Friday se bolo") { try { if (Assistant.hasMic()) Assistant.listenNow(origin = "player") } catch (_: Throwable) {} }.first)
+        bar.addView(iconBtn("mic", 46, 22, UiKit.TEXT, UiKit.SURFACE, "Karen se bolo") { try { if (Assistant.hasMic()) Assistant.listenNow(origin = "player") } catch (_: Throwable) {} }.first)
         root.addView(bar)
 
         val sv = ScrollView(this).apply { isFillViewport = true; isVerticalScrollBarEnabled = false; overScrollMode = View.OVER_SCROLL_NEVER }

@@ -57,7 +57,7 @@ object RemoteState {
     }
     @Synchronized fun log(c: Context, sender: String, event: String) {
         val who = sender.replace(Regex("[^+0-9A-Za-z ._@-]"), "").take(45)
-        val clean = event.replace(Regex("(?i)jarvis\\s+\\S+"), "[command redacted]").take(130)
+        val clean = event.replace(Regex("(?i)(?:karen|jarvis)\\s+\\S+"), "[command redacted]").take(130)
         val lines = (listOf("${System.currentTimeMillis()}|$who|$clean") + (p(c).getString("log", "") ?: "").lines().filter { it.isNotBlank() }).take(100)
         p(c).edit().putString("log", lines.joinToString("\n")).apply()
     }
@@ -162,9 +162,9 @@ object RemoteEngine {
         if (!RemoteState.on(c)) return
         when (command) {
             RemoteCommand.Location -> location(c, src)
-            is RemoteCommand.Track -> { send(c, src, "🤖 Friday: ${command.minutes} min tracking shuru, har ~2 min (battery saver se delay ho sakta hai)."); RemoteTracker.begin(c, src, command.minutes) }
-            RemoteCommand.Ring -> { RemoteRinger.ring(c, false); send(c, src, "🤖 Friday: Phone 60 sec ke liye baj raha hai.") }
-            RemoteCommand.Lost -> { RemoteRinger.ring(c, true); send(c, src, "🤖 Friday: Lost mode ON: screen par owner message aur alarm dikh raha hai.") }
+            is RemoteCommand.Track -> { send(c, src, "🤖 Karen: ${command.minutes} min tracking shuru, har ~2 min (battery saver se delay ho sakta hai)."); RemoteTracker.begin(c, src, command.minutes) }
+            RemoteCommand.Ring -> { RemoteRinger.ring(c, false); send(c, src, "🤖 Karen: Phone 60 sec ke liye baj raha hai.") }
+            RemoteCommand.Lost -> { RemoteRinger.ring(c, true); send(c, src, "🤖 Karen: Lost mode ON: screen par owner message aur alarm dikh raha hai.") }
             RemoteCommand.Battery -> send(c, src, status(c))
             RemoteCommand.Help -> send(c, src, RemoteCore.help() + " PIN ke baad 15 min bina PIN chat; 'bye' ends.")
             RemoteCommand.MissedCalls -> RemoteMore.run(c, src, "missed calls")
@@ -180,7 +180,7 @@ object RemoteEngine {
         val cap = try { cm?.getNetworkCapabilities(cm.activeNetwork) } catch (_: Exception) { null }
         val net = when { cap?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true -> "Wi-Fi"; cap?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) == true -> "mobile data"; else -> "offline" }
         val last = RemoteState.lastUnlock(c).let { if (it > 0) DateFormat.format("dd MMM HH:mm", it).toString() else "abhi pata nahi" }
-        return "🤖 Friday: Battery $pct% (${if (charging) "charging" else "not charging"}), net $net, last unlock $last"
+        return "🤖 Karen: Battery $pct% (${if (charging) "charging" else "not charging"}), net $net, last unlock $last"
     }
     fun location(c: Context, src: Source) {
         RemoteLocation.fix(c) { fix ->
@@ -189,14 +189,14 @@ object RemoteEngine {
                 val ageMillis = (System.currentTimeMillis() - fix.first.time).coerceAtLeast(0L)
                 val age = if (fix.second || ageMillis > 60_000L) (ageMillis / 60_000L).coerceAtLeast(1L) else null
                 RemoteCore.locationReply(fix.first.latitude, fix.first.longitude, fix.first.accuracy, battery, DateFormat.format("HH:mm", System.currentTimeMillis()).toString(), age)
-            } else "🤖 Friday: Location nahi mili (30 sec). Phone par location aur 'Allow all the time' check karo."
+            } else "🤖 Karen: Location nahi mili (30 sec). Phone par location aur 'Allow all the time' check karo."
             send(c, src, reply)
         }
     }
     fun send(c: Context, src: Source, message: String): Boolean {
         if (!RemoteState.on(c)) return false
         val senderId = "${src.channel}:${src.sender}"
-        val formatted = if (message.startsWith("🤖 Friday:")) RemotePersona.prefix(RemoteCreation.persona(c, senderId)) + message.removePrefix("🤖 Friday:").trimStart() else message
+        val formatted = if (message.startsWith("🤖 Karen:")) RemotePersona.prefix(RemoteCreation.persona(c, senderId)) + message.removePrefix("🤖 Karen:").trimStart() else message
         val wa = if (src.channel == "whatsapp")
             (src.reply?.let { RemoteWhatsApp.send(it, formatted) } == true || RemoteTracker.findReply(src.chatKey)?.let { RemoteWhatsApp.send(it, formatted) } == true)
             else false

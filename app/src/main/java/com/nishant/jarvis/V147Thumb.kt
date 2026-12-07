@@ -14,7 +14,7 @@ object V147Thumb : V146.Slice {
 
     override val TOOLS: List<HfTools.T> = listOf(
         HfTools.T("thumb_make", F, "🖼️ Thumbnail banao", "Thumbnail Studio Pro: picks the 3 best frames of his video (face found, sharp, eyes open), cuts him out, adds a big 2-4 word hook (outline + keyword colour, never over his face) + stickers, renders 3 variants A/B/C in YouTube 16:9 / Shorts 9:16 / Insta 4:5, saves to gallery and opens the studio.",
-            listOf(V146T.s("text", "hook text for the thumbnail (2-4 words), blank = Friday's hook / auto"), V146T.e("size", "where it goes", "youtube", "short", "insta"), V146T.s("video", "video content uri, blank = the video he just edited / newest video")),
+            listOf(V146T.s("text", "hook text for the thumbnail (2-4 words), blank = Karen's hook / auto"), V146T.e("size", "where it goes", "youtube", "short", "insta"), V146T.s("video", "video content uri, blank = the video he just edited / newest video")),
             S, H, false, "n:thumb_make",
             V146T.k("thumbnail bana", "thumbnail banao", "video ka thumbnail", "thumbnail chahiye", "best frame", "थंबनेल"), V146T.k("is video ka thumbnail bana", "meri last video ka shorts thumbnail banao"), listOf("file", "score")),
         HfTools.T("thumb_text", F, "✏️ Thumbnail text", "Change the hook text on his last thumbnails (same frames + layout rules: big, 2-4 words, keyword colour, never on the face) and re-render A/B/C.",

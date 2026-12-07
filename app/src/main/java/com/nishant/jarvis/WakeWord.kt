@@ -37,25 +37,19 @@ object WakeWord {
         for (d in DEV_JARVIS.sortedByDescending { it.length }) t = t.replace(d, " jarvis ")
         for (d in DEV_FRIDAY.sortedByDescending { it.length }) t = t.replace(d, " friday ")
         for (d in DEV_EDITH.sortedByDescending { it.length }) t = t.replace(d, " edith ")
+        t = KarenName.romanize(t)   // v1.68: Devanagari "कैरन" → karen
         t = TextUtil.transliterate(t).lowercase(Locale.ROOT)
         t = t.replace(Regex("[^a-z0-9\\s]"), " ").replace(Regex("\\s+"), " ").trim()
         return t
     }
 
     /** "jarvis" / "friday" when this single token is a strong spelling (or a close fuzzy match). */
-    fun strongName(w: String): String? {
-        if (w in FRIDAY_STRONG) return Persona.FRIDAY
-        if (w.length >= 5 && TextUtil.ratio(w, "friday") >= 0.8 && w[0] in "fp") return Persona.FRIDAY
-        return null
-    }
+    fun strongName(w: String): String? = if (KarenName.isKaren(w)) Persona.EDITH else null   // v1.68: "Karen" is the only wake word
 
-    private fun weakName(w: String): String? = when (w) {
-        in FRIDAY_WEAK -> Persona.FRIDAY
-        else -> null      // v0.6.0: Jarvis / Edith weak spellings are not wake words any more
-    }
+    private fun weakName(w: String): String? = null      // v1.68: no weak spellings (Friday / Jarvis / ISHA / Edith never wake)
 
     /** v1.14: persona used for the neutral "Hey AI" wake (the current one; the auto-router then picks who does the job). */
-    var neutralPersona: () -> String = { try { Prefs.persona } catch (_: Exception) { Persona.JARVIS } }
+    var neutralPersona: () -> String = { Persona.EDITH }
 
     /** Best wake hit in one recognizer string, or null. */
     fun detectOne(raw: String): Hit? {

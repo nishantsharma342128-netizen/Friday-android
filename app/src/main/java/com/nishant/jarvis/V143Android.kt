@@ -42,7 +42,7 @@ object MixerAssets {
             ForgeStore.save(ctx, p.copy(sentAt = System.currentTimeMillis()))
             msg += "\n" + m
         }
-        ForgeStore.addChat(ctx, "Friday", msg)
+        ForgeStore.addChat(ctx, "Karen", msg)
         return p to msg
     }
 
@@ -97,7 +97,7 @@ class AppMixerActivity : Activity() {
     fun render() {
         body.removeAllViews(); footer.removeAllViews()
         body.addView(UiKit.appBar(this, "🧩 App Mixer", { finish() }, UiKit.chip(this, "Bina AI · bina key", UiKit.ChipKind.OK)))
-        body.addView(UiKit.helper(this, "Features tick karo → Friday tested blocks jod ke poora multi-screen app banata hai. Koi AI call nahi, koi key nahi, net nahi. Har block CodeAssist se build-check kiya hai."))
+        body.addView(UiKit.helper(this, "Features tick karo → Karen tested blocks jod ke poora multi-screen app banata hai. Koi AI call nahi, koi key nahi, net nahi. Har block CodeAssist se build-check kiya hai."))
         result?.let { r -> val box = UiKit.box(this, ok = !r.startsWith("❌")); box.addView(UiKit.text(this, r, 14.5f, UiKit.TEXT).apply { tag = "mx_result" }); body.addView(box, UiKit.lp(this, 8)) }
         body.addView(UiKit.section(this, "1 · App ka naam"))
         val ed = UiKit.field(this, "App ka naam", name).apply { tag = "mx_name" }
@@ -169,7 +169,7 @@ class CodeLibraryActivity : Activity() {
         body.removeAllViews(); footer.removeAllViews()
         val all = MixerAssets.snippets(this)
         body.addView(UiKit.appBar(this, "📚 Code Library", { finish() }, UiKit.chip(this, "${all.size} snippets · offline", UiKit.ChipKind.OK)))
-        body.addView(UiKit.helper(this, "Ready code, bina AI. Search karo → 📋 Copy, ya ➕ apne Friday project mein daalo (package khud sahi hota hai)."))
+        body.addView(UiKit.helper(this, "Ready code, bina AI. Search karo → 📋 Copy, ya ➕ apne Karen project mein daalo (package khud sahi hota hai)."))
         val ed = UiKit.field(this, "Search: shake, camera, json, timer, dialog…", query).apply { tag = "lib_search" }
         ed.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -227,7 +227,7 @@ class CodeLibraryActivity : Activity() {
         val p = ForgeStore.current(this)
         if (p == null) { Toast.makeText(this, "Pehle koi app banao (App Builder / Mixer)", Toast.LENGTH_LONG).show(); return }
         val (np, msg) = CodeLib.addTo(p, s, code, System.currentTimeMillis())
-        if (np != null) { ForgeStore.save(this, np); ForgeStore.addChat(this, "Friday", msg + " — CodeAssist mein dobara bhejne ke liye \"CodeAssist mein bhejo\" bolo.") }
+        if (np != null) { ForgeStore.save(this, np); ForgeStore.addChat(this, "Karen", msg + " — CodeAssist mein dobara bhejne ke liye \"CodeAssist mein bhejo\" bolo.") }
         Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
         lastMessage = msg
     }

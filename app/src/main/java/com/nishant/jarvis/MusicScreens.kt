@@ -50,8 +50,8 @@ object MusicUi {
         val live = isNow && cur != null && cur.key == c.ref
         if (isNow) return compactNow(a, c, live, onAction)
         if (item.text.isNotBlank()) box.addView(TextView(a).apply { text = item.text; textSize = HomeLook.sp(14f); setTextColor(HomeLook.dim) })
-        val head = when { c.ref.startsWith("mix:") -> "🎧  TERE LIYE PLAYLIST · Friday"; c.ref == "sugg" -> "💡  SHAYAD YE GAANE · Friday"
-            live && MusicPlayer.playing -> "🎵  ABHI CHAL RAHA HAI · Friday"; live && MusicPlayer.loading -> "⏳  LOAD HO RAHA HAI · Friday"; live -> "⏸  RUKA HUA · Friday"; else -> "🎵  GAANA · Friday" }
+        val head = when { c.ref.startsWith("mix:") -> "🎧  TERE LIYE PLAYLIST · Karen"; c.ref == "sugg" -> "💡  SHAYAD YE GAANE · Karen"
+            live && MusicPlayer.playing -> "🎵  ABHI CHAL RAHA HAI · Karen"; live && MusicPlayer.loading -> "⏳  LOAD HO RAHA HAI · Karen"; live -> "⏸  RUKA HUA · Karen"; else -> "🎵  GAANA · Karen" }
         box.addView(TextView(a).apply { text = head; textSize = HomeLook.sp(11f); setTextColor(color); typeface = Typeface.DEFAULT_BOLD; letterSpacing = 0.08f })
         val row = LinearLayout(a).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(a, 8), 0, 0) }
         if (!c.ref.startsWith("mix:") && c.ref != "sugg") row.addView(thumb(a, c.extra, 64).also { (it.layoutParams as LinearLayout.LayoutParams).marginEnd = dp(a, 12) })
@@ -144,7 +144,7 @@ object MusicUi {
     fun batteryDialog(a: Activity) {
         try {
             AlertDialog.Builder(a).setTitle("🔋 Gaana band na ho")
-                .setMessage("Samsung phone screen band hone pe apps ko sula deta hai. Gaana chalta rahe, iske liye Friday ko battery mein \"Unrestricted\" kar do.\n\n(⚙️ › Friday Music mein baad mein bhi kar sakte ho)")
+                .setMessage("Samsung phone screen band hone pe apps ko sula deta hai. Gaana chalta rahe, iske liye Karen ko battery mein \"Unrestricted\" kar do.\n\n(⚙️ › Karen Music mein baad mein bhi kar sakte ho)")
                 .setPositiveButton("Haan, kar do") { _, _ -> openBattery(a) }.setNegativeButton("Baad mein", null).show()
         } catch (_: Throwable) {}
     }
@@ -194,7 +194,7 @@ class MusicSettingsActivity : Activity() {
         val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(60); setPadding(dp(12), dp(6), dp(12), 0) }
         bar.addView(TextView(this).apply { text = "‹"; textSize = 26f; setTextColor(HomeLook.text); gravity = Gravity.CENTER; background = UiKit.bg(context, HomeLook.surface, 24); contentDescription = "Peeche"; setOnClickListener { finish() } },
             LinearLayout.LayoutParams(dp(48), dp(48)).apply { marginEnd = dp(12) })
-        bar.addView(TextView(this).apply { text = "🎵 Friday Music"; textSize = sp(22f); setTextColor(HomeLook.text); typeface = Typeface.DEFAULT_BOLD }, LinearLayout.LayoutParams(0, -2, 1f))
+        bar.addView(TextView(this).apply { text = "🎵 Karen Music"; textSize = sp(22f); setTextColor(HomeLook.text); typeface = Typeface.DEFAULT_BOLD }, LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(bar)
         val sv = ScrollView(this)
         val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), 0, dp(14), dp(24)) }
@@ -222,7 +222,7 @@ class MusicSettingsActivity : Activity() {
         if (MusicPlayer.current != null) list.addView(row("🎧", "Player kholo", MusicPlayer.current?.title.orEmpty(), null) { MusicScreen.open(this) })
 
         list.addView(section("Gaana kahan se chale"))
-        list.addView(row("🌐", "Friday ke andar (online)", "Search karke yahin chalega, screen band ho tab bhi", st.pref == MusicCmd.Src.IN_APP) { MusicStore.update { it.copy(pref = MusicCmd.Src.IN_APP) } })
+        list.addView(row("🌐", "Karen ke andar (online)", "Search karke yahin chalega, screen band ho tab bhi", st.pref == MusicCmd.Src.IN_APP) { MusicStore.update { it.copy(pref = MusicCmd.Src.IN_APP) } })
         list.addView(row("📱", "Phone ke gaane pehle", "Phone mein save gaana mila to wahi, warna online", st.pref == MusicCmd.Src.LOCAL) { MusicStore.update { it.copy(pref = MusicCmd.Src.LOCAL) } })
         val inst = MusicHooks.installed(this)
         val appLabel = MusicApps.byId(st.prefApp)?.label
@@ -233,7 +233,7 @@ class MusicSettingsActivity : Activity() {
         list.addView(section("🎧 Tere liye playlists"))
         if (mixes.isEmpty()) {
             val n = (Taste.MIN_FOR_MIXES - st.listens.filter { !it.skipped }.map { it.key }.toSet().size).coerceAtLeast(0)
-            list.addView(row("⏳", "Playlist ban rahi hai", "Aur $n gaane suno — Friday teri pasand seekh ke \"Tere liye Mix\" khud banayega", null, null))
+            list.addView(row("⏳", "Playlist ban rahi hai", "Aur $n gaane suno — Karen teri pasand seekh ke \"Tere liye Mix\" khud banayega", null, null))
         } else for (m in mixes) list.addView(row("🎧", m.name, "${m.tracks.size} gaane · ${m.sub}", null) { MusicPlayer.start(this, MusicQueue.start(m.tracks, 0, m.name)) })
         val top = Taste.topArtists(st.profile(now), 3)
         if (top.isNotEmpty()) list.addView(TextView(this).apply { text = "Tere favourite singer: " + top.joinToString(", ") { a -> a.split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } } }; textSize = sp(13f); setTextColor(HomeLook.dim); setPadding(dp(4), dp(4), 0, 0) })
@@ -246,25 +246,25 @@ class MusicSettingsActivity : Activity() {
         if (st.history.isEmpty()) list.addView(row("🎵", "Abhi kuch nahi suna", "Bolo \"Tum Hi Ho chala\"", null, null))
         else st.history.take(20).forEach { list.addView(songRow(it, false)) }
         if (st.history.isNotEmpty() || st.listens.isNotEmpty()) list.addView(row("🧹", "History saaf karo", "Suna hua, pasand-napasand mita do (favourites bache rahenge)", null) {
-            AlertDialog.Builder(this).setMessage("Gaano ki history aur Friday ki seekhi pasand mita doon?").setPositiveButton("Haan") { _, _ -> MusicStore.update { it.clearHistory() } }.setNegativeButton("Nahi", null).show() })
+            AlertDialog.Builder(this).setMessage("Gaano ki history aur Karen ki seekhi pasand mita doon?").setPositiveButton("Haan") { _, _ -> MusicStore.update { it.clearHistory() } }.setNegativeButton("Nahi", null).show() })
 
         list.addView(section("Background"))
         val exempt = try { Perms.batteryExempt(this) } catch (_: Throwable) { false }
-        list.addView(row("🔋", if (exempt) "Battery: Unrestricted ✅" else "Screen band hone pe bhi gaana chale", if (exempt) "Samsung Friday ko nahi sulayega" else "Tap karo → Friday ko \"Unrestricted\" karo (Samsung gaana na roke)", null) { MusicUi.openBattery(this) })
+        list.addView(row("🔋", if (exempt) "Battery: Unrestricted ✅" else "Screen band hone pe bhi gaana chale", if (exempt) "Samsung Karen ko nahi sulayega" else "Tap karo → Karen ko \"Unrestricted\" karo (Samsung gaana na roke)", null) { MusicUi.openBattery(this) })
         list.addView(row("ℹ️", "Kaise kaam karta hai", "Online gaane YouTube se stream hote hain (download nahi). Internet chahiye.", null) { howItWorks() })
     }
 
     private fun pickApp(inst: Set<String>) {
         val apps = MusicApps.ALL.filter { it.id in inst }
-        if (apps.isEmpty()) { AlertDialog.Builder(this).setMessage("Phone mein Spotify / YouTube Music / JioSaavn / Wynk / InnerTune jaisa koi app nahi mila. Friday ke andar hi gaana chalega.").setPositiveButton("Theek hai", null).show(); return }
+        if (apps.isEmpty()) { AlertDialog.Builder(this).setMessage("Phone mein Spotify / YouTube Music / JioSaavn / Wynk / InnerTune jaisa koi app nahi mila. Karen ke andar hi gaana chalega.").setPositiveButton("Theek hai", null).show(); return }
         AlertDialog.Builder(this).setTitle("Kis app mein gaana chale?").setItems(apps.map { it.label }.toTypedArray()) { _, i -> MusicStore.update { it.copy(pref = MusicCmd.Src.EXTERNAL, prefApp = apps[i].id) } }.setNegativeButton("Rehne do", null).show()
     }
     private fun howItWorks() {
-        AlertDialog.Builder(this).setTitle("Friday Music").setMessage(
-            "• Gaana bolo → Friday YouTube Music pe search karta hai (koi key nahi chahiye) aur seedha audio stream chalata hai. Phone mein kuch save nahi hota.\n" +
+        AlertDialog.Builder(this).setTitle("Karen Music").setMessage(
+            "• Gaana bolo → Karen YouTube Music pe search karta hai (koi key nahi chahiye) aur seedha audio stream chalata hai. Phone mein kuch save nahi hota.\n" +
             "• Screen band / lock ho tab bhi chalta rehta hai (notification mein ⏮ ⏯ ⏭).\n" +
             "• Kisi gaane ka stream na mile to YouTube ka apna player chalta hai — usme ad aa sakta hai aur screen on rakhni padti hai.\n" +
-            "• Friday bolta/sunta hai to gaana ruk jata hai, phir khud chalu.\n" +
+            "• Karen bolta/sunta hai to gaana ruk jata hai, phir khud chalu.\n" +
             "• YouTube kabhi apna system badle to ye kuch din ke liye ruk sakta hai — tab update aayega.").setPositiveButton("Samajh gaya", null).show()
     }
 }

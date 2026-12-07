@@ -50,7 +50,7 @@ object ReadyStore {
 }
 
 object ReadyNet {
-    const val UA = "Friday-Android/1.35 (com.nishant.jarvis; personal wallpaper app)"
+    const val UA = "Karen-Android/1.35 (com.nishant.jarvis; personal wallpaper app)"
     @Volatile var getText: (String) -> String = { u -> Net.getUa(u, UA) }
     @Volatile var getBytes: (String, Int) -> Net.Bytes = { u, t -> Net.getBytes(u, t) }
     /** Page JSON is cached 6 h, so reopening the screen is instant and a page seen once still shows offline. */
@@ -212,14 +212,14 @@ object ReadyDownload {
     fun save(ctx: Context, src: File, name: String): String = try {
         val n = "JARVIS_" + ReadyApply.safe(name) + ".jpg"
         if (Build.VERSION.SDK_INT >= 29) {
-            val cv = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, n); put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg"); put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Friday") }
+            val cv = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, n); put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg"); put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Karen") }
             val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: throw IllegalStateException("MediaStore")
             ctx.contentResolver.openOutputStream(uri)?.use { o -> src.inputStream().use { it.copyTo(o) } }
         } else {
-            @Suppress("DEPRECATION") val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Friday").apply { mkdirs() }
+            @Suppress("DEPRECATION") val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Karen").apply { mkdirs() }
             src.copyTo(File(dir, n), true)
         }
-        "⬇️ Gallery mein save: Pictures/Friday/$n"
+        "⬇️ Gallery mein save: Pictures/Karen/$n"
     } catch (e: Exception) { "Save nahi hua: ${e.message?.take(60) ?: "error"}" }
 }
 

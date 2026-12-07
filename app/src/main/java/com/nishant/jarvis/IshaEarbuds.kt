@@ -17,7 +17,7 @@ object IshaEarbuds {
         if (session != null) return
         try {
             val app = c.applicationContext
-            val s = MediaSession(app, "Friday Earbuds")
+            val s = MediaSession(app, "Karen Earbuds")
             s.setCallback(object : MediaSession.Callback() {
                 override fun onMediaButtonEvent(i: Intent): Boolean =
                     (try { V146J2Headset.onButton(app, i) } catch (_: Throwable) { false }) || super.onMediaButtonEvent(i)

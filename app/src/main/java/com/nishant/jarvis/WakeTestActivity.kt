@@ -39,9 +39,9 @@ class WakeTestActivity : Activity() {
         val (root, c, f) = UiKit.screen(this); setContentView(root); try { Perms.applyInsets(root) } catch (_: Throwable) {}
         c.addView(UiKit.appBar(this, "🎙️ Wake test", { finish() }))
         // v1.33: the ON/OFF switch lives here too (was only in ⚙️) — one "Wake word" place
-        c.addView(UiKit.toggleRow(this, "🎙️", "“Friday” bolke jagao", "ON = bina button ke sunta hai · OFF = mic button se", WakeToggle.isOn()) { on ->
+        c.addView(UiKit.toggleRow(this, "🎙️", "“Karen” bolke jagao", "ON = bina button ke sunta hai · OFF = mic button se", WakeToggle.isOn()) { on ->
             if (on && !Assistant.hasMic()) Perms.request(this, arrayOf(android.Manifest.permission.RECORD_AUDIO), 41) else WakeToggle.set(this, on) })
-        c.addView(UiKit.helper(this, "\"Friday\" bolo (ya \"Hey Friday\"). Har baar neeche dikhega jaga ya nahi, aur kyun. Baat \"Friday\" se shuru ho tabhi jaagta hai (\"Friday torch on\" turant, akela \"Friday\" = chime, phir 6 sec mein kaam bolo). Baaki sab chupchaap ignore."))
+        c.addView(UiKit.helper(this, "\"Karen\" bolo (ya \"Hey Karen\"). Har baar neeche dikhega jaga ya nahi, aur kyun. Baat \"Karen\" se shuru ho tabhi jaagta hai (\"Karen torch on\" turant, akela \"Karen\" = chime, phir 6 sec mein kaam bolo). Baaki sab chupchaap ignore."))
         level = LevelBar(this); c.addView(level, UiKit.lp(this, 10, 22))
         live = UiKit.text(this, "", 14f); c.addView(live, UiKit.lp(this, 6))
 
@@ -57,20 +57,19 @@ class WakeTestActivity : Activity() {
         // v1.34: "sirf JARVIS bolne pe" — the strict gate + what wakes it besides his voice
         c.addView(UiKit.section(this, "Kab jaage (v1.34)"))
         ignored = UiKit.label(this, ""); c.addView(ignored)
-        c.addView(UiKit.toggleRow(this, "🎯", "Sirf \"Friday\" naam se jaago", "ON (default): sirf jab baat \"Friday…\" se shuru ho ya akela \"Friday\". Friday ke liye: \"Friday ko bolo…\"", WakeV134Prefs.jarvisOnly) { WakeV134Prefs.jarvisOnly = it })
-        c.addView(UiKit.toggleRow(this, "💜", "Friday boss mode", "ON (default): \"Friday\" / \"Hey Friday\" se jaago, Friday phone ka kaam karti hai aur coding Friday ko, video Friday ko deti hai (background mein)", Prefs.bossMode) { Prefs.bossMode = it; if (it) Persona.set(Persona.EDITH) })
-        c.addView(UiKit.toggleRow(this, "🔵", "Friday naam se bhi jagao", "OFF (default): sirf Friday naam se jaagta hai. ON: \"Hey Friday\" / \"Friday\" se bhi jaagega, phir bhi kaam Friday hi baantegi", Prefs.wakeOthers) { Prefs.wakeOthers = it })
-        // v2.2: wake-word chips — ISHA (always on) and "Hey Google" (toggle, default ON)
+        c.addView(UiKit.toggleRow(this, "🎯", "Sirf \"Karen\" naam se jaago", "ON (default): sirf jab baat \"Karen…\" / \"Hey Karen…\" se shuru ho ya akela \"Karen\".", WakeV134Prefs.jarvisOnly) { WakeV134Prefs.jarvisOnly = it })
+        c.addView(UiKit.toggleRow(this, "💜", "Karen boss mode", "ON (default): \"Karen\" / \"Hey Karen\" se jaago. Karen phone ka kaam khud karti hai, coding aur video background mein chala deti hai", Prefs.bossMode) { Prefs.bossMode = it; if (it) Persona.set(Persona.EDITH) })
+        // v2.2: wake-word chips — Karen (always on) and "Hey Google" (toggle, default ON)
         c.addView(UiKit.section(this, "Wake words (v2.2)"))
         c.addView(wakeChipsRow())
         c.addView(UiKit.helper(this, WakeChips.CHIPS.first { it.id == WakeChips.HEY_GOOGLE }.helper))
         c.addView(UiKit.toggleRow(this, "💬", "Follow-up mode", "OFF (default): jawab ke baad wapas so jaata hai. ON: jawab ke baad 5 sec bina naam ke ek aur baat sunta hai", WakeV134Prefs.followUp) { WakeV134Prefs.followUp = it })
 
         c.addView(UiKit.section(this, "Overlay (v1.34)"))
-        c.addView(UiKit.toggleRow(this, "🌀", "Naya Friday HUD overlay", "ON: arc reactor orb + glass card + quick buttons. OFF: purana character / face", BottomFace.hudOn()) { Prefs.pickOverlayStyle(if (it) "hud" else "classic"); JarvisService.refresh(this) })
+        c.addView(UiKit.toggleRow(this, "🌀", "Naya Karen HUD overlay", "ON: arc reactor orb + glass card + quick buttons. OFF: purana character / face", BottomFace.hudOn()) { Prefs.pickOverlayStyle(if (it) "hud" else "classic"); JarvisService.refresh(this) })
         c.addView(UiKit.toggleRow(this, "🔵", "Kinare pe chhota dot", "Jawab ke baad overlay chhota glowing dot ban jaata hai (tap = bolo, daba ke rakho = app). Dot ko side mein fenk do to chhup jaata", Prefs.hudDot) { Prefs.hudDot = it; if (it) Prefs.bubble = false; JarvisHud.hiddenByUser = false; JarvisService.refresh(this) /* v1.57.3: one JARVIS button */ })
         c.addView(UiKit.toggleRow(this, "🔔", "Awaaz (chime / tick)", "Jagne pe chhoti chime, kaam hone pe tick", Prefs.hudSounds) { Prefs.hudSounds = it })
-        c.addView(UiKit.toggleRow(this, "📳", "Vibration on wake", "\"Friday\" sunte hi halki vibration", Prefs.hudHaptic) { Prefs.hudHaptic = it })
+        c.addView(UiKit.toggleRow(this, "📳", "Vibration on wake", "\"Karen\" sunte hi halki vibration", Prefs.hudHaptic) { Prefs.hudHaptic = it })
 
         c.addView(UiKit.section(this, "Sensitivity"))
         sensLabel = UiKit.label(this, ""); c.addView(sensLabel)
@@ -81,13 +80,13 @@ class WakeTestActivity : Activity() {
             override fun onStopTrackingTouch(s: SeekBar?) {}
         })
         c.addView(sb, UiKit.lp(this, 4)); showSens()
-        c.addView(UiKit.helper(this, "Kam = sirf saaf \"Friday\" pe jagega (faltu trigger band). Zyada = door/dheeme bolne pe bhi, par galti se jagne ka chance."))
+        c.addView(UiKit.helper(this, "Kam = sirf saaf \"Karen\" pe jagega (faltu trigger band). Zyada = door/dheeme bolne pe bhi, par galti se jagne ka chance."))
 
         c.addView(UiKit.section(this, "Settings"))
-        c.addView(UiKit.toggleRow(this, "✅", "2-step confirm", "Sirf \"Friday\" bola → beep, phir kaam suna tabhi jagega. \"Friday torch on\" ek saath bolo to turant.", WakeLog.confirm) { WakeLog.confirm = it })
+        c.addView(UiKit.toggleRow(this, "✅", "2-step confirm", "Sirf \"Karen\" bola → beep, phir kaam suna tabhi jagega. \"Karen torch on\" ek saath bolo to turant.", WakeLog.confirm) { WakeLog.confirm = it })
         c.addView(UiKit.toggleRow(this, "📺", "TV/gaana chalte waqt sakht", "Phone pe video/gaana chal raha ho to aur saaf naam chahiye", WakeLog.strictMedia) { WakeLog.strictMedia = it })
         c.addView(UiKit.toggleRow(this, "🌙", "Screen off pe bhi suno", "Screen band hone pe bhi wake word chalu rahe (thodi battery)", WakeLog.screenOffListen) { WakeLog.screenOffListen = it })
-        c.addView(UiKit.toggleRow(this, "💡", "Jagne pe screen on karo", "OFF (default): screen band ho to Friday sirf awaaz se jawab dega, screen nahi chhedega", WakeLog.wakeScreenOn) { WakeLog.wakeScreenOn = it })
+        c.addView(UiKit.toggleRow(this, "💡", "Jagne pe screen on karo", "OFF (default): screen band ho to Karen sirf awaaz se jawab dega, screen nahi chhedega", WakeLog.wakeScreenOn) { WakeLog.wakeScreenOn = it })
         c.addView(UiKit.toggleRow(this, "⚡", "Fast face (adhoore shabd pe)", "OFF rakho — yahi purana faltu trigger tha", WakeLog.fastFace) { WakeLog.fastFace = it })
 
         c.addView(UiKit.section(this, "Har trigger (naya upar)"))
@@ -106,9 +105,9 @@ class WakeTestActivity : Activity() {
     fun render() {
         val ev = WakeLog.events().reversed()
         summary.text = WakeGate.summary(ev, System.currentTimeMillis())
-        ignored.text = "🤫 Bina \"Friday\" wali baatein chupchaap ignore: ${WakeV134Prefs.ignored} (shabd save nahi hote)"
+        ignored.text = "🤫 Bina \"Karen\" wali baatein chupchaap ignore: ${WakeV134Prefs.ignored} (shabd save nahi hote)"
         list.removeAllViews()
-        if (ev.isEmpty()) list.addView(UiKit.helper(this, "Abhi koi trigger nahi. \"Friday\" bolke dekho."))
+        if (ev.isEmpty()) list.addView(UiKit.helper(this, "Abhi koi trigger nahi. \"Karen\" bolke dekho."))
         renderActions()
         ev.take(45).forEach { e -> list.addView(UiKit.text(this, WakeGate.line(e), 13f, if (e.verdict == WakeGate.Verdict.ACCEPT) UiKit.OK else UiKit.TEXT).apply { setPadding(0, UiKit.dp(this@WakeTestActivity, 6), 0, UiKit.dp(this@WakeTestActivity, 6)) }) }
     }

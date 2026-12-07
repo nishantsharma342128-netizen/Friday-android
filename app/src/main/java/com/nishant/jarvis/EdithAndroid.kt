@@ -101,7 +101,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.webkit.WebViewAssetLoader
 
-/** Made by JARVIS (JARVIS app). Shows the web app from assets/www full screen, offline, with real https origin. */
+/** Made by Karen (Karen app). Shows the web app from assets/www full screen, offline, with real https origin. */
 class MainActivity : ComponentActivity() {
     private var web: WebView? = null
 
@@ -141,7 +141,7 @@ class MainActivity : ComponentActivity() {
 """.trimStart()
         for ((k, v) in webFiles) if (k != "sw.js") out["app/src/main/assets/www/$k"] = v
         out[".github/workflows/build-apk.yml"] = """
-# JARVIS: push this project to GitHub → Actions tab → the APK appears under "Artifacts" (free, no laptop).
+# Karen: push this project to GitHub → Actions tab → the APK appears under "Artifacts" (free, no laptop).
 name: Build APK
 on:
   push:
@@ -167,7 +167,7 @@ jobs:
 """.trimStart()
         out[".gitignore"] = ".gradle/\nbuild/\napp/build/\nlocal.properties\n*.jks\n*.keystore\n"
         out["README.md"] = """
-# $name — Android app (made by JARVIS)
+# $name — Android app (made by Karen)
 
 Ye Android Studio project hai (Kotlin + Jetpack Compose). App ke andar tumhari web app `app/src/main/assets/www/` mein offline chalti hai.
 
@@ -180,7 +180,7 @@ Ye Android Studio project hai (Kotlin + Jetpack Compose). App ke andar tumhari w
 ## Android Studio (laptop ho to)
 File → Open → ye folder → Run.
 
-Design badalna ho to JARVIS mein JARVIS se bolo, phir naya ZIP export karo.
+Design badalna ho to Karen mein Karen se bolo, phir naya ZIP export karo.
 """.trimStart()
         return out
     }

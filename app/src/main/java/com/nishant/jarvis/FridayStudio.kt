@@ -222,8 +222,8 @@ object StudioPacks {
             t.contains("html") || t.contains("website") || t.contains("landing") || t.contains("portfolio") -> Kind("web", "Acode", "<h1>Hello from my phone</h1>", listOf("html", "website", "web development"))
             t.contains("termux") || t.contains("linux") -> Kind("termux", "Termux", "pkg install python", listOf("termux", "termux commands", "linux"))
             t.contains("git") -> Kind("git", "Termux + GitHub", "git add . && git commit -m \"first\"", listOf("git", "github", "git tutorial"))
-            t.contains("ai") || t.contains("gemini") || t.contains("chatgpt") || t.contains("chatbot") -> Kind("ai", "Friday / Gemini", "Prompt: \"Write a to-do app in HTML\"", listOf("ai tools", "ai for coding", "gemini api"))
-            t.contains("android") || t.contains("apk") -> Kind("android", "Android IDE / Friday Friday", "Button → Toast(\"Hello\")", listOf("android development", "android app", "app development"))
+            t.contains("ai") || t.contains("gemini") || t.contains("chatgpt") || t.contains("chatbot") -> Kind("ai", "Karen / Gemini", "Prompt: \"Write a to-do app in HTML\"", listOf("ai tools", "ai for coding", "gemini api"))
+            t.contains("android") || t.contains("apk") -> Kind("android", "Android IDE / Karen", "Button → Toast(\"Hello\")", listOf("android development", "android app", "app development"))
             t.contains("sql") -> Kind("sql", "SQLite app", "SELECT * FROM users;", listOf("sql", "database", "sql tutorial"))
             else -> Kind("general", "your phone", "ek chhota sa demo", listOf("coding tips", "programming"))
         }
@@ -329,7 +329,7 @@ object StudioPacks {
     }
 
     // ----------------------------------------------------------------- optional AI polish (ONE Gemini call per pack)
-    fun aiPrompt(topic: String, ch: StudioChannels.Channel, insta: Boolean): String = """You are Friday, YouTube/Instagram content assistant for Nishant (channel ${ch.name} ${ch.handle}, ${if (ch.face) "face-to-camera" else "faceless screen recording"}).
+    fun aiPrompt(topic: String, ch: StudioChannels.Channel, insta: Boolean): String = """You are Karen, YouTube/Instagram content assistant for Nishant (channel ${ch.name} ${ch.handle}, ${if (ch.face) "face-to-camera" else "faceless screen recording"}).
 Niche: ${ch.niche}. Tone: ${ch.tone}. Audience: ${ch.audience}.
 Topic: ${StudioLang.englishTopic(topic)}.
 RULES: titles, description, caption, pinned comment and slide text MUST be in ENGLISH. Hook and script lines in casual Hinglish (Roman script).
@@ -457,7 +457,7 @@ object StudioReplies {
                 else listOf("Dekhne ke liye thanks bhai! 🙌", "Saath bane raho, aur bhi aa raha hai 🔥", "Thanks! Batao next kya seekhna hai 👇")
         }.map { it.take(280) }
     }
-    fun aiPrompt(comment: String, ch: StudioChannels.Channel) = "You are Friday drafting replies for creator Nishant (${ch.handle}, ${ch.tone}). Comment: \"${comment.take(500)}\". " +
+    fun aiPrompt(comment: String, ch: StudioChannels.Channel) = "You are Karen drafting replies for creator Nishant (${ch.handle}, ${ch.tone}). Comment: \"${comment.take(500)}\". " +
         "Write 3 short reply drafts in his style (friendly, 'bhai' if Hinglish, max 1 emoji, no false promises, no links). Reply in the comment's language (English comment → English). Return ONLY a JSON array of 3 strings."
     fun mergeAi(local: List<String>, json: String): List<String> = try {
         val a = JSONArray(json.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim())

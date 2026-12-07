@@ -50,7 +50,7 @@ object HandsFree {
 
     private fun later(r: () -> Unit) { if (syncForTests) r() else bg.execute { try { r() } catch (_: Throwable) {} } }
     private fun ui(r: () -> Unit) { if (syncForTests) r() else Assistant.post(r) }
-    private fun who() = try { Persona.name } catch (_: Throwable) { "Friday" }
+    private fun who() = try { Persona.name } catch (_: Throwable) { "Karen" }
 
     /** Shows [text] in the chat/HUD, speaks [spoken], keeps it as the last result. */
     fun show(tool: String, text: String, spoken: String = SpeakShort.of(text), data: Map<String, String> = emptyMap()): HfResults.R {
@@ -203,7 +203,7 @@ object HandsFree {
         "clipboard_copy" -> { val txt = a["text"].orEmpty().ifBlank { HfResults.last()?.let { it.data["title"] ?: it.text }.orEmpty() }
             if (txt.isBlank()) show("clipboard_copy", "📋 Copy karne ko kuch nahi mila — pehle kuch dhundo ya bolo kya copy karun.")
             else { copy(ctx, txt); show("clipboard_copy", "📋 Copy ho gaya: ${txt.take(140)}", "Copy kar diya.", mapOf("text" to txt, "title" to txt)) } }
-        "clipboard_read" -> { val c = readClip(ctx); show("clipboard_read", if (c.isBlank()) "📋 Clipboard khaali hai (ya Android ne background mein padhne nahi diya — Friday khula ho tab bolo)." else "📋 Copied: $c", if (c.isBlank()) "Clipboard khaali hai." else c.take(200), mapOf("text" to c)) }
+        "clipboard_read" -> { val c = readClip(ctx); show("clipboard_read", if (c.isBlank()) "📋 Clipboard khaali hai (ya Android ne background mein padhne nahi diya — Karen khula ho tab bolo)." else "📋 Copied: $c", if (c.isBlank()) "Clipboard khaali hai." else c.take(200), mapOf("text" to c)) }
         "share_text" -> { val txt = a["text"].orEmpty().ifBlank { HfResults.all().lastOrNull { it.tool !in setOf("policy", "share_text", "chain") }?.let { shareable(it) }.orEmpty() }
             if (txt.isBlank()) show("share_text", "📤 Share karne ko abhi kuch nahi hai. Pehle kuch puchho, phir bolo \"ye share karo\".") else { share(ctx, txt, a["app"]); show("share_text", "📤 Share khol diya — app chuno.", "Share khol diya.", mapOf("text" to txt)) } }
         "last_result" -> { val l = HfResults.all().lastOrNull { it.tool !in setOf("last_result", "policy") }
@@ -220,12 +220,12 @@ object HandsFree {
         "code_snippet" -> snippet(ctx, a["query"].orEmpty().ifBlank { heard }, a["lang"], a["action"], heard)
         "app_mix" -> mix(ctx, a["blocks"].orEmpty().ifBlank { heard }, a["stack"], a["name"])
         "default_assistant" -> { ui { HfReady.openAssistantSettings(ctx) }
-            show("default_assistant", "🟣 Settings khol raha hoon: Digital assistant app → Friday chuno. Fayda: bina app khole home button lamba dabao / kone se swipe karo, aur phone restart ya Samsung ke band karne ke baad bhi \"Friday\" sunna khud chalu ho jayega.", "Digital assistant mein Friday chuno. Phir bina app khole kaam hoga.") }
+            show("default_assistant", "🟣 Settings khol raha hoon: Digital assistant app → Karen chuno. Fayda: bina app khole home button lamba dabao / kone se swipe karo, aur phone restart ya Samsung ke band karne ke baad bhi \"Karen\" sunna khud chalu ho jayega.", "Digital assistant mein Karen chuno. Phir bina app khole kaam hoga.") }
         "chat" -> { val q = a["query"].orEmpty().ifBlank { heard }; noAiFor = q; ui { BrainEngine.ask(ctx, q) }; HfResults.R("chat", q) }
         else -> V146.native(ctx, name, a, heard) ?: show(name, "❌ $name abhi nahi")
     }
 
-    fun copy(ctx: Context, text: String) = ui { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday", text)) } catch (_: Throwable) {} }
+    fun copy(ctx: Context, text: String) = ui { try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen", text)) } catch (_: Throwable) {} }
     private fun readClip(ctx: Context): String = try { (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty() } catch (_: Throwable) { "" }
     /** What "ye share karo" sends: the content, not JARVIS's sentence about it (copied text, first search hit + link, pack text …). */
     fun shareable(r: HfResults.R): String = r.data["text"]?.takeIf { it.isNotBlank() }
@@ -234,7 +234,7 @@ object HandsFree {
     fun share(ctx: Context, text: String, app: String?) = ui {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
         if (app != null && Regex("(?i)whats").containsMatchIn(app)) send.setPackage("com.whatsapp")
-        val ch = Intent.createChooser(send, "Friday — share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val ch = Intent.createChooser(send, "Karen — share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try { ctx.startActivity(ch) } catch (_: Throwable) { try { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) {} }
         // Android blocks screens from the background unless the HUD is on screen → also a tap-able notification
         HfNotif.post(ctx, 31, "📤 Share karo", text.take(120), PendingIntent.getActivity(ctx, 31, ch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
@@ -385,8 +385,8 @@ object HfReminders {
         val snooze = PendingIntent.getBroadcast(ctx, 7000 + id, Intent(ctx, HfReminderReceiver::class.java).setAction("com.nishant.jarvis.HF_SNOOZE").putExtra("id", id).putExtra("text", r.text), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         try {
             val nm = ctx.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel("jarvis_remind", "Friday reminders", NotificationManager.IMPORTANCE_HIGH))
-            nm.notify(5000 + id, Notification.Builder(ctx, "jarvis_remind").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("⏰ Yaad hai? ${r.text}").setContentText("Friday reminder")
+            nm.createNotificationChannel(NotificationChannel("jarvis_remind", "Karen reminders", NotificationManager.IMPORTANCE_HIGH))
+            nm.notify(5000 + id, Notification.Builder(ctx, "jarvis_remind").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("⏰ Yaad hai? ${r.text}").setContentText("Karen reminder")
                 .setVisibility(Notification.VISIBILITY_PUBLIC).setCategory(Notification.CATEGORY_REMINDER).setAutoCancel(true)
                 .addAction(Notification.Action.Builder(null, "⏰ 10 min baad", snooze).build()).build())
         } catch (_: Throwable) {}
@@ -425,7 +425,7 @@ object HfNotif {
     fun post(ctx: Context, id: Int, title: String, text: String, pi: PendingIntent?) {
         try {
             val nm = ctx.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel("jarvis_hf", "Friday answers", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel("jarvis_hf", "Karen answers", NotificationManager.IMPORTANCE_DEFAULT))
             nm.notify(id, Notification.Builder(ctx, "jarvis_hf").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(title).setContentText(text)
                 .setStyle(Notification.BigTextStyle().bigText(text)).setAutoCancel(true).apply { if (pi != null) setContentIntent(pi) }.build())
         } catch (_: Throwable) {}
@@ -433,7 +433,7 @@ object HfNotif {
     /** Typed from the notification ("⌨️ Likho"): run it headless; the next answer updates the notification. */
     fun typed(ctx: Context, text: String) {
         appCtx = ctx.applicationContext; awaitingAt = System.currentTimeMillis()
-        post(ctx, 32, "⌨️ $text", "Friday soch raha hai…", null)
+        post(ctx, 32, "⌨️ $text", "Karen soch raha hai…", null)
         Assistant.handleText(text, fromVoice = false, source = ActionSource.TYPED)
     }
     /** Hook from Assistant logs: the first JARVIS/FRIDAY/EDITH line after a typed command becomes the notification text. */
@@ -442,7 +442,7 @@ object HfNotif {
         val c = appCtx ?: return
         if (System.currentTimeMillis() - awaitingAt > 90_000L) return
         awaitingAt = 0L
-        post(c, 32, "🤖 Friday", text.take(1500), PendingIntent.getActivity(c, 32, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE))
+        post(c, 32, "🤖 Karen", text.take(1500), PendingIntent.getActivity(c, 32, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE))
     }
 }
 
@@ -454,12 +454,12 @@ object HfReady {
     @Volatile var override: List<Check>? = null
     fun assistantHeld(ctx: Context): Boolean = try { if (Build.VERSION.SDK_INT >= 29) ctx.getSystemService(RoleManager::class.java).isRoleHeld(RoleManager.ROLE_ASSISTANT) else false } catch (_: Throwable) { false }
     fun checks(ctx: Context): List<Check> = override ?: listOf(
-        Check("assistant", "Default assistant = Friday", assistantHeld(ctx), "Home button lamba dabao / kone se swipe → Friday, bina app khole. Phone restart ya Samsung band kare to bhi wake word khud wapas chalu.", "Set karo"),
+        Check("assistant", "Default assistant = Karen", assistantHeld(ctx), "Home button lamba dabao / kone se swipe → Karen, bina app khole. Phone restart ya Samsung band kare to bhi wake word khud wapas chalu.", "Set karo"),
         Check("mic", "Mic permission", Assistant.hasMic(), "Bolke kaam ke liye zaroori", "Allow"),
         Check("overlay", "Screen ke upar dikhna (HUD)", Settings.canDrawOverlays(ctx), "Jawab bina app khole screen pe; Android 15+ background mein screen kholne ke liye bhi chahiye", "Allow"),
         Check("a11y", "Accessibility (WhatsApp/YouTube chalana)", try { JarvisAccessibilityService.instance != null } catch (_: Throwable) { false }, "Message bhejna, tap, scroll, screen padhna", "On karo"),
-        Check("battery", "Battery: Unrestricted", try { (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(ctx.packageName) } catch (_: Throwable) { false }, "Samsung Friday ko band na kare (Never sleeping apps mein bhi daalo)", "Fix"),
-        Check("service", "Friday sun raha hai (service)", JarvisService.running, "\"Friday\" bolne pe jaagna", "Start"),
+        Check("battery", "Battery: Unrestricted", try { (ctx.getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(ctx.packageName) } catch (_: Throwable) { false }, "Samsung Karen ko band na kare (Never sleeping apps mein bhi daalo)", "Fix"),
+        Check("service", "Karen sun raha hai (service)", JarvisService.running, "\"Karen\" bolne pe jaagna", "Start"),
         Check("ai", "AI tools (koi bhi free key)", Prefs.apiKey.isNotBlank() || HandsFree.slots(ctx).isNotEmpty(), "Mushkil baatein AI se: Gemini ya Groq/OpenRouter ki free key (AI Brain)", "Key daalo"))
     fun openAssistantSettings(ctx: Context) {
         val tries = listOf(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS), Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS), Intent(Settings.ACTION_SETTINGS))
@@ -511,7 +511,7 @@ class HfTypeActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val input = EditText(this).apply { hint = "jaise: 6 baje yaad dilana, torch on, youtube pe lofi dhundo"; inputType = InputType.TYPE_CLASS_TEXT; tag = "hf_type_input" }
-        dialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("⌨️ Friday ko likho").setView(input)
+        dialog = AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("⌨️ Karen ko likho").setView(input)
             .setPositiveButton("Bhejo") { _, _ -> val t = input.text.toString().trim(); if (t.isNotBlank()) HfNotif.typed(this, t); finish() }
             .setNegativeButton("Cancel") { _, _ -> finish() }.setOnCancelListener { finish() }.show()
     }
@@ -554,7 +554,7 @@ object HfHooks {
         if (BrainEngine.hfTools == null) BrainEngine.hfTools = { q, p -> HandsFree.decideAi(app, q, p) }
         BrainEngine.groqFirst = { GroqBrain.on(app) }   // v1.57: Groq key saved → Groq is the brain, Gemini text only the fallback
         if (BrainEngine.freeChat == null) BrainEngine.freeChat = { q, extra ->
-            val who = try { Persona.name } catch (_: Throwable) { "Friday" }
+            val who = try { Persona.name } catch (_: Throwable) { "Karen" }
             HandsFree.freeChat(app, "You are $who, Nishant's friendly phone assistant. Reply in short natural Hinglish (Roman script), 1-4 sentences, no markdown tables. Be honest when you don't know today's live facts. ${HonestGuard.RULE}\n$extra", q)
         }
     }

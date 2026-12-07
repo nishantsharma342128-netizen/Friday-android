@@ -35,47 +35,47 @@ object HomeRegistry {
 
     val ALL: List<Dest> = listOf(
         // ---- AI team
-        Dest("mcu_hub", Group.AI_TEAM, "🤖", "MCU Team", "Friday ek jagah", listOf("mcu team", "mcu hub", "ai team", "team screen", "mcu")),
+        Dest("mcu_hub", Group.AI_TEAM, "🤖", "MCU Team", "Karen ek jagah", listOf("mcu team", "mcu hub", "ai team", "team screen", "mcu")),
         Dest("roles", Group.AI_TEAM, "🔀", "Kaam ka batwara", "Kaunsa kaam kis AI ka (re-allot)", listOf("kaam ka batwara", "batwara", "roles", "role settings", "kaam allot", "kaam ka bantwara")),
         Dest("ai_creator", Group.AI_TEAM, "🧪", "AI Creator (meri AI)", "Apni AI banao: naam, kaam, awaaz", listOf("ai creator", "meri ai", "custom ai", "apni ai", "my ai", "ai banane wala")),
         Dest("voice_chat", Group.AI_TEAM, "🗣️", "Voice chat (bol ke baat)", "Hands-free baat, har jawab ke baad khud sunega", listOf("voice chat", "bol ke baat", "bolke baat", "baat cheet mode", "conversation mode")),
         Dest("modes", Group.PHONE, "🎛️", "Modes", "Coding, chill, work, shoot, sleep, game + apne modes", listOf("modes", "mode screen", "modes kholo", "saare modes", "mode settings")),   // v1.56
         Dest("agent", Group.AI_TEAM, "✅", "Multi-step kaam", "Ek line mein kai kaam, checklist", listOf("multi step", "agent", "checklist", "kai kaam")),
         Dest("pdf_chat", Group.AI_TEAM, "📄", "PDF se baat", "PDF / notes / Word do, sawaal poocho — page number ke saath jawab", listOf("pdf se baat", "pdf chat", "pdf reader", "document chat", "notes se poocho", "meri pdf", "pdf wala")),
-        Dest("browser", Group.AI_TEAM, "🌐", "Friday Browser", "Apna browser: tabs, bookmarks, downloads + AI agent", listOf("jarvis browser", "apna browser", "browser", "web browser", "internet browser")),
-        Dest("memory", Group.AI_TEAM, "🧠", "Friday memory (yaad)", "Jo yaad rakhne ko bola", listOf("memory", "yaadein", "yaad wali list", "brain memory", "jarvis memory")),
+        Dest("browser", Group.AI_TEAM, "🌐", "Karen Browser", "Apna browser: tabs, bookmarks, downloads + AI agent", listOf("jarvis browser", "apna browser", "browser", "web browser", "internet browser")),
+        Dest("memory", Group.AI_TEAM, "🧠", "Karen memory (yaad)", "Jo yaad rakhne ko bola", listOf("memory", "yaadein", "yaad wali list", "brain memory", "jarvis memory")),
         // ---- Music (v1.25)
-        Dest("music", Group.MUSIC, "🎵", "Friday Music", "Gaane online chalao · favourites · history · app choose karo", listOf("jarvis music", "music settings", "music player", "gaane ki settings", "song settings", "meri music", "music history", "gaano ki list", "favourite gaane list", "music")),
+        Dest("music", Group.MUSIC, "🎵", "Karen Music", "Gaane online chalao · favourites · history · app choose karo", listOf("jarvis music", "music settings", "music player", "gaane ki settings", "song settings", "meri music", "music history", "gaano ki list", "favourite gaane list", "music")),
         // ---- Creator
-        Dest("friday_studio", Group.CREATOR, "🎬", "Friday Creator Studio", "Video ideas, video pack, insta pack, calendar", listOf("friday studio", "creator studio", "friday creator studio", "friday ka studio", "content studio")),
+        Dest("friday_studio", Group.CREATOR, "🎬", "Karen Creator Studio", "Video ideas, video pack, insta pack, calendar", listOf("friday studio", "creator studio", "friday creator studio", "friday ka studio", "content studio")),
         Dest("edit_anything", Group.CREATOR, "🎞️", "Edit Anything (10 videos)", "Best scenes khud, reference jaisa style", listOf("edit anything", "multi edit", "10 videos", "das videos", "editing studio", "video editor", "editor", "edit studio", "multi clip")),
         Dest("studio", Group.CREATOR, "🎛️", "Studio (timeline editor)", "Purana advanced editor, re-edit", listOf("studio editor", "timeline editor", "timeline", "advanced editor", "purana editor", "pro editor", "studio")),
-        Dest("auto_edit", Group.CREATOR, "✂️", "Auto edit (ek video)", "Raw video do, Friday edit kare", listOf("auto edit", "autoedit", "shorts editor", "ek video edit")),
-        Dest("videos", Group.CREATOR, "📼", "Meri Videos", "Friday ki bani videos: play, share, re-edit", listOf("meri videos", "my videos", "videos list", "bani hui videos", "edited videos", "video library")),
+        Dest("auto_edit", Group.CREATOR, "✂️", "Auto edit (ek video)", "Raw video do, Karen edit kare", listOf("auto edit", "autoedit", "shorts editor", "ek video edit")),
+        Dest("videos", Group.CREATOR, "📼", "Meri Videos", "Karen ki bani videos: play, share, re-edit", listOf("meri videos", "my videos", "videos list", "bani hui videos", "edited videos", "video library")),
         Dest("video_pack", Group.CREATOR, "📦", "Video pack", "Hook, script, title, tags, thumbnail text", listOf("video pack", "yt pack", "youtube pack")),
         Dest("insta_pack", Group.CREATOR, "📸", "Insta pack / carousel", "Reel script, caption, hashtags, slides", listOf("insta pack", "instagram pack", "carousel", "insta carousel")),
         Dest("calendar", Group.CREATOR, "📅", "Content calendar", "Hafte ka plan + reminder", listOf("content calendar", "calendar", "video calendar", "posting calendar")),
-        Dest("post_scheduler", Group.CREATOR, "📤", "Friday Posts (scheduler)", "Video ko Insta/YouTube pe time pe auto-post", listOf("post scheduler", "friday posts", "post queue", "schedule post", "posting queue", "auto post")),
-        Dest("autopilot", Group.CREATOR, "🤖", "Friday Auto-Pilot", "Drive folder se roz ek video edit + post", listOf("auto pilot", "autopilot", "friday autopilot", "drive autopilot", "roz post")),
+        Dest("post_scheduler", Group.CREATOR, "📤", "Karen Posts (scheduler)", "Video ko Insta/YouTube pe time pe auto-post", listOf("post scheduler", "friday posts", "post queue", "schedule post", "posting queue", "auto post")),
+        Dest("autopilot", Group.CREATOR, "🤖", "Karen Auto-Pilot", "Drive folder se roz ek video edit + post", listOf("auto pilot", "autopilot", "friday autopilot", "drive autopilot", "roz post")),
         Dest("comment_reply", Group.CREATOR, "💬", "Comment reply helper", "Comment ka 3 reply draft", listOf("comment reply", "comment ka reply", "reply helper")),
-        Dest("creator_desk", Group.CREATOR, "🗂️", "Creator desk (purana Friday)", "Drafts, SEO, reports", listOf("creator desk", "friday manager", "friday desk", "drafts")),
+        Dest("creator_desk", Group.CREATOR, "🗂️", "Creator desk (purana Karen)", "Drafts, SEO, reports", listOf("creator desk", "friday manager", "friday desk", "drafts")),
         Dest("scene3d", Group.CREATOR, "🧊", "3D Scene Studio", "Bolke 3D scene, ghumao, reel video", listOf("3d scene", "3d studio", "scene studio", "3d scene studio", "teen d scene", "3d scene banao")),   // v1.62: bare "3d" no longer (route/map "3D mein dikhao" is JARVIS Earth)
         Dest("gallery", Group.CREATOR, "🖼️", "Gallery (images, 3D models)", "Banaye hue images aur 3D models", listOf("gallery", "images", "3d models", "purane models", "photos jo banaye")),
         Dest("image_ask", Group.CREATOR, "📷", "Photo se poocho", "Photo dikhao, sawaal poocho", listOf("photo se poocho", "photo ask", "image ask", "photo dikha ke poocho")),
         // ---- Coding
-        Dest("edith", Group.CODING, "👨‍💻", "Friday projects", "Website / web app / Android project (Friday banata hai)", listOf("jarvis projects", "jarvis ke projects", "isha projects", "isha project", "isha screen", "isha studio", "edith projects", "edith project", "edith screen", "edith studio", "website projects", "mere projects", "web apps")),
-        Dest("designer", Group.CODING, "🤖", "Friday Robot/Gadget Designer", "Koi bhi gadget: AI design, 3D, wiring, code, parts, STL", listOf("robot designer", "gadget designer", "isha designer", "edith designer", "designer", "robot design", "hardware projects")),
-        Dest("app_builder", Group.CODING, "📱", "Friday App Builder (CodeAssist)", "Bolke Android app: calculator, todo, notes… → CodeAssist mein ▶ Run · error theek karo", listOf("app builder", "app maker", "android app banao", "codeassist", "code assist", "apk banao", "app banane wala")),   // v1.40
-        Dest("code_studio", Group.CODING, "💻", "Friday Code Studio (har language)", "Python, AI/ML, C/C++, Java, Go, Rust, SQL, Node, Flask, React, Android — run + ZIP", listOf("code studio", "coding studio", "code editor", "compiler", "har language", "python editor", "programming")),
-        Dest("edith_ai_apps", Group.CODING, "🤖", "Friday ke AI apps", "Chatbot, quiz, caption, image maker…", listOf("ai apps", "ai wale apps", "ai web apps", "ai templates")),
+        Dest("edith", Group.CODING, "👨‍💻", "Karen projects", "Website / web app / Android project (Karen banata hai)", listOf("jarvis projects", "jarvis ke projects", "isha projects", "isha project", "isha screen", "isha studio", "edith projects", "edith project", "edith screen", "edith studio", "website projects", "mere projects", "web apps")),
+        Dest("designer", Group.CODING, "🤖", "Karen Robot/Gadget Designer", "Koi bhi gadget: AI design, 3D, wiring, code, parts, STL", listOf("robot designer", "gadget designer", "isha designer", "edith designer", "designer", "robot design", "hardware projects")),
+        Dest("app_builder", Group.CODING, "📱", "Karen App Builder (CodeAssist)", "Bolke Android app: calculator, todo, notes… → CodeAssist mein ▶ Run · error theek karo", listOf("app builder", "app maker", "android app banao", "codeassist", "code assist", "apk banao", "app banane wala")),   // v1.40
+        Dest("code_studio", Group.CODING, "💻", "Karen Code Studio (har language)", "Python, AI/ML, C/C++, Java, Go, Rust, SQL, Node, Flask, React, Android — run + ZIP", listOf("code studio", "coding studio", "code editor", "compiler", "har language", "python editor", "programming")),
+        Dest("edith_ai_apps", Group.CODING, "🤖", "Karen ke AI apps", "Chatbot, quiz, caption, image maker…", listOf("ai apps", "ai wale apps", "ai web apps", "ai templates")),
         // ---- Phone & Remote
         Dest("connect_apps", Group.PHONE, "🔗", "Connect apps (WhatsApp, Drive, Calendar…)", "ChatGPT jaisa: WhatsApp, Drive, Calendar, Gmail, YouTube, Canva, koi bhi app", listOf("connect apps", "connect app", "connected apps", "connections", "connectors", "apps connect", "apps jodo", "tools connect")),
-        Dest("telegram", Group.PHONE, "🤖", "Telegram bot", "Telegram pe Friday se chat — sirf tumhara account", listOf("telegram bot", "telegram", "telegram setup", "telegram bot screen")),
-        Dest("remote", Group.PHONE, "📡", "Remote Friday", "Dusre phone se SMS/WhatsApp se control", listOf("remote jarvis", "remote", "remote control")),
+        Dest("telegram", Group.PHONE, "🤖", "Telegram bot", "Telegram pe Karen se chat — sirf tumhara account", listOf("telegram bot", "telegram", "telegram setup", "telegram bot screen")),
+        Dest("remote", Group.PHONE, "📡", "Remote Karen", "Dusre phone se SMS/WhatsApp se control", listOf("remote jarvis", "remote", "remote control")),
         Dest("remote_schedule", Group.PHONE, "🕒", "Scheduled messages", "Time pe WhatsApp/SMS", listOf("scheduled messages", "schedule message", "message schedule")),
         Dest("remote_lost", Group.PHONE, "🆘", "Phone kho gaya mode", "Lost phone: location, alarm", listOf("lost mode", "phone kho gaya", "lost phone")),
         Dest("power", Group.PHONE, "⚡", "Power Pack", "HUD, character, gestures, app lock, dashboard", listOf("power pack", "power")),
-        Dest("app_lock", Group.PHONE, "🔒", "App lock", "Apps pe Friday ka lock", listOf("app lock", "applock", "lock apps")),
+        Dest("app_lock", Group.PHONE, "🔒", "App lock", "Apps pe Karen ka lock", listOf("app lock", "applock", "lock apps")),
         Dest("dashboard", Group.PHONE, "📊", "Dashboard", "Phone ka haal ek nazar mein", listOf("dashboard", "phone ka haal", "phone ki report")),
         Dest("files", Group.PHONE, "📁", "Files", "Phone ki files dhoondo", listOf("files", "file manager", "meri files")),
         Dest("permissions", Group.PHONE, "🔐", "Permissions setup", "Jo permission baaki hai", listOf("permissions", "permission setup", "setup")),
@@ -90,15 +90,15 @@ object HomeRegistry {
         // ---- Reminders & profile
         Dest("video_reminder", Group.REMIND, "⏰", "Video reminder", "Roz ka video yaad dilana", listOf("video reminder", "reminder settings", "video ka reminder")),
         Dest("reminders", Group.REMIND, "💧", "Reminders (paani, break…)", "Chhote reminders", listOf("reminders", "paani reminder", "water reminder")),
-        Dest("profile", Group.REMIND, "🙋", "Mere baare mein", "Jo Friday ne tumhare baare mein seekha", listOf("mere baare mein", "mere bare mein", "profile", "meri profile", "about me")),
+        Dest("profile", Group.REMIND, "🙋", "Mere baare mein", "Jo Karen ne tumhare baare mein seekha", listOf("mere baare mein", "mere bare mein", "profile", "meri profile", "about me")),
         Dest("greeting", Group.REMIND, "👋", "Greeting", "App kholte hi kya bole", listOf("greeting", "greeting settings")),
         // ---- Voice & look
         Dest("bhasha", Group.VOICE, "🌐", "Bhasha (30+ languages)", "Tamil, Bangla, Spanish, Arabic… ya Auto", listOf("bhasha", "bhasha badlo", "language badlo", "language settings", "bhasha settings", "languages", "language change")),
         Dest("ai_brain", Group.VOICE, "🧠", "AI Brain — saari API keys", "Gemini · Groq · OpenRouter · Pixabay · HF · Telegram · Kaggle — sab keys yahin", listOf("ai brain", "free ai", "ai keys", "ai providers", "groq", "openrouter", "mistral", "coding ai", "ai badlo",
             "gemini key", "api key", "api keys", "key settings", "pixabay key", "pixabay", "stock key", "stock clips key", "b-roll key", "broll key", "hf token", "hugging face token", "telegram token", "bot token", "kaggle code")),   // v1.41; v1.53 every key here
         Dest("settings_full", Group.VOICE, "⚙️", "Saari settings", "Naam, awaaz, permission (kam/normal/har baar), wake word, advanced", listOf("saari settings", "all settings", "purani settings", "advanced settings", "permission mode", "kam poochho")),
-        Dest("voices", Group.VOICE, "🎙️", "Awaaz (36 voices)", "Friday ki awaaz", listOf("voices", "awaaz", "voice settings", "awaaz badlo screen")),
-        Dest("character", Group.VOICE, "🧍", "Character / chehra", "Cartoon Friday", listOf("character", "character mode", "chehra settings")),
+        Dest("voices", Group.VOICE, "🎙️", "Awaaz (36 voices)", "Karen ki awaaz", listOf("voices", "awaaz", "voice settings", "awaaz badlo screen")),
+        Dest("character", Group.VOICE, "🧍", "Character / chehra", "Cartoon Karen", listOf("character", "character mode", "chehra settings")),
         Dest("hud", Group.VOICE, "🌀", "HUD style", "Orb / reactor look", listOf("hud", "hud style")),
         Dest("gestures", Group.VOICE, "👏", "Gestures (clap, shake)", "Taali ya hila ke jagao", listOf("gestures", "clap", "taali", "shake settings")),
         Dest("wallpaper", Group.VOICE, "🖌️", "Wallpaper (Ready + AI + Live + 3D)", "Ready HD gallery, jo bolo wahi banega, live, 3D", listOf("wallpaper", "wallpaper screen", "ready wallpaper", "wallpaper gallery", "live wallpaper screen", "3d wallpaper screen")),
@@ -108,15 +108,15 @@ object HomeRegistry {
         Dest("self_check", Group.CHECK, "🩺", "Self-check", "Kya kaam kar raha hai, kya laal hai", listOf("self check", "selfcheck", "self-check", "check up", "health check", "khud ko check")),
         Dest("editor_test", Group.CHECK, "🎞️", "Editor test", "3 sec video bana ke encoder check", listOf("editor test", "encoder test")),
         // ---- v1.62 (voice audit fix 4): screens that had no voice / home entry
-        Dest("idea_lab", Group.CODING, "💡", "Idea Lab (Friday)", "Idea → plan, best idea, test page, validate, PDF", listOf("idea lab", "ideas lab", "idea plan", "idea wala", "idea screen")),
+        Dest("idea_lab", Group.CODING, "💡", "Idea Lab (Karen)", "Idea → plan, best idea, test page, validate, PDF", listOf("idea lab", "ideas lab", "idea plan", "idea wala", "idea screen")),
         Dest("ai_edit", Group.CREATOR, "🪄", "AI photo edit", "Photo ka background hatao, rang, style — bolke", listOf("ai edit", "ai photo edit", "photo edit", "ai photo editor", "photo editor")),
         Dest("code_library", Group.CODING, "📚", "Code library", "Saved code snippets", listOf("code library", "saved code", "mera code", "mere saved code", "code ki library")),
         Dest("video_hub", Group.CREATOR, "🎬", "Video hub (editor)", "Creator reel, Edit Anything, cartoon, meri videos", listOf("video hub", "video editor", "editor hub")),
-        Dest("tools", Group.ABOUT, "🧰", "Saare tools", "Friday ke saare kaam ek list mein", listOf("tools list", "saare tools", "sare tools", "all tools", "tool list", "tools")),
+        Dest("tools", Group.ABOUT, "🧰", "Saare tools", "Karen ke saare kaam ek list mein", listOf("tools list", "saare tools", "sare tools", "all tools", "tool list", "tools")),
         Dest("yt_connect", Group.CREATOR, "▶️", "YouTube connect", "Apna channel jodo (stats, report)", listOf("youtube connect", "channel connect", "yt connect")),
         // ---- About
         Dest("intro", Group.ABOUT, "💡", "Tips / intro dobara", "3 chhote tips", listOf("tips", "intro", "tutorial", "help screen")),
-        Dest("about", Group.ABOUT, "ℹ️", "About Friday", "Version, kya naya hai", listOf("about", "version", "kya naya hai", "whats new")),
+        Dest("about", Group.ABOUT, "ℹ️", "About Karen", "Version, kya naya hai", listOf("about", "version", "kya naya hai", "whats new")),
     )
 
     fun byId(id: String): Dest? = ALL.firstOrNull { it.id == id }
@@ -189,7 +189,7 @@ object PersonaSwitch {
             val name = customs.firstOrNull { it.first == cid }?.second ?: n
             return Target(null, cid, name)
         }
-        if (Regex("^(?:wapas jarvis|vapas jarvis|back to jarvis|jarvis pe wapas|wapas friday|vapas friday|back to friday|friday pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Friday", back = true)
+        if (Regex("^(?:wapas jarvis|vapas jarvis|back to jarvis|jarvis pe wapas|wapas friday|vapas friday|back to friday|friday pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Karen", back = true)
         return null
     }
 
@@ -208,10 +208,10 @@ object PersonaSwitch {
 
     /** What the incoming AI says (Hinglish, MCU tone). */
     fun line(t: Target, already: Boolean, user: String = "Sir"): String = when {
-        t.customId != null -> if (already) "${t.name} yahin hai, bolo!" else "${t.name} ko control de diya. Ab seedha ${t.name} se baat karo. \"Friday wapas aao\" bolna, main laut aaunga."
-        t.core == Persona.FRIDAY -> if (already) "Haan boss, Friday yahin hai. Bolo kya banana hai?" else "Haan boss, Friday here! Control mere paas. Video, reel, YouTube, Insta — bolo kya karna hai."
-        t.core == Persona.EDITH -> if (already) "Friday online, $user. Batao kya code karna hai." else "Friday online, $user. Control mere paas hai. Website, app ya code — bolo, main bana dungi."
-        else -> if (already) "Ji $user, Friday haazir hai." else "Friday wapas online, $user. Kya karna hai?"
+        t.customId != null -> if (already) "${t.name} yahin hai, bolo!" else "${t.name} ko control de diya. Ab seedha ${t.name} se baat karo. \"Karen wapas aao\" bolna, main laut aaunga."
+        t.core == Persona.FRIDAY -> if (already) "Haan boss, Karen yahin hai. Bolo kya banana hai?" else "Haan boss, Karen here! Control mere paas. Video, reel, YouTube, Insta — bolo kya karna hai."
+        t.core == Persona.EDITH -> if (already) "Karen online, $user. Batao kya code karna hai." else "Karen online, $user. Control mere paas hai. Website, app ya code — bolo, main bana dungi."
+        else -> if (already) "Ji $user, Karen haazir hai." else "Karen wapas online, $user. Kya karna hai?"
     }
 }
 
@@ -306,7 +306,7 @@ object ThemeCmd {
 
     /** Apply and say what changed (Hinglish). */
     fun apply(l: Look, c: Change, current: String = Persona.JARVIS): Pair<Look, String> = when (c) {
-        is Change.Dark -> l.copy(dark = c.on) to (if (c.on) "Dark mode on 🌙" else "Light mode on ☀️ (naye Friday screen aur ⚙️ settings pe; purani screens dark rahengi)")
+        is Change.Dark -> l.copy(dark = c.on) to (if (c.on) "Dark mode on 🌙" else "Light mode on ☀️ (naye Karen screen aur ⚙️ settings pe; purani screens dark rahengi)")
         is Change.Accent -> l.copy(accent = c.color) to "Theme colour ${c.name} kar diya 🎨"
         is Change.Text -> {
             val ns = when { c.step > 0 -> (l.textScale + 0.15f).coerceAtMost(MAX_TEXT); c.step < 0 -> (l.textScale - 0.15f).coerceAtLeast(MIN_TEXT); else -> 1f }
@@ -378,7 +378,7 @@ object ChatLog {
     fun keepSys(t: String) = t.startsWith("🔀") || t.startsWith("🎨") || t.startsWith("⚠") || t.startsWith("✅") || t.startsWith("❌") || t.startsWith("🧭") || t.startsWith("🤖") || t.contains("→")
 
     /** A card replaces any earlier card with the same key (an edited 3D scene / web app updates in place, moved to the end). */
-    fun upsert(list: List<Item>, card: Card, time: Long, who: String = "Friday", text: String = "", max: Int = MAX): List<Item> =
+    fun upsert(list: List<Item>, card: Card, time: Long, who: String = "Karen", text: String = "", max: Int = MAX): List<Item> =
         (list.filterNot { it.card?.key == card.key } + Item(who, text, time, card)).takeLast(max)
 
     fun lastCard(list: List<Item>, kind: Kind): Card? = list.lastOrNull { it.card?.kind == kind }?.card

@@ -38,7 +38,7 @@ class MxSettingsActivity : Activity() {
                 .setNegativeButton("Nahi", null).show()
         }
         val version = try { packageManager.getPackageInfo(packageName, 0).versionName ?: "1.0" } catch (e: Exception) { "1.0" }
-        findViewById<TextView>(R.id.mx_settings_info).text = "Version $version · Android ${Build.VERSION.RELEASE}\nISHA App Mixer (JARVIS) se bana"
+        findViewById<TextView>(R.id.mx_settings_info).text = "Version $version · Android ${Build.VERSION.RELEASE}\nISHA App Mixer (Karen) se bana"
     }
 
     private fun applyFont() {

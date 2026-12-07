@@ -121,7 +121,7 @@ object EarthLink {
     /** After a short link fails to resolve (offline / blocked): search the shared words, else nothing to search. */
     fun offlineFallback(s: Target.Short): Target? = s.words.takeIf { it.isNotBlank() }?.let { Target.Search(it.lines().first().take(120)) }
 
-    const val UA = "Friday-Android/1.47 (personal assistant app; com.nishant.jarvis)"
+    const val UA = "Karen-Android/1.47 (personal assistant app; com.nishant.jarvis)"
 
     /** Location header of one hop (no auto-follow). Swappable in tests. Note: a desktop/mobile browser UA gets an intent:// answer; this UA gets the https maps URL. */
     val realLocationOf: (String) -> String? = { u ->

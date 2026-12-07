@@ -14,29 +14,29 @@ object V146E : V146.Slice {
     private val H = V146T.H; private val SC = V146T.SC; private val X = V146T.X
 
     override val TOOLS: List<HfTools.T> = listOf(
-        HfTools.T("code_run", E, "🐍 Python chalao", "Run a Python program by voice (his copied code, the last code, or Friday writes it: tables, factorial, primes… offline; anything else with his AI key) on Code Studio's free online runner and speak the output.",
+        HfTools.T("code_run", E, "🐍 Python chalao", "Run a Python program by voice (his copied code, the last code, or Karen writes it: tables, factorial, primes… offline; anything else with his AI key) on Code Studio's free online runner and speak the output.",
             listOf(V146T.s("request", "what the program should do, or 'ye code chalao'", true), V146T.s("code", "exact Python code, if he dictated it")), S, H, false, "n:e_code_run",
             V146T.k("python chalao", "code chalao", "python mein print", "program chalao", "run karo", "पाइथन"), V146T.k("python mein 1 se 10 tak table print karo", "ye python code chalao"), listOf("stdout", "code")),
         HfTools.T("design_buy", E, "🛒 Parts kahan milenge", "Shopping links (Robu.in / Amazon.in / Flipkart search) + price estimate for every part of his current gadget/robot design.",
             listOf(V146T.s("idea", "a ready design name, blank = current design")), S, H, false, "n:e_design_buy",
             V146T.k("parts kahan milenge", "parts kahan se", "saman kahan", "parts ke link", "kharidna"), V146T.k("is gadget ke parts kahan milenge", "robot ke parts ke links do"), listOf("text", "url")),
-        HfTools.T("design_pdf", E, "📄 Build sheet PDF", "PDF build sheet of his current gadget/robot design (parts table with qty + ₹ estimate, wiring, steps, code), saved to Download/Friday and opened.",
+        HfTools.T("design_pdf", E, "📄 Build sheet PDF", "PDF build sheet of his current gadget/robot design (parts table with qty + ₹ estimate, wiring, steps, code), saved to Download/Karen and opened.",
             listOf(V146T.s("idea", "a ready design name, blank = current design")), S, H, false, "n:e_design_pdf",
             V146T.k("build sheet", "pdf bana", "design ki pdf", "parts ki pdf"), V146T.k("build sheet PDF bana", "is robot ki pdf bana do"), listOf("file", "pages")),
         HfTools.T("design_pdf_share", E, "📤 Build sheet share", "Make the build sheet PDF and open the share sheet (WhatsApp / Drive / anyone).",
             listOf(V146T.s("idea", "a ready design name, blank = current design")), C, X, false, "n:e_design_share",
             V146T.k("build sheet share", "pdf bhejo", "pdf share karo"), V146T.k("build sheet share karo", "robot ki pdf whatsapp pe bhejo"), listOf("file")),
         // v1.62 (voice audit row 127): the hacker + design guard on demand for his last EDITH website/app (was: only inside a build)
-        HfTools.T("edith_guard", E, "🛡️ Hacker check", "Runs Friday's hacker check (exposed keys, unsafe scripts/forms, http links) + design check on his latest Friday website/app; safe fixes applied offline and saved.",
+        HfTools.T("edith_guard", E, "🛡️ Hacker check", "Runs Karen's hacker check (exposed keys, unsafe scripts/forms, http links) + design check on his latest Karen website/app; safe fixes applied offline and saved.",
             emptyList(), S, H, false, "n:e_guard", V146T.k("hacker check", "security check", "hack check", "site safe hai", "website security"), V146T.k("website ka security check karo", "hacker check karo meri site pe"), listOf("text")),
         // 🧠 EDITH Idea Lab (his ask Oct 31, 6:29 PM: "pehle product strategist, phir code")
-        HfTools.T("idea_plan", E, "🧠 Idea plan", "Friday researches his app/product idea and makes a full plan BEFORE code: problem, users, 3-5 competitors + what they lack, USP, MVP vs later, free stack, money, risks, 7-day launch plan, 5 names + tagline, honest 0-10 score. Card screen + PDF + spoken summary.",
+        HfTools.T("idea_plan", E, "🧠 Idea plan", "Karen researches his app/product idea and makes a full plan BEFORE code: problem, users, 3-5 competitors + what they lack, USP, MVP vs later, free stack, money, risks, 7-day launch plan, 5 names + tagline, honest 0-10 score. Card screen + PDF + spoken summary.",
             listOf(V146T.s("idea", "the idea in his words", true)), S, H, false, "n:e_idea_plan",
             V146T.k("app ka idea hai", "is idea pe plan", "idea ka plan", "startup idea", "business plan"), V146T.k("app ka idea hai bolke video edit karne wala, is pe plan banao", "is idea pe plan bana: gym diary voice se"), listOf("title", "score")),
         HfTools.T("idea_best", E, "💡 Best ideas", "5 ranked app/product ideas (optionally on a topic), each with one honest line why it would or wouldn't work.",
             listOf(V146T.s("topic", "topic, blank = any")), S, H, false, "n:e_idea_best",
             V146T.k("best idea do", "kuch app idea do", "kya banau", "app ideas batao"), V146T.k("kuch app idea do creators ke liye", "best app ideas batao"), listOf("title")),
-        HfTools.T("idea_test_page", E, "🧪 Idea test page", "Waitlist landing page for his last idea plan (hero, 3 benefits, free email signup via Formsubmit to his email), saved as an Friday website — publish separately (asks first).",
+        HfTools.T("idea_test_page", E, "🧪 Idea test page", "Waitlist landing page for his last idea plan (hero, 3 benefits, free email signup via Formsubmit to his email), saved as an Karen website — publish separately (asks first).",
             listOf(V146T.s("email", "where signups arrive, blank = his saved email")), S, H, false, "n:e_idea_test",
             V146T.k("idea test karo", "waitlist page", "landing page idea", "idea ko test"), V146T.k("idea test karo", "waitlist page bana, email nishant@gmail.com"), listOf("project")),
         HfTools.T("idea_validate", E, "📊 Idea validate", "What to measure for 7 days, or a build / tweak / not-yet verdict from the numbers he says (signups, visitors, views, comments).",
@@ -47,14 +47,14 @@ object V146E : V146.Slice {
     )
 
     override val OVERRIDES: List<HfTools.T> = listOf(
-        HfTools.T("app_build", E, "📱 App Builder", "Build an Android app with Friday (AI or ready template) in Java/Kotlin/Compose with the Design Kit — fully in the background (no screen): progress in a notification, then 'CodeAssist mein kholo' / 'Dekho'.",
+        HfTools.T("app_build", E, "📱 App Builder", "Build an Android app with Karen (AI or ready template) in Java/Kotlin/Compose with the Design Kit — fully in the background (no screen): progress in a notification, then 'CodeAssist mein kholo' / 'Dekho'.",
             listOf(V146T.s("request", "what app", true), V146T.e("stack", "language", "java", "kotlin", "compose", "auto"), V146T.e("palette", "colour", "ocean", "sunset", "mint", "purple", "dark"),
                 V146T.e("ui_style", "UI style", "modern", "minimal", "glass", "playful")), S, H, false, "n:e_app_build",
             V146T.k("app banao", "android app", "application banao", "apk", "app bana do"), V146T.k("ek calculator app banao", "kotlin mein todo app banao sunset colour mein"), listOf("project")),
-        HfTools.T("app_edit", E, "✏️ App badlo", "Change his LAST Friday app in the background (dark mode, button colour, new login screen…) — files changed are listed, undo works.",
+        HfTools.T("app_edit", E, "✏️ App badlo", "Change his LAST Karen app in the background (dark mode, button colour, new login screen…) — files changed are listed, undo works.",
             listOf(V146T.s("change", "the change", true)), S, H, false, "n:e_app_edit",
             V146T.k("is app mein", "isme", "app mein add", "app badlo", "button ka color"), V146T.k("isme dark mode add karo", "button ka color blue karo"), listOf("project", "files_changed")),
-        HfTools.T("site_publish", E, "🚀 Website publish", "Put his newest Friday website live (free Netlify link via Friday Browser); the link is spoken and copied. Public → asks first.",
+        HfTools.T("site_publish", E, "🚀 Website publish", "Put his newest Karen website live (free Netlify link via Karen Browser); the link is spoken and copied. Public → asks first.",
             emptyList(), C, SC, false, "n:e_site_publish",
             V146T.k("publish", "live karo", "website live", "site publish"), V146T.k("last site publish karo", "meri website live karo"), listOf("url")),
     )
@@ -157,12 +157,12 @@ object V146E : V146.Slice {
 object EdithGuardVoice {
     fun run(ctx: Context): HfResults.R {
         val p = try { EdithStore.all(ctx).filter { it.files.isNotEmpty() }.maxByOrNull { it.updated } } catch (_: Throwable) { null }
-            ?: return HandsFree.show("edith_guard", "🛡️ Abhi koi Friday website ya app nahi hai. Pehle bolo \"meri dukaan ki website banao\", phir hacker check karunga.", "Pehle Friday se website banwao, phir check karunga.")
+            ?: return HandsFree.show("edith_guard", "🛡️ Abhi koi Karen website ya app nahi hai. Pehle bolo \"meri dukaan ki website banao\", phir hacker check karunga.", "Pehle Karen se website banwao, phir check karunga.")
         val (fixed, notes) = try { EdithGuard.autoFix(p.files) } catch (_: Throwable) { p.files to emptyList() }
         if (fixed != p.files) try { EdithStore.save(ctx, p.copy(files = fixed, updated = System.currentTimeMillis())) } catch (_: Throwable) {}
         val rep = EdithGuard.review(fixed)
         val text = "🛡️ ${p.name}: ${rep.line()}" + (if (notes.isNotEmpty()) "\nTheek kiya: " + notes.take(5).joinToString(", ") else "") +
-            (if (!rep.securityOk) "\nBaaki: Friday mein bolo \"hacker issues theek karo\"." else "")
+            (if (!rep.securityOk) "\nBaaki: Karen mein bolo \"hacker issues theek karo\"." else "")
         val spoken = if (rep.ok) "${p.name} check kar li. Hacker check aur design check dono theek hain." else "${p.name} mein kuch issue mile, list screen pe hai."
         return HandsFree.show("edith_guard", text, spoken)
     }

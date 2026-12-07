@@ -122,7 +122,7 @@ object GestureActions {
 
     val ALL = listOf(
         Action("none", "🚫", "Kuch nahi"),
-        Action("wake", "🎤", "Friday ko jagao (sunna)"),
+        Action("wake", "🎤", "Karen ko jagao (sunna)"),
         Action("torch", "🔦", "Torch on/off"),
         Action("screenshot", "📸", "Screenshot lo"),
         Action("open_app", "📱", "App kholo…", Arg.APP),
@@ -158,7 +158,7 @@ object GestureActions {
         Action("screen_ai", "👁️", "Screen dekh ke batao"),
         Action("wallpaper", "🖼️", "Naya wallpaper"),
         Action("youtube", "▶️", "YouTube kholo"),
-        Action("edith", "👩‍💻", "Friday kholo"),
+        Action("edith", "👩‍💻", "Karen kholo"),
         Action("stop", "✋", "Bolna band karo"),
     )
     private val byId = ALL.associateBy { it.id }

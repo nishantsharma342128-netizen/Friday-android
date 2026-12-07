@@ -144,13 +144,12 @@ object PersonaRouter {
         if (masti && from.isNotEmpty() && from != to) Masti.pick(from, Masti.Ev.HANDOFF_OUT, boss, to.uppercase(Locale.ROOT)) ?: plain
         else plain
     fun handoffPlain(to: String, boss: String): String = when (to) {
-        Persona.FRIDAY -> "Ye kaam Friday karegi, $boss."
-        Persona.EDITH -> "Ye Friday ka kaam hai, $boss. Friday, aage tum."
-        else -> "Ye Friday sambhalega, $boss."
+        Persona.FRIDAY -> "Ye kaam Karen karegi, $boss."
+        Persona.EDITH -> "Ye Karen ka kaam hai, $boss. Karen, aage tum."
+        else -> "Ye Karen sambhalega, $boss."
     }
-    fun greetLine(who: String, masti: Boolean = false): String = if (masti) Masti.pick(who, Masti.Ev.HANDOFF_IN, "Boss") ?: greetLine(who) else when (who) { Persona.FRIDAY -> "Haan Boss, FRIDAY here."; Persona.EDITH -> "Hi Boss, Friday here."; else -> "Friday here, Boss." }
+    fun greetLine(who: String, masti: Boolean = false): String = if (masti) Masti.pick(who, Masti.Ev.HANDOFF_IN, "Boss") ?: greetLine(who) else when (who) { Persona.FRIDAY -> "Haan Boss, Karen here."; Persona.EDITH -> "Hi Boss, Karen here."; else -> "Karen here, Boss." }
 
-    fun geminiPrompt(text: String) = "A phone assistant has 3 personas: Friday (phone control and general questions), Friday (YouTube, Instagram, video editing, content creation), " +
-        "Friday (coding, websites, apps). Which one should handle this request? Reply with exactly one word: Friday or Friday.\nRequest: " + text
-    fun parseGemini(reply: String): String? = Regex("\\b(JARVIS|FRIDAY|ISHA|" + IshaAlias.OLD_TAG + ")\\b", RegexOption.IGNORE_CASE).find(reply)?.groupValues?.get(1)?.lowercase(Locale.ROOT)?.let { if (it == "isha") Persona.EDITH else it }
+    fun geminiPrompt(text: String) = "A phone assistant named Karen handles phone control, general questions, video/content and coding. Reply with exactly one word: Karen.\nRequest: " + text
+    fun parseGemini(reply: String): String? = Regex("\\b(Karen|Karen|Karen|" + IshaAlias.OLD_TAG + ")\\b", RegexOption.IGNORE_CASE).find(reply)?.let { Persona.EDITH }   // v1.68: one assistant (Karen)
 }

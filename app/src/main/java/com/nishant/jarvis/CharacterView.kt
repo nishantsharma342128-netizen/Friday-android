@@ -65,7 +65,7 @@ class CharacterView(ctx: Context) : View(ctx) {
     private val glow = Paint(Paint.ANTI_ALIAS_FLAG)
     private val src = Rect(); private val dst = RectF()
 
-    init { contentDescription = "Friday character" }
+    init { contentDescription = "Karen character" }
 
     private fun now() = clock?.invoke() ?: (SystemClock.uptimeMillis() - born)
 

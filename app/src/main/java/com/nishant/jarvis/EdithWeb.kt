@@ -34,7 +34,7 @@ class EdithWebView(ctx: Context, val allowAi: Boolean = false) : WebView(ctx) {
             ORIGIN + entry.trimStart('/') + "?p=" + android.net.Uri.encode(projectId ?: "x") + "&v=" + ts
         fun pickEntry(files: Map<String, String>, entry: String): String =
             if (files.containsKey(entry)) entry else if (files.containsKey("index.html")) "index.html" else files.keys.firstOrNull { it.endsWith(".html") || it.endsWith(".htm") } ?: entry
-        const val CATCHER = "<script>/*Friday:catch*/(function(){function s(m){try{EdithBridge.err(String(m).slice(0,400))}catch(e){}}" +
+        const val CATCHER = "<script>/*Karen:catch*/(function(){function s(m){try{EdithBridge.err(String(m).slice(0,400))}catch(e){}}" +
             "window.addEventListener('error',function(e){if(e&&e.target&&e.target!==window&&(e.target.src||e.target.href)){s('Load failed: '+(e.target.src||e.target.href));return;}" +
             "s((e.message||'Error')+' ('+String(e.filename||'').split('/').pop()+':'+(e.lineno||0)+')')},true);" +
             "window.addEventListener('unhandledrejection',function(e){s('Promise: '+(e.reason&&e.reason.message||e.reason))});})();</script>"

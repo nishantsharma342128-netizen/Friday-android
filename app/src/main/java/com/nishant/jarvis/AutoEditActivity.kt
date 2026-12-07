@@ -178,7 +178,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
         val j = job
         frame("Video Edit", 1)
         body.addView(UiKit.title(this, "Kaunsi video edit karni hai?"))
-        body.addView(UiKit.helper(this, "Apni raw video chuno. Lambi ho toh bhi chalega, Friday khud chhoti karega."))
+        body.addView(UiKit.helper(this, "Apni raw video chuno. Lambi ho toh bhi chalega, Karen khud chhoti karega."))
         if (j == null) {
             val tile = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; minimumHeight = Ui.dp(context, 200)
@@ -187,7 +187,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
             }
             tile.addView(UiKit.text(this, "📁", 46f).apply { gravity = Gravity.CENTER })
             tile.addView(UiKit.text(this, "Gallery se video chuno", 20f, UiKit.TEXT, black = true).apply { gravity = Gravity.CENTER })
-            tile.addView(UiKit.helper(this, "Ya Instagram/WhatsApp se “Share → Friday” karo").apply { gravity = Gravity.CENTER })
+            tile.addView(UiKit.helper(this, "Ya Instagram/WhatsApp se “Share → Karen” karo").apply { gravity = Gravity.CENTER })
             body.addView(tile, UiKit.lp(this, 16))
         } else {
             val box = UiKit.box(this, ok = true)
@@ -219,7 +219,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
             body.addView(UiKit.secondary(this, "📁  Dusri video chuno") { pickVideo() })
         }
         val tip = UiKit.box(this)
-        tip.addView(UiKit.text(this, "💡 Camera ki taraf dekh ke bolo. Friday ruk-ruk ke bola hua, retake aur side mein dekhna khud kaat dega.", 14f, UiKit.DIM))
+        tip.addView(UiKit.text(this, "💡 Camera ki taraf dekh ke bolo. Karen ruk-ruk ke bola hua, retake aur side mein dekhna khud kaat dega.", 14f, UiKit.DIM))
         body.addView(tip)
         val next = UiKit.primary(this, "Aage: Style chuno  →") { step = 2; showOptions() }
         UiKit.setEnabledLook(next, j != null)
@@ -338,10 +338,10 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
         body.addView(UiKit.toggleRow(this, "💬", "Captions", "Bole hue words screen pe", o.captions) { keepHook(); setOpt(opt().copy(captions = it)) })
         body.addView(UiKit.toggleRow(this, "🎵", "Music", "Peeche halka gaana", o.music != null) { keepHook(); setOpt(opt().copy(music = if (it) (Prefs.editMusic.ifBlank { MUSIC.first().first }) else null)) })
         val hookWrap = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val hf = UiKit.field(this, "Khali chhodo = Friday likhega", o.hookText ?: "")
+        val hf = UiKit.field(this, "Khali chhodo = Karen likhega", o.hookText ?: "")
         hookField = hf
         hf.visibility = if (o.hook) View.VISIBLE else View.GONE
-        hookWrap.addView(UiKit.toggleRow(this, "⚡", "Shuru ka title", "Pehle 2 sec bada text. Khali = Friday likhega", o.hook) { on -> keepHook(); setOpt(opt().copy(hook = on)); hf.visibility = if (on) View.VISIBLE else View.GONE })
+        hookWrap.addView(UiKit.toggleRow(this, "⚡", "Shuru ka title", "Pehle 2 sec bada text. Khali = Karen likhega", o.hook) { on -> keepHook(); setOpt(opt().copy(hook = on)); hf.visibility = if (on) View.VISIBLE else View.GONE })
         hookWrap.addView(hf)
         body.addView(hookWrap)
         body.addView(UiKit.bigCard(this, "🎛", "Timeline editor", "Timeline pe har clip, text, sticker, music, transition khud badlo — CapCut jaisa", hero = true) {
@@ -603,7 +603,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
     }
 
     private fun copy(s: String) {
-        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday", s))
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen", s))
         Toast.makeText(this, "Copy ho gaya", Toast.LENGTH_SHORT).show()
     }
 
@@ -751,7 +751,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
         val bar = CutTimelineView(this).apply { totalMs = inp.totalMs; segs = cp.segs }
         bar.onTap = { s -> j.pro = SmartCut.toggle(j.pro, s); j.save(this); showCuts(j) }
         body.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 54)).apply { topMargin = Ui.dp(this@AutoEditActivity, 10); bottomMargin = Ui.dp(this@AutoEditActivity, 8) })
-        if (j.pro.forceCut.isNotEmpty() || j.pro.forceKeep.isNotEmpty()) body.addView(UiKit.ghost(this, "↺ Friday wale cuts wapas lao") { j.pro = j.pro.copy(forceCut = emptyList(), forceKeep = emptyList()); j.save(this); showCuts(j) })
+        if (j.pro.forceCut.isNotEmpty() || j.pro.forceKeep.isNotEmpty()) body.addView(UiKit.ghost(this, "↺ Karen wale cuts wapas lao") { j.pro = j.pro.copy(forceCut = emptyList(), forceKeep = emptyList()); j.save(this); showCuts(j) })
         fun segRow(s: CutSeg, text: String) {
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = Ui.dp(context, 56); setPadding(0, Ui.dp(context, 3), 0, Ui.dp(context, 3)) }
             row.addView(View(this).apply { setBackgroundColor(CutTimelineView.color(s)) }, LinearLayout.LayoutParams(Ui.dp(this, 6), Ui.dp(this, 40)).apply { marginEnd = Ui.dp(this@AutoEditActivity, 10) })
@@ -1045,7 +1045,7 @@ class AutoEditActivity : Activity(), Assistant.EditorTarget {
             is VEdit.Share -> if (j!!.output == null) say("Pehle edit poora hone do.") else share(e.app)
             is VEdit.ShowMeta -> { val p = j?.plan; if (p == null || p.title.isBlank()) say("Title abhi nahi hai, captions ke saath banta hai.") else { showResult(); say("Title hai: ${p.title}. Copy button screen pe hai.") } }
             is VEdit.NewVideo -> { job = null; pickVideo(); showOptions() }
-            is VEdit.Save -> say(if (j!!.output != null) "Already Movies Friday folder mein save hai, $name." else "Edit khatam hote hi save ho jayega.")
+            is VEdit.Save -> say(if (j!!.output != null) "Already Movies Karen folder mein save hai, $name." else "Edit khatam hote hi save ho jayega.")
             is VEdit.Speed -> { val o = j!!.pro; val s = if (e.faster) minOf(1.3f, o.speed + 0.1f) else maxOf(1.0f, o.speed - 0.1f)
                 j.pro = o.copy(speed = s, padMs = if (e.faster) 100 else o.padMs, minSilenceMs = if (e.faster) minOf(o.minSilenceMs, 240) else o.minSilenceMs)
                 if (e.faster) j.speech = emptyList()

@@ -53,7 +53,7 @@ object EdithAiApps {
 AI INSIDE THE APP (this request needs AI features)
 - Call Gemini REST from the page: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent with header x-goog-api-key.
 - The API key belongs to the END USER: show a small "API key" button (SVG key icon, no emoji) + modal; save the key ONLY in localStorage (key name "gemini_key"); link https://aistudio.google.com/apikey. NEVER write any real key, placeholder like AIza..., or Nishant's key into the code.
-- Before calling fetch, check `window.JarvisAI` (the JARVIS preview bridge): if it exists call `JarvisAI.ask(requestId, model, JSON.stringify(body))` and receive the raw Gemini JSON in `window.__jarvisAiDone(requestId, ok, text, httpCode)`; otherwise use fetch with the user's key. (Simplest: create ai.js with this logic and use it everywhere.)
+- Before calling fetch, check `window.JarvisAI` (the Karen preview bridge): if it exists call `JarvisAI.ask(requestId, model, JSON.stringify(body))` and receive the raw Gemini JSON in `window.__jarvisAiDone(requestId, ok, text, httpCode)`; otherwise use fetch with the user's key. (Simplest: create ai.js with this logic and use it everywhere.)
 - Handle errors in Hinglish: no key → open the key modal; 429 → "free limit khatam, thodi der baad"; 400/403 → "key galat".
 - Images: use the free https://image.pollinations.ai/prompt/<encoded prompt>?width=1024&height=1024&nologo=true URL (no key).
 - Never claim the AI is alive or human."""
@@ -88,13 +88,13 @@ class EdithAiBridge(private val pageOk: () -> Boolean, private val deliver: (Str
 
     /** Pure decision (unit-tested): null = allowed, else (code, Hinglish reason). */
     fun check(id: String, model: String, body: String, now: Long): Pair<Int, String>? = when {
-        !pageOk() -> 403 to "Ye bridge sirf Friday preview ke liye hai."
+        !pageOk() -> 403 to "Ye bridge sirf Karen preview ke liye hai."
         !Regex("^[A-Za-z0-9_-]{1,24}$").matches(id) -> 400 to "bad id"
         !EdithAiApps.MODEL_OK.matches(model) -> 400 to "Model ka naam galat hai."
         body.length > 60_000 -> 413 to "Request bahut badi hai."
         calls >= 40 -> 429 to "Preview mein AI ki limit (40) poori — page reload karo."
         now - lastAt < 3000 -> 429 to "Thoda ruko (3 sec), free limit bachane ke liye."
-        key().isBlank() -> 401 to "Friday mein Gemini key nahi hai — Settings mein daalo, ya page ke 🔑 mein apni key."
+        key().isBlank() -> 401 to "Karen mein Gemini key nahi hai — Settings mein daalo, ya page ke 🔑 mein apni key."
         else -> null
     }
 

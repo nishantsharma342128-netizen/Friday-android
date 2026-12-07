@@ -55,7 +55,7 @@ class MxAlertActivity : Activity() {
         val t = title.text.toString().trim()
         val m = text.text.toString().trim()
         findViewById<TextView>(R.id.mx_alert_preview_title).text = if (t.isEmpty()) getString(R.string.app_name) else t
-        findViewById<TextView>(R.id.mx_alert_preview_text).text = if (m.isEmpty()) "Ye notification ISHA App Mixer app se aayi 🔔" else m
+        findViewById<TextView>(R.id.mx_alert_preview_text).text = if (m.isEmpty()) "Ye notification Karen App Mixer app se aayi 🔔" else m
     }
 
     @Suppress("DEPRECATION")
@@ -89,7 +89,7 @@ class MxAlertActivity : Activity() {
     private fun notifyNow() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         val t = title.text.toString().trim().ifEmpty { getString(R.string.app_name) }
-        val m = text.text.toString().trim().ifEmpty { "Ye notification ISHA App Mixer app se aayi 🔔" }
+        val m = text.text.toString().trim().ifEmpty { "Ye notification Karen App Mixer app se aayi 🔔" }
         val b = if (Build.VERSION.SDK_INT >= 26) {
             val ch = NotificationChannel(CHANNEL, "Alerts", NotificationManager.IMPORTANCE_DEFAULT)
             ch.description = "App ki notifications"

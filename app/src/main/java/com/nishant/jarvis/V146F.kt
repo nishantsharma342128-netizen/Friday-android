@@ -50,17 +50,17 @@ object V146F : V146.Slice {
         HfTools.T("link_reel_text", F, "🔗 Reel ka text", "Text of a reel/video link: Instagram caption without login (spoken words are not public — says so), YouTube transcript.",
             listOf(url("url", "the link")), S, H, false, "n:link_reel_text",
             k("reel ka transcript", "kya bola hai", "reel ka text", "transcript"), k("is reel ka transcript nikalo", "is reel mein kya bola hai"), listOf("text", "title")),
-        HfTools.T("link_to_app", Persona.EDITH, "🔗 Video jaisa app", "Link → what the video shows → handed to Friday App Builder as the app request.",
+        HfTools.T("link_to_app", Persona.EDITH, "🔗 Video jaisa app", "Link → what the video shows → handed to Karen App Builder as the app request.",
             listOf(url("url", "the link")), S, H, false, "n:link_to_app",
             k("is video jaisa app", "reel jaisa app", "aisa app bana"), k("is video jaisa isha app bana", "is video jaisa edith app bana", "is reel jaisa app banao")),
-        HfTools.T("link_to_reel", F, "🔗 Reel jaisa reel", "Link → its topic → Friday Creator Reel (or Cartoon Short) from his newest recording.",
+        HfTools.T("link_to_reel", F, "🔗 Reel jaisa reel", "Link → its topic → Karen Creator Reel (or Cartoon Short) from his newest recording.",
             listOf(url("url", "the link"), e("style", "look", "creator", "cartoon")), S, H, false, "n:link_to_reel",
             k("is reel jaisa reel", "is video jaisa reel", "aisi reel bana"), k("is reel jaisa friday reel bana", "is video jaisa cartoon short bana"))
     )
 
     override val OVERRIDES: List<HfTools.T> = listOf(
-        HfTools.T("post_schedule", F, "📤 Post schedule", "Queue Friday's latest video for YouTube Shorts / Instagram Reels at a time; at that time a spoken reminder + notification with the video and caption pre-filled in the share (his tap posts).",
-            listOf(HfTools.P("when", "time", "date/time", true), e("platform", "where", "youtube", "instagram", "both"), s("caption", "caption (else FRIDAY writes it)")), C, H, false, "n:friday_post_schedule",
+        HfTools.T("post_schedule", F, "📤 Post schedule", "Queue Karen's latest video for YouTube Shorts / Instagram Reels at a time; at that time a spoken reminder + notification with the video and caption pre-filled in the share (his tap posts).",
+            listOf(HfTools.P("when", "time", "date/time", true), e("platform", "where", "youtube", "instagram", "both"), s("caption", "caption (else Karen writes it)")), C, H, false, "n:friday_post_schedule",
             k("post schedule", "post karo", "upload karo", "daal dena"), k("kal 6 baje ye reel instagram pe post schedule karo", "shorts pe shaam 7 baje upload schedule karo")),
         HfTools.T("comment_reply", F, "💬 Comment reply", "3 replies to a comment on his video (AI with any key, else ready templates by mood) — spoken, first one copied.",
             listOf(s("comment", "the comment", true)), S, H, false, "n:friday_comment_reply",

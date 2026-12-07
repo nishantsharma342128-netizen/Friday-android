@@ -308,7 +308,7 @@ object RepoRun {
                 note = "Chalne ke baad Chrome mein http://localhost:3000 (ya jo port dikhe) kholo.")
         }
         if (RepoKind.LIBRARY in kinds && !py) Regex("(?m)^\\s*(?:\\$\\s*)?((?:pip3? install|npm (?:i|install)) [\\w@./-]+)").find(d.readme)?.groupValues?.get(1)?.let { s += RunStep("🧩 Library: apne code mein use karo", listOf(it), note = "Ye app nahi, developers ka tool hai. Kisi project mein import karke use hota hai.") }
-        if (RepoKind.ANDROID in kinds && apks.isEmpty()) s += RunStep("📱 Android source (APK release nahi)", note = "Isko build karna padega. Phone pe aasaan nahi: \"Friday mein add karo\" se Tab ko bhejo, wo bana dega.")
+        if (RepoKind.ANDROID in kinds && apks.isEmpty()) s += RunStep("📱 Android source (APK release nahi)", note = "Isko build karna padega. Phone pe aasaan nahi: \"Karen mein add karo\" se Tab ko bhejo, wo bana dega.")
         val rc = readmeCommands(d.readme)
         if (rc.isNotEmpty()) s += RunStep("📋 README ke commands", rc.map { (l, ok) -> if (ok) l else "$l   # ⚠️ phone pe nahi" }, note = "Repo ne khud ye likhe hain. ⚠️ wale PC ke liye hain.")
         if (s.isEmpty()) s += RunStep("👀 Bas dekhna/padhna", note = "Isme chalane layak kuch seedha nahi mila. README padho ya mujhse poocho (Chat with repo).", link = d.ref.url, linkLabel = "GitHub pe kholo")
@@ -437,7 +437,7 @@ object ApkRisk {
 // ---------------------------------------------------------------- AI explanation (Hinglish) + offline fallback + repo chat
 
 object RepoAiText {
-    const val SYSTEM = "Tum Friday ho, Nishant (phone-only Hinglish coding creator, beginner-friendly) ki coding assistant. GitHub repo ko simple Hinglish (Roman script) mein samjhao, jaise dost ko. " +
+    const val SYSTEM = "Tum Karen ho, Nishant (phone-only Hinglish coding creator, beginner-friendly) ki coding assistant. GitHub repo ko simple Hinglish (Roman script) mein samjhao, jaise dost ko. " +
         "Sirf diye gaye repo data (metadata, README, files) se bolo; jo nahi pata wo mat banao. Chhota rakho. Markdown headings mat lagao. Exactly in 4 labels ke saath likho:\n" +
         "YE KYA HAI: (2-3 lines, simple)\nKYA KAR SAKTE HO: (3 chhote points, har point '• ' se)\nPHONE PE: (1-2 lines: APK / website / Termux / Colab — jo sach mein possible ho)\nKAAM KA YA HYPE: (1 line, honest)"
     fun user(d: RepoData, kinds: List<RepoKind>, v: Verdict): String = buildString {
@@ -512,7 +512,7 @@ object RepoChat {
         val best = sc.filter { it.second > 0 }.sortedByDescending { it.second }.take(k).map { chunks[it.first] }
         return best.ifEmpty { chunks.take(2) }
     }
-    const val SYSTEM = "Tum Friday ho. Nishant ek GitHub repo ke baare mein pooch raha hai. Sirf neeche diye snippets se Hinglish (Roman) mein chhota jawab do, aur file ka naam batao jahan se mila. " +
+    const val SYSTEM = "Tum Karen ho. Nishant ek GitHub repo ke baare mein pooch raha hai. Sirf neeche diye snippets se Hinglish (Roman) mein chhota jawab do, aur file ka naam batao jahan se mila. " +
         "Agar snippets mein jawab nahi hai to saaf bolo: \"Repo mein ye nahi likha\" — andaza mat lagao."
     fun user(d: RepoData, q: String, hits: List<Chunk>) = "Repo: ${d.meta.full}\nSawal: $q\n\nSnippets:\n" + hits.joinToString("\n\n") { "[${it.src}]\n${it.text}" }
     fun offline(q: String, hits: List<Chunk>): String = "AI nahi mila, repo mein ye mila:\n\n" + hits.take(2).joinToString("\n\n") { "📄 ${it.src}:\n" + it.text.replace("**", "").replace("`", "").replace(Regex("(?m)^#+\\s*"), "").take(400) }
@@ -520,8 +520,8 @@ object RepoChat {
 
 /** "JARVIS mein add karo": WhatsApp to Tab with the repo + the feature he wants (he taps Send). */
 object RepoHandoff {
-    fun text(d: RepoRef, feature: String, kind: RepoKind?) = ("Friday mein add karo 🚀\nRepo: ${d.url}" + (kind?.let { "\nType: ${it.label}" } ?: "") +
-        "\nFeature chahiye: " + feature.trim().ifBlank { "(jo feature chahiye yahan likho)" } + "\n(Friday Repo AI se)").take(1500)
+    fun text(d: RepoRef, feature: String, kind: RepoKind?) = ("Karen mein add karo 🚀\nRepo: ${d.url}" + (kind?.let { "\nType: ${it.label}" } ?: "") +
+        "\nFeature chahiye: " + feature.trim().ifBlank { "(jo feature chahiye yahan likho)" } + "\n(Karen Repo AI se)").take(1500)
     fun url(d: RepoRef, feature: String, kind: RepoKind?) = "https://wa.me/${TabAsk.WA_NUMBER}?text=" + java.net.URLEncoder.encode(text(d, feature, kind), "UTF-8").replace("+", "%20")
 }
 

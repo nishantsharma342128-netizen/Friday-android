@@ -59,7 +59,7 @@ class LockActivity : Activity() {
         }
         if (Prefs.lockBiometric && Build.VERSION.SDK_INT >= 30) c.addView(UiKit.secondary(this, "👆  Fingerprint / Face") { bio() })
         foot.addView(UiKit.ghost(this, "Wapas home") { home() })
-        c.addView(UiKit.helper(this, "Ye convenience lock hai (Friday app-lock), bank jaisi security nahi.").apply { gravity = Gravity.CENTER; setPadding(0, UiKit.dp(context, 24), 0, 0) })
+        c.addView(UiKit.helper(this, "Ye convenience lock hai (Karen app-lock), bank jaisi security nahi.").apply { gravity = Gravity.CENTER; setPadding(0, UiKit.dp(context, 24), 0, 0) })
         if (Prefs.lockPhrase.isNotBlank()) root.postDelayed({ listen() }, 450)
         else if (Prefs.lockBiometric && Build.VERSION.SDK_INT >= 30) root.postDelayed({ bio() }, 350)   // v1.46: fingerprint/face asked straight away
     }
@@ -101,7 +101,7 @@ class LockActivity : Activity() {
     private fun bio() {
         if (Build.VERSION.SDK_INT < 30) return
         try {
-            BiometricPrompt.Builder(this).setTitle("App unlock").setSubtitle("Friday app-lock")
+            BiometricPrompt.Builder(this).setTitle("App unlock").setSubtitle("Karen app-lock")
                 .setAllowedAuthenticators(android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_WEAK or android.hardware.biometrics.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
                 .build().authenticate(CancellationSignal(), mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) { ok() }

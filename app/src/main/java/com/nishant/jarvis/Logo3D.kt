@@ -121,7 +121,7 @@ object Logo3D {
     // ------------------------------------------------------------------ network (blocking; call off the UI thread)
     private fun get(url: String, timeoutMs: Int = 20_000): String? = try {
         val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
-        c.connectTimeout = 12_000; c.readTimeout = timeoutMs; c.setRequestProperty("User-Agent", "Friday-Android/1.11")
+        c.connectTimeout = 12_000; c.readTimeout = timeoutMs; c.setRequestProperty("User-Agent", "Karen-Android/1.11")
         if (c.responseCode in 200..299) c.inputStream.bufferedReader().use { it.readText() } else null
     } catch (_: Exception) { null }
 

@@ -120,7 +120,7 @@ class VideoPlayerActivity : Activity() {
         libView = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.BLACK); setPadding(dp(16), dp(36), dp(16), dp(12))
         }
-        libView.addView(TextView(this).apply { text = "Friday video player"; textSize = 22f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD })
+        libView.addView(TextView(this).apply { text = "Karen video player"; textSize = 22f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD })
         libView.addView(TextView(this).apply {
             text = "Phone ki videos. MP4, MKV, WebM, TS (phone jo decode kare vahi chalega). Speed, audio track, subtitles (SRT/VTT)."
             textSize = 13f; setTextColor(0xFFBDBDBD.toInt()); setPadding(0, dp(4), 0, dp(10))

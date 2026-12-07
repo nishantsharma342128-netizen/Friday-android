@@ -149,7 +149,7 @@ class JarvisRecognitionService : RecognitionService() {
         val comp = Recognizers.best(this)
         MicDiag.init(this)
         if (comp == null || cb == null) {   // v0.9.3: said on the orb and in the file, not only as a client error
-            MicDiag.fail("passthrough", "mic: recognizer nahi mila", "voice input is Friday, no other recognizer service")
+            MicDiag.fail("passthrough", "mic: recognizer nahi mila", "voice input is Karen, no other recognizer service")
             try { cb?.error(SpeechRecognizer.ERROR_CLIENT) } catch (_: Exception) {}; return
         }
         inner?.destroy()

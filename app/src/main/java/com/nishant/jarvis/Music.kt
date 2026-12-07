@@ -516,12 +516,12 @@ object MusicSource {
         if (asked != null) {
             if (asked in installed) return Pick(Plan.External(asked))
             val label = MusicApps.byId(asked)?.label ?: asked
-            return if (online) Pick(Plan.InApp, "$label phone mein nahi mila, Friday mein hi chala raha hoon.") else if (localHit) Pick(Plan.Local, "$label nahi mila aur internet bhi nahi, phone ka gaana chala raha hoon.") else Pick(Plan.NoInternet)
+            return if (online) Pick(Plan.InApp, "$label phone mein nahi mila, Karen mein hi chala raha hoon.") else if (localHit) Pick(Plan.Local, "$label nahi mila aur internet bhi nahi, phone ka gaana chala raha hoon.") else Pick(Plan.NoInternet)
         }
         if (cmd.src == MusicCmd.Src.LOCAL) return Pick(Plan.Local)
         if (cmd.src == MusicCmd.Src.IN_APP) return if (online) Pick(Plan.InApp) else if (localHit) Pick(Plan.Local, "Internet nahi hai, phone wala gaana chala raha hoon.") else Pick(Plan.NoInternet)
         return when (pref) {
-            MusicCmd.Src.EXTERNAL -> if (prefApp in installed) Pick(Plan.External(prefApp)) else if (online) Pick(Plan.InApp, if (prefApp.isNotBlank()) "${MusicApps.byId(prefApp)?.label ?: prefApp} nahi mila, Friday mein chala raha hoon." else "") else if (localHit) Pick(Plan.Local) else Pick(Plan.NoInternet)
+            MusicCmd.Src.EXTERNAL -> if (prefApp in installed) Pick(Plan.External(prefApp)) else if (online) Pick(Plan.InApp, if (prefApp.isNotBlank()) "${MusicApps.byId(prefApp)?.label ?: prefApp} nahi mila, Karen mein chala raha hoon." else "") else if (localHit) Pick(Plan.Local) else Pick(Plan.NoInternet)
             MusicCmd.Src.LOCAL -> if (localHit) Pick(Plan.Local) else if (online) Pick(Plan.InApp, "Phone mein ye gaana nahi mila, online chala raha hoon.") else Pick(Plan.NoInternet)
             MusicCmd.Src.IN_APP -> if (online) Pick(Plan.InApp) else if (localHit) Pick(Plan.Local, "Internet nahi hai, phone wala gaana chala raha hoon.") else Pick(Plan.NoInternet)
         }

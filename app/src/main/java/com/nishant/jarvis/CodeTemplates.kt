@@ -12,7 +12,7 @@ object CodeTemplates {
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1>$name</h1><p>JARVIS ne banaya 🚀</p></header>
+  <header><h1>$name</h1><p>Karen ne banaya 🚀</p></header>
   <main>
     <section class="card">
       <h2>Counter</h2>
@@ -153,7 +153,7 @@ plt.show()
             "app.py" to """from flask import Flask, jsonify, request, render_template
 
 app = Flask(__name__)
-notes = [{"id": 1, "text": "Pehla note: Friday ne backend banaya"}]
+notes = [{"id": 1, "text": "Pehla note: Karen ne backend banaya"}]
 
 
 @app.get("/")
@@ -215,7 +215,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log('Server chal raha hai: http://localhost:' + PORT));
 """,
             "routes/notes.js" to """const router = require('express').Router();
-let notes = [{ id: 1, text: 'Pehla note: JARVIS ne backend banaya' }];
+let notes = [{ id: 1, text: 'Pehla note: Karen ne backend banaya' }];
 
 router.get('/', (req, res) => res.json(notes));
 router.post('/', (req, res) => {
@@ -410,7 +410,7 @@ APK free mein (bina laptop): GitHub pe naya repo → ye ZIP ki files upload karo
 """
     )
 
-    fun readme(p: CodeProject): String = "# ${p.name}\nJARVIS (Friday) ne banaya — ${p.lang.label}.\n\n" + when (p.lang.run) {
+    fun readme(p: CodeProject): String = "# ${p.name}\nJARVIS (Karen) ne banaya — ${p.lang.label}.\n\n" + when (p.lang.run) {
         CodeLang.Run.WEB -> "index.html browser mein kholo. Free live: Netlify Drop (app.netlify.com/drop) pe ye folder/ZIP daalo."
         CodeLang.Run.ONLINE -> "Run: ${p.lang.main} (online runners: Judge0 CE / Wandbox, ya apne computer pe)."
         CodeLang.Run.PYODIDE -> "Google Colab mein bhi chalega: colab.research.google.com → Upload → notebook.py ke cells copy karo."

@@ -25,7 +25,7 @@ object V148CodeCard {
 
     /** 2-3 short real-looking lines for the v2 keyword (falls back to the planner's one-liner). */
     fun snippet(key: String, label: String): String = when (key) {
-        "code" -> if (label.startsWith("def")) "def main():\n    print(\"Friday\")" else "for i in range(10):\n    print(i)"
+        "code" -> if (label.startsWith("def")) "def main():\n    print(\"Karen\")" else "for i in range(10):\n    print(i)"
         "error" -> if (label.contains("fixed", true) || label.contains('✓')) "if bug:\n    fix()  # ✓ fixed" else "print(naam)\n# ✗ NameError: line 7"
         else -> if (label.contains('\n')) label else if (label.startsWith("print")) "name = \"Nishant\"\n$label" else label
     }.lines().take(4).joinToString("\n") { it.take(26) }

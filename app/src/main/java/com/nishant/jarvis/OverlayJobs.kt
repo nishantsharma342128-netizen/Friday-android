@@ -79,15 +79,15 @@ object OverlayAudit {
         "Model3DActivity" to Row("3D model dekhna / parts / camera", Way.OVERLAY_PREVIEW, "banana ab overlay pe (background); ghuma ke dekhne ka 3D viewer WebView screen hai, sirf '3D dekho' tap pe"),
         "ImageActivity" to Row("AI image", Way.OVERLAY_PREVIEW, "image overlay card pe dikhti hai; bada dekhna / edit sirf tap pe"),
         "SceneActivity" to Row("3D scene / scene video", Way.NEEDS_SCREEN, "WebGL scene studio + camera moves ek WebView screen mein chalte hai"),
-        "AutoEditActivity" to Row("Auto edit / Friday editor", Way.NEEDS_SCREEN, "video chunna (file picker) + timeline"),
+        "AutoEditActivity" to Row("Auto edit / Karen editor", Way.NEEDS_SCREEN, "video chunna (file picker) + timeline"),
         "V165EditorActivity" to Row("Timeline editor (v1.65)", Way.NEEDS_SCREEN, "clips / text / stickers khud kheenchna = touch timeline"),
         "FridayManagerActivity" to Row("Creator desk", Way.NEEDS_SCREEN, "lambi lists / drafts ki screen"),
         "GalleryActivity" to Row("Gallery", Way.NEEDS_SCREEN, "photos ka grid"),
         "TripActivity" to Row("Trip planner", Way.NEEDS_SCREEN, "map + din-wise plan"),
         "SettingsActivity" to Row("Settings / voice choose", Way.NEEDS_SCREEN, "settings ki screen"),
         "SelfCheckActivity" to Row("Self-check", Way.NEEDS_SCREEN, "permission buttons system screens kholte hai"),
-        "EdithActivity" to Row("Friday code chat (app/website banana)", Way.NEEDS_SCREEN, "code preview WebView + files"),
-        "MainActivity" to Row("Friday app kholo", Way.NEEDS_SCREEN, "usne khud app maanga"),
+        "EdithActivity" to Row("Karen code chat (app/website banana)", Way.NEEDS_SCREEN, "code preview WebView + files"),
+        "MainActivity" to Row("Karen app kholo", Way.NEEDS_SCREEN, "usne khud app maanga"),
         "WakeTestActivity" to Row("Wake word test", Way.NEEDS_SCREEN, "log ki screen"),
         "VideoPackActivity" to Row("Video pack", Way.NEEDS_SCREEN, "clips chunna + export"),
         "PostSchedulerActivity" to Row("Post scheduler", Way.NEEDS_SCREEN, "date/time picker + caption box"),
@@ -99,7 +99,7 @@ object OverlayAudit {
         "RadarActivity" to Row("Radar / ISS map", Way.NEEDS_SCREEN, "live map"),
         "AppForgeActivity" to Row("App Forge", Way.NEEDS_SCREEN, "code + build screen"),
         "RepoAiActivity" to Row("Repo AI", Way.NEEDS_SCREEN, "repo report + chat box (lamba text)"),
-        "RemoteActivity" to Row("Remote Friday", Way.NEEDS_SCREEN, "PIN set karna"),
+        "RemoteActivity" to Row("Remote Karen", Way.NEEDS_SCREEN, "PIN set karna"),
     )
 
     /** What already works from the overlay (no screen): same router + tools as the app. */
@@ -110,6 +110,6 @@ object OverlayAudit {
         Row("YouTube/Insta search, music, media keys", Way.OVERLAY, "doosra app khulta hai (wahi maanga tha)"),
         Row("AI image banana", Way.OVERLAY_PREVIEW, "background mein banti hai, preview overlay card pe"),
         Row("3D model banana", Way.OVERLAY_PREVIEW, "background mein parts plan, '🧊 3D dekho' button overlay pe"),
-        Row("Translator, Bhasha, persona switch (Friday)", Way.OVERLAY, "same router"),
+        Row("Translator, Bhasha, persona switch (Karen)", Way.OVERLAY, "same router"),
     )
 }

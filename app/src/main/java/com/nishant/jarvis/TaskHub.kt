@@ -50,7 +50,7 @@ object TaskHubCore {
     fun encode(jobs: List<Job>): String = JSONArray().apply { jobs.takeLast(20).forEach { put(it.json()) } }.toString()
     fun decode(s: String?): List<Job> = try { val a = JSONArray(s ?: "[]"); (0 until a.length()).mapNotNull { fromJson(a.getJSONObject(it)) } } catch (_: Exception) { emptyList() }
 
-    fun display(p: String) = "Friday"   // v0.5.0: one visible name
+    fun display(p: String) = "Karen"   // v0.5.0: one visible name
     private fun rh(owner: String) = if (owner == Persona.JARVIS) "raha" else "rahi"
     private fun liya(owner: String) = if (owner == Persona.JARVIS) "liya" else "li"
 
@@ -92,7 +92,7 @@ object TaskHubCore {
         Kind.WEBSITE -> "Sir, website ready hai, dekhoge?"
         Kind.SITE_EDIT -> "Sir, website mein badlav ho gaya, dekhoge?"
         Kind.APP -> "Sir, app ready hai, dekhoge? Install karna ho to bolo app install karo."
-        Kind.IMAGE -> "Sir, Friday ne image bana di, dekhoge?"
+        Kind.IMAGE -> "Sir, Karen ne image bana di, dekhoge?"
     }
     fun failLine(job: Job, reason: String): String = "Sir, ${display(job.owner)} ka kaam ruk gaya: ${reason.take(140)}. Dobara bolo to phir try karwa dungi."
     fun askLine(job: Job, q: String): String = "Sir, ${display(job.owner)} puchh ${rh(job.owner)} hai: ${q.take(200)}"
@@ -148,8 +148,8 @@ object TaskHub {
         val job = TaskHubCore.Job("j$now", kind, request.trim(), TaskHubCore.State.QUEUED, 0, "", target, created = now)
         put(app, job)
         try { RouteProbe.hit("tool", "team_job"); RouteProbe.hit("owner", kind.owner) } catch (_: Throwable) {}
-        try { McuStore.log(kind.owner, request.take(80), "Friday se mila") } catch (_: Throwable) {}
-        try { Assistant.addLog("SYS", "🧩 Friday → ${TaskHubCore.display(kind.owner)}: ${kind.noun} (background)") } catch (_: Throwable) {}
+        try { McuStore.log(kind.owner, request.take(80), "Karen se mila") } catch (_: Throwable) {}
+        try { Assistant.addLog("SYS", "🧩 Karen → ${TaskHubCore.display(kind.owner)}: ${kind.noun} (background)") } catch (_: Throwable) {}
         if (announce) say(TaskHubCore.startLine(kind, (now / 1000 % 3).toInt()))
         if (!inline) TaskHubService.start(app)
         val work = Runnable { runJob(app, job) }
@@ -270,14 +270,14 @@ class TaskHubService : Service() {
         private fun channels(ctx: Context) {
             if (Build.VERSION.SDK_INT < 26) return
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-            nm.createNotificationChannel(NotificationChannel(CH, "Friday ki team ka kaam (background)", NotificationManager.IMPORTANCE_LOW))
-            nm.createNotificationChannel(NotificationChannel(CH_DONE, "Friday: kaam ready", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel(CH, "Karen ki team ka kaam (background)", NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(CH_DONE, "Karen: kaam ready", NotificationManager.IMPORTANCE_DEFAULT))
         }
         @Suppress("DEPRECATION")
         private fun builder(ctx: Context, ch: String) = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, ch) else Notification.Builder(ctx)
         fun progress(ctx: Context, j: TaskHubCore.Job?): Notification {
             channels(ctx)
-            val title = if (j == null) "Friday ki team kaam kar rahi hai" else "${TaskHubCore.display(j.owner)}: ${j.kind.noun} ban rahi hai"
+            val title = if (j == null) "Karen ki team kaam kar rahi hai" else "${TaskHubCore.display(j.owner)}: ${j.kind.noun} ban rahi hai"
             val open = PendingIntent.getActivity(ctx, 67, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             return builder(ctx, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(title)
                 .setContentText(if (j == null) "Background mein" else (j.pct.toString() + "% · " + j.request.take(60)))
@@ -290,7 +290,7 @@ class TaskHubService : Service() {
                 channels(ctx)
                 val i = TaskHub.openIntent(ctx, j) ?: Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 val pi = PendingIntent.getActivity(ctx, (j.created % 10000).toInt(), i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                val n = builder(ctx, CH_DONE).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Friday").setContentText(line)
+                val n = builder(ctx, CH_DONE).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Karen").setContentText(line)
                     .setStyle(Notification.BigTextStyle().bigText(line)).setAutoCancel(true).setContentIntent(pi).build()
                 ctx.getSystemService(NotificationManager::class.java)?.notify(6712 + (j.created % 50).toInt(), n)
             } catch (_: Throwable) {}

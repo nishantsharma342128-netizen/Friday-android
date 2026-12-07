@@ -141,7 +141,7 @@ object Director {
     }
 
     // ------------------------------------------------------------------ Gemini (one text call, strict JSON)
-    const val SYS = """You are the DIRECTOR of FRIDAY, Nishant's Shorts video editor. Nishant makes Hinglish (Roman Hindi + English) coding / tech / money Shorts.
+    const val SYS = """You are the DIRECTOR of Karen, Nishant's Shorts video editor. Nishant makes Hinglish (Roman Hindi + English) coding / tech / money Shorts.
 You get his spoken lines with times in seconds. For EACH line decide how the editor shows it. Reply with ONLY one JSON object, no markdown:
 {"items":[{"t":4.5,"e":6.7,"intent":"hook","card":"none","overlay":"","style":"hook_slam","emph":["DEAD"],"zoom":true,"sfx":"bass","stock":""}],"cta":"BACKEND"}
 Allowed values:

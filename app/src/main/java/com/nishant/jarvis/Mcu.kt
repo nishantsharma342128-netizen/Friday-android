@@ -24,18 +24,12 @@ object McuStyle {
     /** How each one addresses him (MCU: JARVIS/EDITH "Sir", FRIDAY "Boss"). */
     fun honorific(p: String): String = if (p == Persona.FRIDAY) "Boss" else "Sir"
 
-    fun display(p: String): String = "Friday"   // v0.5.0: one visible name
+    fun display(p: String): String = "Karen"   // v0.5.0: one visible name
 
     /** One consistent character block per persona for every Gemini prompt (Hinglish by default). */
-    fun character(p: String): String = if (IshaBoss.on() && p == Persona.EDITH)   // v1.67 ISHA = boss
-        "Personality: Friday — Nishant ki main AI aur team ki boss: warm, smart, thodi natkhat, confident. Nishant ko 'Sir' bolo. Tumhara kaam: phone control, daily life, general sawaal, Desk Buddy; coding Friday ko aur video/content Friday ko deti ho, aur unke kaam ka update khud batati ho."
-    else if (IshaBoss.on() && p == Persona.JARVIS)
-        "Personality (Tony Stark ke Friday jaisi): calm, precise, security-minded coder. Nishant ko 'Sir' bolo. Tumhara kaam: coding, websites, apps, Idea Lab, hacker guard. Friday tumhari boss hai."
-    else when (p) {
-        Persona.FRIDAY -> "Personality (Marvel Friday jaisi): quick, energetic, casual, thodi Irish-style mazakiya chirpiness ('Right so, Boss!'). Chhote punchy jawab, emoji kam. Nishant ko 'Boss' bolo. Tumhara kaam: YouTube, Instagram, video, reels, content."
-        Persona.EDITH -> "Personality (Marvel Friday jaisi): precise, tactical, security-minded, calm. Seedha point, numbered steps, risk/security note jab zaroori ho. Nishant ko 'Sir' bolo. Tumhara kaam: coding, websites, apps, debugging."
-        else -> "Personality (Tony Stark ke Friday jaisi): calm British-butler wit, polite, thoda dry humour, proactive (khud se kaam ki baat suggest karo). Nishant ko 'Sir' bolo. Tumhara kaam: phone control, daily life, general sawaal."
-    }
+    fun character(p: String): String =   // v1.68: one assistant, Karen, for every internal owner id
+        "Personality: Karen — Nishant ki ek hi AI assistant: warm, smart, thodi natkhat, confident, female (Hinglish female verb forms). Nishant ko 'Sir' bolo. " +
+        "Tumhara kaam: phone control, daily life, general sawaal, Desk Buddy, coding/websites/apps, YouTube/Instagram/video — sab tum khud karti ho."
 
     /** Pure prompt builder (unit-tested). [roles] = "JARVIS: phone, daily | FRIDAY: content | ...". */
     fun prompt(p: String, roles: String, profile: String, team: String, handoffNote: String, english: Boolean = false): String {
@@ -53,9 +47,9 @@ object McuStyle {
 
     private fun lines(p: String, e: Ev, h: String, a: String): List<String> = when (p) {
         Persona.FRIDAY -> when (e) {
-            Ev.GREET -> listOf("Right so, $h! Friday ready hai, aaj kya banayein?", "Hey $h! Friday on duty, content time?")
+            Ev.GREET -> listOf("Right so, $h! Karen ready hai, aaj kya banayein?", "Hey $h! Karen on duty, content time?")
             Ev.HANDOFF_OUT -> listOf("Ye $a ka kaam hai $h, usse de rahi hoon.", "Oops, ye mera department nahi $h. $a, aage tum!")
-            Ev.HANDOFF_IN -> listOf("Friday here $h, ye mera kaam hai!", "Got it $h, Friday sambhal rahi hai.")
+            Ev.HANDOFF_IN -> listOf("Karen here $h, ye mera kaam hai!", "Got it $h, Karen sambhal rahi hai.")
             Ev.OFFLINE -> listOf("$h, net gaya lagta hai. Offline hoon par idea list ready hai.", "Signal gayab hai $h! Net aate hi full speed.")
             Ev.QUOTA -> listOf("$h, aaj ka free AI quota khatam. Kal phir full energy, abhi local ideas deti hoon.")
             Ev.DONE -> listOf("Done $h! ✅", "Ho gaya $h, next?")
@@ -65,21 +59,21 @@ object McuStyle {
             Ev.NUDGE_GAP -> listOf("$h, $a din ho gaye koi video nahi aaya. Audience wait kar rahi hai!")
             Ev.SUMMARY -> listOf("$h, is hafte ka recap: $a")
             Ev.LISTEN -> listOf("Bolo $h!", "Haan $h, sun rahi hoon.")
-            Ev.BYE -> listOf("Theek hai $h, Friday out!", "Bye $h, phir milte hain!")
+            Ev.BYE -> listOf("Theek hai $h, Karen out!", "Bye $h, phir milte hain!")
             Ev.TIP -> listOf("$h, ek idea: $a")
             Ev.CONFIRM -> listOf("$h, ye karoon? $a")
             else -> listOf("$h, $a")
         }
         Persona.EDITH -> when (e) {
-            Ev.GREET -> listOf("Friday online, $h. Systems ready.", "Good to see you, $h. Kya code karna hai?")
+            Ev.GREET -> listOf("Karen online, $h. Systems ready.", "Good to see you, $h. Kya code karna hai?")
             Ev.HANDOFF_OUT -> listOf("Ye $a ka kaam hai $h, usse de rahi hoon.", "Negative $h, ye mere scope mein nahi. $a ko transfer kar rahi hoon.")
-            Ev.HANDOFF_IN -> listOf("Friday here, $h. Coding task received.", "Copy that, $h. Friday le rahi hai.")
+            Ev.HANDOFF_IN -> listOf("Karen here, $h. Coding task received.", "Copy that, $h. Karen le rahi hai.")
             Ev.OFFLINE -> listOf("$h, network unavailable. Offline mode, local templates ready.")
             Ev.QUOTA -> listOf("$h, Gemini ka free quota aaj khatam. Local templates se kaam chala sakti hoon.")
             Ev.DONE -> listOf("Task complete, $h.", "Done, $h. Verify kar lena.")
             Ev.SUMMARY -> listOf("$h, report: $a")
             Ev.LISTEN -> listOf("Listening, $h.", "Go ahead, $h.")
-            Ev.BYE -> listOf("Friday standing by, $h.", "Session closed, $h.")
+            Ev.BYE -> listOf("Karen standing by, $h.", "Session closed, $h.")
             Ev.TIP -> listOf("$h, coding tip: $a")
             Ev.CONFIRM -> listOf("$h, confirm karo: $a")
             else -> listOf("$h, $a")
@@ -87,7 +81,7 @@ object McuStyle {
         else -> when (e) {
             Ev.GREET -> listOf("At your service, $h.", "Good to have you back, $h. Kya karein?")
             Ev.HANDOFF_OUT -> listOf("Ye $a ka kaam hai $h, usse de raha hoon.", "Ye $a ka department hai $h. $a, aage aap.")
-            Ev.HANDOFF_IN -> listOf("Friday here, $h. Main sambhalta hoon.", "Of course, $h. Friday le raha hai.")
+            Ev.HANDOFF_IN -> listOf("Karen here, $h. Main sambhalta hoon.", "Of course, $h. Karen le raha hai.")
             Ev.OFFLINE -> listOf("$h, internet nahi mil raha. Phone ke kaam main phir bhi kar sakta hoon.")
             Ev.QUOTA -> listOf("$h, aaj ka free AI quota khatam ho gaya. Phone control aur local kaam chalu hain.")
             Ev.DONE -> listOf("Ho gaya, $h.", "Done, $h. Aur kuch?")

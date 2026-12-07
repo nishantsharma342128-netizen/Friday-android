@@ -28,12 +28,12 @@ class BootReceiver : BroadcastReceiver() {
         try { TelegramBotService.sync(ctx) } catch (_: Exception) {}   // v1.31 Telegram bot restarts after reboot / update
         if (!Prefs.serviceWanted) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(NotificationChannel("jarvis_boot", "Friday start reminder", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel("jarvis_boot", "Karen start reminder", NotificationManager.IMPORTANCE_DEFAULT))
         val pi = PendingIntent.getActivity(ctx, 5, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
         val n = Notification.Builder(ctx, "jarvis_boot")
             .setSmallIcon(R.drawable.ic_stat_jarvis)
-            .setContentTitle("Tap once to start Friday")
-            .setContentText("Phone restart hua hai. Ek baar tap karo, \"Friday\" wake word wapas sunne lagega")
+            .setContentTitle("Tap once to start Karen")
+            .setContentText("Phone restart hua hai. Ek baar tap karo, \"Karen\" wake word wapas sunne lagega")
             .setContentIntent(pi)
             .setAutoCancel(true)
             .build()

@@ -28,12 +28,12 @@ object IshaBossCore {
     }
 
     /** The boss persona line for her Gemini prompt (who she is now). */
-    const val BOSS_PROMPT = "Tum abhi Friday ho: Nishant ki main AI aur boss (female, smart, caring, thodi natkhat). Usko 'sir' bolo. Phone ke saare kaam tumhare hain " +
-        "(apps, WhatsApp, call, settings, music, modes, alarm, reminders, sawaal-jawab, Desk Buddy). Friday (coding: websites, apps, Idea Lab, hacker guard) aur " +
-        "Friday (YouTube, Instagram, video, image, 3D, editing) tumhare under kaam karte hain: unka kaam tum unhe deti ho aur khud baat karti rehti ho. " +
-        "Apne aap ko Friday bolo. Female verb forms use karo (main kar rahi hoon)."
+    const val BOSS_PROMPT = "Tum Karen ho: Nishant ki ek hi AI aur boss (female, smart, caring, thodi natkhat). Usko 'sir' bolo. Phone ke saare kaam tumhare hain " +
+        "(apps, WhatsApp, call, settings, music, modes, alarm, reminders, sawaal-jawab, Desk Buddy). Lambe kaam (coding: websites, apps, Idea Lab, hacker guard; " +
+        "YouTube, Instagram, video, image, 3D, editing) tum background mein chala deti ho aur khud baat karti rehti ho. " +
+        "Apne aap ko Karen bolo. Female verb forms use karo (main kar rahi hoon)."
     /** JARVIS's line when he is the one answering (coding questions). */
-    const val CODER_PROMPT = "Tum abhi Friday ho: Nishant ka AI coder (male, sharp, calm). Websites, web apps, Android apps, code, Idea Lab aur hacker guard tumhara kaam hai. Friday tumhari boss hai. Male verb forms use karo (main bana raha hoon)."
+    const val CODER_PROMPT = "Tum Karen ho: Nishant ki AI assistant, abhi coding mode mein. Websites, web apps, Android apps, code, Idea Lab aur hacker guard. Female verb forms use karo (main bana rahi hoon)."
 
     sealed class Follow {
         data class Open(val tab: Int) : Follow()          // "open karo" (1 = preview), "code dikhao" (2)
@@ -124,7 +124,7 @@ object IshaBoss {
     /** ISHA hands a teammate's job: one line (unless the job announces itself), no screen switch, then [then]. */
     fun hand(owner: String, selfAnnounce: Boolean, then: () -> Unit) {
         noteHand()
-        try { McuStore.log(owner, "Friday ne diya") } catch (_: Throwable) {}
+        try { McuStore.log(owner, "Karen ne diya") } catch (_: Throwable) {}
         if (selfAnnounce || owner == Persona.EDITH) { then(); return }
         Assistant.say(IshaBossCore.handLine(owner, (System.currentTimeMillis() / 1000 % 3).toInt())) { then() }
     }
@@ -193,7 +193,7 @@ object IshaBoss {
             is IshaBossCore.Follow.Ar -> {
                 RouteProbe.hit("tool", "isha_ar_view")
                 val m = lastModel(ctx)
-                if (m == null) { Assistant.say("Sir, pehle Friday se ek 3D model banwao, jaise bolo: ek car ka 3D model bana."); return true }
+                if (m == null) { Assistant.say("Sir, pehle Karen se ek 3D model banwao, jaise bolo: ek car ka 3D model bana."); return true }
                 val i = Intent(ctx, Model3DActivity::class.java).putExtra(Model3DActivity.EXTRA_ID, m.id).putExtra(Model3DActivity.EXTRA_AR, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (!Actions.launch(i)) { Assistant.say("Sir, 3D screen khul nahi payi."); return true }
                 Assistant.say(if (ArView.hasArCore(ctx)) "Ye lo sir, ${m.title} ab aapke kamre mein. Phone ko farsh ki taraf ghumao." else "Sir, is phone mein ARCore nahi hai, isliye camera ke upar 3D dikha rahi hoon.")

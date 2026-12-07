@@ -30,8 +30,8 @@ object WakeGate {
     /** Stage-1 pass mark: sens 3 → 0.80 (only the clear name passes), sens 10 → 0.45. */
     fun threshold(sens: Int): Double = 0.95 - 0.05 * sens.coerceIn(1, 10)
 
-    private val NAMES = mapOf(Persona.JARVIS to "jarvis", Persona.FRIDAY to "friday", Persona.EDITH to "edith")
-    private val EXACT = setOf("jarvis", "jaarvis", "jarvish", "jarwis", "jervis", "jarviss", "friday", "fraiday", "fryday", "edith", "eedith", "idith")
+    private val NAMES = mapOf(Persona.JARVIS to "karen", Persona.FRIDAY to "karen", Persona.EDITH to "karen")
+    private val EXACT = setOf("karen")   // v1.68
 
     /** Stage 1. [words] = the cleaned recognizer words, [hit] = WakeWord's match in them. */
     fun score(words: List<String>, hit: WakeWord.Hit, confidence: Float? = null, media: Boolean = false, level: Float = 1f): Score {

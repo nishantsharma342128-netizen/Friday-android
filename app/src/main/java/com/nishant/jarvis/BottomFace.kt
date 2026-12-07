@@ -274,7 +274,7 @@ class NativeFaceView(ctx: Context) : View(ctx) {
 
 /** The pre-warmed face.html WebView (created once in JarvisService so the face appears in well under a second). */
 object FaceWeb {
-    private const val TAG = "Friday"
+    private const val TAG = "Karen"
     private var web: WebView? = null
     @Volatile var ready = false
         private set
@@ -362,7 +362,7 @@ class BottomFaceView(ctx: Context, private val onTap: () -> Unit, private val on
         clipChildren = false
         setBackgroundColor(Color.TRANSPARENT)
         addView(orb, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
-        contentDescription = "Friday"
+        contentDescription = "Karen"
     }
 
     /** The look actually drawn: always the orb. */
@@ -471,7 +471,7 @@ class FacePresenter(private val view: BottomFaceView, private val dismiss: () ->
  * on screen. When the side-key session is already showing the face, a wake just re-listens there.
  */
 object BottomFace {
-    private const val TAG = "Friday"
+    private const val TAG = "Karen"
     private val main = Handler(Looper.getMainLooper())
     private var view: BottomFaceView? = null
     private var presenter: FacePresenter? = null
@@ -553,7 +553,7 @@ object BottomFace {
         lp.gravity = Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         lp.y = box.bottomMargin
         if (Build.VERSION.SDK_INT >= 30) lp.fitInsetsTypes = 0   // y is measured from the screen edge; nav bar added above
-        lp.title = "Friday face"
+        lp.title = "Karen face"
         lp.flags = KeepAwake.flags(lp.flags, Prefs.keepScreenOn)   // screen stays on while the face is up (task running)
         lp.windowAnimations = 0
         return try {

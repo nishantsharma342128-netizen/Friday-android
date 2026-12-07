@@ -130,7 +130,7 @@ object Edith {
 
     // ------------------------------------------------------------------ prompts
     val SYSTEM = """
-You are Friday, an expert full-stack web developer and UI designer living inside Nishant's JARVIS Android app.
+You are Karen, an expert full-stack web developer and UI designer living inside Nishant's Karen Android app.
 Nishant is a phone-only Hinglish coding creator (YouTube "Phone to Code"). He describes what he wants in Hinglish/Hindi/English (maybe with speech-to-text mistakes); you build it.
 
 WHAT YOU BUILD
@@ -191,7 +191,7 @@ Only if the request is impossible to understand, reply with <<<ASK>>> and ONE sh
         val recent = p.chat.takeLast(6)
         if (recent.isNotEmpty()) {
             append("Recent conversation:\n")
-            for ((who, t) in recent) append(if (who == "you") "Nishant: " else "Friday: ").append(t.take(300)).append('\n')
+            for ((who, t) in recent) append(if (who == "you") "Nishant: " else "Karen: ").append(t.take(300)).append('\n')
             append('\n')
         }
         if (EdithAiApps.wantsAi(instruction) || p.files.values.any { it.contains("generativelanguage.googleapis.com") }) append(EdithAiApps.PROMPT_ADDON).append("\n\n")   // v1.22
@@ -453,7 +453,7 @@ Only if the request is impossible to understand, reply with <<<ASK>>> and ONE sh
 
     fun serviceWorker(paths: Collection<String>, version: Int): String {
         val list = (listOf("./") + sortedPaths(paths).filter { it != "sw.js" }.map { "./$it" } + listOf("./icon-192.png", "./icon-512.png")).distinct()
-        return """// JARVIS: offline cache (cache-first for this app's own files, network for the rest)
+        return """// Karen: offline cache (cache-first for this app's own files, network for the rest)
 const CACHE = 'edith-v$version';
 const FILES = ${list.joinToString(", ", "[", "]") { "'$it'" }};
 self.addEventListener('install', e => {
@@ -473,8 +473,8 @@ self.addEventListener('fetch', e => {
 """
     }
 
-    const val PWA_MARK = "<!-- Friday:PWA -->"
-    private const val SW_REG = "<script>/* Friday:PWA */if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>"
+    const val PWA_MARK = "<!-- Karen:PWA -->"
+    private const val SW_REG = "<script>/* Karen:PWA */if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>"
 
     /** Make every HTML page installable: manifest + theme colour + icons + SW registration. Idempotent. */
     fun injectPwa(p: Project): Map<String, String> {
@@ -552,7 +552,7 @@ self.addEventListener('fetch', e => {
 
     // ------------------------------------------------------------------ errors (Hinglish)
     fun errorText(code: Int, msg: String?): String = when {
-        code == -1 -> "Friday ko Gemini key chahiye. Settings › Gemini API key mein apni free AI Studio key daalo (aistudio.google.com)."
+        code == -1 -> "Karen ko Gemini key chahiye. Settings › Gemini API key mein apni free AI Studio key daalo (aistudio.google.com)."
         code == 401 -> "Gemini key galat ya band lag rahi hai. Settings mein key check karo (AI Studio se nayi bana sakte ho)."
         code == 429 -> quotaText(msg)
         code in 500..599 -> "Gemini ka server abhi busy hai ($code). Thodi der baad 🔁 Retry dabao."

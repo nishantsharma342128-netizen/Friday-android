@@ -56,7 +56,7 @@ object ExportSupport {
     } catch (_: Throwable) { null }
 
     fun report(primary: String, compatible: String?, device: String, sdk: Int): String =
-        "Friday export | Android $sdk | device ${clean(device, 48)}\n" +
+        "Karen export | Android $sdk | device ${clean(device, 48)}\n" +
             "Pro: $primary\nCompatible: ${compatible ?: "not run"}\n" +
             "No file paths, login details or video contents included."
 }

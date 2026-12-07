@@ -104,7 +104,7 @@ class TripActivity : Activity() {
     fun showInput(query: String?) {
         body.removeAllViews(); footer.removeAllViews(); current = null
         body.addView(UiKit.appBar(this, "🧭 Trip Planner", { finish() }))
-        body.addView(UiKit.helper(this, "Bolo ya likho, Friday route + kharcha + din-wise plan bana dega. Jaise:\n“Manali trip plan kar bike se 3 din 8000 budget”\n“Jaipur jana hai kiraye ki gaadi se”"))
+        body.addView(UiKit.helper(this, "Bolo ya likho, Karen route + kharcha + din-wise plan bana dega. Jaise:\n“Manali trip plan kar bike se 3 din 8000 budget”\n“Jaipur jana hai kiraye ki gaadi se”"))
         freeText = UiKit.field(this, "Manali bike se 3 din, 8000 budget", query ?: "").apply { isSingleLine = false; minLines = 2 }
         body.addView(freeText)
         body.addView(UiKit.section(this, "Kaise jaoge"))
@@ -224,7 +224,7 @@ class TripActivity : Activity() {
             body.addView(b)
         }
         if (t.itinerary.isNotBlank()) {
-            val b = UiKit.box(this); b.addView(UiKit.label(this, if (t.aiUsed) "📝 Friday ka plan" else "📝 Plan (offline)")); b.addView(UiKit.text(this, t.itinerary, 14f)); body.addView(b)
+            val b = UiKit.box(this); b.addView(UiKit.label(this, if (t.aiUsed) "📝 Karen ka plan" else "📝 Plan (offline)")); b.addView(UiKit.text(this, t.itinerary, 14f)); body.addView(b)
         }
         if (mode.publicTransport) {
             body.addView(UiKit.section(this, "🎫 Tickets (live price site pe)"))
@@ -305,7 +305,7 @@ class TripActivity : Activity() {
         card.addView(UiKit.section(this, "Din-wise"))
         card.addView(UiKit.text(this, t.days.joinToString("\n") { "Din ${it.day}: ${it.title}${if (it.km > 0) " (${it.km} km)" else ""}${if (it.weather.isNotBlank()) " · ${it.weather}" else ""}" }, 14f))
         card.addView(costCard(t.cost))
-        card.addView(UiKit.helper(this, "Friday Trip Planner · © OpenStreetMap contributors · kharcha andaza"))
+        card.addView(UiKit.helper(this, "Karen Trip Planner · © OpenStreetMap contributors · kharcha andaza"))
         val w = 1080
         card.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
         val h = card.measuredHeight.coerceIn(400, 6000)

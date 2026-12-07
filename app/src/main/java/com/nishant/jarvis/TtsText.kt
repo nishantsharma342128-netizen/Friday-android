@@ -12,7 +12,7 @@ object TtsText {
         val and = if (hinglish) "aur" else "and"
         val to = if (hinglish) "se" else "to"
         var s = input
-        s = s.replace(Regex("\\bISHA\\b"), "Friday")   // v1.65.1: spoken as a name ("Isha"), never spelled out I-S-H-A
+        s = s.replace(Regex("\\bISHA\\b"), "Karen")   // v1.65.1: spoken as a name ("Isha"), never spelled out I-S-H-A
         s = s.replace(Regex("```[\\s\\S]*?```"), " ")
         s = s.replace(Regex("\\[([^\\]]*)]\\(([^)]*)\\)"), "$1")                 // [text](url) -> text
         s = s.replace(Regex("(?i)\\b(?:https?://|www\\.)\\S+"), " ")               // URLs are not spoken

@@ -70,7 +70,7 @@ object Img3D {
         private val comps = HashMap<Int, JSONObject>()
 
         private fun conn(url: String, method: String = "GET", timeoutMs: Int = 60_000) = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
-            requestMethod = method; connectTimeout = 20_000; readTimeout = timeoutMs; setRequestProperty("User-Agent", "Friday-Android/1.11")
+            requestMethod = method; connectTimeout = 20_000; readTimeout = timeoutMs; setRequestProperty("User-Agent", "Karen-Android/1.11")
             if (Prefs.hfToken.isNotBlank()) setRequestProperty("Authorization", "Bearer " + Prefs.hfToken) }
         private fun read(c: java.net.HttpURLConnection): String { val code = c.responseCode
             val s = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() } ?: ""

@@ -266,7 +266,7 @@ object RadarExplain {
         "🛰️ Neeli chamakti dot = ISS (space station), 400 km upar. Peeli dotted line uska raasta. Neeche 'agla pass' — kab tumhare upar se guzrega.",
         "🔴 Laal pulse = pichhle 24 ghante ke bhukamp (M4.5+). Bada gola = bada bhukamp.",
         "Upar ki chips: 🌦️ mausam, ✈️ live flights, 📷 live cams. 🇮🇳 India aur 📍 Mera shahar se zoom karo.",
-        "Kisi bhi cheez pe tap karo — Friday batayega 'ye kya hai'. Ya bolo: \"Friday, ye kya hai?\"")
+        "Kisi bhi cheez pe tap karo — Karen batayega 'ye kya hai'. Ya bolo: \"Karen, ye kya hai?\"")
     fun iss(p: IssPos?, pass: String?) = "🛰️ Ye ISS hai — International Space Station. ${p?.let { "Abhi ${RadarGeo.region(it.lat, it.lon)} ke upar, ${it.altKm.roundToInt()} km oonchai, ${RadarText.kmh(it.velKmh)} km/h ki speed. " } ?: ""}" +
         "Isme 7 astronaut rehte hain, aur ye har 92 minute mein dharti ka ek chakkar lagata hai." + (pass?.let { " Agla pass: $it." } ?: "")
     fun quake(q: Quake) = "🔴 Ye ek bhukamp hai — magnitude ${RadarText.mag(q.mag)}, ${RadarGeo.shortPlace(q.place)} mein, zameen se ${q.depthKm.roundToInt()} km neeche, ${RadarText.ist(q.timeMs)} ko. " +

@@ -61,7 +61,7 @@ object ChatStore {
         changed()
     }
     /** A result card (dedup by key). [line] = optional words above it. */
-    fun card(c: ChatLog.Card, who: String = "Friday", line: String = "") {
+    fun card(c: ChatLog.Card, who: String = "Karen", line: String = "") {
         synchronized(this) { items = ChatLog.upsert(items, c, System.currentTimeMillis(), who, line) }
         changed()
     }
@@ -73,20 +73,20 @@ object ChatStore {
 /** v1.24: places that make results post a card into the JARVIS chat (best effort, never throws). */
 object HomeCards {
     fun video(title: String, uriOrPath: String, project: String = "", fromMulti: Boolean = false, who: String = Persona.FRIDAY) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.VIDEO, "video:$uriOrPath", title.ifBlank { "Nayi video" }, if (fromMulti) "Edit Anything · Movies/Friday" else "Friday edit · Meri Videos",
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.VIDEO, "video:$uriOrPath", title.ifBlank { "Nayi video" }, if (fromMulti) "Edit Anything · Movies/Karen" else "Karen edit · Meri Videos",
             uriOrPath, (if (fromMulti) "multi|" else "|") + project), McuStyle.display(who), "Video ready 🎬") }
     fun scene(id: String, name: String, objects: Int) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.SCENE, "scene:$id", name.ifBlank { "3D scene" }, "$objects cheezein · bolo \"3D scene mein … badal\"", id), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.SCENE, "scene:$id", name.ifBlank { "3D scene" }, "$objects cheezein · bolo \"3D scene mein … badal\"", id), "Karen") }
     fun webApp(id: String, name: String) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.WEBAPP, "web:$id", name.ifBlank { "Web app" }, "Friday ka project · preview + code", id), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.WEBAPP, "web:$id", name.ifBlank { "Web app" }, "Karen ka project · preview + code", id), "Karen") }
     fun pack(topic: String, channel: String) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.PACK, "pack:${topic.lowercase()}", topic, "Hook, script, titles, tags, thumbnail text", topic, channel), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.PACK, "pack:${topic.lowercase()}", topic, "Hook, script, titles, tags, thumbnail text", topic, channel), "Karen") }
     fun insta(topic: String) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.INSTA, "insta:${topic.lowercase()}", topic, "Reel script, caption, hashtags, carousel", topic), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.INSTA, "insta:${topic.lowercase()}", topic, "Reel script, caption, hashtags, carousel", topic), "Karen") }
     fun trip(id: String, title: String, sub: String) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.TRIP, "trip:$id", title, sub, id), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.TRIP, "trip:$id", title, sub, id), "Karen") }
     fun help(text: String, list: List<HomeRegistry.Dest>, line: String) = safe {
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.HELP, "help:${System.currentTimeMillis()}", line, "", list.joinToString(",") { it.id }, text), "Friday") }
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.HELP, "help:${System.currentTimeMillis()}", line, "", list.joinToString(",") { it.id }, text), "Karen") }
     private inline fun safe(f: () -> Unit) { try { f() } catch (_: Throwable) {} }
 }
 
@@ -99,12 +99,12 @@ object WakeToggle {
             if (!Assistant.hasMic()) return false
             Prefs.wakeWord = true; Prefs.serviceWanted = true
             try { JarvisService.start(ctx) } catch (_: Throwable) {}
-            Assistant.addLog("SYS", "✅ \"Friday\" bolke jagana ON")
+            Assistant.addLog("SYS", "✅ \"Karen\" bolke jagana ON")
         } else {
             Prefs.serviceWanted = false
             try { JarvisService.stop(ctx) } catch (_: Throwable) {}
             Prefs.serviceWanted = false
-            Assistant.addLog("SYS", "❌ \"Friday\" bolke jagana OFF (mic button se baat karo)")
+            Assistant.addLog("SYS", "❌ \"Karen\" bolke jagana OFF (mic button se baat karo)")
         }
         return true
     }
@@ -315,7 +315,7 @@ object HomeHooks {
             is HomeCmds.Cmd.Theme -> { val (nl, line) = ThemeCmd.apply(HomeLook.look, cmd.change); HomeLook.look = nl; Assistant.addLog("SYS", "🎨 $line"); Assistant.say(line) }
             is HomeCmds.Cmd.OpenLastVideo -> {
                 val v = HomeNav.lastVideo(ctx)
-                if (v == null) Assistant.say("Abhi koi edited video nahi mili. Pehle bolo \"Friday, in videos se reel bana\".")
+                if (v == null) Assistant.say("Abhi koi edited video nahi mili. Pehle bolo \"Karen, in videos se reel bana\".")
                 else Assistant.say(HomeNav.openVideo(ctx, v.first, v.second, v.third, cmd.where))
             }
             is HomeCmds.Cmd.Change3D -> Assistant.say(HomeNav.change3D(ctx, cmd.edit))
@@ -341,7 +341,7 @@ object HomeHooks {
         HomeBus.changed()
         val line = PersonaSwitch.line(t, already, user)
         if (t.customId != null) { val ai = try { AiStore.get(t.customId) } catch (_: Throwable) { null }
-            Assistant.say(if (!already && ai != null && ai.greeting.isNotBlank()) ai.greeting + " (\"Friday wapas aao\" bolke laut sakte ho)" else line, t.name, ai?.voice) }
+            Assistant.say(if (!already && ai != null && ai.greeting.isNotBlank()) ai.greeting + " (\"Karen wapas aao\" bolke laut sakte ho)" else line, t.name, ai?.voice) }
         else Assistant.say(line)
     }
 
@@ -362,16 +362,16 @@ object RadarHooks {
             is RadarCmd.Cmd.Pass -> { val r = RadarActivity.open()
                 if (r != null) r.speakPass(true)
                 else try { ctx.startActivity(Intent(ctx, RadarActivity::class.java).putExtra(RadarActivity.EXTRA_FOCUS, "ISS").putExtra(RadarActivity.EXTRA_PASS, true).putExtra(RadarActivity.EXTRA_SPEAK, false).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch (_: Throwable) {}
-                try { Assistant.addLog("Friday", "🛰️ ISS ka agla pass nikaal raha hoon (CelesTrak TLE se)…") } catch (_: Throwable) {} }
+                try { Assistant.addLog("Karen", "🛰️ ISS ka agla pass nikaal raha hoon (CelesTrak TLE se)…") } catch (_: Throwable) {} }
             is RadarCmd.Cmd.Open -> {
                 val open = RadarActivity.open()
                 if (open != null && cmd.place != null) { open.focusPlace(cmd.place); Assistant.say(if (cmd.place == "me") "Aapka shahar dikha raha hoon 📍" else "${cmd.place.replaceFirstChar { it.uppercase() }} dikha raha hoon 🌍"); return }
                 val i = Intent(ctx, RadarActivity::class.java).putExtra(RadarActivity.EXTRA_FOCUS, cmd.focus.name).putExtra(RadarActivity.EXTRA_WEEK, cmd.week)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 cmd.place?.let { i.putExtra(RadarActivity.EXTRA_PLACE, it) }
-                try { ChatStore.card(ChatLog.Card(ChatLog.Kind.RADAR, "radar:${System.currentTimeMillis()}", "🌍 Orbital Radar", when (cmd.focus) { RadarCmd.Focus.ISS -> "ISS live track"; RadarCmd.Focus.QUAKES -> "Bhukamp M4.5+ (${if (cmd.week) "7 din" else "24 ghante"})"; else -> "Live ISS + duniya ke bhukamp" }, "radar", ""), "JARVIS") } catch (_: Throwable) {}
+                try { ChatStore.card(ChatLog.Card(ChatLog.Kind.RADAR, "radar:${System.currentTimeMillis()}", "🌍 Orbital Radar", when (cmd.focus) { RadarCmd.Focus.ISS -> "ISS live track"; RadarCmd.Focus.QUAKES -> "Bhukamp M4.5+ (${if (cmd.week) "7 din" else "24 ghante"})"; else -> "Live ISS + duniya ke bhukamp" }, "radar", ""), "Karen") } catch (_: Throwable) {}
                 try { ctx.startActivity(i) } catch (_: Throwable) {}
-                try { Assistant.addLog("Friday", "🌍 Radar khol raha hoon, live data la raha hoon…") } catch (_: Throwable) {}
+                try { Assistant.addLog("Karen", "🌍 Radar khol raha hoon, live data la raha hoon…") } catch (_: Throwable) {}
             }
         }
     }
@@ -380,7 +380,7 @@ object RadarHooks {
 /** v1.26 🤖 EDITH Designer commands → design + chat card (🧊 3D · 🔌 Wiring · 💻 Code · 🧾 Parts · 📦 STL). */
 object DesignHooks {
     private fun open(ctx: Context, tab: String) { try { ctx.startActivity(Intent(ctx, DesignActivity::class.java).putExtra(DesignActivity.EXTRA_TAB, tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch (_: Throwable) {} }
-    private fun card(d: Design) { try { ChatStore.card(ChatLog.Card(ChatLog.Kind.DESIGN, "design:${System.currentTimeMillis()}", "${d.emoji} ${d.title}", DesignText.sub(d), DesignStore.encode(d), ""), "Friday") } catch (_: Throwable) {} }
+    private fun card(d: Design) { try { ChatStore.card(ChatLog.Card(ChatLog.Kind.DESIGN, "design:${System.currentTimeMillis()}", "${d.emoji} ${d.title}", DesignText.sub(d), DesignStore.encode(d), ""), "Karen") } catch (_: Throwable) {} }
     /** v1.29: any idea → template / recipe / AI spec / parts → nearest (honest). Network → background. */
     fun createIdea(ctx: Context, idea: String) {
         Assistant.thinking(true)
@@ -388,10 +388,10 @@ object DesignHooks {
             val r = try { DesignAi.create(idea) } catch (e: Throwable) { null }
             Assistant.main.post {
                 Assistant.thinking(false)
-                if (r == null) { Assistant.say("Design nahi ban paya, dobara bolo.", "Friday", null); return@post }
+                if (r == null) { Assistant.say("Design nahi ban paya, dobara bolo.", "Karen", null); return@post }
                 DesignStore.save(ctx, r.design); card(r.design)
                 val line = DesignText.say(r.design) + (if (r.design.template == "ai") " (${r.how})" else if (r.how.startsWith("sabse paas")) " Dhyan do: \"$idea\" ka exact design nahi bana — ${r.how}." else "")
-                Assistant.say(line, "Friday", null)
+                Assistant.say(line, "Karen", null)
                 DesignActivity.open()?.refresh(r.design) ?: open(ctx, "3d")
             }
         }
@@ -401,22 +401,22 @@ object DesignHooks {
             is DesignCmd.Cmd.Create -> {
                 val d = DesignTemplates.build(cmd.template, cmd.board)
                 DesignStore.save(ctx, d); card(d)
-                Assistant.say(DesignText.say(d), "Friday", null)
+                Assistant.say(DesignText.say(d), "Karen", null)
                 DesignActivity.open()?.refresh(d) ?: open(ctx, "3d")
             }
             is DesignCmd.Cmd.Modify -> {
-                val cur = DesignStore.current(ctx) ?: run { Assistant.say("Pehle bolo kya banana hai, jaise \"Friday, robotic arm design kar\".", "Friday", null); return }
+                val cur = DesignStore.current(ctx) ?: run { Assistant.say("Pehle bolo kya banana hai, jaise \"Karen, robotic arm design kar\".", "Karen", null); return }
                 val r = DesignMods.apply(cur, cmd.text) ?: DesignAi.edit(cur, cmd.text)   // v1.29: any library part on any design
-                if (r == null) { Assistant.say(if (cur.template == "drone") "Drone ready FC + Betaflight wala build plan hai — isme parts jodna/hatana nahi hota. Koi aur gadget bolo." else "Kaunsa part? Jaise: \"isme buzzer jod\", \"ultrasonic hata\", \"2 LED laga\", \"OLED jod\".", "Friday", null); return }
+                if (r == null) { Assistant.say(if (cur.template == "drone") "Drone ready FC + Betaflight wala build plan hai — isme parts jodna/hatana nahi hota. Koi aur gadget bolo." else "Kaunsa part? Jaise: \"isme buzzer jod\", \"ultrasonic hata\", \"2 LED laga\", \"OLED jod\".", "Karen", null); return }
                 DesignStore.save(ctx, r.first); if (r.first != cur) card(r.first)
-                Assistant.say(r.second, "Friday", null)
+                Assistant.say(r.second, "Karen", null)
                 DesignActivity.open()?.refresh(r.first) ?: open(ctx, "3d")
             }
             is DesignCmd.Cmd.Show -> {
-                if (DesignStore.current(ctx) == null && cmd.tab != "3d" && cmd.tab != "pick") { Assistant.say("Pehle bolo kya banana hai, jaise \"Friday, robot car design kar\".", "Friday", null); return }
+                if (DesignStore.current(ctx) == null && cmd.tab != "3d" && cmd.tab != "pick") { Assistant.say("Pehle bolo kya banana hai, jaise \"Karen, robot car design kar\".", "Karen", null); return }
                 val a = DesignActivity.open()
                 if (a != null) a.show(cmd.tab) else open(ctx, cmd.tab)
-                Assistant.say(when (cmd.tab) { "wiring" -> "Wiring diagram khol diya 🔌"; "code" -> "Ye raha code. Copy ya share kar sakte ho 💻"; "parts" -> "Parts list aur approx daam 🧾"; "stl" -> "STL file Download/Friday mein save kar rahi hoon 📦"; "guide" -> "Step by step guide 📖"; "assemble" -> "Assemble karke dikha rahi hoon 🔧"; "pick" -> "Saare designs screen pe hain — tap karo ya apna idea likho 🗂️"; else -> "Friday Designer khol diya 🤖" }, "ISHA", null)
+                Assistant.say(when (cmd.tab) { "wiring" -> "Wiring diagram khol diya 🔌"; "code" -> "Ye raha code. Copy ya share kar sakte ho 💻"; "parts" -> "Parts list aur approx daam 🧾"; "stl" -> "STL file Download/Karen mein save kar rahi hoon 📦"; "guide" -> "Step by step guide 📖"; "assemble" -> "Assemble karke dikha rahi hoon 🔧"; "pick" -> "Saare designs screen pe hain — tap karo ya apna idea likho 🗂️"; else -> "Karen Designer khol diya 🤖" }, "Karen", null)
             }
         }
     }

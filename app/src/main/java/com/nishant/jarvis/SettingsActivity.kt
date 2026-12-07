@@ -202,7 +202,7 @@ class SettingsActivity : Activity() {
             val opts = listOf(0, 720, 1080)
             AlertDialog.Builder(this).setTitle(r.title).setItems(opts.map { exportLabel(it) }.toTypedArray()) { _, k -> Prefs.exportHeight = opts[k]; recreate() }.show() }
         "edith_model" -> UiKit.valueRow(this, r.emoji, r.title, r.help + "\n" + r.tech + ": " + Prefs.edithModel, if (Prefs.edithModel == "auto") "Auto" else "Badla") {
-            AlertDialog.Builder(this).setTitle("Friday ka dimaag").setItems(EdithGen.CHOICES.map { it.second }.toTypedArray()) { _, k -> Prefs.edithModel = EdithGen.CHOICES[k].first; recreate() }.show() }
+            AlertDialog.Builder(this).setTitle("Karen ka dimaag").setItems(EdithGen.CHOICES.map { it.second }.toTypedArray()) { _, k -> Prefs.edithModel = EdithGen.CHOICES[k].first; recreate() }.show() }
         "auto_route" -> UiKit.toggleRow(this, r.emoji, r.title, r.help, Prefs.autoRoute) { Prefs.autoRoute = it }
         "speech_lang" -> UiKit.valueRow(this, r.emoji, r.title, r.help, when (Prefs.replyStyle) { "hindi" -> "हिंदी"; "english" -> "English"; else -> "Hinglish" }) {
             val o = listOf("hinglish" to "Hinglish (Roman)", "hindi" to "Hindi (देवनागरी)", "english" to "English")
@@ -317,7 +317,7 @@ class SettingsActivity : Activity() {
         }
         wrap.addView(row)
         // v1.63: each AI's Gemini voice is picked in ONE place (Awaaz chuno, below — 30 Gemini voices with ▶ samples)
-        wrap.addView(UiKit.helper(this, "Har AI ki Gemini awaaz badlo: neeche \"Awaaz chuno\" › Friday › ✨ Gemini awaazein (30, ▶ sample)."))
+        wrap.addView(UiKit.helper(this, "Har AI ki Gemini awaaz badlo: neeche \"Awaaz chuno\" › Karen › ✨ Gemini awaazein (30, ▶ sample)."))
         wrap.addView(UiKit.ghost(this, "🧹 Voice cache saaf karo") {
             val n = GeminiVoice.clearCache(this); status.text = GeminiVoice.status(this)
             toast("Voice cache saaf ✓ (${GeminiVoiceCore.mb(n)} khaali)") }.apply { tag = "gemini_cache_clear" })
@@ -335,7 +335,7 @@ class SettingsActivity : Activity() {
         voiceList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         fun tabsRender() {
             tabs.removeAllViews()
-            for ((p, label) in listOf(Persona.JARVIS to "Friday")) {
+            for ((p, label) in listOf(Persona.JARVIS to "Karen")) {
                 val sel = voiceFor == p; val col = personaColor(p)
                 tabs.addView(UiKit.text(this, label, 15f, if (sel) Color.BLACK else col, bold = true).apply {
                     gravity = Gravity.CENTER; minHeight = dp(48); background = UiKit.bg(context, if (sel) col else UiKit.SURFACE, 24, col, 1.5f)
@@ -440,7 +440,7 @@ class SettingsActivity : Activity() {
         // v0.7.0: ONE Friday personality, in one place. The look / swabhaav is set for all of Friday's modes together.
         run {
             val p = Persona.JARVIS
-            val name = "Friday"
+            val name = "Karen"
             val col = personaColor(p)
             wrap.addView(UiKit.text(this, name, 15f, col, bold = true).apply { setPadding(dp(4), dp(10), 0, dp(4)) })
             val opts = if (look) CharacterStore.LOOKS else CharacterStore.TONES
@@ -565,13 +565,13 @@ class SettingsActivity : Activity() {
 
     private fun openAssistantSettings() {
         for (a in listOf(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS, Settings.ACTION_VOICE_INPUT_SETTINGS, Settings.ACTION_SETTINGS)) {
-            try { startActivity(Intent(a)); toast("\"Digital assistant app\" → Friday chuno"); return } catch (_: Exception) {}
+            try { startActivity(Intent(a)); toast("\"Digital assistant app\" → Karen chuno"); return } catch (_: Exception) {}
         }
     }
 
     private fun pinShortcut() {
         val sm = getSystemService(ShortcutManager::class.java)
-        if (sm == null || !sm.isRequestPinShortcutSupported) { toast("Launcher shortcut support nahi karta. App icon long-press karo → \"Talk to Friday\"."); return }
+        if (sm == null || !sm.isRequestPinShortcutSupported) { toast("Launcher shortcut support nahi karta. App icon long-press karo → \"Talk to Karen\"."); return }
         val info = ShortcutInfo.Builder(this, "listen_pin")
             .setShortLabel(getString(R.string.shortcut_listen_short))
             .setLongLabel(getString(R.string.shortcut_listen_long))
@@ -584,10 +584,10 @@ class SettingsActivity : Activity() {
     private fun addTile() {
         if (Build.VERSION.SDK_INT >= 33) {
             val sbm = getSystemService(StatusBarManager::class.java)
-            sbm?.requestAddTileService(ComponentName(this, JarvisTileService::class.java), "Friday",
+            sbm?.requestAddTileService(ComponentName(this, JarvisTileService::class.java), "Karen",
                 Icon.createWithResource(this, R.drawable.ic_stat_jarvis), mainExecutor) { }
         } else {
-            toast("Notification panel neeche kheencho → ✏️ edit → Friday tile add karo")
+            toast("Notification panel neeche kheencho → ✏️ edit → Karen tile add karo")
         }
     }
 }

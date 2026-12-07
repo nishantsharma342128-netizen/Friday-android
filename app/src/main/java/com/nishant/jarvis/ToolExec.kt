@@ -14,7 +14,7 @@ object ToolExec {
     @Volatile var lastUrl: String? = null
     @Volatile var lastUrlAt = 0L
     fun recentUrl(now: Long = System.currentTimeMillis()) = lastUrl?.takeIf { now - lastUrlAt < 30 * 60_000L }
-    private fun who() = try { Persona.name } catch (_: Throwable) { "Friday" }
+    private fun who() = try { Persona.name } catch (_: Throwable) { "Karen" }
     private fun show(text: String, spoken: String) { Assistant.addLog(who(), text); Assistant.say(spoken, log = false) }
 
     /** Assistant.handleText hook (before the home registry). True = handled. */
@@ -48,7 +48,7 @@ object ToolExec {
             "trip" -> Actions.execute(Cmd.Trip(call.arg("query").ifBlank { call.text }), call.text)
             "phone_command", "music", "scene3d", "image", "radar" -> legacy(ctx, call.arg("query").ifBlank { call.arg("name") }.ifBlank { call.text })
             "open_screen" -> legacy(ctx, call.arg("name") + " khol")
-            "wake_test" -> { ctx.startActivity(Intent(ctx, WakeTestActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Assistant.say("Wake test khol raha hoon. \"Friday\" bolke dekho, har baar dikhega kyun jaga.") }
+            "wake_test" -> { ctx.startActivity(Intent(ctx, WakeTestActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); Assistant.say("Wake test khol raha hoon. \"Karen\" bolke dekho, har baar dikhega kyun jaga.") }
             "video_pack" -> {
                 val topic = call.arg("topic")
                 ctx.startActivity(Intent(ctx, VideoPackActivity::class.java).putExtra("topic", topic).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -69,7 +69,7 @@ object ToolExec {
             "pdf_chat" -> pdfChat(ctx, call)
             "code_studio" -> codeStudio(ctx, call)
             "site_publish" -> publish(ctx)
-            "browser" -> { open(ctx, Intent(ctx, BrowserActivity::class.java).apply { call.arg("url").takeIf { it.isNotBlank() }?.let { putExtra(BrowserActivity.EXTRA_URL, it) } }); Assistant.say("Friday Browser khol raha hoon. Bolo kya dhoondhna hai.") }
+            "browser" -> { open(ctx, Intent(ctx, BrowserActivity::class.java).apply { call.arg("url").takeIf { it.isNotBlank() }?.let { putExtra(BrowserActivity.EXTRA_URL, it) } }); Assistant.say("Karen Browser khol raha hoon. Bolo kya dhoondhna hai.") }
             "browser_agent" -> { val t = call.arg("task").ifBlank { call.text }
                 open(ctx, Intent(ctx, BrowserActivity::class.java).putExtra(BrowserActivity.EXTRA_TASK, t))
                 val g = BrowserAgent.parseGoal(t); Assistant.say(if (BrowserAgent.isSearchTask(g)) "${g.site!!.label} pe ${g.query} dhoondh raha hoon" + (g.max?.let { ", $it rupaye ke andar" } ?: "") + ". Har step screen pe dikhega." else "Browser mein kar raha hoon, har step dikhega. Kharidne se pehle aapse puchunga.") }
@@ -123,9 +123,9 @@ object ToolExec {
         val edith = try { EdithStore.all(ctx).firstOrNull { it.files.isNotEmpty() } } catch (_: Exception) { null }
         val pick: Triple<String, Map<String, String>, String>? = listOfNotNull(code?.let { Triple(it.name, it.files, "code:" + it.id) to it.updated }, edith?.let { Triple(it.name, it.files, "edith:" + it.id) to it.updated })
             .maxByOrNull { it.second }?.first
-        if (pick == null) { Assistant.say("Abhi koi website project nahi hai. Pehle Friday se website banwao, phir publish bolo."); return }
+        if (pick == null) { Assistant.say("Abhi koi website project nahi hai. Pehle Karen se website banwao, phir publish bolo."); return }
         SitePublish.canPublish(pick.second)?.let { Assistant.say(it); return }
-        Assistant.addLog(McuStyle.display(Persona.EDITH), "🚀 \"${pick.first}\" publish kar rahi hoon — Friday Browser mein Netlify Drop khulega aur link aa jayega.")
+        Assistant.addLog(McuStyle.display(Persona.EDITH), "🚀 \"${pick.first}\" publish kar rahi hoon — Karen Browser mein Netlify Drop khulega aur link aa jayega.")
         Assistant.say("${pick.first} publish kar rahi hoon. Pehli baar Netlify pe free login karoge to link hamesha live rahega.", log = false)
         SitePublish.start(ctx, pick.first, pick.second, pick.third)
     }
@@ -141,15 +141,15 @@ object ToolExec {
             .putExtra("useRecent", recent != null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}; extra }
         if (at == null || at < now + 30_000L) { val l = open("Time samajh nahi aaya — screen pe time chuno (jaise \"kal 6 baje\")."); show("📤 $l", l); return }
         if (recent == null) {
-            val l = open("Kaunsi video? Friday ki koi taaza edit nahi mili. Screen pe video chuno — time (${PostTime.label(at, now)}) aur ${PostPlatform.of(plat).joinToString(" + ") { PostPlatform.label(it) }} maine bhar diya.")
+            val l = open("Kaunsi video? Karen ki koi taaza edit nahi mili. Screen pe video chuno — time (${PostTime.label(at, now)}) aur ${PostPlatform.of(plat).joinToString(" + ") { PostPlatform.label(it) }} maine bhar diya.")
             show("📤 $l", l); return
         }
         bg(null) {
             val f = PostScheduler.importFile(ctx, recent)
             val meta = PostAi.meta(recent.name, "", AutoPilot.config(ctx).hashtags, PostPlatform.of(plat))
-            val item = PostScheduler.add(ctx, PostItem(PostScheduler.newId(), f.absolutePath, meta.title, meta.captionFull, "", PostPlatform.of(plat), at, emptyMap(), "voice", "", now, "Friday edit ${PostTime.label(recent.lastModified(), now)}"))
+            val item = PostScheduler.add(ctx, PostItem(PostScheduler.newId(), f.absolutePath, meta.title, meta.captionFull, "", PostPlatform.of(plat), at, emptyMap(), "voice", "", now, "Karen edit ${PostTime.label(recent.lastModified(), now)}"))
             val where = item.platforms.joinToString(" + ") { PostPlatform.label(it) }
-            show("📤 Queue ho gaya: Friday ki aakhri edit → $where, ${PostTime.label(at, now)}.\nTitle: ${item.title}\n(Badalna/hatana ho to \"post queue dikha\")",
+            show("📤 Queue ho gaya: Karen ki aakhri edit → $where, ${PostTime.label(at, now)}.\nTitle: ${item.title}\n(Badalna/hatana ho to \"post queue dikha\")",
                 "Ho gaya Boss, ${PostTime.spoken(at, now)} $where pe post karungi. Caption badalna ho to queue screen kholo.")
         }
     }
@@ -158,7 +158,7 @@ object ToolExec {
         val t = HomeText.norm(call.text)
         val approve = when { Regex("\\b(?:pehle mujhe dikha|mujhe dikha|puch ke|pooch ke|approve|mere ok|mera ok)\\b").containsMatchIn(t) -> true; Regex("\\b(?:seedha|sidha|bina puche|direct)\\b").containsMatchIn(t) -> false; else -> null }
         val c = try { AutoPilot.configure(ctx, call.arg("url").ifBlank { call.text }, call.arg("when").ifBlank { call.text }, ToolRouter.platformOf(t), approve) } catch (e: Exception) { show("🤖 ${e.message}", e.message ?: ""); return }
-        val line = "🤖 Friday Auto-Pilot ON: roz ${c.timeLabel} → ${c.platforms.joinToString(" + ") { PostPlatform.label(it) }}" + (if (c.approve) " (pehle tujhe dikhaungi, tere 👍 pe post)" else " (seedha post)") + ". Folder check kar rahi hoon…"
+        val line = "🤖 Karen Auto-Pilot ON: roz ${c.timeLabel} → ${c.platforms.joinToString(" + ") { PostPlatform.label(it) }}" + (if (c.approve) " (pehle tujhe dikhaungi, tere 👍 pe post)" else " (seedha post)") + ". Folder check kar rahi hoon…"
         show(line, "Auto-Pilot on, roz ${c.timeLabel} pe. Folder check kar rahi hoon.")
         try { ctx.startActivity(Intent(ctx, AutoPilotActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
         bg(null) {
@@ -209,7 +209,7 @@ object ToolExec {
             if (call.tool == "link_reference") {
                 val notes = LinkTools.styleNotes(m.yt, m.segs, m.page)
                 RefStore.save(ctx, notes, LinkTools.cutStrengthFor(notes), m.title)
-                show("🎬 Reference save ho gaya (Friday ke agle edit pe lagega):\n$notes", "Reference save kar liya. Ab bolo, Friday meri video edit kar, isi style mein karungi.")
+                show("🎬 Reference save ho gaya (Karen ke agle edit pe lagega):\n$notes", "Reference save kar liya. Ab bolo, Karen meri video edit kar, isi style mein karungi.")
                 if (Prefs.apiKey.isBlank()) return@bg
             }
             if (call.tool == "link_caption" && Prefs.apiKey.isBlank()) { show("Title: ${m.title}\n${m.body.take(900)}", "Details screen pe hain."); return@bg }

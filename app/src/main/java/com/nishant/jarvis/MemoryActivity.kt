@@ -26,8 +26,8 @@ class MemoryActivity : Activity() {
         Prefs.init(this); BrainEngine.init(this)
         val (root, c, foot) = UiKit.screen(this)
         c.addView(UiKit.appBar(this, "🧠 Memory", { finish() }))
-        c.addView(UiKit.secondary(this, "🙋 Jo Friday ne mere baare mein seekha →") { startActivity(android.content.Intent(this, ProfileActivity::class.java)) }.apply { layoutParams = UiKit.lp(this@MemoryActivity, 6) })   // v1.33 Yaadein & profile
-        c.addView(UiKit.helper(this, "Teeno AI ye baatein yaad rakhte hain aur jawab dete waqt dhyan mein rakhte hain. Sab sirf tumhare phone mein save hai. Friday khud bhi zaroori baatein yaad rakhta hai (naam, number, pasand, birthday) — yahin dikhti hain, ✕ se hata sakte ho. OTP, password, card aur bank ki baatein kabhi save nahi hoti."))
+        c.addView(UiKit.secondary(this, "🙋 Jo Karen ne mere baare mein seekha →") { startActivity(android.content.Intent(this, ProfileActivity::class.java)) }.apply { layoutParams = UiKit.lp(this@MemoryActivity, 6) })   // v1.33 Yaadein & profile
+        c.addView(UiKit.helper(this, "Teeno AI ye baatein yaad rakhte hain aur jawab dete waqt dhyan mein rakhte hain. Sab sirf tumhare phone mein save hai. Karen khud bhi zaroori baatein yaad rakhta hai (naam, number, pasand, birthday) — yahin dikhti hain, ✕ se hata sakte ho. OTP, password, card aur bank ki baatein kabhi save nahi hoti."))
         c.addView(UiKit.toggleRow(this, "🧠", "AI ko ye yaad rakhne do", "OFF karoge to yaadein save rahengi, par AI ko nahi bheji jayengi", Prefs.memoryOn) { Prefs.memoryOn = it })
         countLabel = UiKit.section(this, "")
         c.addView(countLabel)
@@ -74,7 +74,7 @@ class MemoryActivity : Activity() {
             list.addView(row)
         }
         ctxBox.removeAllViews()
-        for ((p, label) in listOf(Persona.JARVIS to "Friday")) {
+        for ((p, label) in listOf(Persona.JARVIS to "Karen")) {
             val n = BrainEngine.convo.count(p); val sum = BrainEngine.convo.summary(p).lines().count { it.isNotBlank() }
             ctxBox.addView(UiKit.valueRow(this, if (p == Persona.FRIDAY) "🧡" else if (p == Persona.EDITH) "💜" else "💙", label,
                 if (n == 0) "Koi baat nahi" else "$n baatein yaad" + (if (sum > 0) " + $sum purani summary mein" else ""), if (n > 0) "Saaf karo" else "") { if (n > 0) { BrainEngine.convo.clear(p); toast("$label ka context saaf"); render() } })

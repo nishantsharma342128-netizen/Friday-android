@@ -103,7 +103,7 @@ object VoiceFlow {
     }
 
     /** What JARVIS says to the bare name / a greeting (then it keeps listening). */
-    fun nameReply(kind: NameKind, hour: Int, persona: String = "Friday"): String = when (kind) {
+    fun nameReply(kind: NameKind, hour: Int, persona: String = "Karen"): String = when (kind) {
         NameKind.GREETING -> (when (hour) { in 4..11 -> "Good morning sir!"; in 12..16 -> "Hello sir!"; in 17..21 -> "Good evening sir!"; else -> "Hello sir!" }) + " Boliye, kya karna hai?"
         else -> "Haan sir, boliye."
     }

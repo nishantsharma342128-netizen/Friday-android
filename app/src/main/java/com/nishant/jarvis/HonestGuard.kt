@@ -17,7 +17,7 @@ object HonestGuard {
         "Kabhi bhi 'ho gaya', 'bhej diya', 'kar diya', 'laga diya', 'khol diya', 'done' mat bolo jab tak tool ka result success na aaye. " +
         "Agar kaam nahi hua ya tum nahi kar sakte to seedha asli wajah batao aur sahi voice command batao (jaise 'Rahul ko WhatsApp pe hi bhejo', 'YouTube kholo', 'mummy ko call karo')."
 
-    private val ADDRESS = Regex("^(\\s*(?:hey |hi |ok |okay |oye |arre |suno |hello )?(?:edith|jarvis|friday))\\s*[,:;!.।?]+\\s*", RegexOption.IGNORE_CASE)
+    private val ADDRESS = Regex("^(\\s*(?:hey |hi |ok |okay |oye |arre |suno |hello )?(?:karen|edith))\\s*[,:;!.।?]+\\s*", RegexOption.IGNORE_CASE)
 
     /** "edith, call mummy" → "edith call mummy"; "hey edith: x" → "hey edith x". Anything else unchanged. */
     fun stripAddress(t: String): String {

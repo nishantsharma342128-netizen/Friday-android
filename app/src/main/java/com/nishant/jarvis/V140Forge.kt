@@ -268,7 +268,7 @@ dependencies {
     </style>
 """ else ""
         m["app/src/main/res/values/forge_app.xml"] = """<?xml version="1.0" encoding="utf-8"?>
-<!-- JARVIS keeps this file: app name and accent colour (themes: res/values/kit_theme.xml, the JARVIS Design Kit). -->
+<!-- Karen keeps this file: app name and accent colour (themes: res/values/kit_theme.xml, the Karen Design Kit). -->
 <resources>
     <string name="app_name">${xmlEsc(appName)}</string>
     <color name="forge_accent">$accent</color>
@@ -458,7 +458,7 @@ $composeTheme</resources>
         }
         files["app/build.gradle"]?.let { g ->
             if (!g.contains("namespace '$pkg'")) out.add(Issue("app/build.gradle", "namespace $pkg nahi"))
-            if (stack != AppStack.COMPOSE && Regex("(?m)^\\s*(implementation|api|compileOnly|kapt|annotationProcessor)\\s").containsMatchIn(g)) out.add(Issue("app/build.gradle", "dependency mili — Friday ke apps bina library", error = false))
+            if (stack != AppStack.COMPOSE && Regex("(?m)^\\s*(implementation|api|compileOnly|kapt|annotationProcessor)\\s").containsMatchIn(g)) out.add(Issue("app/build.gradle", "dependency mili — Karen ke apps bina library", error = false))
         }
         for (k in files.keys) if (cleanFull(k) == null) out.add(Issue(k, "unsafe path"))
         return out.distinctBy { it.toString() }
@@ -625,7 +625,7 @@ $composeTheme</resources>
 
     // ------------------------------------------------------------------ prompts
     fun system(pkg: String, appName: String): String = """
-You are Friday, an expert Android developer inside Nishant's JARVIS app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
+You are Karen, an expert Android developer inside Nishant's Karen app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
 You write a COMPLETE native Android app that he builds on his phone in the CodeAssist IDE (Eclipse ecj compiler + aapt2 + D8, no Gradle, NO internet for libraries).
 
 HARD RULES (the app must compile first time):
@@ -633,8 +633,8 @@ HARD RULES (the app must compile first time):
 - Only android.*, java.*, javax.* and org.json.*. NO AndroidX / AppCompat / Material / ConstraintLayout / RecyclerView / Glide / any library. Screens extend android.app.Activity. Lists: ListView/GridView + BaseAdapter or ArrayAdapter. Layouts: LinearLayout, FrameLayout, RelativeLayout, ScrollView, plain widgets (Button, TextView, EditText, ImageView, CheckBox, Switch, SeekBar, ProgressBar, Spinner, ListView, GridView, VideoView, WebView).
 - Package is exactly: $pkg  (every Java file starts with "package $pkg;"). Do NOT import any R class (R is in the same package).
 - minSdk 23: ask dangerous permissions at runtime with checkSelfPermission/requestPermissions; list every permission the app needs on the <<<PERMS>>> line.
-- MainActivity is the launcher. More screens = more Activities (JARVIS registers every Activity in the manifest herself). Do NOT write AndroidManifest.xml or any gradle file.
-- Already provided (do not redefine): string app_name ("$appName"), colors forge_accent and forge_on_accent, drawable ic_launcher, and the JARVIS DESIGN KIT (themes AppTheme/AppTheme.Dark, kit styles/colours/drawables, UiKit.java) — see the kit rules below.
+- MainActivity is the launcher. More screens = more Activities (Karen registers every Activity in the manifest herself). Do NOT write AndroidManifest.xml or any gradle file.
+- Already provided (do not redefine): string app_name ("$appName"), colors forge_accent and forge_on_accent, drawable ic_launcher, and the Karen DESIGN KIT (themes AppTheme/AppTheme.Dark, kit styles/colours/drawables, UiKit.java) — see the kit rules below.
 - Dark mode: in every Activity call UiKit.theme(this) BEFORE super.onCreate (it follows the phone, or the saved "dark" choice in getSharedPreferences("app", MODE_PRIVATE)); give a 🌙 HeaderAction button that calls UiKit.toggleDark(this). In layouts use the kit colours (?attr/kitBg, ?attr/kitOnSurface, ?attr/kitMuted, ?attr/kitPrimary …).
 - Every R.id.x you use must exist as @+id/x in a layout; every R.layout / R.string / R.color / R.drawable / @string / @color must exist in files you write. Resource file names: lowercase a-z 0-9 _.
 - Root layouts: android:fitsSystemWindows="true" and style="@style/Kit.Screen". Text in the UI: short Hinglish. Save data with SharedPreferences (+ org.json for lists). Timers with Handler/CountDownTimer. Network only if asked (INTERNET permission, HttpURLConnection on a background Thread, runOnUiThread for UI).
@@ -705,7 +705,7 @@ PERMISSIONS: <none or e.g. RECORD_AUDIO, CAMERA>
         for ((k, v) in p.files.entries.sortedBy { (if (it.key.endsWith(".java") || it.key.endsWith(".kt")) "0" else "1") + it.key }) {
             val s = shortPath(k) ?: continue
             if (s == "res/values/forge_app.xml" || s == "res/drawable/ic_launcher.xml") continue
-            if (DesignKit.isKitPath(k)) { append("<<<FILE $s>>> (Friday Design Kit — exists, use it, never resend)\n"); continue }
+            if (DesignKit.isKitPath(k)) { append("<<<FILE $s>>> (Karen Design Kit — exists, use it, never resend)\n"); continue }
             if (length + v.length > budget) { append("<<<FILE $s>>> (too long to show, keep it)\n"); continue }
             append("<<<FILE ").append(s).append(">>>\n").append(v.trimEnd()).append("\n<<<END>>>\n")
         }
@@ -726,7 +726,7 @@ PERMISSIONS: <none or e.g. RECORD_AUDIO, CAMERA>
         append("\nFix every error with the smallest change (PATCH preferred). Keep the rules (${Stacks.ruleLine(p.stack)}). Repeat the full <<<PERMS>>> line.")
     }
 
-    fun repairPrompt(issues: List<Issue>): String = "Your files have problems Friday found before building:\n" +
+    fun repairPrompt(issues: List<Issue>): String = "Your files have problems Karen found before building:\n" +
         issues.take(20).joinToString("\n") { "- " + it.path.removePrefix("app/src/main/") + ": " + it.msg } +
         "\nSend corrected files (full FILE or PATCH) for exactly these problems. Keep everything else."
 
@@ -792,15 +792,15 @@ PERMISSIONS: <none or e.g. RECORD_AUDIO, CAMERA>
     fun pathFor(p: Project, file: String?): String? = if (file == null) null else p.files.keys.firstOrNull { it.endsWith("/$file") || it == file }
 
     // ------------------------------------------------------------------ export / zip
-    fun marker(p: Project): String = JSONObject().put("jarvis_project", p.id).put("name", p.name).put("package", p.pkg).put("made_by", "Friday (Friday)").put("updated", p.updated).toString(1)
+    fun marker(p: Project): String = JSONObject().put("jarvis_project", p.id).put("name", p.name).put("package", p.pkg).put("made_by", "Karen").put("updated", p.updated).toString(1)
 
     fun readme(p: Project): String = """# ${p.name}
-Made by JARVIS inside JARVIS. Package: ${p.pkg}
+Made by Karen inside Karen. Package: ${p.pkg}
 
 Build on the phone with CodeAssist:
-1. CodeAssist mein project khulega (JARVIS khud bhejta hai). Nahi khula? CodeAssist → Import → "Documents/JARVIS_Apps/${p.folder}.caproj" (ya ${p.folder}.zip).
+1. CodeAssist mein project khulega (Karen khud bhejta hai). Nahi khula? CodeAssist → Import → "Documents/JARVIS_Apps/${p.folder}.caproj" (ya ${p.folder}.zip).
 2. Upar ▶ Run dabao → APK banega aur install hoga.
-3. Error aaye? Error copy karke JARVIS ko bolo "error theek karo" (ya error text JARVIS ko share karo).
+3. Error aaye? Error copy karke Karen ko bolo "error theek karo" (ya error text Karen ko share karo).
 
 ${Stacks.readmeLine(p.stack)}
 """
@@ -865,10 +865,10 @@ ${Stacks.readmeLine(p.stack)}
         val folder = p?.folder ?: "<AppName>"
         return if (!installed) listOf("Play Store se CodeAssist install karo (free) — niche button", "Wapas aao aur \"CodeAssist mein bhejo\" dabao")
         else listOfNotNull(
-            "Friday ne $folder.caproj bheja → CodeAssist khulega → \"Import\" dabao (pehli baar \"Open with CodeAssist\" chuno)",
+            "Karen ne $folder.caproj bheja → CodeAssist khulega → \"Import\" dabao (pehli baar \"Open with CodeAssist\" chuno)",
             "Upar ▶ Run dabao → APK banega aur install hoga",
-            "Error aaye → error copy karo, Friday ko bolo \"error theek karo\" (ya error Friday ko share karo)",
-            if (linked) "Fix seedha CodeAssist ke project mein likha jayega — bas phir ▶ Run" else "Fix ke baad Friday naya .caproj deta hai → dobara Import → ▶ Run (folder link optional hai, Android 11+ pe shayad na chale)",
+            "Error aaye → error copy karo, Karen ko bolo \"error theek karo\" (ya error Karen ko share karo)",
+            if (linked) "Fix seedha CodeAssist ke project mein likha jayega — bas phir ▶ Run" else "Fix ke baad Karen naya .caproj deta hai → dobara Import → ▶ Run (folder link optional hai, Android 11+ pe shayad na chale)",
             "Na khule to: CodeAssist → Import → Documents/JARVIS_Apps/$folder.caproj chuno → Import")
     }
 }

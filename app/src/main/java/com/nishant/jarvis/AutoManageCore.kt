@@ -511,7 +511,7 @@ object AutoManageCore {
             requestMethod = "GET"
             connectTimeout = 10_000
             readTimeout = 12_000
-            setRequestProperty("User-Agent", "FRIDAY-AutoManage/0.9.5")
+            setRequestProperty("User-Agent", "Karen-AutoManage/0.9.5")
             headers.forEach { (k, v) -> setRequestProperty(k, v) }
         }
         val code = conn.responseCode
@@ -812,7 +812,7 @@ object AutoManageCore {
                 setRequestProperty("Authorization", "Bearer $token")
                 setRequestProperty("Accept", "application/vnd.github+json")
                 setRequestProperty("Content-Type", "application/json")
-                setRequestProperty("User-Agent", "FRIDAY-AutoManage/0.9.5")
+                setRequestProperty("User-Agent", "Karen-AutoManage/0.9.5")
             }
             conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
             val code = conn.responseCode
@@ -835,7 +835,7 @@ object AutoManageCore {
     // ------------------------------------------------------------------ AI Analysis Prompt & Parser
     fun buildAnalysisPrompt(sourceDigest: String, snapshot: MonitorSnapshot?, manualNotes: List<ReviewItem>): Pair<String, String> {
         val sys = """
-            You are FRIDAY's Autonomous App & Website Manager for Nishant's Android app AutoCut Studio (com.nishant.bolcut).
+            You are Karen's Autonomous App & Website Manager for Nishant's Android app AutoCut Studio (com.nishant.bolcut).
             Analyze the provided source code digest, live metrics, and user reviews/feedback.
             Return ONLY valid JSON with this exact schema (no markdown fences):
             {

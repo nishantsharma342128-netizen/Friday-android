@@ -153,7 +153,7 @@ object AutoPilot {
             download(next, raw) { p -> if (p % 5 == 0) setStatus(ctx, "⬇️ ${next.name.take(30)} — $p%") }
             // edit with FRIDAY (his saved PRO defaults: JumpCut + captions + zooms; reference style if any)
             if (EditRunner.busy) { retryIn(ctx, 20); throw IllegalStateException("ERR:" + AutoPilotErr.BUSY) }
-            setStatus(ctx, "✂️ Friday edit kar rahi hai (cuts, captions, zoom)…")
+            setStatus(ctx, "✂️ Karen edit kar rahi hai (cuts, captions, zoom)…")
             val job = AutoEditJob(raw.absolutePath, pro = AutoEditActivity.defaultPro().copy(captions = true, thumbnail = true))
             val latch = CountDownLatch(1); var edited: AutoEditJob? = null; var editErr: String? = null
             EditRunner.onFinished = { j, err -> edited = j; editErr = err; latch.countDown() }
@@ -215,11 +215,11 @@ object AutoPilot {
     // ------------------------------------------------------------------ notifications
     fun nm(ctx: Context) = ctx.getSystemService(NotificationManager::class.java)
     private fun channels(ctx: Context) {
-        nm(ctx).createNotificationChannel(NotificationChannel(CH, "Friday Auto-Pilot", NotificationManager.IMPORTANCE_HIGH))
+        nm(ctx).createNotificationChannel(NotificationChannel(CH, "Karen Auto-Pilot", NotificationManager.IMPORTANCE_HIGH))
         nm(ctx).createNotificationChannel(NotificationChannel("${CH}_run", "Auto-Pilot progress", NotificationManager.IMPORTANCE_LOW))
     }
     fun progress(ctx: Context, s: String): Notification { channels(ctx)
-        return Notification.Builder(ctx, "${CH}_run").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("🤖 Friday Auto-Pilot").setContentText(s).setOngoing(true).setOnlyAlertOnce(true)
+        return Notification.Builder(ctx, "${CH}_run").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("🤖 Karen Auto-Pilot").setContentText(s).setOngoing(true).setOnlyAlertOnce(true)
             .setContentIntent(PendingIntent.getActivity(ctx, 6302, Intent(ctx, AutoPilotActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)).build() }
     fun notify(ctx: Context, title: String, text: String) { channels(ctx)
         val n = Notification.Builder(ctx, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(title).setContentText(text).setStyle(Notification.BigTextStyle().bigText(text)).setAutoCancel(true)
@@ -281,8 +281,8 @@ class AutoPilotActivity : Activity() {
     fun render() {
         val c = body; c.removeAllViews()
         val cfg = AutoPilot.config(this); val now = System.currentTimeMillis()
-        c.addView(UiKit.appBar(this, "🤖 Friday Auto-Pilot", { finish() }))
-        c.addView(UiKit.helper(this, "Drive folder do → roz ek video: download → Friday edit (cuts, captions, zoom) → title/caption/hashtags + thumbnail → Insta/YouTube pe post."))
+        c.addView(UiKit.appBar(this, "🤖 Karen Auto-Pilot", { finish() }))
+        c.addView(UiKit.helper(this, "Drive folder do → roz ek video: download → Karen edit (cuts, captions, zoom) → title/caption/hashtags + thumbnail → Insta/YouTube pe post."))
         c.addView(UiKit.toggleRow(this, "🟢", "Auto-Pilot ON", if (cfg.enabled) "Roz ${cfg.timeLabel} pe post (tayyari ${cfg.leadMin} min pehle)" else "Band hai", cfg.enabled) { AutoPilot.save(this, cfg.copy(enabled = it)); render() })
         val link = UiKit.field(this, "Drive folder link (Anyone with the link)", cfg.url)
         c.addView(link)

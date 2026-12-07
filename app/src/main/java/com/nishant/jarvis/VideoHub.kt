@@ -56,7 +56,7 @@ class VideoHubActivity : Activity() {
         c.addView(UiKit.section(this, "Aur"))
         val last = try { AutoEditJob.last(this)?.takeIf { java.io.File(it.source).exists() } } catch (_: Throwable) { null }
         if (last != null) c.addView(UiKit.bigCard(this, "🔁", "Pichla edit kholo", "Jahan chhoda tha wahi se: captions, music, hook badlo") { HubRecent.add(this, "video_editor"); startActivity(Intent(this, AutoEditActivity::class.java)) }.apply { layoutParams = UiKit.lp(this@VideoHubActivity, 8) })
-        c.addView(UiKit.bigCard(this, "📼", "Meri Videos", "Friday ki bani videos: play, share, YouTube, dobara edit") { startActivity(Intent(this, PowerActivity::class.java).putExtra(PowerActivity.EXTRA_SCREEN, PowerActivity.S_VIDEOS)) }.apply { layoutParams = UiKit.lp(this@VideoHubActivity, 8) })
+        c.addView(UiKit.bigCard(this, "📼", "Meri Videos", "Karen ki bani videos: play, share, YouTube, dobara edit") { startActivity(Intent(this, PowerActivity::class.java).putExtra(PowerActivity.EXTRA_SCREEN, PowerActivity.S_VIDEOS)) }.apply { layoutParams = UiKit.lp(this@VideoHubActivity, 8) })
         // v1.65: THE manual editor — CapCut-style timeline (clips, text, stickers, music, transitions, smart layers)
         c.addView(UiKit.bigCard(this, "🎛️", "Timeline editor", "CapCut jaisa: clips jodo, kaato, text, sticker, music, transition. Smart Edit ka result bhi yahin khulta hai") { startActivity(Intent(this, V165EditorActivity::class.java)) }.apply { layoutParams = UiKit.lp(this@VideoHubActivity, 8) })
         c.addView(UiKit.helper(this, "Pehle ye 4 alag jagah the (Auto edit, Edit Anything, Studio, Meri Videos) — ab sab yahin.").apply { layoutParams = UiKit.lp(this@VideoHubActivity, 14) })

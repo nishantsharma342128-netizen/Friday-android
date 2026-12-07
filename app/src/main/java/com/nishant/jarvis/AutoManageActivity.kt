@@ -75,7 +75,7 @@ class AutoManageActivity : Activity() {
         body = b0
         footer = f0
 
-        body.addView(UiKit.appBar(this, "🤖 AutoCut Manager (Friday)", { finish() }))
+        body.addView(UiKit.appBar(this, "🤖 AutoCut Manager (Karen)", { finish() }))
         body.addView(UiKit.helper(this, "Autonomous App & Website Manager · Backup + Approval Gate ON · In-place updates"))
 
         // Tab bar
@@ -250,7 +250,7 @@ class AutoManageActivity : Activity() {
     private fun renderPlan() {
         val runCard = UiKit.box(this)
         runCard.addView(UiKit.label(this, "🧠 AI Code & Feedback Analysis"))
-        runCard.addView(UiKit.helper(this, "Friday AutoCut source code + live reviews/bugs analyze karke proposal banayega. Koi bhi edit ya publish bina tere explicit Approve ke nahi chalega."))
+        runCard.addView(UiKit.helper(this, "Karen AutoCut source code + live reviews/bugs analyze karke proposal banayega. Koi bhi edit ya publish bina tere explicit Approve ke nahi chalega."))
         runCard.addView(UiKit.primary(this, "⚡ Run AI Analysis Now") { runAiAnalysis() }, UiKit.lp(this, 8))
         content.addView(runCard, UiKit.lp(this, 6))
 
@@ -308,10 +308,10 @@ class AutoManageActivity : Activity() {
 
     private fun runAiAnalysis() {
         if (!RepoAiActivity.hasKey()) {
-            toast("Gemini API key set karo Friday Settings -> API Keys mein")
+            toast("Gemini API key set karo Karen Settings -> API Keys mein")
             return
         }
-        toast("Friday AutoCut project + feedback analyze kar raha hai…")
+        toast("Karen AutoCut project + feedback analyze kar raha hai…")
         val snap = lastSnapshot
         val manuals = AutoManageCore.listManualFeedback(rootWorkspace)
         bg({
@@ -405,7 +405,7 @@ class AutoManageActivity : Activity() {
                         AutoManageCore.githubToken(this),
                         "friday-update-${approved.newVersion}",
                         workDir,
-                        "FRIDAY AutoManage v${approved.newVersion}",
+                        "Karen AutoManage v${approved.newVersion}",
                         isWebsitePages = false
                     )
                 }) { r ->
@@ -427,7 +427,7 @@ class AutoManageActivity : Activity() {
         }
         val treeStr = ForgeStore.caTree(this)
         if (treeStr.isNullOrBlank()) {
-            toast("Pehle Friday -> App Builder mein CodeAssist folder permission link karo, ya First-Time Import ZIP use karo.")
+            toast("Pehle Karen -> App Builder mein CodeAssist folder permission link karo, ya First-Time Import ZIP use karo.")
             return
         }
         toast("CodeAssist folder mein in-place sync ho raha hai…")
@@ -556,7 +556,7 @@ class AutoManageActivity : Activity() {
         // Live Publish Options (ALL Approval-Gated)
         val pubCard = UiKit.box(this)
         pubCard.addView(UiKit.label(this, "🚀 Live Publish Options (Approval Required)"))
-        pubCard.addView(UiKit.helper(this, "• autocutstudio.sites.tab.bot: Export Site ZIP -> Tab ko WhatsApp par bhej de (1-tap live publish).\n• GitHub Pages: Neeche repo + token save karo -> direct same live URL update hoga.\n• Netlify Drop: Friday ka existing browser publish."))
+        pubCard.addView(UiKit.helper(this, "• autocutstudio.sites.tab.bot: Export Site ZIP -> Tab ko WhatsApp par bhej de (1-tap live publish).\n• GitHub Pages: Neeche repo + token save karo -> direct same live URL update hoga.\n• Netlify Drop: Karen ka existing browser publish."))
 
         pubCard.addView(UiKit.primary(this, "📤 Export Site ZIP (Send to Tab for Live Site)") {
             confirmAction("Export Approved Site ZIP?", "Staged website ka ready ZIP export karein (Tab ko bhejne ke liye)?") {
@@ -586,7 +586,7 @@ class AutoManageActivity : Activity() {
             confirmAction("Publish Live to GitHub Pages?", "Staged website files ko $repo ($br) par live overwrite karein?") {
                 toast("GitHub Pages par publish ho raha hai…")
                 bg({
-                    AutoManageCore.pushDirectoryToGithub(repo, tok, br, siteDir, "FRIDAY AutoManage Website Update", isWebsitePages = true)
+                    AutoManageCore.pushDirectoryToGithub(repo, tok, br, siteDir, "Karen AutoManage Website Update", isWebsitePages = true)
                 }) { res ->
                     @Suppress("UNCHECKED_CAST")
                     val p = res as? Pair<Int, String>

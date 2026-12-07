@@ -33,7 +33,7 @@ object V146J1 : V146.Slice {
     override val TOOLS: List<HfTools.T> = listOf(
         HfTools.T("notif_last", J, "🔔 Last notification", "Read out the newest notification (app, who, what).", emptyList(), S, H, false, "n:notif_last",
             k("last notification", "aakhri notification", "latest notification", "abhi kya notification aayi"), k("last notification padh", "abhi wali notification sunao")),
-        HfTools.T("memory_when", J, "🧠 Kab bataya tha", "When did he tell Friday a remembered fact (date + how long ago).", listOf(s("query", "which fact", true)), S, H, false, "n:memory_when",
+        HfTools.T("memory_when", J, "🧠 Kab bataya tha", "When did he tell Karen a remembered fact (date + how long ago).", listOf(s("query", "which fact", true)), S, H, false, "n:memory_when",
             k("kab bataya tha", "kab bola tha", "kis din bataya", "when did i tell"), k("maine car ka number kab bataya tha", "mummy ka birthday kab bataya tha")),
         HfTools.T("screen_translate", J, "🌐 Screen translate", "Translate the text on the screen (the same screen just read) into a language.", listOf(s("lang", "target language, default English")), S, H, false, "n:screen_translate",
             k("isko translate karo", "screen translate", "screen ka text translate"), k("isko hindi mein translate karo", "screen ka text english mein batao translate karke")),
@@ -60,7 +60,7 @@ object V146J1 : V146.Slice {
         HfTools.T("files", J, "📁 Files", "Find his files by words: kal ki PDF, last video, WhatsApp images, aaj ki photos, Downloads ki last file — spoken list, then open/share/delete. Blank → the Files screen.",
             listOf(s("query", "his words about the file"), e("action", "what to do with it", "list", "open", "share", "delete")), S, H, false, "n:files_find",
             k("files", "downloads", "kal ki pdf", "last video", "whatsapp images", "aaj ki photos", "downloads ki last file"), k("kal ki pdf dikhao", "downloads ki last file kholo")),
-        HfTools.T("voice_settings", J, "🎙️ Awaaz", "Friday voice: change voice; speed dheere/tez/normal is kept per persona (Friday each own theirs).", listOf(s("voice", "voice wish"), e("speed", "slower/faster/normal", "slower", "faster", "normal")), S, H, false, "n:voice_settings",
+        HfTools.T("voice_settings", J, "🎙️ Awaaz", "Karen voice: change voice; speed dheere/tez/normal is kept per persona (Karen each own theirs).", listOf(s("voice", "voice wish"), e("speed", "slower/faster/normal", "slower", "faster", "normal")), S, H, false, "n:voice_settings",
             k("awaaz badlo", "voice change", "tez bolo", "dheere bolo", "voices"), k("dheere bolo", "jarvis ki awaaz badlo")),
         HfTools.T("device_info", J, "📱 Phone info", "Storage (free/total), RAM, Android version, model of this phone — spoken.", listOf(e("what", "what to tell", "storage", "ram", "all")), S, H, true, "n:device_info",
             k("storage", "ram", "android version", "phone info", "memory kitni", "kitna storage bacha"), k("phone me kitna storage bacha hai", "phone ki info batao")),
@@ -69,7 +69,7 @@ object V146J1 : V146.Slice {
         HfTools.T("memory_remember", J, "🧠 Yaad rakhna", "Remember a fact about him (on-device), sorted into people / dates / preferences / other; birthdays & anniversaries get a yearly reminder.",
             listOf(s("fact", "the fact", true), e("category", "group (auto if blank)", "people", "dates", "preferences", "other")), S, H, false, "n:memory_save",
             k("yaad rakh", "yaad rakhna", "remember", "note kar le"), k("yaad rakhna meri car ka number 1234 hai", "yaad rakh mummy ka birthday 5 may")),
-        HfTools.T("memory_recall", J, "🧠 Kya yaad hai", "What Friday remembers about him, grouped by category.", listOf(s("query", "what to look up"), e("category", "group", "people", "dates", "preferences", "other", "all")), S, H, false, "n:memory_list",
+        HfTools.T("memory_recall", J, "🧠 Kya yaad hai", "What Karen remembers about him, grouped by category.", listOf(s("query", "what to look up"), e("category", "group", "people", "dates", "preferences", "other", "all")), S, H, false, "n:memory_list",
             k("kya yaad hai", "mere baare mein", "yaad hai kya"), k("tumhe mere baare mein kya yaad hai", "kya yaad hai")),
     )
 
@@ -146,7 +146,7 @@ object V146J1 : V146.Slice {
 
     fun notifLast(): HfResults.R {
         val l = try { JarvisNotifListener.recent() } catch (_: Throwable) { emptyList() }
-        if (l.isEmpty()) return HandsFree.show("notif_last", "🔔 Koi notification nahi mili. (Settings → Notification access → Friday on hona chahiye.)", "Koi notification nahi mili. Notification access on hai na?")
+        if (l.isEmpty()) return HandsFree.show("notif_last", "🔔 Koi notification nahi mili. (Settings → Notification access → Karen on hona chahiye.)", "Koi notification nahi mili. Notification access on hai na?")
         val n = l.maxByOrNull { it.time }!!
         val mins = ((System.currentTimeMillis() - n.time) / 60_000L).coerceAtLeast(0)
         val ago = if (mins < 1) "abhi" else if (mins < 60) "$mins min pehle" else "${mins / 60} ghante pehle"
@@ -271,7 +271,7 @@ object J1FilesAct {
         return when (name) {
             "file_open" -> { start(ctx, Intent(Intent.ACTION_VIEW).setDataAndType(uri, f.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "📂 ${f.name}"); HandsFree.show(name, "📂 Khol raha hoon: ${f.name}", "Khol raha hoon.") }
             "file_share" -> { val send = Intent(Intent.ACTION_SEND).setType(f.mime).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                start(ctx, Intent.createChooser(send, "Friday — ${f.name}"), "📤 ${f.name} share karo"); HandsFree.show(name, "📤 Share khol diya: ${f.name} — app chuno.", "Share khol diya.") }
+                start(ctx, Intent.createChooser(send, "Karen — ${f.name}"), "📤 ${f.name} share karo"); HandsFree.show(name, "📤 Share khol diya: ${f.name} — app chuno.", "Share khol diya.") }
             else -> delete(ctx, f)
         }
     }
@@ -358,7 +358,7 @@ object J1LockAct {
     fun schedule(ctx: Context, words: String): HfResults.R {
         val r = J1Lock.parse(words) ?: return HandsFree.show("app_lock_schedule", "⏰🔒 Samjha nahi. Aise bolo: \"raat 10 se subah 7 tak Instagram lock karo\".")
         val app = findApp(r.app, apps(ctx)) ?: return HandsFree.show("app_lock_schedule", "⏰🔒 \"${r.app}\" app phone mein nahi mili.")
-        if (app.second == ctx.packageName || app.second in AppLockCore.NEVER) return HandsFree.show("app_lock_schedule", "⏰🔒 ${app.first} ko lock nahi kar sakte (phone/settings/Friday khud).")
+        if (app.second == ctx.packageName || app.second in AppLockCore.NEVER) return HandsFree.show("app_lock_schedule", "⏰🔒 ${app.first} ko lock nahi kar sakte (phone/settings/Karen khud).")
         save(ctx, rules(ctx).filter { it.pkg != app.second } + Stored(app.second, app.first, r.fromMin, r.toMin))
         try { Prefs.lockEnabled = true; Prefs.lockBiometric = true } catch (_: Throwable) {}
         val a11y = JarvisAccessibilityService.instance != null

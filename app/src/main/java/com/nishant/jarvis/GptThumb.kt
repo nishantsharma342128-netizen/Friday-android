@@ -92,7 +92,7 @@ object GptThumb {
     }
 
     fun copy(ctx: Context, text: String) = try {
-        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Friday thumbnail prompt", text)); true
+        (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Karen thumbnail prompt", text)); true
     } catch (_: Throwable) { false }
 
     fun chatGptInstalled(ctx: Context): Boolean = try { ctx.packageManager.getLaunchIntentForPackage(GptPrompt.CHATGPT_PKG) != null } catch (_: Throwable) { false }
@@ -276,7 +276,7 @@ class GptThumbActivity : Activity() {
         // Kaggle backup
         val k = UiKit.box(this)
         k.addView(UiKit.label(this, "☁️ ChatGPT limit khatam? Kaggle se banao"))
-        k.addView(UiKit.helper(this, "Teri photo Kaggle GPU pe edit hogi (bina text), headline Friday khud lagayega, spelling 100% sahi."))
+        k.addView(UiKit.helper(this, "Teri photo Kaggle GPU pe edit hogi (bina text), headline Karen khud lagayega, spelling 100% sahi."))
         pointsF = UiKit.field(this, "✅ Points (optional, comma se)", ""); k.addView(pointsF)
         k.addView(UiKit.secondary(this, "☁️  Kaggle se banao") { kaggle() })
         status = UiKit.helper(this, "").apply { visibility = View.GONE }; k.addView(status)
@@ -313,7 +313,7 @@ class GptThumbActivity : Activity() {
     fun showFace() {
         val has = GptThumb.hasFace(this)
         faceImg?.setImageBitmap(if (has) BitmapFactory.decodeFile(GptThumb.faceFile(this).absolutePath, BitmapFactory.Options().apply { inSampleSize = 4 }) else null)
-        faceNote?.text = when { !has -> "Abhi koi photo nahi. Ek baar chuno, Friday yaad rakhegi."; GptThumb.faceSource(this) == "video" -> "✓ Video ka best frame (yaad rahega)"; else -> "✓ Teri photo (yaad rahegi)" }
+        faceNote?.text = when { !has -> "Abhi koi photo nahi. Ek baar chuno, Karen yaad rakhegi."; GptThumb.faceSource(this) == "video" -> "✓ Video ka best frame (yaad rahega)"; else -> "✓ Teri photo (yaad rahegi)" }
     }
     private fun pickFace() = try { startActivityForResult(Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), REQ_FACE) } catch (_: Throwable) { toast("Gallery nahi khuli") }
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

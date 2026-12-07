@@ -65,7 +65,7 @@ object Actions {
 
     private fun needA11y(): JarvisAccessibilityService? {
         val s = JarvisAccessibilityService.instance
-        if (s == null) say("$name, iske liye Friday Screen Control on karna padega. Settings, Accessibility, Installed apps mein Friday on kar do.")
+        if (s == null) say("$name, iske liye Karen Screen Control on karna padega. Settings, Accessibility, Installed apps mein Karen on kar do.")
         return s
     }
 
@@ -104,7 +104,7 @@ object Actions {
                 Assistant.io.execute {
                     val r = try { MarketRates.answer(cmd.text) } catch (_: Exception) { null }
                     Assistant.thinking(false)
-                    if (r != null) { Assistant.addLog("Friday", r); say(r.lines().first().replace(Regex("[₿Ξ◎💵💶💷💴💱🐕🐶🟡✕₳💲]"), "").trim()) }
+                    if (r != null) { Assistant.addLog("Karen", r); say(r.lines().first().replace(Regex("[₿Ξ◎💵💶💷💴💱🐕🐶🟡✕₳💲]"), "").trim()) }
                     else say("Rate abhi nahi mila, internet check karo.")
                 }
             }
@@ -114,8 +114,8 @@ object Actions {
                     "WhatsApp par ${chats.size} recent chats: " + chats.joinToString("; ") { it.title.take(20) + ": " + it.text.take(55) })
             }
             is Cmd.RemoteToggle -> {
-                if (!RemoteState.ready(ctx)) { say("Pehle Settings mein Remote Friday ka secret PIN set karo."); try { ctx.startActivity(Intent(ctx, RemoteActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
-                else { RemoteState.setOn(ctx, cmd.on); say(if (cmd.on) "Remote Friday ON. Dost ke WhatsApp se PIN ke saath command bhejo." else "Remote Friday OFF.") }
+                if (!RemoteState.ready(ctx)) { say("Pehle Settings mein Remote Karen ka secret PIN set karo."); try { ctx.startActivity(Intent(ctx, RemoteActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {} }
+                else { RemoteState.setOn(ctx, cmd.on); say(if (cmd.on) "Remote Karen ON. Dost ke WhatsApp se PIN ke saath command bhejo." else "Remote Karen OFF.") }
             }
             is Cmd.OpenApp -> openApp(cmd.name)
             is Cmd.Call -> call(cmd.name)
@@ -138,26 +138,26 @@ object Actions {
             is Cmd.Tap -> needA11y()?.let { s ->
                 // v1.61: smart hands — verify after the tap, retry once, element → fuzzy → scroll → bounds → screenshot; says what blocked it
                 SmartHands.tap(s, cmd.text, cmd.long) { o ->
-                    if (o.ok) { Assistant.addLog("Friday", (if (cmd.long) "Long press: " else "Tap: ") + cmd.text + SmartHands.note(o)); Assistant.resumeWake() }
+                    if (o.ok) { Assistant.addLog("Karen", (if (cmd.long) "Long press: " else "Tap: ") + cmd.text + SmartHands.note(o)); Assistant.resumeWake() }
                     else if (SmartHands.inChain) Assistant.addLog("SYS", "✗ Tap: ${cmd.text} — ${o.line ?: ""}")
                     else say(o.line ?: "Screen pe \"${cmd.text}\" nahi mila.")
                 }
             }
             is Cmd.Scroll -> needA11y()?.let { s ->
-                if (s.scroll(cmd.down)) { Assistant.addLog("Friday", if (cmd.down) "Scrolled down" else "Scrolled up"); Assistant.resumeWake() }
+                if (s.scroll(cmd.down)) { Assistant.addLog("Karen", if (cmd.down) "Scrolled down" else "Scrolled up"); Assistant.resumeWake() }
                 else say("Yahan scroll nahi ho pa raha.")
             }
-            is Cmd.Swipe -> needA11y()?.let { s -> s.swipe(cmd.dir); Assistant.addLog("Friday", "Swipe ${cmd.dir}"); Assistant.resumeWake() }
+            is Cmd.Swipe -> needA11y()?.let { s -> s.swipe(cmd.dir); Assistant.addLog("Karen", "Swipe ${cmd.dir}"); Assistant.resumeWake() }
             is Cmd.Type -> needA11y()?.let { s ->
                 SmartHands.type(s, cmd.text) { o ->   // v1.61: checks the text really landed in the box, retries once
-                    if (o.ok) { Assistant.addLog("Friday", "Typed: ${cmd.text}"); Assistant.resumeWake() }
+                    if (o.ok) { Assistant.addLog("Karen", "Typed: ${cmd.text}"); Assistant.resumeWake() }
                     else if (SmartHands.inChain) Assistant.addLog("SYS", "✗ Type — ${o.line ?: ""}")
                     else say(o.line ?: "Koi text box nahi mila. Pehle text box pe tap karo.")
                 }
             }
             is Cmd.ScreenSearch -> {
                 val s = JarvisAccessibilityService.instance
-                if (s != null && s.searchOnScreen(cmd.text)) { Assistant.addLog("Friday", "Searching: ${cmd.text}"); Assistant.resumeWake() }
+                if (s != null && s.searchOnScreen(cmd.text)) { Assistant.addLog("Karen", "Searching: ${cmd.text}"); Assistant.resumeWake() }
                 // v1.61.3 (audit row 38): "screen pe X dhundo" is an ON-SCREEN find — never a Google search
                 else if (Regex("(?i)\\b(?:screen|page)\\b").containsMatchIn(raw) || Regex("(?:स्क्रीन|पेज)").containsMatchIn(raw)) {
                     if (s == null) needA11y() else say("Screen pe \"${cmd.text}\" nahi mila, $name.")
@@ -167,7 +167,7 @@ object Actions {
             is Cmd.ReadScreen -> readScreen()
             is Cmd.CameraLook -> CameraVision.handle(ctx, CameraVision.parse(cmd.text) ?: CameraVisionParser.Ask(CameraVisionParser.Kind.LOOK, cmd.text))
             is Cmd.Edit -> needA11y()?.let { s ->
-                if (s.edit(cmd.op)) { Assistant.addLog("Friday", "Done: ${cmd.op.name.lowercase()}"); Assistant.resumeWake() }
+                if (s.edit(cmd.op)) { Assistant.addLog("Karen", "Done: ${cmd.op.name.lowercase()}"); Assistant.resumeWake() }
                 else say("Ye yahan nahi ho paya. Pehle text box select karo.")
             }
             is Cmd.Ai -> BrainEngine.ask(ctx, cmd.text)          // v1.16: every persona answers anything (context + memory + live info)
@@ -294,7 +294,7 @@ object Actions {
             .setComponent(ComponentName(a.pkg, a.cls))
             .addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
         // v1.61.3 (fix 9): Android 10+ blocks an app launch from the background unless Screen Control is on / JARVIS is on screen — say so, not "khol raha hoon"
-        if (bgLaunchBlocked()) { launch(i); say("${a.label} kholne ki koshish ki, par Friday background mein hai aur Screen Control off hai, isliye Android rok sakta hai. Screen Control on karo, phir har baar khulega."); return }
+        if (bgLaunchBlocked()) { launch(i); say("${a.label} kholne ki koshish ki, par Karen background mein hai aur Screen Control off hai, isliye Android rok sakta hai. Screen Control on karo, phir har baar khulega."); return }
         if (launch(i)) say(if (Masti.active) (if (Persona.isFemale) "${a.label} khol rahi hoon." else "${a.label} khol raha hoon.").let { Masti.maybe(it, Masti.Ev.APP_OPEN) } else "${a.label} khol raha hoon.")
         else say("${a.label} khul nahi paya. Display over other apps ya Screen Control permission on karo.")
     }
@@ -468,13 +468,13 @@ object Actions {
                     lastWaName = c.name; lastWaText = message
                     JarvisAccessibilityService.armWhatsAppSend(pkg)
                     if (!launch(i)) { say("WhatsApp khul nahi paya."); return@postDelayed }
-                    Assistant.addLog("Friday", "WhatsApp → ${c.name}: $message")
+                    Assistant.addLog("Karen", "WhatsApp → ${c.name}: $message")
                 }, (GRACE_MS - (System.currentTimeMillis() - t0)).coerceIn(0L, GRACE_MS))
             }
             return
         }
         if (!launch(i)) { say("WhatsApp khul nahi paya."); return }
-        say("${c.name} ki chat mein message likh diya, Send dabao. Auto-send ke liye Screen Control on karo: Settings, Apps, Friday, teen dot, Allow restricted settings, phir Accessibility mein Friday Screen Control on.")
+        say("${c.name} ki chat mein message likh diya, Send dabao. Auto-send ke liye Screen Control on karo: Settings, Apps, Karen, teen dot, Allow restricted settings, phir Accessibility mein Karen Screen Control on.")
     }
 
     /** Called by the accessibility service after it pressed Send (or gave up). */
@@ -484,7 +484,7 @@ object Actions {
         if (ok && who != null && txt != null) {
             val line = RiskUndo.sentLine(who, txt)
             try { RiskUi.result(line, null) } catch (_: Throwable) {}
-            Assistant.addLog("Friday", line); if (!buddy) Assistant.say("Bhej diya, $name.", log = false)
+            Assistant.addLog("Karen", line); if (!buddy) Assistant.say("Bhej diya, $name.", log = false)
         } else if (buddy) return
         else if (ok) say("Message bhej diya, $name.") else say("Send button nahi mila, khud Send dabao.")
     }
@@ -537,7 +537,7 @@ object Actions {
         val a11y = JarvisAccessibilityService.instance
         if (a11y != null) JarvisAccessibilityService.armWaCall(pkg, video)
         launch(Intent(Intent.ACTION_VIEW, Uri.parse("https://api.whatsapp.com/send?phone=${waNumber(number)}")).setPackage(pkg))
-        if (a11y != null) Assistant.addLog("Friday", "WhatsApp → $name: call button dhund raha hoon…")
+        if (a11y != null) Assistant.addLog("Karen", "WhatsApp → $name: call button dhund raha hoon…")
         else say("$name ki WhatsApp chat khol di, call button dabao. Auto call ke liye Screen Control on karo.")
     }
 
@@ -586,7 +586,7 @@ object Actions {
             val now = Math.round(am.getStreamVolume(st) * 100f / max)
             if (before >= 0) try { RiskUi.result("✅ Volume $now%", RiskUndo.offer("Volume") {
                 try { if (op == Level.MUTE) am.adjustStreamVolume(st, AudioManager.ADJUST_UNMUTE, 0); am.setStreamVolume(st, before, AudioManager.FLAG_SHOW_UI) } catch (_: Throwable) {} }) } catch (_: Throwable) {}
-            if (op == Level.MUTE) Assistant.addLog("Friday", "Volume muted").also { Assistant.resumeWake() }
+            if (op == Level.MUTE) Assistant.addLog("Karen", "Volume muted").also { Assistant.resumeWake() }
             else say("Volume $now percent.")
         } catch (e: SecurityException) {
             say("Do Not Disturb on hai, isliye volume change nahi hua.")
@@ -595,7 +595,7 @@ object Actions {
 
     private fun brightness(op: Level, pct: Int?) {
         if (!Settings.System.canWrite(ctx)) {
-            say("Brightness ke liye 'Modify system settings' permission chahiye. Khol raha hoon, Friday ko allow karo.") {
+            say("Brightness ke liye 'Modify system settings' permission chahiye. Khol raha hoon, Karen ko allow karo.") {
                 launch(Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.parse("package:" + ctx.packageName)))
             }
             return
@@ -672,7 +672,7 @@ object Actions {
         val run = { s.global(action) }
         when (g) {
             // speak first, then act (screenshot without our HUD text, lock after the voice)
-            GlobalAction.SCREENSHOT -> { Assistant.addLog("Friday", "Screenshot le liya."); Assistant.main.postDelayed({ run(); Assistant.resumeWake() }, 700) }
+            GlobalAction.SCREENSHOT -> { Assistant.addLog("Karen", "Screenshot le liya."); Assistant.main.postDelayed({ run(); Assistant.resumeWake() }, 700) }
             GlobalAction.LOCK -> say("Screen lock kar raha hoon.") { run() }
             else -> { if (!run()) say("Ye action nahi ho paya.") else Assistant.resumeWake() }
         }
@@ -707,7 +707,7 @@ object Actions {
         val i = Intent(AlarmClock.ACTION_SET_ALARM)
             .putExtra(AlarmClock.EXTRA_HOUR, h)
             .putExtra(AlarmClock.EXTRA_MINUTES, m)
-            .putExtra(AlarmClock.EXTRA_MESSAGE, "Friday")
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "Karen")
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         val label = String.format(Locale.ENGLISH, "%d:%02d %s", if (h % 12 == 0) 12 else h % 12, m, if (h < 12) "AM" else "PM")
         if (launch(i)) say("$label ka alarm laga diya.") else say("Clock app nahi mila, alarm nahi laga.")
@@ -723,7 +723,7 @@ object Actions {
         }
         val i = Intent(AlarmClock.ACTION_SET_TIMER)
             .putExtra(AlarmClock.EXTRA_LENGTH, seconds)
-            .putExtra(AlarmClock.EXTRA_MESSAGE, "Friday")
+            .putExtra(AlarmClock.EXTRA_MESSAGE, "Karen")
             .putExtra(AlarmClock.EXTRA_SKIP_UI, true)
         val label = when {
             seconds % 3600 == 0 -> "${seconds / 3600} ghante"
@@ -793,7 +793,7 @@ object Actions {
                 Assistant.thinking(false)
                 if (items.isEmpty()) { say("Abhi koi news nahi mili."); return@execute }
                 val intro = if (topic.isNullOrBlank()) "Aaj ki top headlines:" else "$topic ki latest news:"
-                Assistant.addLog("Friday", intro + "\n" + items.mapIndexed { i, s -> "${i + 1}. $s" }.joinToString("\n"))
+                Assistant.addLog("Karen", intro + "\n" + items.mapIndexed { i, s -> "${i + 1}. $s" }.joinToString("\n"))
                 Assistant.say(intro + " " + items.joinToString(". ") { it } + ".", log = false)
             } catch (e: Exception) {
                 Assistant.thinking(false)
@@ -864,7 +864,7 @@ object Actions {
     private fun scene3D(prompt: String) {
         val i = Intent(ctx, SceneActivity::class.java); if (prompt.isNotBlank()) i.putExtra(SceneActivity.EXTRA_PROMPT, prompt)
         say(if (prompt.isBlank()) "3D Scene Studio khol ${rh()} hoon, $name. Bolo kaisa scene chahiye." else "Poora 3D scene bana ${rh()} hoon, $name. Kuch second.")
-        if (!launch(i)) say("3D Scene screen khul nahi payi. Friday app khol ke dobara bolo.")
+        if (!launch(i)) say("3D Scene screen khul nahi payi. Karen app khol ke dobara bolo.")
     }
 
     private fun gen3D(subject: String, via: SendVia?, to: String?, hq: Boolean = false) {
@@ -876,7 +876,7 @@ object Actions {
         val note = if (Prefs.apiKey.isBlank() && !hq) " Gemini key nahi hai, isliye basic quality banega. Settings mein key daalo toh best banega." else ""
         say(if (hq) "HQ 3D model bana ${rh()} hoon $name, pehle photo banegi phir usse 3D, 1 se 2 minute lagenge." else "3D model bana ${rh()} hoon $name, 20 se 40 second lagenge.$note")
         if (!launch(Intent(ctx, Model3DActivity::class.java).putExtra(Model3DActivity.EXTRA_ID, c.id).putExtra(Model3DActivity.EXTRA_HQ, hq))) {
-            say("3D screen khul nahi payi. Friday app khol ke dobara bolo.")
+            say("3D screen khul nahi payi. Karen app khol ke dobara bolo.")
         }
     }
 
@@ -917,7 +917,7 @@ object Actions {
         if (m == null) { say("Pehle koi 3D model banao $name, jaise bolo 3D car banao. Phir bolna parts mai convert kar do."); return }
         if (launch(Intent(ctx, Model3DActivity::class.java).putExtra(Model3DActivity.EXTRA_ID, m.id).putExtra(Model3DActivity.EXTRA_PARTS, true)))
             say("Ye lo, ${m.title} ke saare parts. Kisi bhi part pe tap karo ya bolo, wheel select karo.")
-        else say("3D screen khul nahi payi. Friday app khol ke dobara bolo.")
+        else say("3D screen khul nahi payi. Karen app khol ke dobara bolo.")
     }
 
     private fun voiceSet(c: Cmd.VoiceSet) {
@@ -946,47 +946,14 @@ object Actions {
 
     // ------------------------------------------------------------------ v1.4 FRIDAY
     /** Video work belongs to FRIDAY: if JARVIS is active, hand over out loud first. */
-    private fun asFriday(work: () -> Unit) {
-        if (Persona.isFriday) { work(); return }
-        if (IshaBoss.active()) { if (IshaBoss.recentlyHanded()) work() else IshaBoss.hand(Persona.FRIDAY, false) { work() }; return }   // v1.67: FRIDAY works under ISHA
-        say(PersonaRouter.handoffLine(Persona.FRIDAY, name, Prefs.persona, Masti.active, plain = "Ye kaam Friday karegi, $name.")) {
-            Persona.set(Persona.FRIDAY)
-            Assistant.say(Masti.line(Masti.Ev.HANDOFF_IN, "Haan boss, Friday here.")) { work() }
-        }
-    }
+    private fun asFriday(work: () -> Unit) { work() }   // v1.68: one assistant (Karen) does video work herself — no hand-off
 
+    /** v1.68: persona switching is gone. "Karen" alone greets; "Karen, <kaam>" just does the kaam. Old names ("JARVIS", "Friday ko bulao") answer as Karen. */
     private fun persona(c: Cmd.Persona) {
         val then = c.then?.takeIf { it.isNotBlank() }
-        if (IshaBoss.active() && c.who != Persona.EDITH) {   // v1.67: "JARVIS!" / "Friday ko bulao" → ISHA answers for her team (boss logic)
-            if (then != null) { Assistant.handleText(then, fromVoice = false, langDone = true); return }
-            RouteProbe.hit("tool", "isha_status")
-            say(TaskHubCore.statusLine(TaskHub.jobs(ctx), c.who))
-            return
-        }
-        if (c.who == Persona.FRIDAY) {
-            val was = Persona.isFriday
-            Persona.set(Persona.FRIDAY)
-            if (then != null) {
-                val next = CommandParser.parse(then)
-                if (!was) Assistant.say(Masti.line(Masti.Ev.HANDOFF_IN, "Haan boss, Friday here.")) { execute(next, then) } else execute(next, then)
-            } else say(if (was) Masti.line(Masti.Ev.WAKE, "Haan boss, bolo. Friday sun rahi hai.")
-                else if (Masti.active) Masti.line(Masti.Ev.HANDOFF_IN, "Haan boss, Friday here.") + " Video edit karna ho toh bolo: shorts bana do."
-                else "Haan boss, Friday here. Video edit karna ho toh bolo: shorts bana do.")
-        } else if (c.who == Persona.EDITH) {
-            val was = Persona.isEdith
-            Persona.set(Persona.EDITH)
-            if (then != null) execute(CommandParser.parse(then), then)
-            else say(if (was) Masti.line(Masti.Ev.WAKE, "Haan $name, Friday sun rahi hai. Batao kya banana hai.")
-                else Masti.line(Masti.Ev.HANDOFF_IN, "Hi $name, Friday here.") + " Bolo kaisi website ya app chahiye, main code karke bana dungi.") {
-                if (!MainActivityVisible.visible) launch(Intent(ctx, EdithActivity::class.java))   // v1.24: on the JARVIS home control switches in place
-            }
-        } else {
-            val was = Persona.name == "JARVIS"
-            Persona.set(Persona.JARVIS)
-            if (then != null) execute(CommandParser.parse(then), then)
-            else say(if (was) Masti.line(Masti.Ev.WAKE, "Friday yahin hai, $name.")
-                else Masti.line(Masti.Ev.HANDOFF_IN, "Friday wapas online, $name.") + " Friday ya Friday ko bulana ho toh naam lo.")
-        }
+        if (then != null) { execute(CommandParser.parse(then), then); return }
+        if (IshaBoss.active()) { RouteProbe.hit("tool", "isha_status"); say(TaskHubCore.statusLine(TaskHub.jobs(ctx), Persona.EDITH)); return }
+        say(Masti.line(Masti.Ev.WAKE, "Haan $name, Karen sun rahi hai. Bolo kya karna hai."))
     }
 
     /** v1.13: JARVIS/FRIDAY hand website/app/code work to EDITH out loud, then open her screen with the request. */
@@ -995,7 +962,7 @@ object Actions {
             val req = c.request?.trim().orEmpty()
             if (req.isEmpty()) {
                 IshaBoss.noteHand()
-                if (!launch(Intent(ctx, EdithActivity::class.java))) say("Friday ka builder khul nahi paya, sir.")
+                if (!launch(Intent(ctx, EdithActivity::class.java))) say("Karen ka builder khul nahi paya, sir.")
                 else say("Website aur app builder khol diya, boss. Bolo kya banana hai, main khud karungi.")
                 return
             }
@@ -1007,15 +974,11 @@ object Actions {
         val i = Intent(ctx, EdithActivity::class.java)
         c.request?.let { i.putExtra(EdithActivity.EXTRA_REQUEST, it) }
         val open = {
-            if (!launch(i)) say("Friday ki screen khul nahi payi.")
+            if (!launch(i)) say("Karen ki screen khul nahi payi.")
             else if (c.request != null) say(Masti.maybeFor(Persona.EDITH, "Theek hai $name, bana rahi hoon. Preview screen pe dikhega.", Masti.Ev.BUILD_START))
             else say("Bolo $name, kya banana hai? Website, web app, ya koi tool.")
         }
-        if (Persona.isEdith) { open(); return }
-        say(PersonaRouter.handoffLine(Persona.EDITH, name, Prefs.persona, Masti.active, plain = "Ye kaam Friday karegi, $name.")) {
-            Persona.set(Persona.EDITH)
-            Assistant.say(Masti.lineFor(Persona.EDITH, Masti.Ev.HANDOFF_IN, "Hi, Friday here.")) { open() }
-        }
+        open()   // v1.68: Karen builds it herself (no hand-off)
     }
 
     private fun videoMeta() {

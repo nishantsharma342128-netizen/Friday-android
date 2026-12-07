@@ -165,7 +165,7 @@ object LivePainter {
         val pulse = 0.85f + 0.15f * sin(t * 2.2f)
         p.shader = RadialGradient(cx, cy, w * 0.13f * pulse, intArrayOf(Color.WHITE, a, Color.TRANSPARENT), floatArrayOf(0f, 0.4f, 1f), Shader.TileMode.CLAMP); c.drawCircle(cx, cy, w * 0.13f * pulse, p); p.shader = null
         p.color = Color.argb(150, Color.red(a), Color.green(a), Color.blue(a)); p.textSize = w * 0.035f; p.typeface = Typeface.MONOSPACE; p.textAlign = Paint.Align.CENTER
-        c.drawText("Friday  ONLINE", cx, h * 0.72f, p)
+        c.drawText("Karen  ONLINE", cx, h * 0.72f, p)
         c.drawText(SimpleDateFormat("HH:mm", Locale.ENGLISH).format(Date(s.t.coerceAtLeast(1))), cx, h * 0.76f, p); p.textAlign = Paint.Align.LEFT
     }
     fun particles(c: Canvas, w: Int, h: Int, s: State) {

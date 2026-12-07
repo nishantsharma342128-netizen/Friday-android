@@ -40,7 +40,7 @@ object RiskPolicy {
         READ_ALOUD("Notification / message padhke sunana", Tier.AUTO),
         CAMERA("Camera / photo / screenshot", Tier.AUTO),
         NAVIGATION("Navigation / maps", Tier.AUTO),
-        CREATOR_EDIT("Friday edit + Gallery mein export", Tier.AUTO),
+        CREATOR_EDIT("Karen edit + Gallery mein export", Tier.AUTO),
         TRANSLATE("Translate", Tier.AUTO),
         CALL_SAVED("Saved contact ko call", Tier.AUTO, msgOrCall = true, oldAsked = true, undo = true),
         CALL_NUMBER("Bola hua number dial", Tier.AUTO, msgOrCall = true, undo = true),

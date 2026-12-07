@@ -32,9 +32,9 @@ object V146J2 : V146.Slice {
             listOf(s("lang", "target language, default Hindi")), S, H, false, "n:j2_ocr_translate", k("padh ke translate", "board translate", "menu translate", "likha hua translate"), k("ye text padh ke translate karo", "is board ko english mein padh ke translate karo")),
         HfTools.T("bill_total", J, "🧾 Bill total", "Read a bill/receipt from the camera frame / latest photo and say the grand total.", emptyList(), S, H, false, "n:j2_bill_total",
             k("bill ka total", "receipt total", "bill kitne ka", "grand total"), k("bill ka total batao", "is receipt mein total kitna hai")),
-        HfTools.T("music_sleep_timer", J, "😴 Sleep timer", "Stop the music after N minutes (Friday Music, and pauses other music apps too). 0 = cancel.",
+        HfTools.T("music_sleep_timer", J, "😴 Sleep timer", "Stop the music after N minutes (Karen Music, and pauses other music apps too). 0 = cancel.",
             listOf(i("minutes", "minutes", true)), S, H, true, "n:j2_sleep", k("sleep timer", "baad gaana band", "neend timer"), k("30 minute baad gaana band kar do", "sleep timer 20 minute")),
-        HfTools.T("headset_wake", J, "🎧 Headset button", "Headset button long-press / double-press starts Friday listening (while Friday Music is the media app). on=false to stop.",
+        HfTools.T("headset_wake", J, "🎧 Headset button", "Headset button long-press / double-press starts Karen listening (while Karen Music is the media app). on=false to stop.",
             listOf(b("on", "on/off")), S, H, false, "n:j2_headset", k("headset button", "earphone button", "headphone button"), k("headset button se jarvis on karo", "earphone button wala jarvis band karo")),
         HfTools.T("whatsapp_read", J, "💬 WhatsApp padho", "Read out the latest WhatsApp messages (from notifications), or the last ones from one person.",
             listOf(s("sender", "name, blank = everyone")), S, H, false, "n:j2_wa_read", k("whatsapp ke last messages", "ne kya bheja", "ka message padho"), k("whatsapp ke last messages padho", "rahul ne kya bheja")),
@@ -44,17 +44,17 @@ object V146J2 : V146.Slice {
             k("trip reminder", "trip ke reminder", "din wise reminder"), k("trip ke din wise reminder laga do", "goa trip ke reminders set karo")),
         HfTools.T("trip_pdf", J, "📄 Trip PDF", "Make a PDF of the latest saved trip plan and open share.", emptyList(), C, X, false, "n:j2_trip_pdf",
             k("trip pdf", "trip share", "plan ki pdf"), k("trip plan ki pdf bana ke share karo", "trip pdf bhejo")),
-        HfTools.T("translator_mode", J, "🗣️ Translator mode", "Live 2-way interpreter: he speaks Hindi → Friday speaks the other language; the other person speaks it → Friday speaks Hindi. on=false stops.",
+        HfTools.T("translator_mode", J, "🗣️ Translator mode", "Live 2-way interpreter: he speaks Hindi → Karen speaks the other language; the other person speaks it → Karen speaks Hindi. on=false stops.",
             listOf(s("lang", "other person's language, e.g. Tamil"), b("on", "false = stop")), S, O, false, "n:j2_translator",
             k("translator mode", "translator band", "interpreter", "do taraf translate"), k("tamil translator mode on karo", "translator band karo")),
         HfTools.T("wallpaper_daily", J, "🖼️ Roz naya wallpaper", "Change the wallpaper automatically every day at a time from a ready category (anime, cars, nature, space, dark, minimal, superhero). on=false stops.",
             listOf(e("category", "category", "anime", "cars", "nature", "space", "dark", "minimal", "superhero"), s("time", "time of day"), b("on", "false = stop")), S, H, false, "n:j2_wall_daily",
             k("roz wallpaper", "daily wallpaper", "auto wallpaper", "wallpaper roz badlo"), k("roz subah 7 baje anime wallpaper badal dena", "daily wallpaper band karo")),
-        HfTools.T("wallpaper_photo", J, "🖼️ Photo ko wallpaper", "Set his latest gallery photo as wallpaper (or Share a photo to Friday → Wallpaper).", emptyList(), S, H, false, "n:j2_wall_photo",
+        HfTools.T("wallpaper_photo", J, "🖼️ Photo ko wallpaper", "Set his latest gallery photo as wallpaper (or Share a photo to Karen → Wallpaper).", emptyList(), S, H, false, "n:j2_wall_photo",
             k("photo ko wallpaper", "is photo ko wallpaper", "last photo wallpaper"), k("meri last photo ko wallpaper bana do", "is photo ko wallpaper bana"))
     )
     override val OVERRIDES: List<HfTools.T> = listOf(
-        HfTools.T("music_play", J, "🎵 Gaana bajao", "Play a song / artist / mood radio (gym, padhai, sad, romantic, travel, neend, party, bhakti) in Friday Music.",
+        HfTools.T("music_play", J, "🎵 Gaana bajao", "Play a song / artist / mood radio (gym, padhai, sad, romantic, travel, neend, party, bhakti) in Karen Music.",
             listOf(s("query", "song or search words"), e("mood", "mood / situation radio", *MOODS), s("artist", "singer / artist")), S, H, true, "n:j2_music_play",
             k("gaana", "song", "music", "bajao", "sunao", "radio", "गाना"), k("arijit singh ke gaane bajao", "gym wale gaane chalao")),
         HfTools.T("music_control", J, "⏯️ Music control", "Pause / resume / next / previous / stop the music.", listOf(e("action", "action", "pause", "play", "next", "previous", "stop")), S, H, true, "n:j2_music_control",
@@ -128,8 +128,8 @@ object V146J2 : V146.Slice {
         "j2_bill_total" -> J2See.bill(ctx)
         "j2_sleep" -> J2Music.sleep(ctx, a["minutes"]?.toIntOrNull() ?: J2Mood.sleepMinutes(heard) ?: 30)
         "j2_headset" -> { val on = flag(a) && !OFF.containsMatchIn(HfText.norm(heard)); V146J2Headset.set(ctx, on)
-            HandsFree.show("headset_wake", if (on) "🎧 Headset button: lamba dabao ya do baar dabao = Friday sunega. Ek baar = play/pause. (Jab Friday Music media app ho tab.)" else "🎧 Headset button wala Friday band. Button ab sirf music chalayega.",
-                if (on) "Headset button lamba dabao, main sunne lagunga." else "Headset button wala Friday band.") }
+            HandsFree.show("headset_wake", if (on) "🎧 Headset button: lamba dabao ya do baar dabao = Karen sunega. Ek baar = play/pause. (Jab Karen Music media app ho tab.)" else "🎧 Headset button wala Karen band. Button ab sirf music chalayega.",
+                if (on) "Headset button lamba dabao, main sunne lagunga." else "Headset button wala Karen band.") }
         "j2_wa_read" -> V146J2Wa.read(ctx, a["sender"].orEmpty().ifBlank { J2Wa.senderAsked(heard) ?: "" })
         "j2_drive_save" -> J2Drive.save(ctx, a["name"].orEmpty())
         "j2_trip_rem" -> J2TripTools.reminders(ctx)

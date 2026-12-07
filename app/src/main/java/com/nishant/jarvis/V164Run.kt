@@ -155,7 +155,7 @@ object V164Run {
         repeat(tries) { k ->
             try {
                 val c = URL(url).openConnection() as HttpURLConnection
-                c.connectTimeout = timeout; c.readTimeout = timeout; c.setRequestProperty("User-Agent", "Friday/1.64")
+                c.connectTimeout = timeout; c.readTimeout = timeout; c.setRequestProperty("User-Agent", "Karen/1.64")
                 if (c.responseCode !in 200..299) throw NetError(c.responseCode, "http")
                 return c.inputStream.use { inp -> val o = ByteArrayOutputStream(); val b = ByteArray(16384); var n = 0
                     while (true) { val r = inp.read(b); if (r < 0) break; n += r; if (n > max) throw NetError(0, "too big"); o.write(b, 0, r) }; o.toByteArray() }
@@ -172,7 +172,7 @@ object V164Run {
             val part = File(f.path + ".part")
             try {
                 val c = URL(url).openConnection() as HttpURLConnection
-                c.connectTimeout = 30_000; c.readTimeout = 90_000; c.setRequestProperty("User-Agent", "Friday/1.64")
+                c.connectTimeout = 30_000; c.readTimeout = 90_000; c.setRequestProperty("User-Agent", "Karen/1.64")
                 if (c.responseCode !in 200..299) throw NetError(c.responseCode, "clip")
                 c.inputStream.use { inp -> part.outputStream().use { inp.copyTo(it, 65536) } }
                 if (part.length() < 50_000) throw NetError(0, "short")

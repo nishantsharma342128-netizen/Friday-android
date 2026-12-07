@@ -382,7 +382,7 @@ object SocialPost {
     // ------------------------------------------------------------------ notifications
     private fun channels(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CH, "Friday Autopilot", NotificationManager.IMPORTANCE_HIGH))
+        nm.createNotificationChannel(NotificationChannel(CH, "Karen Autopilot", NotificationManager.IMPORTANCE_HIGH))
         nm.createNotificationChannel(NotificationChannel(CH_RUN, "Autopilot upload", NotificationManager.IMPORTANCE_LOW))
     }
     private fun openPi(ctx: Context) = PendingIntent.getActivity(ctx, 9099, Intent(ctx, PostSchedulerActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -393,12 +393,12 @@ object SocialPost {
         try { ctx.getSystemService(NotificationManager::class.java).notify(9000 + (key.hashCode() and 0xfff), n) } catch (_: SecurityException) {}
     }
     fun progressNote(ctx: Context, text: String): Notification { channels(ctx)
-        return Notification.Builder(ctx, CH_RUN).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("📅 Friday Autopilot").setContentText(text).setOngoing(true).setContentIntent(openPi(ctx)).build() }
+        return Notification.Builder(ctx, CH_RUN).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("📅 Karen Autopilot").setContentText(text).setOngoing(true).setContentIntent(openPi(ctx)).build() }
     private fun notifyConfirm(ctx: Context, item: PostItem, line: String) {
         channels(ctx)
         fun act(a: String, n: Int) = PendingIntent.getBroadcast(ctx, 9100 + (item.id.hashCode() and 0xfff) + n, Intent(ctx, PostActionReceiver::class.java).setAction("$a:${item.id}")
             .putExtra("id", item.id).putExtra("platform", item.platforms.first()).putExtra("act", a), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val n = Notification.Builder(ctx, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("👀 Friday: post karun?").setContentText(line)
+        val n = Notification.Builder(ctx, CH).setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("👀 Karen: post karun?").setContentText(line)
             .setStyle(Notification.BigTextStyle().bigText(line + "\nPublic post hogi — ek baar OK do.")).setContentIntent(openPi(ctx)).setAutoCancel(true)
             .addAction(Notification.Action.Builder(null, "✅ Haan, post karo", act("confirm", 1)).build())
             .addAction(Notification.Action.Builder(null, "✖ Mat karo", act("skip", 2)).build()).build()
@@ -609,7 +609,7 @@ object AutopilotAi {
         val tags = try { AutoPilot.config(ctx).hashtags } catch (_: Throwable) { "#coding #python #shorts" }
         val off = PostAi.offline(fileName, spoken, tags)
         if (try { ForgeEngine.hasKey() } catch (_: Throwable) { false }) try {
-            val a = AiBrainRuntime.call(ctx, FreeAi.Role.CHAT, "You are Friday, a careful social media writer. Reply with JSON only. YouTube/Instagram text is always in English.",
+            val a = AiBrainRuntime.call(ctx, FreeAi.Role.CHAT, "You are Karen, a careful social media writer. Reply with JSON only. YouTube/Instagram text is always in English.",
                 PostAi.prompt(fileName, spoken, tags, platforms), 900, { PostAi.parse(it, off).ai })
             val m = PostAi.parse(a.text, off); if (m.ai) return m
         } catch (_: Throwable) {}

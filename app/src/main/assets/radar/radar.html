@@ -111,7 +111,7 @@ function tap(x,y){var n=nearest(x,y),b=bridge();
  var k=n[0],o=n[1];
  if(k==='iss')showCard('🛰️ ISS (International Space Station)','Abhi: '+iss.lat.toFixed(2)+'°, '+iss.lon.toFixed(2)+'°'+(iss.over?' · '+iss.over+' ke upar':'')+'<br>Oonchai '+Math.round(iss.alt)+' km · Speed '+Math.round(iss.vel).toLocaleString('en-IN')+' km/h<br>Har ~92 minute mein dharti ka ek chakkar');
  else if(k==='quake')showCard('🔴 M'+o.m.toFixed(1)+' · '+o.p,'Time: '+o.t+'<br>Gehraai: '+o.d.toFixed(0)+' km<br>Jagah: '+o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°');
- else if(k==='flight')showCard('✈️ '+(o.c||'Plane'),'Live position · '+o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°<br>JARVIS details bata raha hai…');
+ else if(k==='flight')showCard('✈️ '+(o.c||'Plane'),'Live position · '+o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°<br>Karen details bata rahi hai…');
  else if(k==='wx')showCard(o.e+' '+o.id,o.t+'°C abhi');
  else if(k==='cam')showCard('📷 '+o.n,'App ke andar chal raha hai…');
  else if(k==='city')showCard('📍 '+o.n,o.lat.toFixed(2)+'°, '+o.lon.toFixed(2)+'°');

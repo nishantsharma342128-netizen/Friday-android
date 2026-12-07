@@ -280,7 +280,7 @@ object ConnectHub {
             is ConnectParser.Ask.CalDay -> "📅 " + calDay(ctx, a.offset, a.label)
             is ConnectParser.Ask.YtLatest -> "▶️ " + ytLatest(ctx, a.which, links = true)
             is ConnectParser.Ask.DriveList -> "📁 " + driveList(ctx)
-            else -> "🔗 Ye kaam phone pe hota hai (picker / confirm). Friday app mein bolo: \"${text.take(80)}\""
+            else -> "🔗 Ye kaam phone pe hota hai (picker / confirm). Karen app mein bolo: \"${text.take(80)}\""
         }
     }
 
@@ -293,11 +293,11 @@ object ConnectHub {
         val v = Connectors.status(c, env(ctx))
         if (id == "codeassist") {   // v1.40: the App Builder's CodeAssist tab (install / folder / steps)
             try { ForgeHub.open(ctx, AppForgeActivity.ACT_CA) } catch (_: Throwable) {}
-            say(if (v.missing.contains(Connectors.Need.APP)) "CodeAssist install nahi hai — Play Store ka button screen pe hai. Phir bolo: Friday, ek calculator app bana (Friday banayega)." else "CodeAssist connected ✅. Bolo: Friday ek calculator app bana.")
+            say(if (v.missing.contains(Connectors.Need.APP)) "CodeAssist install nahi hai — Play Store ka button screen pe hai. Phir bolo: Karen, ek calculator app bana (Karen banayega)." else "CodeAssist connected ✅. Bolo: Karen ek calculator app bana.")
             return
         }
         when {
-            id == "drive" && ConnectStore.folder(ctx) == null -> { openHub(ctx, ConnectionsActivity.ACT_PICK_FOLDER); say("Drive jod raha hoon. Picker mein Drive ka folder chuno jahan Friday save kare. Agar Drive wahan na dikhe to Back dabao — tab upload Drive ke share se hoga.") }
+            id == "drive" && ConnectStore.folder(ctx) == null -> { openHub(ctx, ConnectionsActivity.ACT_PICK_FOLDER); say("Drive jod raha hoon. Picker mein Drive ka folder chuno jahan Karen save kare. Agar Drive wahan na dikhe to Back dabao — tab upload Drive ke share se hoga.") }
             id == "calendar" && !granted(ctx, Manifest.permission.READ_CALENDAR) -> { openHub(ctx, ConnectionsActivity.ACT_PERM, Manifest.permission.READ_CALENDAR); say("Calendar padhne ki permission do, phir \"kal ka schedule batao\" bolo.") }
             id == "contacts" && !granted(ctx, Manifest.permission.READ_CONTACTS) -> { openHub(ctx, ConnectionsActivity.ACT_PERM, Manifest.permission.READ_CONTACTS); say("Contacts permission do.") }
             v.status == Connectors.Status.NEEDS_SETUP -> { openHub(ctx); say("${c.name} jod diya, par ${v.missing.joinToString(", ") { it.label }} chahiye. Screen pe button hai.") }
@@ -577,7 +577,7 @@ class ConnectionsActivity : Activity() {
         if (c.id == "codeassist") {   // v1.40: folder permission + how it works
             val lk = caLinkedOverride ?: try { ForgeCa.linked(this) } catch (_: Throwable) { false }
             box.addView(UiKit.text(this, "📂 Folder permission: " + (if (lk) "✅ judi hai" else "⚪ nahi (App Builder → CodeAssist folder jodo)"), 13.5f, if (lk) UiKit.OK else UiKit.TEXT, bold = true))
-            box.addView(UiKit.text(this, "How it works: 1) bolo \"Friday ek todo app bana\"  2) CodeAssist khulega → ▶ Run  3) error aaye → \"error theek karo\"", 12.5f, UiKit.DIM))
+            box.addView(UiKit.text(this, "How it works: 1) bolo \"Karen ek todo app bana\"  2) CodeAssist khulega → ▶ Run  3) error aaye → \"error theek karo\"", 12.5f, UiKit.DIM))
             if (v.missing.contains(Connectors.Need.APP) || v.status == Connectors.Status.NOT_CONNECTED) box.addView(UiKit.text(this, "Play Store: ${Forge.CA_PLAY}", 12f, UiKit.DIM))
         }
         if (v.status != Connectors.Status.NOT_CONNECTED || c.advanced) box.addView(UiKit.text(this, v.line, 13f, if (v.status == Connectors.Status.NEEDS_SETUP) UiKit.ACCENT else UiKit.DIM))
@@ -717,7 +717,7 @@ class BhashaActivity : Activity() {
     fun render() {
         body.removeAllViews()
         body.addView(UiKit.appBar(this, "🌐 Bhasha · ${Langs.REAL.size} languages", { finish() }))
-        body.addView(UiKit.helper(this, "Jis bhasha mein bolo, usi mein sunega aur jawab dega. Wake word \"Friday\" hi rahega. Bol ke bhi badlo: \"Tamil mein baat karo\", \"speak in Spanish\", \"हिंदी में बोलो\"."))
+        body.addView(UiKit.helper(this, "Jis bhasha mein bolo, usi mein sunega aur jawab dega. Wake word \"Karen\" hi rahega. Bol ke bhi badlo: \"Tamil mein baat karo\", \"speak in Spanish\", \"हिंदी में बोलो\"."))
         val cur = LangRuntime.mode
         body.addView(UiKit.chips(this, listOf(UiKit.chip(this, "Abhi: " + Langs.of(cur).hinglishName, UiKit.ChipKind.OK), UiKit.chip(this, "🔊 natural = free AI awaaz (net)"), UiKit.chip(this, "📱 phone awaaz"))))
         val has = ttsCheck ?: { tag: String -> LangRuntime.phoneHas(tts, tag) }

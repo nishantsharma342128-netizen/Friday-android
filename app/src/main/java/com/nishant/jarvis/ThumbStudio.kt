@@ -286,7 +286,7 @@ class ThumbStudioActivity : Activity() {
             val bm = BitmapFactory.decodeFile(f.absolutePath) ?: continue
             body.addView(ImageView(this).apply { setImageBitmap(bm); adjustViewBounds = true; setOnClickListener { try { PowerPack.shareFile(this@ThumbStudioActivity, f) } catch (_: Throwable) {} } },
                 LinearLayout.LayoutParams(-1, -2))
-            if (v == ThumbVariant.A) body.addView(ImageView(this).apply { setImageBitmap(ThumbPainter.feedPreview(bm, HookWords.pick(s.hook).text.lowercase().replaceFirstChar { it.uppercase() } + " | JARVIS")); adjustViewBounds = true },
+            if (v == ThumbVariant.A) body.addView(ImageView(this).apply { setImageBitmap(ThumbPainter.feedPreview(bm, HookWords.pick(s.hook).text.lowercase().replaceFirstChar { it.uppercase() } + " | Karen")); adjustViewBounds = true },
                 LinearLayout.LayoutParams(-1, -2).apply { topMargin = UiKit.dp(this@ThumbStudioActivity, 6) })
         }
         val field = UiKit.field(this, "Naya text (2-4 word)", s.hook)

@@ -169,7 +169,7 @@ object IgUnified {
     }
 
     /** In-app guide (Instagram Connect dialog), Unified login. */
-    const val GUIDE = "1. developers.facebook.com › Friday app › Use cases › Instagram › Customize › \"API setup with Unified login\" › Create configuration\n" +
+    const val GUIDE = "1. developers.facebook.com › Karen app › Use cases › Instagram › Customize › \"API setup with Unified login\" › Create configuration\n" +
         "2. \"Add account\" → instagram.com pe Tester invite Accept karo\n" +
         "3. Account ke saamne \"Generate token\" → token copy\n" +
         "4. Yahan paste karo. Token sirf is phone pe (encrypted), sirf Meta ko jaata hai.\n" +

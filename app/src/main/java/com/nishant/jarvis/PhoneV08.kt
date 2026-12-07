@@ -181,7 +181,7 @@ object PhoneV08 {
         "🗺️ Navigation: \"Connaught Place tak rasta batao\" — opens Google Maps; no permission.",
         "📅 Agla event: \"agla meeting kya hai\" — reads your calendar; needs Calendar permission.",
         "⚙️ Settings pages: \"wifi settings kholo\", \"battery settings\", \"accessibility settings\", \"DND access\" — no permission.",
-        "📶 Wi-Fi / Bluetooth / mobile data on-off: Android 10+ does not let an app switch these, so Friday opens the panel for one tap — NOT BUILT as a direct switch.",
+        "📶 Wi-Fi / Bluetooth / mobile data on-off: Android 10+ does not let an app switch these, so Karen opens the panel for one tap — NOT BUILT as a direct switch.",
         "🔇 Do Not Disturb: \"DND on karo\" — needs Do Not Disturb access (Settings page above).",
         "📞 Call by name, WhatsApp message and call, SMS, camera photo/selfie, music play/pause/next, volume, brightness, alarm, timer, screenshot — existing; needs the matching permission the first time.",
     )

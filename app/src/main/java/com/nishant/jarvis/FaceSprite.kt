@@ -76,7 +76,7 @@ class SpriteFaceView(ctx: Context) : View(ctx) {
     private val clip = Path()
     private val src = Rect(); private val dst = RectF()
 
-    init { contentDescription = "Friday face" }
+    init { contentDescription = "Karen face" }
 
     fun startSpeech() { speaking = true; invalidate() }
     fun speak(json: String, replace: Boolean) {

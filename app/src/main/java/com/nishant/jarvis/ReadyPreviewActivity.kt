@@ -126,7 +126,7 @@ class ReadyPreviewActivity : Activity() {
                 try {
                     val out = File(Creations.dir(this), "JARVIS_wall_" + ReadyApply.safe(item.id) + ".jpg"); if (!out.isFile) f.copyTo(out, true)
                     startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("image/jpeg").putExtra(Intent.EXTRA_STREAM, ShareProvider.uri(out))
-                        .putExtra(Intent.EXTRA_TEXT, "Wallpaper via Friday · " + item.credit).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Wallpaper share karo"))
+                        .putExtra(Intent.EXTRA_TEXT, "Wallpaper via Karen · " + item.credit).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Wallpaper share karo"))
                 } catch (e: Exception) { setStatus("Share nahi hua: ${e.message?.take(40)}") }
             } }.start()
     }
@@ -153,7 +153,7 @@ class ReadyPreviewActivity : Activity() {
             clock.textSize = 64 * d; small.textSize = 15 * d
             val now = Date()
             c.drawText(fixedTime ?: SimpleDateFormat("h:mm", Locale.US).format(now), w / 2, h * 0.17f, clock)
-            c.drawText(if (fixedTime != null) "Friday, 30 October" else SimpleDateFormat("EEEE, d MMMM", Locale.US).format(now), w / 2, h * 0.17f + 26 * d, small)
+            c.drawText(if (fixedTime != null) "Karen, 30 October" else SimpleDateFormat("EEEE, d MMMM", Locale.US).format(now), w / 2, h * 0.17f + 26 * d, small)
             // two rows of app icons + a dock
             val cols = 4; val s = 50 * d; val gap = (w - cols * s) / (cols + 1)
             val colors = intArrayOf(0xFF25D366.toInt(), 0xFFFF0000.toInt(), 0xFFE1306C.toInt(), 0xFF2AABEE.toInt(), 0xFF04717F.toInt(), 0xFFFA963D.toInt(), 0xFF4285F4.toInt(), 0xFFFDE500.toInt())
@@ -161,7 +161,7 @@ class ReadyPreviewActivity : Activity() {
                 val x = gap + i * (s + gap); val y = h * 0.52f + row * (s + 34 * d)
                 icon.color = colors[(row * cols + i) % colors.size]; icon.alpha = 235
                 c.drawRoundRect(RectF(x, y, x + s, y + s), 14 * d, 14 * d, icon)
-                small.textSize = 11 * d; c.drawText(listOf("WhatsApp", "YouTube", "Insta", "Telegram", "Friday", "Friday", "Chrome", "Notes")[row * cols + i], x + s / 2, y + s + 15 * d, small)
+                small.textSize = 11 * d; c.drawText(listOf("WhatsApp", "YouTube", "Insta", "Telegram", "Karen", "Karen", "Chrome", "Notes")[row * cols + i], x + s / 2, y + s + 15 * d, small)
             }
             icon.color = 0x55FFFFFF; c.drawRoundRect(RectF(gap / 2, h * 0.79f, w - gap / 2, h * 0.79f + s + 20 * d), 26 * d, 26 * d, icon)
         }

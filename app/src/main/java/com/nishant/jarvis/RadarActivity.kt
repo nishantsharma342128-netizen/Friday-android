@@ -34,7 +34,7 @@ object RadarNet {
     @JvmStatic var http: (String) -> String? = { u -> get(u) }
     fun get(u: String): String? = try {
         val c = URL(u).openConnection() as HttpURLConnection
-        c.connectTimeout = 7000; c.readTimeout = 9000; c.setRequestProperty("User-Agent", "Friday-Android/1.26")
+        c.connectTimeout = 7000; c.readTimeout = 9000; c.setRequestProperty("User-Agent", "Karen-Android/1.26")
         if (c.responseCode in 200..299) c.inputStream.bufferedReader().use { it.readText() } else null
     } catch (_: Exception) { null }
     fun iss(): IssPos? = http(ISS)?.let { RadarParse.wheretheiss(it) } ?: http(ISS_FALLBACK)?.let { RadarParse.openNotify(it) }
@@ -109,7 +109,7 @@ class RadarActivity : Activity() {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(dp(4), dp(2), dp(6), dp(6)); setBackgroundColor(0xFF020F13.toInt()) }
         for ((k, lbl) in listOf("iss" to "🛰️ ISS", "quakes" to "🔴 Bhukamp", "weather" to "🌦️ Mausam", "flights" to "✈️ Flights", "cams" to "📷 Live cams")) {
             val c = chip(lbl, "Layer $lbl") { setLayer(k, layers[k] != true, speak = false) }; layerChips[k] = c; row.addView(c) }
-        row.addView(chip("🌏 Earth 3D", "Friday Earth (3D map) kholo") { try { startActivity(android.content.Intent(this, EarthActivity::class.java)) } catch (_: Throwable) {} })   // v1.47
+        row.addView(chip("🌏 Earth 3D", "Karen Earth (3D map) kholo") { try { startActivity(android.content.Intent(this, EarthActivity::class.java)) } catch (_: Throwable) {} })   // v1.47
         row.addView(chip("🇮🇳 India", "India pe zoom") { focusPlace("india") })
         row.addView(chip("📍 Mera shahar", "Mere shahar pe zoom") { focusPlace("me") })
         row.addView(chip("🗣️ Ye kya hai?", "Jo select hai uske baare mein bolo") { explainSelected() })

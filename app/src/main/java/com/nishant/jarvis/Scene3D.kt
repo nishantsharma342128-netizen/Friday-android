@@ -135,7 +135,7 @@ object Scene3D {
             "template" -> Templates3D.build(o.name, JSONObject().apply { o.color?.let { put("color", it) } }, o.label)
             "spec" -> o.spec?.let { Spec3D.parse(it.toString()).also { s -> Spec3D.validateAndRepair(s) } }
             "text" -> SceneProps.build("text", o.color, o.text ?: o.label)
-            "logo" -> SceneProps.build("logo", o.color, o.text ?: "Friday")
+            "logo" -> SceneProps.build("logo", o.color, o.text ?: "Karen")
             else -> SceneProps.build(o.name, o.color, o.text)
         }?.also { SceneProps.groundCentre(it) }   // footprints assume a base centred on x/z, standing on y = 0
     } catch (_: Exception) { null }

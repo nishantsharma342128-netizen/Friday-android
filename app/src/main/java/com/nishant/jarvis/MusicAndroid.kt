@@ -260,7 +260,7 @@ object MusicPlayer {
         lastError = when (code) { 101, 150 -> "is gaane ko app ke andar chalana mana hai"; 100 -> "video hata diya gaya hai"; else -> "YouTube error $code" }
         if (MusicStream.fallback(embedFails) == MusicStream.Fallback.EMBED) { Assistant.addLog("SYS", "⚠ ${current?.title ?: "Gaana"}: $lastError — agla try kar raha hoon"); next(user = false) }
         else { val t = current; stop(silent = true)
-            Assistant.say("Ye gaane Friday ke andar nahi chal paa rahe (YouTube ne roka). Bolo \"YouTube Music pe ${t?.title ?: "gaana"} chala\" ya \"phone se chala\".") }
+            Assistant.say("Ye gaane Karen ke andar nahi chal paa rahe (YouTube ne roka). Bolo \"YouTube Music pe ${t?.title ?: "gaana"} chala\" ya \"phone se chala\".") }
     }
     fun onYtTime(p: Double, d: Double) { if (engine != "yt") return; posSec = p; if (d > 0) durSec = d; if (p > maxPos) maxPos = p }
     /** The mini-player's video slot (only used in embed-fallback mode; YouTube's terms want the embed visible while it plays). */
@@ -409,9 +409,9 @@ object MusicPlayer {
         val last = q.current
         // end of list → his taste (recommendations), else YouTube Music radio of the last song
         val seed = if (last != null && last.source == "yt") last.id else Taste.seeds(MusicStore.state.profile(System.currentTimeMillis()), 1).firstOrNull()
-        if (seed == null) { if (user) Assistant.addLog("Friday", "List khatam. Bolo kaunsa gaana chalaun 🎵"); logListen(); playing = false; paused = true; changed(); return }
+        if (seed == null) { if (user) Assistant.addLog("Karen", "List khatam. Bolo kaunsa gaana chalaun 🎵"); logListen(); playing = false; paused = true; changed(); return }
         refill(seed, fresh = true) { added -> if (added) { MusicStore.state.queue.next()?.let { nq -> MusicStore.update { it.copy(queue = nq) }; playCurrent() } }
-            else { Assistant.addLog("Friday", "Aur gaane nahi mile. Bolo kaunsa chalaun 🎵"); playing = false; paused = true; changed() } }
+            else { Assistant.addLog("Karen", "Aur gaane nahi mile. Bolo kaunsa chalaun 🎵"); playing = false; paused = true; changed() } }
     }
     fun prev() {
         if (posSec > 6) { if (engine == "yt") js("cmd('seek',0)") else exo?.seekTo(0); return }
@@ -506,11 +506,11 @@ object MusicPlayer {
 /** The now-playing card in the JARVIS chat (one card, kept at the end, updated in place). */
 object MusicCards {
     /** "No result" card: 3 closest songs as buttons. */
-    fun suggest(list: List<Track>) { try { ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, "music:sugg:${System.currentTimeMillis()}", "Shayad ye gaane?", list.joinToString(" · ") { it.title }, "sugg", list.joinToString("\n") { it.toJson().toString() }), "Friday") } catch (_: Throwable) {} }
+    fun suggest(list: List<Track>) { try { ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, "music:sugg:${System.currentTimeMillis()}", "Shayad ye gaane?", list.joinToString(" · ") { it.title }, "sugg", list.joinToString("\n") { it.toJson().toString() }), "Karen") } catch (_: Throwable) {} }
     const val KEY = "music:now"
     fun nowPlaying(t: Track) { try {
         val sub = listOf(t.artist, if (t.source == "local") "📱 Phone se" else "🌐 Online").filter { it.isNotBlank() }.joinToString(" · ")
-        ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, KEY, t.title, sub, t.key, t.thumb), "Friday")
+        ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, KEY, t.title, sub, t.key, t.thumb), "Karen")
     } catch (_: Throwable) {} }
     /** Buttons re-render from the player's state; nothing to store. */
     fun refresh() {}
@@ -536,7 +536,7 @@ object MusicNotify {
         try { (c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).notify(ID, build(c)) } catch (_: Throwable) {} }
 
     private fun pi(c: Context, a: String, code: Int) = PendingIntent.getBroadcast(c, code, Intent(c, MusicReceiver::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    private fun session(c: Context): MediaSession = session ?: MediaSession(c, "Friday Music").also { s ->
+    private fun session(c: Context): MediaSession = session ?: MediaSession(c, "Karen Music").also { s ->
         s.setCallback(object : MediaSession.Callback() {
             override fun onPlay() { MusicPlayer.post { MusicPlayer.resume() } }
             override fun onPause() { MusicPlayer.post { MusicPlayer.pause() } }
@@ -548,11 +548,11 @@ object MusicNotify {
 
     fun build(c: Context): Notification {
         val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CH, "Friday Music", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
+        if (Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(CH, "Karen Music", NotificationManager.IMPORTANCE_LOW).apply { setShowBadge(false) })
         val t = MusicPlayer.current
         val s = session(c)
         try {
-            s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, t?.title ?: "Friday Music").putString(MediaMetadata.METADATA_KEY_ARTIST, t?.artist ?: "")
+            s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, t?.title ?: "Karen Music").putString(MediaMetadata.METADATA_KEY_ARTIST, t?.artist ?: "")
                 .also { b -> art?.takeIf { it.first == t?.key }?.let { b.putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, it.second) } }.build())
             s.setPlaybackState(PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS or PlaybackState.ACTION_STOP)
                 .setState(if (MusicPlayer.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED, (MusicPlayer.posSec * 1000).toLong(), 1f).build())
@@ -560,7 +560,7 @@ object MusicNotify {
         } catch (_: Throwable) {}
         val open = PendingIntent.getActivity(c, 7, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
         val b = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(c, CH) else @Suppress("DEPRECATION") Notification.Builder(c))
-            .setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(t?.title ?: "Friday Music").setContentText(t?.artist?.ifBlank { null } ?: if (t?.source == "local") "Phone se" else "Online")
+            .setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle(t?.title ?: "Karen Music").setContentText(t?.artist?.ifBlank { null } ?: if (t?.source == "local") "Phone se" else "Online")
             .setContentIntent(open).setOngoing(MusicPlayer.playing).setVisibility(Notification.VISIBILITY_PUBLIC).setShowWhen(false)
             .addAction(Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, android.R.drawable.ic_media_previous), "Pichla", pi(c, A_PREV, 1)).build())
             .addAction(Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(c, if (MusicPlayer.playing) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play), if (MusicPlayer.playing) "Ruko" else "Chalao", pi(c, A_TOGGLE, 2)).build())
@@ -640,7 +640,7 @@ object MusicHooks {
                 else { val f = MusicStore.state.favourites
                     val n = (Taste.MIN_FOR_MIXES - MusicStore.state.listens.filter { !it.skipped }.map { it.key }.toSet().size).coerceAtLeast(1)
                     if (f.isNotEmpty()) { MusicPlayer.start(c, MusicQueue.start(f, 0, "favourites")); Assistant.say("Teri playlist abhi ban rahi hai (aur $n gaane sun le). Tab tak tere ${f.size} favourite chala raha hoon ❤️") }
-                    else Assistant.say("Teri playlist abhi ban rahi hai 🎧 Kuch din gaane sun, $n aur gaano ke baad Friday khud \"Tere liye Mix\" bana dega. Abhi koi gaana bolo, jaise \"Tum Hi Ho chala\".") } }
+                    else Assistant.say("Teri playlist abhi ban rahi hai 🎧 Kuch din gaane sun, $n aur gaano ke baad Karen khud \"Tere liye Mix\" bana dega. Abhi koi gaana bolo, jaise \"Tum Hi Ho chala\".") } }
             is MusicCmd.Cmd.Recommend -> recommend(c, cmd.similar)
             MusicCmd.Cmd.Dislike -> { val t = MusicPlayer.current; if (t == null) Assistant.say("Abhi koi gaana nahi chal raha.") else { MusicPlayer.dislikeAndSkip(); quiet("👎 \"${t.title}\" ab kam aayega. Agla chala raha hoon") } }
             MusicCmd.Cmd.ClearHistory -> { MusicStore.update { it.clearHistory() }; Assistant.say("Gaano ki history aur pasand-napasand saaf kar di. Favourites bache hain.") }
@@ -703,7 +703,7 @@ object MusicHooks {
         if (st.mixDay == day) return
         val mixes = st.mixes(System.currentTimeMillis()); if (mixes.isEmpty()) return
         MusicStore.update { it.copy(mixDay = day) }
-        try { ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, "music:mix:$day", "Tere liye nayi playlist bani 🎧", mixes.joinToString(" · ") { "${it.name} (${it.tracks.size})" }, "mix:${mixes[0].id}", ""), "Friday") } catch (_: Throwable) {}
+        try { ChatStore.card(ChatLog.Card(ChatLog.Kind.MUSIC, "music:mix:$day", "Tere liye nayi playlist bani 🎧", mixes.joinToString(" · ") { "${it.name} (${it.tracks.size})" }, "mix:${mixes[0].id}", ""), "Karen") } catch (_: Throwable) {}
     }
 
     /** One-time: Samsung One UI kills background apps; "Unrestricted" battery keeps the song going with the screen off. */
@@ -723,7 +723,7 @@ object MusicHooks {
         MusicStore.update { it.copy(battAsked = true) }; ask()
     }
 
-    private fun quiet(line: String) { Assistant.addLog("Friday", line); try { Assistant.resumeWake() } catch (_: Throwable) {} }
+    private fun quiet(line: String) { Assistant.addLog("Karen", line); try { Assistant.resumeWake() } catch (_: Throwable) {} }
 
     fun play(c: Context, cmd: MusicCmd.Cmd.Play) {
         val st = MusicStore.state
@@ -736,7 +736,7 @@ object MusicHooks {
             if (cmd.src == MusicCmd.Src.LOCAL || !online) {
                 pending = cmd
                 try { c.startActivity(Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(EXTRA_ASK_AUDIO, true)) } catch (_: Throwable) {}
-                Assistant.say("Phone ke gaane ke liye ek permission chahiye, Friday khol raha hoon."); return
+                Assistant.say("Phone ke gaane ke liye ek permission chahiye, Karen khol raha hoon."); return
             }
         }
         Assistant.addLog("SYS", "🔎 \"${cmd.label}\" dhoondh raha hoon…")
@@ -814,7 +814,7 @@ object MusicHooks {
             "play" -> replay(c, card)
             "mix" -> run(c, MusicCmd.Cmd.Mix)
             "sugg" -> { val list = card.extra.split("\n").mapNotNull { try { Track.of(org.json.JSONObject(it)) } catch (_: Exception) { null } }
-                if (list.isNotEmpty()) { MusicPlayer.start(c, MusicQueue.start(list, 0, "suggest")); Assistant.addLog("Friday", "🎵 \"${list[0].title}\" chala raha hoon") } }
+                if (list.isNotEmpty()) { MusicPlayer.start(c, MusicQueue.start(list, 0, "suggest")); Assistant.addLog("Karen", "🎵 \"${list[0].title}\" chala raha hoon") } }
         }
     }
     private fun replay(c: Context, card: ChatLog.Card) {

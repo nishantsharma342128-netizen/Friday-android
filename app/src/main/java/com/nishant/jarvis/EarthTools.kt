@@ -11,7 +11,7 @@ object EarthTools {
     private fun e(n: String, d: String, vararg v: String) = HfTools.P(n, "enum", d, false, v.toList())
 
     val TOOLS: List<HfTools.T> = listOf(
-        HfTools.T("earth_open", Persona.JARVIS, "🌏 Friday Earth", "Open the 3D Earth map (globe → street, 3D buildings, satellite, terrain, day/night, ISS/quakes/flights/rain layers).",
+        HfTools.T("earth_open", Persona.JARVIS, "🌏 Karen Earth", "Open the 3D Earth map (globe → street, 3D buildings, satellite, terrain, day/night, ISS/quakes/flights/rain layers).",
             listOf(e("view", "where to start", "globe", "me", "india")), S, SC, true, "n:earth_open",
             listOf("jarvis earth", "3d map", "naksha", "map kholo", "earth"), listOf("jarvis earth kholo", "3d map kholo")),
         HfTools.T("earth_search", Persona.JARVIS, "📍 Map pe jagah", "Find a place (city, landmark, shop, station) and fly there on the 3D map with an info card.",

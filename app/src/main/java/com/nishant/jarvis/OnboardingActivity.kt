@@ -33,9 +33,9 @@ class OnboardingActivity : Activity() {
     }
 
     private val SLIDES = listOf(
-        Triple("🤖", "App khulte hi Friday", "Ye tumhari main AI aur boss hai. Jo bhi kaam bolo, wo khud sahi AI ko degi: code Friday ko, video Friday ko."),
-        Triple("🎤", "Bas bol ya likh", "Neeche chat + mic. “Ek website bana” bolo — Friday Friday ko de degi, ready hote hi batayegi, “open karo” bolo."),
-        Triple("⚙️", "Baaki sab ek jagah", "Upar kone ka ⚙️: saare features aur settings. Ya bolo: “Friday studio khol”, “app dark kar de”."),
+        Triple("🤖", "App khulte hi Karen", "Ye tumhari ek hi AI hai. Jo bhi kaam bolo — phone, code, video — Karen khud karegi."),
+        Triple("🎤", "Bas bol ya likh", "Neeche chat + mic. “Ek website bana” bolo — Karen ko de degi, ready hote hi batayegi, “open karo” bolo."),
+        Triple("⚙️", "Baaki sab ek jagah", "Upar kone ka ⚙️: saare features aur settings. Ya bolo: “Karen studio khol”, “app dark kar de”."),
     )
 
     private fun showIntro(i: Int, force: Boolean) {
@@ -63,8 +63,8 @@ class OnboardingActivity : Activity() {
         setContentView(scroll)
         Perms.applyInsets(scroll)
 
-        box.addView(Ui.title(this, "Friday SETUP", 26f))
-        box.addView(Ui.body(this, "Namaste ${Prefs.userName}! Friday ko poori power dene ke liye ye permissions ek-ek karke allow karo. Har step pe batata hoon kyun chahiye.", dim = true))
+        box.addView(Ui.title(this, "Karen SETUP", 26f))
+        box.addView(Ui.body(this, "Namaste ${Prefs.userName}! Karen ko poori power dene ke liye ye permissions ek-ek karke allow karo. Har step pe batata hoon kyun chahiye.", dim = true))
         progress = Ui.section(this, "")
         box.addView(progress)
         stepTitle = Ui.title(this, "", 20f)
@@ -150,7 +150,7 @@ class OnboardingActivity : Activity() {
             JarvisService.start(this)
         }
         val missing = Perms.missingRequired(this)
-        Assistant.say(if (missing == 0) "Setup complete. Main ready hoon, ${Prefs.userName}. Bas bolo Friday." else "Setup save ho gaya. $missing zaroori permission abhi baaki hai, SETUP button se kabhi bhi kar lena.")
+        Assistant.say(if (missing == 0) "Setup complete. Main ready hoon, ${Prefs.userName}. Bas bolo Karen." else "Setup save ho gaya. $missing zaroori permission abhi baaki hai, SETUP button se kabhi bhi kar lena.")
         finish()
     }
 }

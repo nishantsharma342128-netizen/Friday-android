@@ -274,7 +274,7 @@ object PostFlow {
 /** Hinglish reasons for the "1 tap kar de" notification / the log. */
 object PostWhy {
     fun noApp(p: String) = "${PostPlatform.label(p)} app phone mein nahi mila — install karke 'Abhi post' dabao."
-    const val NO_A11Y = "Friday Accessibility band hai — isliye auto-tap nahi hua. Notification tap karo, app khulega + caption clipboard pe."
+    const val NO_A11Y = "Karen Accessibility band hai — isliye auto-tap nahi hua. Notification tap karo, app khulega + caption clipboard pe."
     const val LOCKED = "Phone lock tha — unlock karke notification tap karo, baaki main kar dungi."
     const val NO_VIDEO = "Video file nahi mili (delete ho gayi?) — queue mein dobara chuno."
     const val PHOTO_NEEDS_IG = "Photo/carousel auto-post ke liye Instagram connect chahiye (Studio › 📅 Autopilot)."

@@ -34,7 +34,7 @@ object SpeechPrep {
         "en-US-AvaMultilingualNeural" to "Ava · Hindi + English, female",
         "en-US-EmmaMultilingualNeural" to "Emma · Hindi + English, female",
     )
-    const val SAMPLE = "Haan Nishant, main Friday hoon. Tumhari 64 second ki video ab 43 second ki ban gayi hai, aur retake bhi kat gaya. Kya main ise YouTube pe daal doon?"
+    const val SAMPLE = "Haan Nishant, main Karen hoon. Tumhari 64 second ki video ab 43 second ki ban gayi hai, aur retake bhi kat gaya. Kya main ise YouTube pe daal doon?"
 
     private val TECH = listOf(
         "\\bB\\.\\s?Tech\\b" to "B Tech", "\\bM\\.\\s?Tech\\b" to "M Tech", "\\bB\\.\\s?Sc\\b" to "B S C", "\\bBCA\\b" to "B C A", "\\bMCA\\b" to "M C A",

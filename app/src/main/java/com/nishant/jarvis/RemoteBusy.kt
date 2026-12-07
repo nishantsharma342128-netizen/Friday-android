@@ -13,7 +13,7 @@ object RemoteBusy {
     fun text(c: Context) = p(c).getString("text", "Main busy hoon, baad mein reply karunga.")!!.take(140)
     fun setText(c: Context, s: String) { p(c).edit().putString("text", s.take(140)).apply() }
     fun receive(c: Context, sbn: StatusBarNotification, title: String, text: String) {
-        if (!on(c) || text.startsWith("🤖 Friday:") || RemoteCore.looksLikeCommand(text) || RemoteSession.active(c, "whatsapp:${sbn.key}") ||
+        if (!on(c) || text.startsWith("🤖 Karen:") || RemoteCore.looksLikeCommand(text) || RemoteSession.active(c, "whatsapp:${sbn.key}") ||
             sbn.notification.extras.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION, false)) return
         val reply = RemoteWhatsApp.quickReply(sbn.notification) ?: return
         val number = RemoteWhatsApp.number(sbn.notification)

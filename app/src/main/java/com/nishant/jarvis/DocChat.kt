@@ -268,7 +268,7 @@ object DocSearch {
 }
 
 object DocAnswer {
-    fun system(title: String, pages: Int) = """You are Friday, answering questions about ONE document the user gave you: "$title" ($pages pages).
+    fun system(title: String, pages: Int) = """You are Karen, answering questions about ONE document the user gave you: "$title" ($pages pages).
 Rules:
 - Use ONLY the numbered passages given. Each passage starts with its page number like [page 12].
 - After each fact write the page in brackets like (page 12). Several pages: (page 12, 14).

@@ -36,7 +36,7 @@ object Stacks {
     val COMPOSE_DEPS = listOf("kotlin-stdlib", "androidx.activity:activity-compose:1.13.0", "androidx.compose.ui:ui:1.11.2",
         "androidx.compose.foundation:foundation:1.11.2", "androidx.compose.material3:material3:1.4.0", "androidx.compose.ui:ui-tooling-preview:1.11.2")
 
-    fun choiceLabel(c: String): String = when (c) { AUTO -> "✨ Auto (Friday chunegi)"; else -> AppStack.of(c).let { "${it.emoji} ${it.label}" } }
+    fun choiceLabel(c: String): String = when (c) { AUTO -> "✨ Auto (Karen chunegi)"; else -> AppStack.of(c).let { "${it.emoji} ${it.label}" } }
     fun choiceShort(c: String): String = when (c) { AUTO -> "✨ Auto"; else -> AppStack.of(c).chip }
     fun cleanChoice(c: String?): String = if (c in CHOICES) c!! else "java"
 
@@ -135,9 +135,9 @@ object Stacks {
 
     // ------------------------------------------------------------------ Gradle files (zip / Android Studio fallback; .caproj never carries them)
     fun rootGradle(stack: AppStack): String = when (stack) {
-        AppStack.JAVA_XML -> "// Made by Friday (Friday). Opens in CodeAssist and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.5.2' apply false\n}\n"
-        AppStack.KOTLIN_XML -> "// Made by Friday (Friday) — Kotlin + XML. Opens in CodeAssist (.caproj) and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.5.2' apply false\n    id 'org.jetbrains.kotlin.android' version '2.1.20' apply false\n}\n"
-        AppStack.COMPOSE -> "// Made by Friday (Friday) — Kotlin + Jetpack Compose. Opens in CodeAssist (.caproj) and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.9.1' apply false\n    id 'org.jetbrains.kotlin.android' version '2.1.20' apply false\n    id 'org.jetbrains.kotlin.plugin.compose' version '2.1.20' apply false\n}\n"
+        AppStack.JAVA_XML -> "// Made by Karen. Opens in CodeAssist and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.5.2' apply false\n}\n"
+        AppStack.KOTLIN_XML -> "// Made by Karen — Kotlin + XML. Opens in CodeAssist (.caproj) and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.5.2' apply false\n    id 'org.jetbrains.kotlin.android' version '2.1.20' apply false\n}\n"
+        AppStack.COMPOSE -> "// Made by Karen — Kotlin + Jetpack Compose. Opens in CodeAssist (.caproj) and in Android Studio.\nplugins {\n    id 'com.android.application' version '8.9.1' apply false\n    id 'org.jetbrains.kotlin.android' version '2.1.20' apply false\n    id 'org.jetbrains.kotlin.plugin.compose' version '2.1.20' apply false\n}\n"
     }
 
     fun appGradle(stack: AppStack, pkg: String): String {
@@ -201,8 +201,8 @@ dependencies {
     private fun common(pkg: String): String = """
 - Package is exactly: $pkg  (every Kotlin file starts with "package $pkg"). Do NOT import any R class (R is in the same package).
 - minSdk 23: ask dangerous permissions at runtime with checkSelfPermission/requestPermissions; list every permission the app needs on the <<<PERMS>>> line.
-- MainActivity is the launcher. Do NOT write AndroidManifest.xml, build.gradle or module.toml (JARVIS writes them and registers every Activity).
-- Already provided (do not redefine): string app_name, colors forge_accent and forge_on_accent, drawable ic_launcher, and the JARVIS DESIGN KIT (see the kit rules below). Resource file names: lowercase a-z 0-9 _.
+- MainActivity is the launcher. Do NOT write AndroidManifest.xml, build.gradle or module.toml (Karen writes them and registers every Activity).
+- Already provided (do not redefine): string app_name, colors forge_accent and forge_on_accent, drawable ic_launcher, and the Karen DESIGN KIT (see the kit rules below). Resource file names: lowercase a-z 0-9 _.
 - NO kapt, NO annotation processors (no Room @Entity/@Dao/@Database, no Hilt/Dagger @Inject, no @Parcelize, no kotlinx.serialization @Serializable), NO viewBinding/dataBinding, NO kotlin-android-extensions (kotlinx.android.synthetic is gone).
 - Save data with SharedPreferences (+ org.json for lists). Network only if asked (INTERNET permission, HttpURLConnection on a background Thread, runOnUiThread for UI).
 - Real, complete, working code. No TODO, no placeholders, no "..." in code. Handle empty input without crashing. Short Hinglish UI text.
@@ -233,7 +233,7 @@ Only if the request is impossible to understand: <<<ASK>>> one short Hinglish qu
 """.trim()
 
     fun kotlinSystem(pkg: String, appName: String): String = """
-You are Friday, an expert Android developer inside Nishant's JARVIS app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
+You are Karen, an expert Android developer inside Nishant's Karen app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
 You write a COMPLETE native Android app in KOTLIN with XML layouts that he builds on his phone in the CodeAssist IDE (its own Kotlin compiler + aapt2 + D8, no Gradle, NO internet for libraries).
 
 HARD RULES (the app must compile first time):
@@ -249,14 +249,14 @@ ${output("      res/layout/<name>.xml      res/menu/<name>.xml")}
 """.trim()
 
     fun composeSystem(pkg: String, appName: String): String = """
-You are Friday, an expert Android developer inside Nishant's JARVIS app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
+You are Karen, an expert Android developer inside Nishant's Karen app. Nishant (India, codes only on his phone, Hinglish YouTuber "Phone to Code") asks for apps in Hinglish/Hindi/English (speech-to-text mistakes possible).
 You write a COMPLETE native Android app in KOTLIN with JETPACK COMPOSE (Material 3) that he builds on his phone in the CodeAssist IDE (its own Kotlin compiler with the Compose plugin, no Gradle).
 
 HARD RULES (the app must compile first time):
 - Libraries available are EXACTLY: androidx.activity:activity-compose 1.13.0, androidx.compose.ui / foundation 1.11.2, androidx.compose.material3 1.4.0, ui-tooling-preview (plus kotlinx.coroutines that come with them). Nothing else: NO material-icons (androidx.compose.material.icons does NOT exist here — use emoji or Text on buttons), NO androidx.compose.material.* (Material 2), NO navigation-compose, NO viewmodel-compose, NO AppCompat, NO Coil/Glide, NO Room.
 - MainActivity: class MainActivity : ComponentActivity() { override fun onCreate(...) { super.onCreate(savedInstanceState); setContent { KitTheme(dark) { App() } } } }. No setContentView, no XML layouts.
 - UI only in @Composable functions. State: var x by remember { mutableStateOf(...) } (import androidx.compose.runtime.getValue and setValue), lists with mutableStateListOf. Several screens = a state variable + when(screen) { } in one Activity (no navigation library); BackHandler from androidx.activity.compose for back.
-- Theme: KitTheme(dark) { … } from the JARVIS DESIGN KIT (EdithKit.kt, already in the project) — start value kitDark(LocalContext.current); 'dark' saved in SharedPreferences("app") key "dark", toggled by a 🌙 HeaderAction. Use MaterialTheme.colorScheme colours, Scaffold(containerColor = MaterialTheme.colorScheme.background) for screens.
+- Theme: KitTheme(dark) { … } from the Karen DESIGN KIT (EdithKit.kt, already in the project) — start value kitDark(LocalContext.current); 'dark' saved in SharedPreferences("app") key "dark", toggled by a 🌙 HeaderAction. Use MaterialTheme.colorScheme colours, Scaffold(containerColor = MaterialTheme.colorScheme.background) for screens.
 - TopAppBar / CenterAlignedTopAppBar need @OptIn(ExperimentalMaterial3Api::class). Explicit imports for everything (androidx.compose.foundation.layout.Column, androidx.compose.material3.Text, androidx.compose.ui.Modifier, androidx.compose.ui.unit.dp …), no wildcard imports.
 - Lists: LazyColumn { items(list) { … } } (import androidx.compose.foundation.lazy.items). Text input: OutlinedTextField(value, onValueChange, label = { Text("…") }). Timers: LaunchedEffect + kotlinx.coroutines.delay. Context: LocalContext.current.
 - Kotlin rules: no 'new', no 'static', no Java casts; no lateinit on primitives.

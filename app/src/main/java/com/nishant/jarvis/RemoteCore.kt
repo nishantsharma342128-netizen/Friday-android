@@ -20,7 +20,7 @@ sealed class RemoteCommand {
 }
 
 object RemoteCore {
-    private val prefix = Regex("(?is)^\\s*jarvis\\s+([^\\s]+)\\s+(.+?)\\s*$")
+    private val prefix = Regex("(?is)^\\s*(?:karen|jarvis)\\s+([^\\s]+)\\s+(.+?)\\s*$")
     fun parts(input: String): Pair<String, String>? = prefix.matchEntire(input.take(400))?.let { it.groupValues[1] to it.groupValues[2] }
     fun looksLikeCommand(input: String): Boolean = Regex("(?is)^\\s*jarvis(?:\\s|$)").containsMatchIn(input)
     fun parse(text: String): RemoteCommand {
@@ -57,9 +57,9 @@ object RemoteCore {
         channel == "sms" || (channel == "whatsapp" && !whatsappQuickReply && normalizedNumber(verifiedNumber ?: "") != null)
     fun locationReply(lat: Double, lon: Double, accuracy: Float, battery: Int, time: String, staleMinutes: Long? = null): String {
         val age = staleMinutes?.let { "purani (${it} min) " } ?: ""
-        return "🤖 Friday: ${age}Location https://maps.google.com/?q=$lat,$lon · ±${accuracy.toInt()}m · battery $battery% · $time"
+        return "🤖 Karen: ${age}Location https://maps.google.com/?q=$lat,$lon · ±${accuracy.toInt()}m · battery $battery% · $time"
     }
-    fun help(): String = "🤖 Friday: PIN ke baad: location, track 10, ring, battery/status, lost mode. Friday se start karke baat karo: 'Friday reel ka hook likh', 'Friday python code likh', 'logo bana', '3D scene bana', 'IND NZ score'. Text lamba ho to 'aur'. 3D/reel unlock pe Studio mein export hogi; WhatsApp sirf text link bhejta hai."
+    fun help(): String = "🤖 Karen: PIN ke baad: location, track 10, ring, battery/status, lost mode. Karen se start karke baat karo: 'Karen reel ka hook likh', 'Karen python code likh', 'logo bana', '3D scene bana', 'IND NZ score'. Text lamba ho to 'aur'. 3D/reel unlock pe Studio mein export hogi; WhatsApp sirf text link bhejta hai."
 }
 
 /** Per-sender wrong attempts; a rolling one-hour ban starts after five wrong PINs. */

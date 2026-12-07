@@ -143,7 +143,7 @@ class EarthActivity : Activity() {
             w.loadUrl(PAGE)
             web = w; root.addView(w, FrameLayout.LayoutParams(-1, -1))
         } else {
-            placeholder = TextView(this).apply { setTextColor(0xFF9FF3FF.toInt()); textSize = 14f; gravity = Gravity.CENTER; setPadding(40, 40, 40, 40); text = "🌏 Friday Earth (WebGL map)\n\nGlobe → gali tak zoom · 3D buildings · satellite · rasta" }
+            placeholder = TextView(this).apply { setTextColor(0xFF9FF3FF.toInt()); textSize = 14f; gravity = Gravity.CENTER; setPadding(40, 40, 40, 40); text = "🌏 Karen Earth (WebGL map)\n\nGlobe → gali tak zoom · 3D buildings · satellite · rasta" }
             root.addView(placeholder, FrameLayout.LayoutParams(-1, -1))
         }
         setContentView(root)
@@ -190,7 +190,7 @@ class EarthActivity : Activity() {
     fun openLink(t: EarthLink.Target) {
         lastLink = t
         when (t) {
-            is EarthLink.Target.Pin -> showPlace(EPlace(t.label.ifBlank { "Shared location" }, "%.5f, %.5f · link se".format(java.util.Locale.US, t.lat, t.lon), t.lat, t.lon, "pin", "link")).also { js(EarthJs.toast("📍 Location link → Friday Earth", 5000)) }
+            is EarthLink.Target.Pin -> showPlace(EPlace(t.label.ifBlank { "Shared location" }, "%.5f, %.5f · link se".format(java.util.Locale.US, t.lat, t.lon), t.lat, t.lon, "pin", "link")).also { js(EarthJs.toast("📍 Location link → Karen Earth", 5000)) }
             is EarthLink.Target.Search -> { js(EarthJs.toast(EarthLink.said(t))); searchAndGo(t.query) }
             is EarthLink.Target.Route -> { js(EarthJs.toast(EarthLink.said(t))); routeWords(t.from, t.to, t.mode) }
             is EarthLink.Target.Short -> { js(EarthJs.toast(EarthLink.said(t))); bg.execute {
@@ -349,7 +349,7 @@ object EarthExec {
             else -> EarthSearch.find(w, bias?.lat, bias?.lon) { EarthNet.cached(it) }.firstOrNull()
         }
         val from = place(from0, me)
-            ?: return RouteRes(null, null, null, if (EarthIntent.isHome(from0)) "🏠 Ghar ka pata save nahi hai. Friday Earth mein ghar pe lamba dabao → \"🏠 Ghar save karo\"." else if (EarthIntent.isMe(from0)) "📍 Aapki location nahi mili — location on karo ya \"kahan se\" bolo." else "\"$from0\" nahi mila.")
+            ?: return RouteRes(null, null, null, if (EarthIntent.isHome(from0)) "🏠 Ghar ka pata save nahi hai. Karen Earth mein ghar pe lamba dabao → \"🏠 Ghar save karo\"." else if (EarthIntent.isMe(from0)) "📍 Aapki location nahi mili — location on karo ya \"kahan se\" bolo." else "\"$from0\" nahi mila.")
         val to = place(to0, from) ?: return RouteRes(null, from, null, if (EarthIntent.isHome(to0)) "🏠 Ghar ka pata save nahi hai — map pe ghar pe lamba dabao." else "\"$to0\" nahi mila.")
         val r = EarthRoute.find(mode, from, to) { EarthNet.cached(it) } ?: return RouteRes(null, from, to, "🧭 Rasta server se jawab nahi aaya (free server busy). Thodi der baad bolo.")
         return RouteRes(r, from, to, null)
@@ -357,7 +357,7 @@ object EarthExec {
 
     fun run(ctx: Context, name: String, a: Map<String, String>, heard: String): HfResults.R = when (name) {
         "earth_open" -> { val v = a["view"].orEmpty(); open(ctx, EarthActivity.intent(ctx, when (v) { "globe" -> "globe"; "me" -> "me"; else -> "open" }))
-            HandsFree.show("earth_open", "🌏 Friday Earth khol raha hoon — 2 ungli se ghumao/tilt karo, upar search.", "Friday Earth khol raha hoon.") }
+            HandsFree.show("earth_open", "🌏 Karen Earth khol raha hoon — 2 ungli se ghumao/tilt karo, upar search.", "Karen Earth khol raha hoon.") }
         "earth_search" -> {
             val q = a["place"].orEmpty().ifBlank { (EarthIntent.parse(heard) as? EarthIntent.I.Show)?.place.orEmpty() }
             if (q.isBlank()) HandsFree.show("earth_search", "📍 Kaunsi jagah dikhaun? Bolo: \"Taj Mahal dikhao\"")

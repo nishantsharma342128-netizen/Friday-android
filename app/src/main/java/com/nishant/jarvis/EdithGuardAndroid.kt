@@ -40,7 +40,7 @@ object PublishGuard {
         if (r0.securityOk) { saveBack(app, ref, files, f0); toast(app, "🛡 Hacker check ✓" + if (r0.fixed.isNotEmpty()) " (${r0.fixed.take(3).joinToString(", ")})" else ""); publish(f0); return }
         val canAi = try { ForgeEngine.hasKey() } catch (_: Throwable) { false }
         if (!canAi) { say(app, EdithGuard.blockedLine(r0) ?: "Publish roka."); return }
-        toast(app, "🛡 Hacker check: kuch kamzori mili, Friday theek kar raha hai…")
+        toast(app, "🛡 Hacker check: kuch kamzori mili, Karen theek kar raha hai…")
         Thread {
             val res = try {
                 EdithGuard.pass(f0, "", own) { issues, cur ->
@@ -52,7 +52,7 @@ object PublishGuard {
             } catch (_: Throwable) { f0 to r0 }
             main.post {
                 val (f1, r1) = res
-                if (r1.securityOk) { saveBack(app, ref, files, f1); toast(app, "🛡 Hacker check ✓ (Friday ne theek kiya)"); publish(f1) }
+                if (r1.securityOk) { saveBack(app, ref, files, f1); toast(app, "🛡 Hacker check ✓ (Karen ne theek kiya)"); publish(f1) }
                 else say(app, EdithGuard.blockedLine(r1) ?: "Publish roka.")
             }
         }.start()

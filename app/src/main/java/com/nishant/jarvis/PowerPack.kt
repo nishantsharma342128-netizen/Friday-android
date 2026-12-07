@@ -223,7 +223,7 @@ object PowerPack {
     fun toggleDnd(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         if (!nm.isNotificationPolicyAccessGranted) {
-            say("DND ke liye ek permission chahiye, list mein Friday on karo.")
+            say("DND ke liye ek permission chahiye, list mein Karen on karo.")
             Actions.launch(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)); return
         }
         val on = nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL
@@ -248,7 +248,7 @@ object PowerPack {
     // ------------------------------------------------------------------ notifications feed
     fun readNotifications() {
         if (!JarvisNotifListener.enabled(app)) {
-            say("Notifications padhne ke liye Notification access on karna hoga. List mein Friday on karo.")
+            say("Notifications padhne ke liye Notification access on karna hoga. List mein Karen on karo.")
             Actions.launch(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)); return
         }
         val list = JarvisNotifListener.recent().take(5)
@@ -367,7 +367,7 @@ object PowerPack {
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
         nm.createNotificationChannel(NotificationChannel("jarvis_health", "Health reminders", NotificationManager.IMPORTANCE_DEFAULT))
         val pi = PendingIntent.getActivity(ctx, 710, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
-        val n = android.app.Notification.Builder(ctx, "jarvis_health").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Friday reminder")
+        val n = android.app.Notification.Builder(ctx, "jarvis_health").setSmallIcon(R.drawable.ic_stat_jarvis).setContentTitle("Karen reminder")
             .setContentText(text).setStyle(android.app.Notification.BigTextStyle().bigText(text)).setContentIntent(pi).setAutoCancel(true).build()
         try { nm.notify(720 + kind.hashCode() % 20, n) } catch (_: SecurityException) {}
         if (Prefs.remindSpeak && JarvisService.running) main.post { try { Assistant.say(text) } catch (_: Exception) {} }
@@ -419,13 +419,13 @@ object PowerPack {
         val ctx = app
         when (c.op) {
             "dashboard" -> { openScreen(ctx, PowerActivity.S_DASH); say("Ye raha live dashboard, $boss.") }
-            "power" -> { openScreen(ctx, PowerActivity.S_HUB); say("Friday Power Pack.") }
+            "power" -> { openScreen(ctx, PowerActivity.S_HUB); say("Karen Power Pack.") }
             "screen_ai", "screen_read" -> analyzeScreen(c.arg.ifBlank { "Screen pe kya hai, short mein batao." })
             "wallpaper" -> wallpaper(ctx, c.arg.ifBlank { "random" })
             "read_notifs" -> readNotifications()
             "dnd" -> toggleDnd(ctx)
             "music" -> mediaKey(ctx, when (c.arg) { "next" -> KeyEvent.KEYCODE_MEDIA_NEXT; "prev" -> KeyEvent.KEYCODE_MEDIA_PREVIOUS; "pause" -> KeyEvent.KEYCODE_MEDIA_PAUSE; "play" -> KeyEvent.KEYCODE_MEDIA_PLAY; else -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE }).also {
-                if (c.arg == "pause" || c.arg == "play") Assistant.addLog("Friday", if (c.arg == "pause") "⏸️ Pause kiya." else "▶️ Play kiya.")
+                if (c.arg == "pause" || c.arg == "play") Assistant.addLog("Karen", if (c.arg == "pause") "⏸️ Pause kiya." else "▶️ Play kiya.")
                 Assistant.resumeWake() }
             "ringer" -> PhoneToggles.ringer(ctx, c.arg)
             "sms" -> PhoneToggles.sms(ctx, c.arg.substringBefore("\t"), c.arg.substringAfter("\t", ""))

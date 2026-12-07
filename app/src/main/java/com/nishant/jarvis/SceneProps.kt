@@ -45,8 +45,8 @@ object SceneProps {
             "moon" -> moon()
             "sun" -> sun()
             "asteroid" -> rock(color ?: "#9a8f84").also { it.name = "asteroid" }
-            "text" -> text3d(text ?: "Friday", color ?: "#22e5ff")
-            "logo" -> logo(text ?: "Friday", color ?: "#22e5ff")
+            "text" -> text3d(text ?: "Karen", color ?: "#22e5ff")
+            "logo" -> logo(text ?: "Karen", color ?: "#22e5ff")
             "speaker" -> speaker(color)
             "clock" -> clock(color)
             else -> return null

@@ -13,8 +13,8 @@ object WakeChips {
     data class Chip(val id: String, val label: String, val helper: String, val locked: Boolean)
 
     val CHIPS: List<Chip> = listOf(
-        Chip(ISHA, "Friday", "Hamesha ON. \"Friday\" / \"Hey Friday\" se jaagti hai.", locked = true),
-        Chip(HEY_GOOGLE, "Hey Google", "ON: \"Hey Google, ...\" bolne par bhi Friday jaagegi. Iske liye Google app ka \"Hey Google\" band rakho, warna Gemini bhi khul jayega.", locked = false),
+        Chip(ISHA, "Karen", "Hamesha ON. \"Karen\" / \"Hey Karen\" se jaagti hai.", locked = true),
+        Chip(HEY_GOOGLE, "Hey Google", "ON: \"Hey Google, ...\" bolne par bhi Karen jaagegi. Iske liye Google app ka \"Hey Google\" band rakho, warna Gemini bhi khul jayega.", locked = false),
     )
 
     /** Words the recognizer may give for "google" (Roman; the Devanagari form is transliterated first). */

@@ -10,27 +10,26 @@ import java.util.Locale
  * THE ALIAS TABLE — the only place the old name is allowed in user-facing code (UserFacingNameTest checks this).
  */
 object IshaAlias {
-    const val NAME = "ISHA"
-    /** Roman spellings a recognizer / his keyboard gives for ISHA. */
-    val ROMAN = setOf("isha", "ishaa", "eesha", "eeshaa", "ishah")
+    const val NAME = KarenName.NAME
+    /** v1.68: the assistant's name is Karen. Roman spellings (routing only — "Karen" alone = the assistant). ISHA is no longer a name here: "Isha" is a common contact name. */
+    val ROMAN = KarenName.ROMAN
     /** Devanagari spellings. */
-    val DEV = listOf("ईशा", "इशा", "ईषा", "इषा")
+    val DEV = KarenName.DEV
     /** Old name, kept as a silent alias (he can still say it). */
     val OLD = setOf("edith", "एडिथ")
-    /** Chat-log speaker tag that older versions saved; shown as ISHA. */
-    const val OLD_TAG = "Friday"
-    fun shownTag(who: String): String = who   // v0.5.0: one visible name (Friday); old tags are not remapped to ISHA any more
-    /** Old saved text (chat history, notes) — the old name shown as ISHA. */
-    fun shownText(t: String): String = t   // v0.5.0: no remap (was: old tag shown as ISHA)
-    private val ROMAN_RX = Regex("(?i)(?<![\\p{L}\\p{N}])(?:" + ROMAN.sortedByDescending { it.length }.joinToString("|") + ")(?![\\p{L}\\p{N}])")
+    /** Chat-log speaker tag that older versions saved; shown as Karen. */
+    const val OLD_TAG = "Karen"
+    private val OLD_TAGS = setOf("Friday", "FRIDAY", "JARVIS", "Jarvis", "ISHA", "EDITH", "Edith")
+    fun shownTag(who: String): String = if (who in OLD_TAGS) KarenName.NAME else who   // v1.68: old saved names show as Karen
+    /** Old saved text (chat history, notes) — unchanged. */
+    fun shownText(t: String): String = t
 
-    fun isIshaToken(w: String): Boolean = w.lowercase(Locale.ROOT) in ROMAN || w in DEV
+    fun isIshaToken(w: String): Boolean = KarenName.isKaren(w)
 
-    /** "isha ek website bana do" → "edith ek website bana do" (routing only; his own words are shown unchanged). */
+    /** v1.68: "Karen, torch on" → "torch on" (an address, never a step); bare "Karen" → "edith" (the one assistant's id → greeting). */
     fun toEdith(text: String): String {
         if (text.isEmpty()) return text
-        var t = text
-        for (d in DEV) if (t.contains(d)) t = t.replace(d, "edith")
-        return if (ROMAN_RX.containsMatchIn(t)) ROMAN_RX.replace(t, "edith") else t
+        val r = KarenName.stripAddress(text) ?: return text
+        return if (r.isBlank()) "edith" else r
     }
 }

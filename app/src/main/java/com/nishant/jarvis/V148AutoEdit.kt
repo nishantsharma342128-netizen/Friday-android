@@ -143,7 +143,7 @@ object V148AutoEdit : V146.Slice {
 
     // ---------------------------------------------------------------- voice tool
     override val TOOLS: List<HfTools.T> = listOf(
-        HfTools.T("inshot_open", V146T.F, "🎬 InShot mein kholo", "Opens his last FRIDAY auto-edit export directly in the InShot app for manual touch-up (or its clean cuts-only copy without captions/stickers when he says clean / bina text). InShot missing: opens the share sheet and says to install InShot. Only opens apps on his phone; nothing is posted.",
+        HfTools.T("inshot_open", V146T.F, "🎬 InShot mein kholo", "Opens his last Karen auto-edit export directly in the InShot app for manual touch-up (or its clean cuts-only copy without captions/stickers when he says clean / bina text). InShot missing: opens the share sheet and says to install InShot. Only opens apps on his phone; nothing is posted.",
             listOf(V146T.e("copy", "which export", "full", "clean")), V146T.S, V146T.X, false, "n:inshot_open",
             V146T.k("inshot mein", "inshot me", "inshot pe", "in shot mein", "inshot mein khol", "inshot mein edit", "clean copy inshot"),
             V146T.k("last video inshot mein khol do", "clean wali video inshot mein edit karna hai"), listOf("file")),
@@ -169,7 +169,7 @@ object V148AutoEdit : V146.Slice {
         val wantClean = a["copy"] == "clean" || CLEAN.containsMatchIn(heard.lowercase())
         val clean = if (wantClean) last(ctx, true)?.takeIf { it.exists() } else null
         val o = clean ?: last(ctx, false)?.takeIf { it.exists() }
-            ?: return HandsFree.show("inshot_open", "🎬 Abhi koi Friday edit nahi mili. Pehle \"auto edit kar\" bolo, phir \"InShot mein khol\".", "Pehle ek auto edit karo.")
+            ?: return HandsFree.show("inshot_open", "🎬 Abhi koi Karen edit nahi mili. Pehle \"auto edit kar\" bolo, phir \"InShot mein khol\".", "Pehle ek auto edit karo.")
         val uri = uriOf(o) ?: return HandsFree.show("inshot_open", "❌ Video file nahi mili.", "Video file nahi mili.")
         val note = if (wantClean && clean == null) " (clean copy nahi thi, full edit bheja)" else ""
         val which = if (clean != null) "clean copy (bina text)" else "last edit"

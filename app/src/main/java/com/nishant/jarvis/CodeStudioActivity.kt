@@ -129,8 +129,8 @@ class CodeStudioActivity : Activity() {
     private fun renderHome() {
         val (scr, body, foot) = UiKit.screen(this)
         root.removeAllViews(); root.addView(scr)
-        body.addView(UiKit.appBar(this, "💻 Friday Code Studio", { finish() }))
-        body.addView(UiKit.helper(this, "Har language: project chuno ya bolo \"Friday, python mein quiz game bana\". File tree, tabs, colourful code, ▶ Run, ZIP export."))
+        body.addView(UiKit.appBar(this, "💻 Karen Code Studio", { finish() }))
+        body.addView(UiKit.helper(this, "Har language: project chuno ya bolo \"Karen, python mein quiz game bana\". File tree, tabs, colourful code, ▶ Run, ZIP export."))
         body.addView(UiKit.section(this, "Naya project"))
         body.addView(UiKit.chips(this, CodeLang.ALL.map { l -> UiKit.chip(this, "${l.emoji} ${l.label}").apply { setOnClickListener { newProject(l.id) } } }))
         val list = CodeStore.list(this)
@@ -139,10 +139,10 @@ class CodeStudioActivity : Activity() {
             list.take(30).forEach { q -> body.addView(UiKit.bigCard(this, q.lang.emoji, q.name, "${q.lang.label} · ${q.files.size} files") { project = q; render() }.apply { layoutParams = UiKit.lp(this@CodeStudioActivity, 8) }) }
         }
         // v1.33: EDITH's older web/app projects (v1.13) open from here — one coding entry on the home
-        body.addView(UiKit.bigCard(this, "📁", "Purane Friday projects (website / app)", "Jo Friday ne pehle banaye: chat, preview, code") { startActivity(Intent(this, EdithActivity::class.java).putExtra(EdithActivity.EXTRA_TAB, 3)) }.apply { layoutParams = UiKit.lp(this@CodeStudioActivity, 10) })
+        body.addView(UiKit.bigCard(this, "📁", "Purane Karen projects (website / app)", "Jo Karen ne pehle banaye: chat, preview, code") { startActivity(Intent(this, EdithActivity::class.java).putExtra(EdithActivity.EXTRA_TAB, 3)) }.apply { layoutParams = UiKit.lp(this@CodeStudioActivity, 10) })
         body.addView(UiKit.section(this, "Kaise chalta hai"))
         body.addView(UiKit.helper(this, "🌐 HTML/React: app ke andar live preview (offline; React ko pehli baar internet)\n🐍 Python, C, C++, Java, Kotlin, Go, Rust, SQL, JS: free online runner pe chalta hai (internet chahiye, koi key nahi)\n🧠 AI/ML (pandas, scikit-learn, graphs): phone ke andar Pyodide (pehli baar ~30 MB download)\n🧪 Flask / Express backend: code check + free live karne ke steps\n🤖 Android: ZIP → GitHub Actions se APK"))
-        foot.addView(UiKit.primary(this, "🎤 Friday ko bolo kya banana hai") { voice() })
+        foot.addView(UiKit.primary(this, "🎤 Karen ko bolo kya banana hai") { voice() })
     }
 
     private fun newProject(kind: String) {
@@ -196,7 +196,7 @@ class CodeStudioActivity : Activity() {
         output = outBox
         outScroll = ScrollView(this).apply { addView(outBox) }
         busy?.let { outBox.addView(UiKit.text(this, "⏳ $it", 13f, UiKit.DIM)) }
-        p.chat.lastOrNull()?.let { (who, t) -> if (busy == null) outBox.addView(UiKit.text(this, (if (who == "edith") "Friday: " else "Tum: ") + t.take(400), 13f, UiKit.DIM)) }
+        p.chat.lastOrNull()?.let { (who, t) -> if (busy == null) outBox.addView(UiKit.text(this, (if (who == "edith") "Karen: " else "Tum: ") + t.take(400), 13f, UiKit.DIM)) }
         col.addView(outScroll, LinearLayout.LayoutParams(-1, dp(130)))
         // v1.33: ⌨️ stdin for programs that read input (input()/scanf/cin/Scanner…) — was always empty → EOFError
         stdinBox = null
@@ -219,7 +219,7 @@ class CodeStudioActivity : Activity() {
         actions.addView(UiKit.chip(this, "📦 ZIP").apply { setOnClickListener { export(share = true) } })
         col.addView(HorizontalScrollView(this).apply { addView(actions) })
         val ask = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(dp(8), 0, dp(8), dp(8)); gravity = Gravity.CENTER_VERTICAL }
-        val f = UiKit.field(this, "Friday: \"isme login page jod\"", "")
+        val f = UiKit.field(this, "Karen: \"isme login page jod\"", "")
         ask.addView(f, LinearLayout.LayoutParams(0, -2, 1f))
         ask.addView(UiKit.chip(this, "🎤").apply { setOnClickListener { voice() } })
         ask.addView(UiKit.chip(this, "➤").apply { setOnClickListener { val t = f.text.toString().trim(); if (t.isNotEmpty()) { f.setText(""); edith(t) } } })
@@ -293,7 +293,7 @@ class CodeStudioActivity : Activity() {
         if (!r.ok && r.error.isNotBlank()) {
             out(r.error.take(4000), UiKit.ERR)
             CodeRunCore.hint(r.error)?.let { out("💡 $it", UiKit.ACCENT) }
-            if (!CodeInput.isEof(r.error)) output?.addView(UiKit.chip(this, "🛠 Friday theek kar").apply { setOnClickListener { edith("Run karne pe ye error aaya, theek karo", r.error) } })   // v1.33: EOF = needs input, not a code bug
+            if (!CodeInput.isEof(r.error)) output?.addView(UiKit.chip(this, "🛠 Karen theek kar").apply { setOnClickListener { edith("Run karne pe ye error aaya, theek karo", r.error) } })   // v1.33: EOF = needs input, not a code bug
         }
         // v1.33 auto-fix loop: EDITH fixes + runs again by herself (max 2 rounds), stops on success or when the program needs his input
         if (autoLeft >= 0) {
@@ -304,7 +304,7 @@ class CodeStudioActivity : Activity() {
                 AutoFix.Step.STOP -> { out("Auto-fix ruka (${AutoFix.MAX_ROUNDS} round ho gaye ya internet nahi). Error upar hai.", UiKit.DIM); autoLeft = -1 }
             }
         } else if (!r.ok && r.error.isNotBlank() && !CodeInput.isEof(r.error) && p.lang.run == CodeLang.Run.ONLINE && r.status != "offline")
-            output?.addView(UiKit.chip(this, "⚡ Auto-fix: Friday theek kare + khud chalaye (max ${AutoFix.MAX_ROUNDS})").apply { setOnClickListener { autoLeft = AutoFix.MAX_ROUNDS - 1; edith(AutoFix.ask(1), r.error) } })
+            output?.addView(UiKit.chip(this, "⚡ Auto-fix: Karen theek kare + khud chalaye (max ${AutoFix.MAX_ROUNDS})").apply { setOnClickListener { autoLeft = AutoFix.MAX_ROUNDS - 1; edith(AutoFix.ask(1), r.error) } })
         if (p.lang.run == CodeLang.Run.SERVER && r.ok) out("ℹ️ Server online runner pe chal nahi sakta (wo port nahi kholta). Code sahi hai. Free live: ⋮ › ZIP → README ke Render.com steps.", UiKit.DIM)
     }
 
@@ -332,7 +332,7 @@ class CodeStudioActivity : Activity() {
         if (err.isNotBlank()) {
             out(err.take(3000), UiKit.ERR); CodeRunCore.hint(err)?.let { out("💡 $it", UiKit.ACCENT) }
             if (err.contains("torch", true) || err.contains("tensorflow", true)) out("ℹ️ PyTorch/TensorFlow phone pe nahi chalta. ⋮ › ZIP → Google Colab mein chalao (free GPU).", UiKit.DIM)
-            output?.addView(UiKit.chip(this, "🛠 Friday theek kar").apply { setOnClickListener { edith("Run karne pe ye error aaya, theek karo", err) } })
+            output?.addView(UiKit.chip(this, "🛠 Karen theek kar").apply { setOnClickListener { edith("Run karne pe ye error aaya, theek karo", err) } })
         }
         try { runWeb?.destroy() } catch (_: Exception) {}; runWeb = null
     }
@@ -364,12 +364,12 @@ class CodeStudioActivity : Activity() {
         saveEditor()
         val p = project ?: CodeTemplates.newProject(CodeLang.detect(ask) ?: "python", nameFor(ask, CodeLang.detect(ask) ?: "python"), System.currentTimeMillis()).also { project = it }
         if (Prefs.apiKey.isBlank()) { autoLeft = -1; project = p.copy(chat = p.chat + ("you" to ask) + ("edith" to "Code likhne ke liye Settings mein apni free Gemini key daalo. Tab tak template se shuru karo aur ▶ Run.")); render(); return }
-        busy = "Friday likh raha hai: \"${ask.take(50)}\"…"; project = p.copy(chat = p.chat + ("you" to ask)); render()
+        busy = "Karen likh raha hai: \"${ask.take(50)}\"…"; project = p.copy(chat = p.chat + ("you" to ask)); render()
         Thread {
             val res = try {
                 val txt = Gemini.raw(CodeGen.system(p.lang), CodeGen.user(p, ask, error), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)
                 val r = CodeGen.parse(txt)
-                if (r.files.isEmpty() && r.deleted.isEmpty()) Triple(p, "Friday: " + r.summary.ifBlank { "Koi file nahi badli." }, false)
+                if (r.files.isEmpty() && r.deleted.isEmpty()) Triple(p, "Karen: " + r.summary.ifBlank { "Koi file nahi badli." }, false)
                 else Triple(CodeGen.apply(p, r, System.currentTimeMillis()), r.summary.ifBlank { "Ho gaya." } + "\n✏️ " + (r.files.keys.map { (if (it in p.files) "~ " else "+ ") + it } + r.deleted.map { "− $it" }).joinToString(", ") +
                     (if (r.rejected.isNotEmpty()) "\n⚠️ Ye files nahi li (naam galat): " + r.rejected.joinToString(", ") else ""), true)
             } catch (e: NetError) { Triple(p, GeminiErr.hinglish(e, BrainEngine.meter.resetIst()), false) } catch (e: Exception) { Triple(p, "Abhi nahi ho paya: ${e.message?.take(80)}", false) }
@@ -377,7 +377,7 @@ class CodeStudioActivity : Activity() {
                 busy = null
                 val np = res.first.copy(chat = res.first.chat.ifEmpty { p.chat } + ("you" to ask) + ("edith" to res.second))
                 project = np; CodeStore.save(this, np); render()
-                if (autoLeft >= 0) { if (res.third) run() else { out("Auto-fix: Friday koi file nahi badal payi — error dekh ke khud batao.", UiKit.DIM); autoLeft = -1 } }
+                if (autoLeft >= 0) { if (res.third) run() else { out("Auto-fix: Karen koi file nahi badal payi — error dekh ke khud batao.", UiKit.DIM); autoLeft = -1 } }
                 try { Assistant.say(SpeakShort.of(res.second.lineSequence().first()), log = false) } catch (_: Throwable) {}
             }
         }.start()
@@ -406,9 +406,9 @@ class CodeStudioActivity : Activity() {
                 val f = CodeStore.exportZip(this, p)
                 val saved = PublicFiles.saveDownload(this, f, f.name, "application/zip")
                 runOnUiThread {
-                    toast(if (saved) "✅ Download/Friday/${f.name}" else "ZIP bana: ${f.name}")
+                    toast(if (saved) "✅ Download/Karen/${f.name}" else "ZIP bana: ${f.name}")
                     if (share) try { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("application/zip").putExtra(Intent.EXTRA_STREAM, ShareProvider.uri(f))
-                        .putExtra(Intent.EXTRA_TEXT, "${p.name} — ${p.lang.label} (Friday)").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "ZIP bhejo")) } catch (_: Exception) {}
+                        .putExtra(Intent.EXTRA_TEXT, "${p.name} — ${p.lang.label} (Karen)").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "ZIP bhejo")) } catch (_: Exception) {}
                 }
             } catch (e: Exception) { runOnUiThread { toast("ZIP nahi bana: ${e.message?.take(60)}") } }
         }.start()
@@ -422,7 +422,7 @@ class CodeStudioActivity : Activity() {
 
     private fun voice() {
         try { startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Friday sun raha hai — kya banana/badalna hai?"), REQ_VOICE) } catch (_: Exception) { toast("Voice input nahi mila") }
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN").putExtra(RecognizerIntent.EXTRA_PROMPT, "Karen sun raha hai — kya banana/badalna hai?"), REQ_VOICE) } catch (_: Exception) { toast("Voice input nahi mila") }
     }
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

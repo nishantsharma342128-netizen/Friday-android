@@ -21,7 +21,7 @@ object AiEditNet {
     private fun conn(url: String, method: String, timeout: Int, headers: Map<String, String>): HttpURLConnection =
         (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = method; connectTimeout = 15_000; readTimeout = timeout
-            setRequestProperty("User-Agent", "Friday-Android/1.47")
+            setRequestProperty("User-Agent", "Karen-Android/1.47")
             headers.forEach { (k, v) -> setRequestProperty(k, v) }
         }
 

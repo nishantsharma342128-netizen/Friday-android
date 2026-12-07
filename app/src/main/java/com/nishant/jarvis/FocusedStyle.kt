@@ -128,7 +128,7 @@ object FocusDirector {
     fun ctaWord(pages: List<CapPage>): String {
         val cnt = HashMap<String, Int>()
         for (p in pages) for (w in p.words) { val c = clean(w.text); if (isKey(c) && c.length >= 4) cnt[c.uppercase()] = (cnt[c.uppercase()] ?: 0) + (if (w.emph) 2 else 1) }
-        return cnt.entries.sortedWith(compareBy({ -it.value }, { it.key })).firstOrNull()?.key ?: "Friday"
+        return cnt.entries.sortedWith(compareBy({ -it.value }, { it.key })).firstOrNull()?.key ?: "Karen"
     }
 
     /**

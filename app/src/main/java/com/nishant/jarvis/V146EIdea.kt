@@ -57,7 +57,7 @@ object IdeaLab {
     }
     fun fromJson(s: String): Plan? = try { val j = JSONObject(s); parse(s, j.optString("idea"), j.optString("id"), j.optLong("at"))?.copy(ai = j.optBoolean("ai", true)) } catch (_: Exception) { null }
 
-    const val SYSTEM = "You are Friday, a sharp product strategist for an Indian solo creator-developer (Android phone only, free tools, Hinglish). Be honest: say clearly when an idea is weak. Reply with JSON only."
+    const val SYSTEM = "You are Karen, a sharp product strategist for an Indian solo creator-developer (Android phone only, free tools, Hinglish). Be honest: say clearly when an idea is weak. Reply with JSON only."
     fun prompt(idea: String, research: String): String = """Idea from Nishant: "$idea"
 Research notes (may be empty, from DuckDuckGo/Wikipedia):
 $research
@@ -98,13 +98,13 @@ Give the 5 best ideas ranked best first. JSON only: {"ideas":[{"idea":"name: one
         "❓ Tumhara app alag kyun hai — ek line mein",
         listOf("Sirf 1 main kaam jo dard mitaye", "Simple login-free start", "Share button (log khud failayenge)"),
         listOf("Account + cloud sync", "Premium features"),
-        listOf("Android: Friday App Builder (Kotlin/Java) + CodeAssist", "Website: Friday web + Netlify (free)", "Waitlist: Formsubmit (free)"),
+        listOf("Android: Karen App Builder (Kotlin/Java) + CodeAssist", "Website: Karen web + Netlify (free)", "Waitlist: Formsubmit (free)"),
         listOf("Free + ads", "Premium ₹49–99/maheena", "Creators ke liye one-time pack"),
         listOf("Koi use na kare (test pehle)", "Bade apps copy kar lein", "Free AI limits"),
         listOf("Day 1: 5 logon se baat, dard pakka karo", "Day 2: naam + waitlist page (\"idea test karo\")", "Day 3: 1 reel/teaser post", "Day 4: signups dekho, page sudhaaro",
             "Day 5: MVP ka 1 screen (\"ab isko banao\")", "Day 6: 5 logon ko test karwao", "Day 7: decide — build / badlo / chhodo"),
         listOf(idea.split(' ').firstOrNull()?.replaceFirstChar { it.uppercase() } ?: "MyApp"), "❓ 6-8 shabd ki tagline", -1,
-        "AI key nahi hai, isliye research aur score nahi kiya — ye khali template hai. Settings → 🧠 AI Brain mein free key daalo to Friday pura plan banayega.", emptyList(), false, at)
+        "AI key nahi hai, isliye research aur score nahi kiya — ye khali template hai. Settings → 🧠 AI Brain mein free key daalo to Karen pura plan banayega.", emptyList(), false, at)
 
     fun text(p: Plan): String = buildString {
         append("🧠 ${p.title}${if (p.tagline.isNotBlank() && !p.tagline.startsWith("❓")) " — ${p.tagline}" else ""}\n")
@@ -151,7 +151,7 @@ button{padding:14px 20px;border:0;border-radius:12px;background:#7c5cff;color:#f
 <input type="email" name="email" placeholder="Tumhara email" required><button type="submit">Waitlist join karo</button></form>
 <p class="n">Launch pe sabse pehle tumhe batayenge. Spam nahi.</p></section>
 <section class="b">${benefits.mapIndexed { i, s -> "<div class=\"c\"><b>${listOf("⚡", "🎯", "💸")[i]} ${esc(s.substringBefore(":").take(40))}</b>${esc(s.take(140))}</div>" }.joinToString("")}</section>
-<footer>${esc(p.title)} · made with JARVIS (JARVIS)</footer>
+<footer>${esc(p.title)} · made with Karen</footer>
 </body></html>
 """
     }
@@ -240,7 +240,7 @@ object EdithIdeas {
         val html = IdeaLab.landing(p, email)
         val proj = EdithStore.create(ctx, p.title + " Waitlist", "web")
         EdithStore.save(ctx, proj.copy(files = mapOf("index.html" to html), updated = System.currentTimeMillis()))
-        return HandsFree.show("idea_test_page", "🧪 \"${p.title}\" ka waitlist page ready (Friday web projects mein): hero + 3 fayde + email signup → $email.\n🚀 Live karne ke liye bolo \"last site publish karo\" (pehle poochungi). Phir 7 din numbers naapo — \"idea validate\" bolo checklist ke liye.",
+        return HandsFree.show("idea_test_page", "🧪 \"${p.title}\" ka waitlist page ready (Karen web projects mein): hero + 3 fayde + email signup → $email.\n🚀 Live karne ke liye bolo \"last site publish karo\" (pehle poochungi). Phir 7 din numbers naapo — \"idea validate\" bolo checklist ke liye.",
             "Waitlist page ban gaya. Live karna ho to bolo, last site publish karo.", mapOf("title" to p.title, "project" to proj.id, "email" to email))
     }
 
@@ -262,7 +262,7 @@ object IdeaPdf {
     fun blocks(p: IdeaLab.Plan): List<BuildSheet.Block> {
         val b = ArrayList<BuildSheet.Block>()
         b += BuildSheet.Block("h1", p.title + if (p.tagline.isNotBlank() && !p.tagline.startsWith("❓")) " — ${p.tagline}" else "")
-        b += BuildSheet.Block("p", if (p.score >= 0) "Friday Idea Lab · Score ${p.score}/10 — ${p.why}" else "Friday Idea Lab · ${p.why}")
+        b += BuildSheet.Block("p", if (p.score >= 0) "Karen Idea Lab · Score ${p.score}/10 — ${p.why}" else "Karen Idea Lab · ${p.why}")
         fun sec(h: String, items: List<String>) { if (items.isNotEmpty()) { b += BuildSheet.Block("h2", h); items.forEach { b += BuildSheet.Block("p", "• $it") } } }
         sec("Problem", listOf(p.problem)); sec("Kiske liye", listOf(p.users))
         sec("Competitors", p.competitors.map { it.name + if (it.lacks.isNotBlank()) " — kami: ${it.lacks}" else "" })
@@ -296,7 +296,7 @@ object IdeaCard {
         fun box(bg: Int, r: Int = 18) = GradientDrawable().apply { setColor(bg); cornerRadius = dp(r).toFloat() }
         val root = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(18), dp(16), dp(24)) }
         val head = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL; background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(59, 43, 217), Color.rgb(20, 26, 51))).apply { cornerRadius = dp(22).toFloat() }; setPadding(dp(18), dp(18), dp(18), dp(18)) }
-        head.addView(tv("🧠 Friday Idea Lab", 12f, Color.rgb(185, 195, 230), true))
+        head.addView(tv("🧠 Karen Idea Lab", 12f, Color.rgb(185, 195, 230), true))
         head.addView(tv(p.title, 26f, Color.WHITE, true))
         if (p.tagline.isNotBlank() && !p.tagline.startsWith("❓")) head.addView(tv(p.tagline, 15f, Color.rgb(220, 226, 250)))
         val score = if (p.score >= 0) "${p.score}/10" else "—"
