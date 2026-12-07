@@ -4,7 +4,7 @@ name: Build Friday APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, hark-build-apk ]
 
 jobs:
   build:
@@ -19,9 +19,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Extract Friday Source
         run: |
           mkdir source
@@ -33,7 +30,7 @@ jobs:
           PROJECT_DIR=$(dirname "$(find source -name gradlew -type f | head -n 1)")
           chmod +x "$PROJECT_DIR/gradlew"
           cd "$PROJECT_DIR"
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
