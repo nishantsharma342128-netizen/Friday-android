@@ -6,6 +6,9 @@ on:
   push:
     branches: [ main, hark-build-apk ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -37,3 +40,11 @@ jobs:
         with:
           name: Friday-v0.9.5-APK
           path: source/**/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK as release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.9.5-debug-${{ github.run_number }}
+          name: Friday v0.9.5 (debug)
+          target_commitish: ${{ github.sha }}
+          files: source/**/app/build/outputs/apk/debug/*.apk
