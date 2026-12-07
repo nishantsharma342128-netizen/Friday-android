@@ -15,8 +15,8 @@ android {
         applicationId 'com.nishant.friday'
         minSdk 26
         targetSdk 35
-        versionCode 18
-        versionName '0.9.5'
+        versionCode 83
+        versionName '1.68.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         // v1.64: the only native code is the Play-services TFLite client stub; phones only (his SM-M066B = arm64), no x86
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
@@ -65,13 +65,14 @@ android {
 dependencies {
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'com.google.android.gms:play-services-auth:21.3.0'   // v1.60 YouTube sign-in (Identity AuthorizationClient; matches base 18.5 / basement 18.4)
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'   // v1.68: EncryptedSharedPreferences for API keys
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'   // v1.57 Gemini Live voice (WebSocket)
     implementation 'androidx.media3:media3-transformer:1.6.1'
     implementation 'androidx.media3:media3-effect:1.6.1'
     implementation 'androidx.media3:media3-common:1.6.1'
-    implementation 'androidx.media3:media3-exoplayer:1.6.1'   // v1.25 JARVIS Music (streams + phone songs)
+    implementation 'androidx.media3:media3-exoplayer:1.6.1'
+    implementation 'androidx.media3:media3-ui:1.6.1'   // v1.68 in-app movie player (PlayerView)   // v1.25 JARVIS Music (streams + phone songs)
     implementation 'com.github.TeamNewPipe:NewPipeExtractor:v0.26.5'   // v1.26 music resolver (GPLv3)
-    implementation 'com.tom-roush:pdfbox-android:2.0.27.0'   // v1.30 PDF se baat: per-page text (Apache-2.0)
     implementation 'com.tom-roush:pdfbox-android:2.0.27.0'   // v1.30 PDF se baat: per-page text (Apache-2.0)
     implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1'   // v1.37 screen reading: on-device OCR (model via Play services, free)
     implementation 'androidx.camera:camera-core:1.4.1'        // v1.38 "mere samne kya hai": live camera

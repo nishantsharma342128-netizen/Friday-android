@@ -147,6 +147,7 @@ object HomeNav {
             "voice_chat" -> i(VoiceChatActivity::class.java)
             "agent" -> i(AgentActivity::class.java)
             "modes" -> i(ModesActivity::class.java)   // v1.56
+            "watch_later" -> i(WatchLaterActivity::class.java)   // v1.68
             "desk_buddy" -> i(DeskBuddyActivity::class.java)   // v1.66 ISHA Desk Buddy
             "memory" -> i(MemoryActivity::class.java)
             "friday_studio" -> i(FridayStudioActivity::class.java)

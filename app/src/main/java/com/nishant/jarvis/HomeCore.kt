@@ -51,6 +51,7 @@ object HomeRegistry {
         Dest("edit_anything", Group.CREATOR, "🎞️", "Edit Anything (10 videos)", "Best scenes khud, reference jaisa style", listOf("edit anything", "multi edit", "10 videos", "das videos", "editing studio", "video editor", "editor", "edit studio", "multi clip")),
         Dest("studio", Group.CREATOR, "🎛️", "Studio (timeline editor)", "Purana advanced editor, re-edit", listOf("studio editor", "timeline editor", "timeline", "advanced editor", "purana editor", "pro editor", "studio")),
         Dest("auto_edit", Group.CREATOR, "✂️", "Auto edit (ek video)", "Raw video do, Karen edit kare", listOf("auto edit", "autoedit", "shorts editor", "ek video edit")),
+        Dest("watch_later", Group.CREATOR, "🍿", "Watch later (movies)", "Baad mein dekhne wali movies · tap = chalao (legal, free pehle)", listOf("watch later", "watch later list", "watchlist screen", "movie list", "meri movie list")),
         Dest("videos", Group.CREATOR, "📼", "Meri Videos", "Karen ki bani videos: play, share, re-edit", listOf("meri videos", "my videos", "videos list", "bani hui videos", "edited videos", "video library")),
         Dest("video_pack", Group.CREATOR, "📦", "Video pack", "Hook, script, title, tags, thumbnail text", listOf("video pack", "yt pack", "youtube pack")),
         Dest("insta_pack", Group.CREATOR, "📸", "Insta pack / carousel", "Reel script, caption, hashtags, slides", listOf("insta pack", "instagram pack", "carousel", "insta carousel")),

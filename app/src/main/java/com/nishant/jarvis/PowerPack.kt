@@ -162,6 +162,7 @@ object PowerPack {
         val d = PersonaRouter.decide(text, Prefs.persona, BrainEngine.inChat(Prefs.persona)) { CommandParser.parse(it) }
         if (d.cmd is Cmd.Persona) return false
         try { Assistant.routeStage = "router ${d.persona} · ${d.cmd::class.java.simpleName}"; Assistant.trace("2 route", "persona router → ${d.persona} · ${d.cmd::class.java.simpleName}" + (if (d.ambiguous) " (Gemini se poochega)" else "")) } catch (_: Throwable) {}   // v1.49.2 trace
+        if (PersonaGate.KAREN_ONLY) { Actions.execute(d.cmd, d.text); return true }   // v1.68: one assistant — no persona router / hand-off
         if (d.ambiguous && Prefs.apiKey.isNotBlank()) {
             Assistant.thinking(true)
             thread(name = "route") {

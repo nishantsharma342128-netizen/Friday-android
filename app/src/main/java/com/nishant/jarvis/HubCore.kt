@@ -31,6 +31,7 @@ object FeatureHub {
         Feature("pdf_chat", Section.JARVIS, "📄", "PDF se baat", "PDF / notes do, sawaal poocho — page number ke saath", listOf("pdf_chat")),
         Feature("browser", Section.JARVIS, "🌐", "Karen Browser", "Tabs, downloads + AI agent (Flipkart/Amazon dhoondh)", listOf("browser")),
         Feature("image_ask", Section.JARVIS, "📷", "Photo se poocho", "Photo dikhao, sawaal poocho", listOf("image_ask")),
+        Feature("watch_later", Section.JARVIS, "🍿", "Movies · Watch later", "Bolo \"Jawan movie chalao\" · baad mein dekhne wali list", listOf("watch_later")),   // v1.68
         Feature("music", Section.JARVIS, "🎵", "Karen Music", "Gaane chalao · favourites · history", listOf("music")),
         Feature("live_info", Section.JARVIS, "📡", "Live: cricket · news · mausam · rates", "Ek tap mein aaj ka haal", listOf("cricket", "news", "weather", "rates"), open = "live_info",
             extraKeys = listOf("live info", "aaj ka haal", "live updates")),

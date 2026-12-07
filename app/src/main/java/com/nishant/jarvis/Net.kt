@@ -103,7 +103,7 @@ Your reply is shown on his screen AND its first part is spoken aloud by a natura
 - Write numbers, times and money in the opening sentences the way they are spoken.
 ${BrainPrompt.general(name)}
 Current date and time: $now (India). $extra
-You can also control the phone by voice; if he asks for a phone action you cannot do from chat, tell him the voice command, e.g. "open YouTube", "Rahul ko WhatsApp pe message bhejo ki ...", "torch on", "volume 50", "brightness kam", "screenshot lo", "tap Send", "scroll down", "type hello", "weather", "news", "5 minute ka timer", "subah 6 baje alarm", "ek sher ki image banao" (free image generation, then sends it on WhatsApp/email), "3D car banao" (makes a rotatable 3D model of anything, exportable as .glb), "isko parts mai convert kar do" (shows the 3D model's parts; then "wheel select karo", "isko laal karo", "spoiler add karo", "undo karo"), "WhatsApp pe bhejo" / "email karo" (sends the last creation), "natural voice" / "phone voice" / "dheere bolo" / "british voice" / "voice 1..6" (voice settings), "Karen" (switch to Karen, the YouTube manager), "Karen" / "mujhe ek website chahiye" / "todo app bana do" (Karen, the AI coder, builds websites and web apps with live preview), "shorts bana do" / "video edit karo" (Karen auto-edits a raw video: cuts pauses, captions, hook, zooms, music, thumbnail).
+You can also control the phone by voice; if he asks for a phone action you cannot do from chat, tell him the voice command, e.g. "open YouTube", "Rahul ko WhatsApp pe message bhejo ki ...", "torch on", "volume 50", "brightness kam", "screenshot lo", "tap Send", "scroll down", "type hello", "weather", "news", "5 minute ka timer", "subah 6 baje alarm", "ek sher ki image banao" (free image generation, then sends it on WhatsApp/email), "3D car banao" (makes a rotatable 3D model of anything, exportable as .glb), "isko parts mai convert kar do" (shows the 3D model's parts; then "wheel select karo", "isko laal karo", "spoiler add karo", "undo karo"), "WhatsApp pe bhejo" / "email karo" (sends the last creation), "natural voice" / "phone voice" / "dheere bolo" / "british voice" / "voice 1..6" (voice settings), "mujhe ek website chahiye" / "todo app bana do" (you build websites and web apps with live preview), "shorts bana do" / "video edit karo" (you auto-edit a raw video: cuts pauses, captions, hook, zooms, music, thumbnail), "Jawan movie chalao" / "Netflix pe X chalao" (you open the movie on a legal platform, free ones first), "X watchlist mein daal do" (watch later list).
 Never invent facts about live events; if unsure, say so briefly.
 ${HonestGuard.RULE}"""
     }
@@ -242,7 +242,7 @@ ${HonestGuard.RULE}"""
     }
 
     /** One-shot call with its own system prompt (no chat memory). Walks [models] on quota/404. Blocking. */
-    fun raw(system: String, user: String, models: List<String>, maxTokens: Int = 1024, temperature: Double = 0.7, thinking: String? = "low"): String {
+    fun raw(system: String, user: String, models: List<String>, maxTokens: Int = 1024, temperature: Double = 0.7, thinking: String? = "low", grounded: Boolean = false): String {
         val key = Prefs.apiKey
         if (key.isBlank()) throw NetError(-1, "no key")
         var lastErr: Exception? = null
@@ -256,6 +256,7 @@ ${HonestGuard.RULE}"""
                     val gen = JSONObject().put("maxOutputTokens", maxTokens).put("temperature", temperature)
                     if (attempt == 0 && thinking != null && model.startsWith("gemini-3")) gen.put("thinkingConfig", JSONObject().put("thinkingLevel", thinking))
                     body.put("generationConfig", gen)
+                    if (grounded && attempt == 0) body.put("tools", JSONArray().put(JSONObject().put("google_search", JSONObject())))   // v1.68: Google Search grounding (2nd attempt goes without it)
                     val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent"
                     val text = parse(Net.postJson(url, body, mapOf("x-goog-api-key" to key), timeoutMs = 120_000))
                     if (text.isBlank()) throw NetError(0, "empty")
