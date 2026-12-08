@@ -12,7 +12,7 @@ import java.util.Locale
  */
 object AiCreator {
     const val MAX = 10
-    val RESERVED = setOf("Karen", "Karen", "Karen", "TAB", "GOOGLE", "GEMINI", "SIRI", "ALEXA")
+    val RESERVED = setOf("KAREN", "JARVIS", "FRIDAY", "EDITH", "TAB", "GOOGLE", "GEMINI", "SIRI", "ALEXA")
 
     /** What the custom AI is for (its declared kaam). Keywords decide what it may answer. */
     enum class Kind(val id: String, val emoji: String, val label: String, val words: List<String>) {
@@ -193,7 +193,7 @@ object AiCreator {
         return list.firstOrNull { a -> val n = norm(a.name)
             Regex("^(?:$n (?:se|ke saath) (?:baat|baatein|chat) (?:karo|karni hai|karna hai|karein|kara do|shuru)|$n ko bulao|$n bulao|$n mode(?: on)?|$n kholo|talk to $n|open $n|chat with $n)$").matches(t) }
     }
-    private val STOP = Regex("^(?:bas|band karo|stop|bye|alvida|exit|jarvis wapas aao|jarvis aao|chat band|baat band karo|wapas jarvis)$")
+    private val STOP = Regex("^(?:bas|band karo|stop|bye|alvida|exit|jarvis wapas aao|jarvis aao|chat band|baat band karo|wapas jarvis|karen wapas aao|karen aao|wapas karen|back to karen|wapas aao|edith)$")   // v1.68: "Karen wapas aao" (stripped to "wapas aao"; bare "Karen" reads "edith")
     fun isStop(text: String) = STOP.matches(norm(text))
 
     // ----------------------------------------------------------------- export / import (share as JSON)

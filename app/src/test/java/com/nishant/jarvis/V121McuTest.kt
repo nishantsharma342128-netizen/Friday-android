@@ -96,14 +96,12 @@ class V121McuTest {
         val cases = listOf(
             "Instagram kholo aur screenshot lo" to listOf(Persona.JARVIS, Persona.JARVIS),
             "torch on karo phir volume full karo" to listOf(Persona.JARVIS, Persona.JARVIS),
-            "FRIDAY reel ka hook likh aur ISHA python code likh" to listOf(Persona.FRIDAY, Persona.EDITH),
             "mausam batao aur news sunao" to listOf(Persona.JARVIS, Persona.JARVIS),
             "YouTube kholo aur 10 minute ka timer lagao" to listOf(Persona.JARVIS, Persona.JARVIS),
             "WhatsApp kholo, brightness kam karo aur wifi settings kholo" to listOf(Persona.JARVIS, Persona.JARVIS, Persona.JARVIS),
             "Rahul ko call karo aur 7 baje ka alarm laga do" to listOf(Persona.JARVIS, Persona.JARVIS),
             "screenshot lo aur papa ko message draft kar" to listOf(Persona.JARVIS, Persona.JARVIS),
             "chai brand ka logo bana aur Instagram kholo" to listOf(Persona.FRIDAY, Persona.JARVIS),
-            "ISHA portfolio website banao aur FRIDAY video ka title likho" to listOf(Persona.EDITH, Persona.FRIDAY),
             "battery kitni hai batao aur torch band karo" to listOf(Persona.JARVIS, Persona.JARVIS),
             "Jaipur trip plan kar kiraye se aur 30 minute ka timer laga" to listOf(Persona.JARVIS, Persona.JARVIS),
             "camera kholo phir volume kam karo" to listOf(Persona.JARVIS, Persona.JARVIS))

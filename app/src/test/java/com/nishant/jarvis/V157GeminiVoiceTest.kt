@@ -15,14 +15,12 @@ class V157GeminiVoiceTest {
 
     // ------------------------------------------------------------------ persona → voice
     @Test fun personaVoices() {
-        assertEquals("Charon", C.voiceFor(Persona.JARVIS)!!.voice)
-        assertEquals("Leda", C.voiceFor(Persona.EDITH)!!.voice)      // v1.63: EDITH's own young/playful voice (was Sulafat)
-        assertEquals("Aoede", C.voiceFor(Persona.FRIDAY)!!.voice)
-        assertEquals("Charon", C.voiceFor("JARVIS")!!.voice)
+        // v1.68 one assistant: every internal owner id speaks in Karen's ONE voice (default Achernar) and style
+        for (p in listOf(Persona.JARVIS, Persona.EDITH, Persona.FRIDAY, "JARVIS")) {
+            assertEquals(p, "Achernar", C.voiceFor(p)!!.voice)
+            assertTrue(p, C.voiceFor(p)!!.style.contains("sassy"))
+        }
         assertNull(C.voiceFor("custom_123")); assertNull(C.voiceFor(null))
-        assertTrue(C.voiceFor(Persona.JARVIS)!!.style.contains("deep"))
-        assertTrue(C.voiceFor(Persona.EDITH)!!.style.contains("sassy"))   // v1.63 EDITH style
-        assertTrue(C.voiceFor(Persona.FRIDAY)!!.style.contains("cheerful"))
     }
 
     @Test fun setupAndTurnJsonExact() {
@@ -30,7 +28,7 @@ class V157GeminiVoiceTest {
         val s = C.setupJson("gemini-3.8-live", pv)
         assertTrue(s.startsWith("{\"setup\":{\"model\":\"models/gemini-3.8-live\""))
         assertTrue(s.contains("\"responseModalities\":[\"AUDIO\"]"))
-        assertTrue(s.contains("\"prebuiltVoiceConfig\":{\"voiceName\":\"Charon\"}"))
+        assertTrue(s.contains("\"prebuiltVoiceConfig\":{\"voiceName\":\"Achernar\"}"))   // v1.68 Karen's voice
         assertTrue(s.contains("word for word"))
         val t = C.turnJson("Haan sir, \"coding\" mode on.\nनमस्ते")
         assertTrue(t.contains("\\\"coding\\\"")); assertTrue(t.contains("\\n")); assertTrue(t.contains("नमस्ते")); assertTrue(t.endsWith("\"turnComplete\":true}}"))

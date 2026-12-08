@@ -90,23 +90,16 @@ class V124Test {
 
     // ---------------------------------------------------------------- persona switch
     @Test fun personaSwitchPhrases() {
-        assertEquals(Persona.EDITH, sw("ISHA kaha hai")?.core)
-        assertEquals(Persona.FRIDAY, sw("FRIDAY kaha hai")?.core)
-        assertEquals(Persona.FRIDAY, sw("Friday kahan ho?")?.core)
-        assertEquals(Persona.EDITH, sw("ISHA ko bulao")?.core)
-        assertEquals(Persona.FRIDAY, sw("FRIDAY se baat karni hai")?.core)
-        assertEquals(Persona.EDITH, sw("mujhe ISHA se baat karni hai")?.core)
-        assertEquals(Persona.FRIDAY, sw("jarvis, friday ko bulao")?.core)
-        assertEquals(Persona.EDITH, sw("switch to edith")?.core)
-        assertEquals(Persona.EDITH, sw("edith aa jao")?.core)
-        val back = sw("JARVIS wapas aao")!!; assertEquals(Persona.JARVIS, back.core); assertTrue(back.back)
-        assertTrue(sw("JARVIS kaha hai")!!.back)
-        assertTrue(sw("wapas jarvis")!!.back)
+        // v1.68 one assistant: Karen's name brings control back to her (e.g. from a custom AI); old persona names all mean Karen too
+        for (s in listOf("Karen kaha hai", "Karen wapas aao", "karen ko bulao", "switch to karen", "mujhe Karen se baat karni hai", "wapas karen", "hey Karen, aa jao")) {
+            val t = sw(s); assertNotNull(s, t); assertTrue(s, t!!.back); assertEquals(s, "Karen", t.name); assertNull(s, t.customId)
+        }
+        assertNull(sw("Karen ko call karo"))   // a contact named Karen, not a switch
         val r = sw("ROCKY kaha hai")!!; assertEquals("ai_rocky", r.customId); assertEquals("ROCKY", r.name)
         assertEquals("ai_priya", sw("priya se baat karni hai")?.customId)
         assertEquals("ai_rocky", sw("rocky ko bulao")?.customId)
         // work sentences are not switches (they get routed to the owner instead)
-        assertNull(sw("ISHA gym ki website bana")); assertNull(sw("friday reel edit karo")); assertNull(sw("edith kya hai"))
+        assertNull(sw("Karen gym ki website bana")); assertNull(sw("Karen, reel edit karo")); assertNull(sw("friday reel edit karo")); assertNull(sw("edith kya hai"))
     }
 
     private class FakeStore(override var core: String = Persona.JARVIS, override var custom: String = "") : PersonaSwitch.Store
@@ -249,7 +242,7 @@ class V124AndroidTest {
 
     @Test fun homeHooksSwitchAndTheme() {
         Prefs.persona = Persona.JARVIS; AiStore.reinit(app)
-        assertTrue(HomeHooks.handle(app, "ISHA kaha hai")); assertEquals(Persona.EDITH, Prefs.persona)
+        assertTrue(HomeHooks.handle(app, "Karen kaha hai")); assertEquals(Persona.EDITH, Prefs.persona)   // v1.68
         assertTrue(HomeHooks.handle(app, "JARVIS wapas aao")); assertEquals(Persona.EDITH, Prefs.persona)   // v2.1: JARVIS is ISHA
         assertTrue(HomeHooks.handle(app, "animations band kar")); assertFalse(HomeLook.look.animations)
         assertFalse(HomeHooks.handle(app, "YouTube kholo"))

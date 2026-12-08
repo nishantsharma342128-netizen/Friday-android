@@ -61,8 +61,10 @@ class V134WakeTest {
     }
 
     @Test fun wordBoundaryNotInsideOtherWords() {
-        assertTrue(WakeStrict.isJarvis("jarvis")); assertTrue(WakeStrict.isJarvis("jarvish")); assertTrue(WakeStrict.isJarvis("jervis"))
-        assertFalse(WakeStrict.isJarvis("jarvisapp")); assertFalse(WakeStrict.isJarvis("jharkhand")); assertFalse(WakeStrict.isJarvis("service")); assertFalse(WakeStrict.isJarvis("travis")); assertFalse(WakeStrict.isJarvis("javed"))
+        // v1.68: the name is Karen (isJarvis = "is the assistant's name")
+        assertTrue(WakeStrict.isJarvis("karen")); assertTrue(WakeStrict.isJarvis("kareen")); assertTrue(WakeStrict.isJarvis("caren"))
+        assertFalse(WakeStrict.isJarvis("karenapp")); assertFalse(WakeStrict.isJarvis("karan")); assertFalse(WakeStrict.isJarvis("kiran")); assertFalse(WakeStrict.isJarvis("karein"))
+        assertFalse(WakeStrict.isJarvis("jarvis")); assertFalse(WakeStrict.isJarvis("service"))
     }
 
     @Test fun otherPersonasViaJarvisAndOptionalNames() {

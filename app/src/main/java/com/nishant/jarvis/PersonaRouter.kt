@@ -151,5 +151,5 @@ object PersonaRouter {
     fun greetLine(who: String, masti: Boolean = false): String = if (masti) Masti.pick(who, Masti.Ev.HANDOFF_IN, "Boss") ?: greetLine(who) else when (who) { Persona.FRIDAY -> "Haan Boss, Karen here."; Persona.EDITH -> "Hi Boss, Karen here."; else -> "Karen here, Boss." }
 
     fun geminiPrompt(text: String) = "A phone assistant named Karen handles phone control, general questions, video/content and coding. Reply with exactly one word: Karen.\nRequest: " + text
-    fun parseGemini(reply: String): String? = Regex("\\b(Karen|Karen|Karen|" + IshaAlias.OLD_TAG + ")\\b", RegexOption.IGNORE_CASE).find(reply)?.let { Persona.EDITH }   // v1.68: one assistant (Karen)
+    fun parseGemini(reply: String): String? = Regex("\\b(Karen)\\b", RegexOption.IGNORE_CASE).find(reply)?.let { Persona.EDITH }   // v1.68: one assistant (Karen)
 }

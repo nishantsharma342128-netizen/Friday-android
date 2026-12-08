@@ -29,7 +29,7 @@ class V1613CmdUnitTest {
 
     @Test fun openVerbsForAnyApp() {
         for (s in listOf("whatsapp open kar do", "whatsapp kholiye", "whatsapp kholna", "whatsapp chalu karo", "whatsapp chala do", "whatsapp start karo",
-                "whatsapp app kholo", "whatsapp ko kholo", "whatsapp", "mera whatsapp kholo", "WhatsApp kholo", "open whatsapp", "jarvis whatsapp open kar do"))
+                "whatsapp app kholo", "whatsapp ko kholo", "whatsapp", "mera whatsapp kholo", "WhatsApp kholo", "open whatsapp", "karen whatsapp open kar do"))
             assertEquals(s, Cmd.OpenApp("whatsapp"), p(s))
         assertEquals(Cmd.OpenApp("whatsapp business"), p("WhatsApp Business kholo"))
         assertEquals(Cmd.OpenApp("whatsapp business"), p("whatsapp business"))

@@ -447,7 +447,7 @@ class V166DeskBuddyTest {
         MultiEditHooks.screen = null; MultiEditHooks.resumed = false   // a multi-clip screen left by another test would take the sentence
         Robolectric.buildActivity(DeskBuddyActivity::class.java).setup()
         while (shadowOf(app).nextStartedActivity != null) {}
-        Assistant.handleText("ISHA, Rahul ko WhatsApp pe bol do main 5 min mein aa raha hu", fromVoice = true)
+        Assistant.handleText("Karen, Rahul ko WhatsApp pe bol do main 5 min mein aa raha hu", fromVoice = true)
         repeat(12) { idle(); Thread.sleep(60) }
         val started = generateSequence { shadowOf(app).nextStartedActivity }.toList()
         assertTrue("WhatsApp opened through the buddy runner: ${started.map { it.dataString }} stage=${Assistant.routeStage}",

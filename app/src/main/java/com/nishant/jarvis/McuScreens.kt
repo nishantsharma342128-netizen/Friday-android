@@ -55,7 +55,7 @@ class McuHubActivity : Activity() {
         c.addView(UiKit.toggleRow(this, "🗣️", "Alag awaaz (pitch/speed)", "Phone voice mein teeno ki apni awaaz", McuStore.mcuVoices) { McuStore.mcuVoices = it })
         c.addView(UiKit.section(this, "Khud se batana (proactive)"))
         val cfg = McuStore.proactive
-        c.addView(UiKit.toggleRow(this, "🔋", "Battery kam (${cfg.batteryAt}%)", "Karen bata dega", cfg.battery) { McuStore.proactive = McuStore.proactive.copy(battery = it) })
+        c.addView(UiKit.toggleRow(this, "🔋", "Battery kam (${cfg.batteryAt}%)", "Karen bata degi", cfg.battery) { McuStore.proactive = McuStore.proactive.copy(battery = it) })
         c.addView(UiKit.toggleRow(this, "🌅", "Subah ka brief (${VideoNudge.hm(cfg.morningMin)})", "Mausam, aaj ka video, cricket match ho to", cfg.morning) { McuStore.proactive = McuStore.proactive.copy(morning = it) })
         c.addView(UiKit.toggleRow(this, "💡", "Interest wale tips", "Din mein ek, aapki pasand ke hisaab se", cfg.tips) { McuStore.proactive = McuStore.proactive.copy(tips = it) })
         c.addView(UiKit.toggleRow(this, "📊", "Hafte ka summary (Ravivar shaam)", "\"is hafte 3 Python videos…\"", cfg.weekly) { McuStore.proactive = McuStore.proactive.copy(weekly = it) })

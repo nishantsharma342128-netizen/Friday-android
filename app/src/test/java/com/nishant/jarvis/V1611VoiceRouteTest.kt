@@ -43,7 +43,7 @@ class V1611VoiceRouteTest {
         val typed = run("YouTube kholo aur search pe tap karo", voice = false)
         val want = plan(typed)
         assertTrue("typed plan: $typed", want != null && want.contains("youtube kholo") && want.contains("search pe tap karo"))
-        for (f in listOf("यूट्यूब खोलो और सर्च पे टैप करो", "YouTube खोलो और search पे tap करो", "YouTube kholo, aur Search pe tap karo.", "जार्विस यूट्यूब खोलो और सर्च पे टैप करो")) {
+        for (f in listOf("यूट्यूब खोलो और सर्च पे टैप करो", "YouTube खोलो और search पे tap करो", "YouTube kholo, aur Search pe tap karo.", "कैरन यूट्यूब खोलो और सर्च पे टैप करो")) {
             val got = run(f, voice = true)
             assertEquals("$f → $got", want, plan(got))
             assertTrue("he sees his own words: $got", got.first() == "YOU:$f")

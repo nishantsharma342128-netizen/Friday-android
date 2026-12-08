@@ -3,7 +3,7 @@ name: Build Karen APK
 on:
   workflow_dispatch:
   push:
-    branches: [ karen ]
+    branches: [ karen, karen-os ]
 
 permissions:
   contents: write

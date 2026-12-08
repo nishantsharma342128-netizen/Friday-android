@@ -81,9 +81,9 @@ class V157GroqBrainTest {
         val vs = all(a.window.decorView)
         assertEquals(1, vs.count { it.tag == "gemini_voice_block" })
         assertEquals(1, vs.count { it.tag == "gemini_cache_clear" })
-        assertEquals(3, vs.count { (it.tag as? String)?.startsWith("gemini_play:") == true })
+        assertEquals(1, vs.count { (it.tag as? String)?.startsWith("gemini_play:") == true })   // v1.68: one assistant, one voice row
         val texts = vs.filterIsInstance<TextView>().joinToString("\n") { it.text.toString() }
-        assertTrue(texts.contains("Charon")); assertTrue(texts.contains("Leda")); assertTrue(texts.contains("Aoede"))   // v1.63 EDITH = Leda
+        assertTrue(texts, texts.contains("Karen")); assertTrue(texts, texts.contains("Achernar"))
         assertTrue(texts.contains("Voice cache saaf karo"))
         assertTrue(GeminiVoice.on(a))                          // default ON when a Gemini key exists
         Prefs.apiKey = ""; assertFalse(GeminiVoice.on(a))      // no key → old voice
@@ -101,12 +101,12 @@ class V157GroqBrainTest {
         // the test phone has no internet → no Gemini attempt, the old voice speaks directly…
         assertNull(GeminiVoice.route(app, Persona.JARVIS, "Haan sir"))
         // …but a line saved earlier plays from the phone, offline too
-        java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.JARVIS, "Charon", "Haan sir") + ".m4a").writeBytes(ByteArray(500))
-        java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.FRIDAY, "Aoede", "Haan") + ".m4a").writeBytes(ByteArray(500))
-        java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.EDITH, "Leda", "Haan") + ".m4a").writeBytes(ByteArray(500))
-        assertEquals("Charon", GeminiVoice.route(app, Persona.JARVIS, "Haan sir")?.voice)
-        assertEquals("Aoede", GeminiVoice.route(app, Persona.FRIDAY, "Haan")?.voice)
-        assertEquals("Leda", GeminiVoice.route(app, Persona.EDITH, "Haan")?.voice)     // v1.63 EDITH = Leda
+        // v1.68: every owner id is Karen → one cache entry (id "edith", voice Achernar) serves all of them
+        java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.EDITH, "Achernar", "Haan sir") + ".m4a").writeBytes(ByteArray(500))
+        java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.EDITH, "Achernar", "Haan") + ".m4a").writeBytes(ByteArray(500))
+        assertEquals("Achernar", GeminiVoice.route(app, Persona.JARVIS, "Haan sir")?.voice)
+        assertEquals("Achernar", GeminiVoice.route(app, Persona.FRIDAY, "Haan")?.voice)
+        assertEquals("Achernar", GeminiVoice.route(app, Persona.EDITH, "Haan")?.voice)
         assertNull(GeminiVoice.route(app, "c_myai", "Haan"))
         GeminiVoice.setOn(app, false); assertNull(GeminiVoice.route(app, Persona.JARVIS, "Haan")); GeminiVoice.setOn(app, true)
         Prefs.apiKey = ""; assertNull(GeminiVoice.route(app, Persona.JARVIS, "Haan"))

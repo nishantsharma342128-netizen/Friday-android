@@ -49,12 +49,9 @@ class V114RouterTest {
     }
 
     @Test fun manualOverride() {
-        val d = PersonaRouter.decide("ISHA se portfolio banwao", J, p)
-        assertTrue(d.explicit); assertEquals(E, d.persona); assertEquals("portfolio banao", d.text)
-        assertTrue(d.cmd.toString(), d.cmd is Cmd.Edith)
-        val f = PersonaRouter.decide("FRIDAY, mere liye video ideas do", J, p)
-        assertTrue(f.explicit); assertEquals(E, f.persona)   // v2.1: FRIDAY is ISHA now (one assistant)
-        assertEquals(J, PersonaRouter.decide("jarvis torch on karo", F, p).persona)
+        // v1.68 one assistant (Karen): "ISHA" is an ordinary name now, and "Karen, …" is an address (stripped), never a persona override
+        assertNull(PersonaRouter.explicit("ISHA se portfolio banwao"))
+        assertNull(PersonaRouter.explicit("Karen, mere liye video ideas do"))
         assertNull(PersonaRouter.explicit("friday wali awaaz lagao"))
         assertNull(PersonaRouter.explicit("edith ko bulao"))
         assertEquals("reel edit karo", PersonaRouter.causative("reel edit karwao"))
@@ -63,19 +60,13 @@ class V114RouterTest {
     @Test fun ambiguousNeedsGemini() {
         val d = PersonaRouter.decide("apni website ke liye ek promo video ka idea do", J, p)
         assertTrue(d.toString(), d.ambiguous)
-        assertEquals("edith", PersonaRouter.parseGemini("ISHA"))
-        assertEquals("friday", PersonaRouter.parseGemini(" friday.\n"))
+        assertEquals("edith", PersonaRouter.parseGemini("Karen"))   // v1.68: one assistant — every answer is Karen (id "edith")
+        assertEquals("edith", PersonaRouter.parseGemini(" karen.\n"))
+        assertNull(PersonaRouter.parseGemini("FRIDAY"))
         assertNull(PersonaRouter.parseGemini("not sure"))
     }
 
-    @Test fun crossPersonaChain() {
-        val parse: (String) -> Cmd = { t -> PersonaRouter.chainParse(t, p) }
-        val s = MultiStep.split("ISHA se portfolio banwao aur FRIDAY se uska reel edit karwao", parse)
-        assertNotNull(s); assertEquals(2, s!!.size)
-        assertEquals(E, PersonaRouter.decide(s[0].text, J, parse).persona)
-        assertEquals(F, PersonaRouter.decide(s[1].text, E, parse).persona)
-        assertEquals(Cmd.AutoEdit, PersonaRouter.decide(s[1].text, E, p).cmd)
-    }
+    // v1.68: crossPersonaChain removed — "ISHA se … aur FRIDAY se …" hand-offs between assistants no longer exist (Karen only)
 
     @Test fun neutralWake() {
         WakeWord.neutralPersona = { Persona.FRIDAY }

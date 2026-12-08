@@ -50,6 +50,7 @@ class V122Test {
         assertNull(AiCreator.parseCreate("ISHA, gym ki website bana"))
         assertNull(AiCreator.parseCreate("ek AI image bana do sher ki"))
         assertNull(AiCreator.parseCreate("ek AI bana jiska naam JARVIS ho"))
+        assertNull(AiCreator.parseCreate("ek AI bana jiska naam Karen ho"))   // v1.68: the assistant's own name is reserved
         assertFalse(AiCreator.isCreate("ISHA ek AI wala chatbot website bana"))
     }
 

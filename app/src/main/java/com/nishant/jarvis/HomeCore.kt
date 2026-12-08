@@ -158,19 +158,30 @@ object PersonaSwitch {
     /** Who should get control. [core] = jarvis/friday/edith, or [customId] for a custom AI (v1.22). [back] = "JARVIS wapas aao". */
     data class Target(val core: String?, val customId: String?, val name: String, val back: Boolean = false)
 
-    private val CORE = linkedMapOf("jarvis" to Persona.JARVIS, "jarvees" to Persona.JARVIS, "jarvish" to Persona.JARVIS, "जार्विस" to Persona.JARVIS,
+    private val CORE = linkedMapOf("karen" to Persona.JARVIS, "kareen" to Persona.JARVIS, "caren" to Persona.JARVIS, "कैरन" to Persona.JARVIS, "कैरेन" to Persona.JARVIS,   // v1.68: Karen = "back to the main AI"
+        "jarvis" to Persona.JARVIS, "jarvees" to Persona.JARVIS, "jarvish" to Persona.JARVIS, "जार्विस" to Persona.JARVIS,
         "friday" to Persona.FRIDAY, "fryday" to Persona.FRIDAY, "फ्राइडे" to Persona.FRIDAY,
         "edith" to Persona.EDITH, "edeeth" to Persona.EDITH, "idith" to Persona.EDITH, "editha" to Persona.EDITH, "एडिथ" to Persona.EDITH)
 
     private const val WHERE = "(?:kaha|kahan|kaha pe|kahan pe|kidhar|kidar|where)(?: (?:hai|ho|hain|hai tu|ho tum|gayi|gaya|gai|chali gayi|chala gaya|is|are you))?(?: (?:yaar|bhai|re))?"
     private const val CALL = "(?:ko )?(?:bulao|bula do|bula lo|bulaao|bula|bulana|bulaiye|lao|le aao|call karo)(?: na| please| zara)?"
+    private const val CALL_K = "(?:ko )?(?:bulao|bula do|bula lo|bulaao|bula|bulana|bulaiye)(?: na| please| zara)?"
     private const val TALK = "(?:se|ke saath|ke sath) (?:baat|baatein|bat|chat) (?:karni hai|karna hai|karo|karao|kara do|karwao|karunga|karni h|karni)"
     private const val COME = "(?:aao|aa jao|aaja|aa ja|wapas aao|wapas aa jao|vapas aao|wapis aao|wapas|vapas|come back|online aao|online)"
     private const val CONTROL = "(?:ko control do|ko control de do|control lo|ko de do control|takeover|take over)"
     private const val MODE = "(?:mode|mode on|mode chalu)"
 
+    /** v1.68: "Karen kaha hai" / "Karen wapas aao" / "hey Karen, aa jao" = control back to Karen (from a custom AI). Read on the RAW text,
+     *  before IshaAlias.toEdith strips the address. Null when it is not that. */
+    fun karenBack(raw: String): Target? {
+        val rest = KarenName.stripAddress(raw)?.let { HomeText.norm(it) } ?: return null
+        if (rest.isBlank()) return null
+        return if (Regex("^(?:$WHERE|$COME|$CONTROL|$MODE)$").matches(rest)) Target(Persona.JARVIS, null, KarenName.NAME, back = true) else null
+    }
+
     /** [customs] = (id, name) of his custom AIs. Returns null when [text] is not a "give control to X" sentence. */
     fun parse(text: String, customs: List<Pair<String, String>> = emptyList()): Target? {
+        karenBack(text)?.let { return it }
         val text = IshaAlias.toEdith(text)   // v1.65.1: "Friday" = the coder persona
         var t = HomeText.norm(text)
         // "JARVIS, EDITH ko bulao" / "jarvis edith kaha hai" → the second name wins
@@ -181,7 +192,8 @@ object PersonaSwitch {
         for ((n, who) in names) {
             if (n.isBlank()) continue
             val e = Regex.escape(n)
-            val hit = Regex("^(?:$e (?:$WHERE|$CALL|$TALK|$COME|$CONTROL|$MODE)|(?:switch to|talk to|call|go to|connect to|baat karao|baat karwao|control do) $e|$e\\?)$").matches(t) ||
+            val call = if (KarenName.isKaren(n)) CALL_K else CALL   // v1.68: "Karen ko call karo" = a contact named Karen, not a switch
+            val hit = Regex("^(?:$e (?:$WHERE|$call|$TALK|$COME|$CONTROL|$MODE)|(?:switch to|talk to|${if (call == CALL_K) "" else "call|"}go to|connect to|baat karao|baat karwao|control do) $e|$e\\?)$").matches(t) ||
                 Regex("^(?:mujhe |muje |mere ko |main |mai )?$e $TALK$").matches(t) ||
                 Regex("^(?:mujhe |muje |mere ko )$e (?:se baat karni hai|chahiye)$").matches(t)
             if (!hit) continue
@@ -190,7 +202,7 @@ object PersonaSwitch {
             val name = customs.firstOrNull { it.first == cid }?.second ?: n
             return Target(null, cid, name)
         }
-        if (Regex("^(?:wapas jarvis|vapas jarvis|back to jarvis|jarvis pe wapas|wapas friday|vapas friday|back to friday|friday pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Karen", back = true)
+        if (Regex("^(?:wapas karen|vapas karen|back to karen|karen pe wapas|wapas jarvis|vapas jarvis|back to jarvis|jarvis pe wapas|wapas friday|vapas friday|back to friday|friday pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Karen", back = true)
         return null
     }
 
@@ -419,6 +431,7 @@ object HomeCmds {
     /** Parse one sentence. [customs] = his custom AIs (id, name); [recent] = the newest result card kind in his chat (lets a bare
      *  "scene ka background badal" mean the 3D scene he just made). Null → not a home command (the normal brain/router takes it). */
     fun parse(text: String, customs: List<Pair<String, String>> = emptyList(), recent: ChatLog.Kind? = null, music: MusicCmd.Ctx = MusicCmd.Ctx(), radarOpen: Boolean = false, designOpen: Boolean = false): Cmd? {
+        PersonaSwitch.karenBack(text)?.let { return Cmd.Switch(it) }   // v1.68: before the address strip
         val text = IshaAlias.toEdith(text)   // v1.65.1: "Friday" = the coder persona
         val t0 = HomeText.norm(text)
         if (t0.isBlank()) return null

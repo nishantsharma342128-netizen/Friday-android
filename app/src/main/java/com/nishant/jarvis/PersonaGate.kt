@@ -54,7 +54,8 @@ object PersonaGate {
     fun handoff(h: PersonaOwner.Hand, then: () -> Unit) {
         last = h
         RouteProbe.hit("owner", h.owner); RouteProbe.hit("tool", h.tool)   // v1.62 replay probe
-        try { Assistant.addLog("SYS", "🔀 ${PersonaOwner.display(h.addressed)} → ${PersonaOwner.display(h.owner)} (${h.tool}: ${PersonaOwner.display(h.owner)} ka kaam)") } catch (_: Throwable) {}
+        val same = PersonaOwner.display(h.addressed) == PersonaOwner.display(h.owner)   // v1.68: one assistant — Karen → Karen is no handoff
+        if (!same) try { Assistant.addLog("SYS", "🔀 ${PersonaOwner.display(h.addressed)} → ${PersonaOwner.display(h.owner)} (${h.tool}: ${PersonaOwner.display(h.owner)} ka kaam)") } catch (_: Throwable) {}
         try { McuStore.log(h.owner, h.text.take(80), "${PersonaOwner.display(h.addressed)} se mila") } catch (_: Throwable) {}
         if (IshaBoss.active() && h.owner != Persona.EDITH) {   // v1.67: ISHA hands it to JARVIS / FRIDAY and stays on screen
             settle(Persona.EDITH)
@@ -62,7 +63,7 @@ object PersonaGate {
             return
         }
         val go = { Persona.set(h.owner); settle(h.owner); then() }
-        if (h.line.isBlank()) { go(); return }
+        if (h.line.isBlank() || same) { go(); return }
         val line = h.line   // one short plain line (his ask): "Ye Friday ka kaam hai — Friday bhej raha hai."
         if (h.addressed == cur()) Assistant.say(line) { go() }
         else Assistant.say(line, PersonaOwner.display(h.addressed), voiceOf(h.addressed)) { go() }

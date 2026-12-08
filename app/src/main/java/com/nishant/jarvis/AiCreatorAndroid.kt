@@ -107,7 +107,7 @@ object AiHooks {
                     }
                 }
             }
-            if (McuStore.strict && addressed != owner) { Assistant.say(McuStyle.line(addressed, McuStyle.Ev.HANDOFF_OUT, McuStyle.display(owner))) { work() } } else work()
+            if (McuStore.strict && McuStyle.display(addressed) != McuStyle.display(owner)) { Assistant.say(McuStyle.line(addressed, McuStyle.Ev.HANDOFF_OUT, McuStyle.display(owner))) { work() } } else work()
             return true
         }
         if (Regex("(?i)^(?:(?:edith|jarvis|friday)[ ,]+)?(?:ai creator|meri ai|meri custom ai|custom ai|apni ai|my ai)(?: kholo| dikhao| list)?$").matches(text.trim())) { open(ctx, AiCreatorActivity::class.java); return true }
@@ -188,7 +188,7 @@ object AiHooks {
                 }
             }
         }
-        if (McuStore.strict && addressed != owner) Assistant.say(McuStyle.line(addressed, McuStyle.Ev.HANDOFF_OUT, McuStyle.display(owner))) { work() } else work()
+        if (McuStore.strict && McuStyle.display(addressed) != McuStyle.display(owner)) Assistant.say(McuStyle.line(addressed, McuStyle.Ev.HANDOFF_OUT, McuStyle.display(owner))) { work() } else work()
         return true
     }
 }

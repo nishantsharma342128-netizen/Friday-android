@@ -115,7 +115,7 @@ class V131TelegramTest {
         assertEquals(TgRoute.R.Ask(Persona.FRIDAY, "news"), TgRoute.parse("news", Persona.FRIDAY))
         assertEquals(TgRoute.R.Command("status"), TgRoute.parse("/status", Persona.JARVIS))
         assertEquals(TgRoute.R.Command("wallpaper", "neon tiger"), TgRoute.parse("/wallpaper@nishant_jarvis_bot neon tiger", Persona.JARVIS))
-        assertEquals("FRIDAY, queue dikha", TgRoute.pipelineText(Persona.FRIDAY, "queue dikha"))
+        assertEquals("Karen, queue dikha", TgRoute.pipelineText(Persona.FRIDAY, "queue dikha"))   // v1.68: one visible name
     }
 
     @Test fun riskyNeedsConfirmSafeDoesNot() {
@@ -162,7 +162,7 @@ class V131TelegramTest {
         val no = kb.getJSONObject(1).getString("callback_data")
         TgBrain.handle(app, c, TgParse.update(JSONObject("{\"update_id\":9,\"callback_query\":{\"id\":\"Q\",\"from\":{\"id\":777},\"data\":\"$no\",\"message\":{\"message_id\":9,\"chat\":{\"id\":777,\"type\":\"private\"}}}}"))!!)
         assertEquals("👌 Nahi kiya.", api.sent().last())
-        send("/friday"); assertTrue(api.sent().last().contains("FRIDAY")); assertEquals(Persona.FRIDAY, TgStore.persona(app))
+        send("/friday"); assertTrue(api.sent().last(), api.sent().last().contains("Karen")); assertEquals(Persona.FRIDAY, TgStore.persona(app))
         send("/unpair"); assertFalse(TgStore.pairing(app).paired)
         Prefs.apiKey = ""
         assertFalse("no reply ever carried the key", api.calls.any { it.second.contains("FAKEKEY_1234") })

@@ -17,8 +17,8 @@ import kotlin.random.Random
 object RemotePersona {
     data class Routed(val persona: String?, val words: String)
     fun route(input: String): Routed {
-        val m = Regex("(?is)^\\s*(Karen|Karen|" + IshaAlias.OLD_TAG + "|Karen)[,:]?\\s+(.+?)\\s*$").matchEntire(input.take(1200))
-        return if (m != null) Routed(m.groupValues[1].lowercase(Locale.ROOT).let { if (it == "isha") Persona.EDITH else it }, m.groupValues[2]) else Routed(null, input.trim())
+        val m = Regex("(?is)^\\s*(Karen)[,:]?\\s+(.+?)\\s*$").matchEntire(input.take(1200))
+        return if (m != null) Routed(m.groupValues[1].lowercase(Locale.ROOT).let { if (it == "isha" || it == "karen") Persona.EDITH else it }, m.groupValues[2]) else Routed(null, input.trim())
     }
     fun assistantReply(text: String) = listOf("🤖 Karen:", "🧡 Karen:", "💜 Karen:", "💜 " + IshaAlias.OLD_TAG + ":").any { text.trimStart().startsWith(it) }
     fun prefix(p: String) = when (p) { Persona.FRIDAY -> "🧡 Karen: "; Persona.EDITH -> "💜 Karen: "; else -> "🤖 Karen: " }

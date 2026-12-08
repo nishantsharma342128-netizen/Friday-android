@@ -163,8 +163,8 @@ class V156ModesTest {
         assertEquals("Gym", d.name)
         assertEquals(listOf(Modes.Step(Modes.Kind.DND, "on"), Modes.Step(Modes.Kind.MUSIC, ""), Modes.Step(Modes.Kind.BRIGHTNESS, "100")), d.steps)
         assertTrue(d.unknown.isEmpty())
-        val p = ModeVoice.parseCreate("JARVIS naya mode banao Padhai: DND zaroori, timer 45 minute, YouTube kholo, ISHA active, shaant, brightness 40 percent aur bolo Padhai shuru karo Boss")
-        assertEquals("Padhai", p.name); assertEquals(Persona.EDITH, p.persona); assertEquals("calm", p.nature)
+        val p = ModeVoice.parseCreate("Karen naya mode banao Padhai: DND zaroori, timer 45 minute, YouTube kholo, shaant, brightness 40 percent aur bolo Padhai shuru karo Boss")
+        assertEquals("Padhai", p.name); assertEquals("", p.persona); assertEquals("calm", p.nature)   // v1.68: one assistant — a mode never switches persona
         assertEquals(listOf(Modes.Kind.DND to "zaroori", Modes.Kind.TIMER to "45", Modes.Kind.OPEN_APP to "Youtube", Modes.Kind.BRIGHTNESS to "40", Modes.Kind.SAY to "Padhai shuru karo Boss"), p.steps.map { it.kind to it.arg })
         val q = ModeVoice.parseCreate("new mode Drive jisme phone silent, lofi music chalao, torch band, wifi")
         assertEquals("Drive", q.name)

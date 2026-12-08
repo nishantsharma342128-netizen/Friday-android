@@ -515,7 +515,7 @@ class MainActivity : Activity() {
     }
 
     private fun whoColor(who: String): Int = when (IshaAlias.shownTag(who).uppercase(Locale.ROOT)) {
-        "Karen", "Karen", "Karen", "Karen", "Karen" -> personaColor(Persona.JARVIS)
+        "KAREN" -> personaColor(Persona.JARVIS)
         else -> try { AiStore.all().firstOrNull { it.name.equals(who, true) }?.color?.or(0xFF000000.toInt()) } catch (_: Throwable) { null } ?: UiKit.ACCENT
     }
 
@@ -670,7 +670,7 @@ class MainActivity : Activity() {
         val sb = SpannableStringBuilder()
         val (tag, color) = when (IshaAlias.shownTag(e.who).uppercase(Locale.ROOT)) {
             "YOU" -> "YOU" to getColor(R.color.text)
-            "Karen", "Karen", "Karen", "Karen" -> "Karen" to getColor(R.color.cyan)
+            "KAREN" -> "Karen" to getColor(R.color.cyan)
             else -> "SYS" to getColor(R.color.text_dim)
         }
         val head = "[${logTime.format(Date(e.time))}] $tag › "

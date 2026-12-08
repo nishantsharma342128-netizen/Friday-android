@@ -32,14 +32,16 @@ class V15AssistTest {
     // ------------------------------------------------------------ wake word -> persona -> overlay
     private fun who(s: String) = WakeWord.detectOne(s)?.persona
 
+    // v1.68: "Karen" is the only wake word — the old JARVIS / FRIDAY spellings no longer wake (KarenTest covers Karen's own spellings)
     @Test fun jarvisVariants() {
         for (s in listOf("Jarvis", "hey jarvis", "Jarvis ji", "jarwis", "jaarvis", "ok jarvis time kya hai", "जार्विस", "हे जार्विस", "जारविस", "hey service", "service"))
-            assertEquals(s, Persona.JARVIS, who(s))
+            assertNull(s, who(s))
+        for (s in listOf("Karen", "hey karen", "Karen ji", "ok karen time kya hai", "कैरन", "हे कैरन")) assertEquals(s, Persona.EDITH, who(s))
     }
 
     @Test fun fridayVariants() {
         for (s in listOf("Friday", "hey friday", "fraiday", "fryday", "फ्राइडे", "फ्राइडेय", "हे फ्राइडे", "friday ji", "Friday shorts bana do", "oye friday"))
-            assertEquals(s, Persona.FRIDAY, who(s))
+            assertNull(s, who(s))   // v1.68: Friday no longer wakes
     }
 
     @Test fun falsePositivesRejected() {

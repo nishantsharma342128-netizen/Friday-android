@@ -181,13 +181,14 @@ class V14Test {
         assertEquals(Cmd.AutoEdit, CommandParser.parse("video edit karo"))
         assertEquals(Cmd.AutoEdit, CommandParser.parse("is video ko edit karo"))
         assertEquals(Cmd.AutoEdit, CommandParser.parse("shorts bana do"))
-        assertEquals(Cmd.AutoEdit, CommandParser.parse("Jarvis short bana do"))
+        assertEquals(Cmd.AutoEdit, CommandParser.parse("Karen short bana do"))
         assertEquals(Cmd.AutoEdit, CommandParser.parse("mera video edit kar do"))
         assertEquals(Cmd.VideoMeta, CommandParser.parse("title likho"))
         assertEquals(Cmd.ChannelReport, CommandParser.parse("channel report do"))
-        assertEquals("friday video edit karo", CommandParser.afterWakeWord("hey Friday video edit karo"))
-        assertEquals("friday", CommandParser.wakeName("Friday sun"))
-        assertEquals("jarvis", CommandParser.wakeName("Jarvis torch on"))
+        // v1.68: only "Karen" is a wake word
+        assertEquals("video edit karo", CommandParser.afterWakeWord("hey Karen video edit karo"))
+        assertEquals("karen", CommandParser.wakeName("Karen sun"))
+        assertNull(CommandParser.wakeName("Friday sun")); assertNull(CommandParser.wakeName("Jarvis torch on"))
         // older features still parse
         assertTrue(CommandParser.parse("YouTube kholo") is Cmd.OpenApp)
         assertTrue(CommandParser.parse("3D car banao") is Cmd.Gen3D)

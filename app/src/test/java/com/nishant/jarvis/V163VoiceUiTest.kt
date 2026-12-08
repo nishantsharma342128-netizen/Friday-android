@@ -25,22 +25,23 @@ class V163VoiceUiTest {
     private fun all(v: View, out: MutableList<View> = ArrayList()): List<View> { out.add(v); if (v is ViewGroup) for (i in 0 until v.childCount) all(v.getChildAt(i), out); return out }
 
     @Test fun perPersonaVoicePersistedAndUsedWhenThatPersonaSpeaks() {
-        assertEquals("Leda", GeminiVoiceCore.voiceFor(Persona.EDITH)!!.voice)
+        assertEquals("Achernar", GeminiVoiceCore.voiceFor(Persona.EDITH)!!.voice)   // v1.68 Karen's default
         Prefs.setGeminiVoice(Persona.EDITH, "Kore"); Prefs.setGeminiVoice(Persona.JARVIS, "Puck")
         assertEquals("Kore", Prefs.geminiVoiceOf("edith")); assertEquals("Kore", GeminiVoiceCore.voiceFor(Persona.EDITH)!!.voice)
         assertEquals(GeminiVoiceCore.EDITH_STYLE, GeminiVoiceCore.voiceFor(Persona.EDITH)!!.style)       // style stays EDITH's
-        assertEquals("Puck", GeminiVoiceCore.voiceFor(Persona.JARVIS)!!.voice)
-        assertEquals("Aoede", GeminiVoiceCore.voiceFor(Persona.FRIDAY)!!.voice)                            // untouched
+        // v1.68 one assistant: every owner id speaks in Karen's pick (an old JARVIS pick is ignored)
+        assertEquals("Kore", GeminiVoiceCore.voiceFor(Persona.JARVIS)!!.voice)
+        assertEquals("Kore", GeminiVoiceCore.voiceFor(Persona.FRIDAY)!!.voice)
         // the live route speaks EDITH's line in HER pick (a saved clip plays offline)
         Prefs.apiKey = "AIzaTEST"; GeminiVoice.setOn(app, true); GeminiVoice.clearLimits(app); GeminiVoice.clearCache(app)
         java.io.File(GeminiVoice.cacheDir(app), GeminiVoiceCore.cacheKey(Persona.EDITH, "Kore", "Haan boss") + ".m4a").writeBytes(ByteArray(500))
         assertEquals("Kore", GeminiVoice.route(app, Persona.EDITH, "Haan boss")?.voice)
-        Prefs.setGeminiVoice(Persona.EDITH, "garbage"); assertEquals("Leda", GeminiVoiceCore.voiceFor(Persona.EDITH)!!.voice)
+        Prefs.setGeminiVoice(Persona.EDITH, "garbage"); assertEquals("Achernar", GeminiVoiceCore.voiceFor(Persona.EDITH)!!.voice)
         GeminiVoice.clearCache(app)
     }
 
     @Test fun edithKiAwaazBadloOpensHerTab() {
-        assertEquals(Cmd.Power("voices", "edith"), CommandParser.parse("ISHA ki awaaz badlo"))
+        assertEquals(Cmd.Power("voices", "edith"), CommandParser.parse("Karen ki awaaz badlo"))   // v1.68
         assertEquals(Cmd.Power("voices", "friday"), CommandParser.parse("friday ki awaaz badlo"))
         assertEquals(Cmd.Power("voices", ""), CommandParser.parse("teri awaaz badlo"))
     }
@@ -51,7 +52,7 @@ class V163VoiceUiTest {
         val root = a.window.decorView
         assertTrue(all(root).any { it.tag == "gemini_picker:edith" })
         val rows = all(root).filter { (it.tag as? String)?.startsWith("gvoice:") == true }
-        assertEquals("first 6, the pick on top", 6, rows.size); assertEquals("gvoice:Leda", rows.first().tag)
+        assertEquals("first 6, the pick on top", 6, rows.size); assertEquals("gvoice:Achernar", rows.first().tag)
         assertTrue(rows.all { GeminiVoiceCore.known((it.tag as String).removePrefix("gvoice:"))!!.female })
         all(root).first { it.tag == "gemini_picker_all" }.performClick()
         val rows2 = all(root).filter { (it.tag as? String)?.startsWith("gvoice:") == true }

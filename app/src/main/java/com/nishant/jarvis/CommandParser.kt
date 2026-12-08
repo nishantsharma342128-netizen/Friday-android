@@ -188,8 +188,8 @@ object CommandParser {
             return Cmd.VoiceSet(mode = "natural", voice = "en-GB-RyanNeural")
         // v1.62 (voice audit row 78): "friday ki awaaz badlo" = the voice picker (was: "awaaz" = volume up)
         // v1.63: "EDITH ki awaaz badlo" opens the picker on EDITH's tab (her 30 Gemini voices on top)
-        Regex("\\b(jarvis|friday|edith|teri|tumhari|tera|apni|iski|uski)\\s+(?:ki\\s+|wali\\s+|ka\\s+)?(?:awaaz|awaz|aawaz|aawaaz|voice)\\s+(?:badlo|badal do|badal de|badal|change|change karo|dusri karo|nayi karo|chuno)\\b").find(TextUtil.normalize(raw))?.let { m ->
-            return Cmd.Power("voices", m.groupValues[1].takeIf { it in setOf("jarvis", "friday", "edith") } ?: "") }
+        Regex("\\b(karen|kareen|caren|jarvis|friday|edith|teri|tumhari|tera|apni|iski|uski)\\s+(?:ki\\s+|wali\\s+|ka\\s+)?(?:awaaz|awaz|aawaz|aawaaz|voice)\\s+(?:badlo|badal do|badal de|badal|change|change karo|dusri karo|nayi karo|chuno)\\b").find(TextUtil.normalize(raw))?.let { m ->
+            return Cmd.Power("voices", m.groupValues[1].let { if (KarenName.isKaren(it)) "edith" else it }.takeIf { it in setOf("jarvis", "friday", "edith") } ?: "") }   // v1.68: "Karen ki awaaz badlo" = her (the one) voice tab
         val t = clean(raw)
         if (t.isBlank()) return Cmd.Empty
         // v1.61.3 (audit row 2): a bare "whatsapp" / "whatsapp business" = open it (was: SendLast → "koi image nahi banaya")

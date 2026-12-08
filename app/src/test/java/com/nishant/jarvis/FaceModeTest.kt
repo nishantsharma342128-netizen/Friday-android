@@ -10,8 +10,8 @@ class FaceModeTest {
 
     @Test fun faceOnPhrases() {
         listOf(
-            "show your face", "Jarvis show your face", "show me your face", "apna chehra dikhao", "chehra dikhao",
-            "face dikhao", "face mode", "apni shakal dikhao", "shakal dikhao", "jarvis apna face dikhao",
+            "show your face", "Karen show your face", "show me your face", "apna chehra dikhao", "chehra dikhao",
+            "face dikhao", "face mode", "apni shakal dikhao", "shakal dikhao", "karen apna face dikhao",
             "chehra dikha do", "face mode on", "apna chehra dikhao na", "tumhara chehra dikhao", "3d face",
             "switch to face mode", "आपका चेहरा दिखाओ", "चेहरा दिखाओ", "please show your face", "apni surat dikhao"
         ).forEach { assertEquals(it, Cmd.FaceMode(true), p(it)) }
@@ -19,7 +19,7 @@ class FaceModeTest {
 
     @Test fun faceOffPhrases() {
         listOf(
-            "orb mode", "face hatao", "orb dikhao", "Jarvis orb mode", "chehra hatao", "face mode off",
+            "orb mode", "face hatao", "orb dikhao", "Karen orb mode", "chehra hatao", "face mode off",
             "back to orb", "wapas orb mode", "hide your face", "apna chehra hatao", "orb wapas lao", "face band karo"
         ).forEach { assertEquals(it, Cmd.FaceMode(false), p(it)) }
     }

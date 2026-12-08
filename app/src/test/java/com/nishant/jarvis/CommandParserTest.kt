@@ -10,7 +10,7 @@ class CommandParserTest {
 
     @Test fun openApp() {
         assertEquals(Cmd.OpenApp("youtube"), p("YouTube kholo"))
-        assertEquals(Cmd.OpenApp("instagram"), p("Jarvis open Instagram"))
+        assertEquals(Cmd.OpenApp("instagram"), p("Karen open Instagram"))
         assertEquals(Cmd.OpenApp("whatsapp"), p("WhatsApp open karo"))
         assertEquals(Cmd.OpenApp("play store"), p("play store kholo"))
         assertEquals(Cmd.OpenApp("camera"), p("camera on karo"))
@@ -111,11 +111,13 @@ class CommandParserTest {
     }
 
     @Test fun wakeWord() {
-        assertEquals("open youtube", CommandParser.afterWakeWord("Jarvis open YouTube"))
-        assertEquals("", CommandParser.afterWakeWord("hey jarvis"))
-        assertEquals("torch on", CommandParser.afterWakeWord("Jervis torch on"))
+        // v1.68: "Karen" is the only wake word
+        assertEquals("open youtube", CommandParser.afterWakeWord("Karen open YouTube"))
+        assertEquals("", CommandParser.afterWakeWord("hey karen"))
+        assertEquals("torch on", CommandParser.afterWakeWord("Kareen torch on"))
+        assertNull(CommandParser.afterWakeWord("Jarvis open YouTube"))
         assertNull(CommandParser.afterWakeWord("what is the weather"))
-        assertEquals("youtube kholo", CommandParser.afterWakeWord("जार्विस यूट्यूब खोलो")?.let { "youtube kholo" })
+        assertEquals("youtube kholo", CommandParser.afterWakeWord("कैरन यूट्यूब खोलो")?.let { "youtube kholo" })
     }
 
     @Test fun devanagari() {

@@ -109,7 +109,7 @@ class VoiceSettingsParserTest {
     private fun p(s: String) = CommandParser.parse(s)
     @Test fun voiceCommands() {
         assertEquals(Cmd.VoiceSet(mode = "natural"), p("natural voice lagao"))
-        assertEquals(Cmd.VoiceSet(mode = "natural"), p("Jarvis natural awaaz on karo"))
+        assertEquals(Cmd.VoiceSet(mode = "natural"), p("Karen natural awaaz on karo"))
         assertEquals(Cmd.VoiceSet(mode = "phone"), p("phone voice use karo"))
         assertEquals(Cmd.VoiceSet(mode = "phone"), p("offline voice"))
         assertEquals(Cmd.VoiceSet(mode = "natural", voice = "hi-IN-SwaraNeural"), p("ladki ki awaaz lagao"))

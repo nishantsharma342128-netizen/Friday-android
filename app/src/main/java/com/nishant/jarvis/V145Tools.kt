@@ -43,6 +43,7 @@ object HfTools {
         T("calculate", J, "🧮 Calculator", "Do maths: arithmetic, percentages, tip, EMI-style sums.", listOf(s("expression", "the sum in his words", true)), S, H, true, "ph:{expression}", k("plus", "minus", "guna", "divide", "percent", "kitna hota", "calculate", "jod"), k("25 guna 4 kitna hota hai", "500 ka 18 percent")),
         T("device_info", J, "📱 Phone info", "Storage, RAM, Android version, model of this phone.", emptyList(), S, H, true, "ph:mere phone ki jaankari", k("storage", "ram", "android version", "phone info", "memory kitni"), k("storage kitna bacha hai", "phone ki info batao")),
         T("trip", J, "🧳 Trip planner", "Plan a trip: place, days, budget, day-wise plan.", listOf(s("query", "place, days, budget", true)), S, H, false, "tb:trip", k("trip", "ghumne", "yatra", "tour", "travel", "plan"), k("goa ka 3 din ka trip plan karo", "manali trip 10000 budget mein")),
+        T("watch_later", F, "🍿 Watch later", "Open the Watch later list of saved movies (legal, free sources first).", emptyList(), S, SC, false, "open:watch_later", k("watch later", "watch later list", "watchlist"), k("watch later list kholo", "meri watchlist dikhao")),   // v1.68
         T("trips_list", J, "🗺️ Purane trips", "Show trips planned earlier.", emptyList(), S, SC, false, "open:trips", k("purane trips", "saved trips", "mere trips"), k("mere purane trips dikhao", "saved trips kholo")),
         T("radar", J, "🌍 Orbital Radar", "3D globe: ISS live + next pass, earthquakes, weather, flights, live cams.", listOf(s("query", "what to show")), S, SC, true, "tb:radar", k("radar", "globe", "iss", "space station", "bhukamp", "earthquake", "flights", "duniya"), k("ISS kab dikhega", "globe pe earthquakes dikhao")),
         T("web_search", J, "🔎 Web search", "Search Google for something.", listOf(s("query", "search words", true)), S, X, false, "ph:google pe {query} search karo", k("google", "search", "dhoondo", "khojo", "सर्च"), k("google pe best phone under 15000 search karo", "search karo python tutorial")),
@@ -264,7 +265,7 @@ object HfTools {
         "edith" -> "edith_code"; "designer" -> "design_picker"; "app_builder" -> "app_build"; "code_studio" -> "code_studio"; "edith_ai_apps" -> "edith_ai_apps"
         "connect_apps" -> "connect_apps"; "telegram" -> "telegram"; "remote" -> "remote"; "remote_schedule" -> "remote_schedule"; "remote_lost" -> "lost_phone"
         "power" -> "power_tools"; "app_lock" -> "app_lock"; "dashboard" -> "dashboard"; "files" -> "files"; "permissions" -> "permissions"
-        "trip" -> "trip"; "radar" -> "radar"; "trips" -> "trips_list"; "rates" -> "rates"; "cricket" -> "cricket_score"; "weather" -> "weather"; "news" -> "news"
+        "trip" -> "trip"; "radar" -> "radar"; "trips" -> "trips_list"; "watch_later" -> "watch_later"; "rates" -> "rates"; "cricket" -> "cricket_score"; "weather" -> "weather"; "news" -> "news"
         "video_reminder" -> "video_reminder"; "reminders" -> "health_reminder"; "profile", "greeting" -> "profile"
         "bhasha" -> "set_language"; "ai_brain" -> "ai_brain"; "settings_full" -> "settings"; "voices" -> "voice_settings"; "character" -> "character"
         "hud" -> "hud"; "gestures" -> "gestures"; "modes" -> "modes"; "wallpaper" -> "wallpaper"; "look" -> "look"

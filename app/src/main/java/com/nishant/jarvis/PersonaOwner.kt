@@ -23,7 +23,8 @@ object PersonaOwner {
         "friday_today_reel", "friday_creator_reel", "friday_plan_reminders", "link_reel_text", "link_to_reel", "thumb_make", "thumb_text",
         "thumb_options", "thumb_chatgpt", "thumb_ai_edit", "inshot_open", "kaggle_status",
         // v1.54 moved to FRIDAY (were JARVIS): his channel's latest video / stats, the daily-video reminder, AI images / 3D (+ their gallery)
-        "yt_latest", "video_reminder", "image_gen", "image", "model3d", "scene3d", "gallery")
+        "yt_latest", "video_reminder", "image_gen", "image", "model3d", "scene3d", "gallery",
+        "watch_later")   // v1.68 movies list (a Creator tile)
 
     /** EDITH: code, projects, builders, publishing. */
     val EDITH_TOOLS: Set<String> = setOf(

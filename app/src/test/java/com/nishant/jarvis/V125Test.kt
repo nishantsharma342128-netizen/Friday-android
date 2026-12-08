@@ -115,7 +115,7 @@ class V125Test {
         assertTrue(hc("scene ka background badal", recent = ChatLog.Kind.SCENE) is HomeCmds.Cmd.Change3D)
         assertEquals("friday_studio", (hc("FRIDAY studio khol") as HomeCmds.Cmd.Open).dest.id)
         assertEquals("edit_anything", (hc("editing studio kholo") as HomeCmds.Cmd.Open).dest.id)
-        assertTrue(hc("ISHA kaha hai") is HomeCmds.Cmd.Switch)
+        assertTrue(hc("Karen kaha hai") is HomeCmds.Cmd.Switch)   // v1.68
         assertTrue(hc("app dark kar de") is HomeCmds.Cmd.Theme)
         assertTrue(hc("settings khol") is HomeCmds.Cmd.Settings)
         assertNull(hc("3D scene banao blue sky wala"))

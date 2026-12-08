@@ -10,17 +10,17 @@ class V163EditorTest {
     private fun cw(text: String, s: Long, d: Long = 380, emph: Boolean = false) = CapWord(text, s, s + d, emph)
 
     // ------------------------------------------------------------------ (A) EDITH voice
-    @Test fun edithVoiceIsLedaWithSassyStyle() {
-        assertEquals("Leda", GeminiVoiceCore.EDITH_DEFAULT_VOICE)
+    @Test fun edithVoiceIsLedaWithSassyStyle() {   // v1.68: Karen's one voice is Achernar (soft female), same sassy style
+        assertEquals("Achernar", GeminiVoiceCore.EDITH_DEFAULT_VOICE)
         val e = GeminiVoiceCore.voiceFor(Persona.EDITH)!!
-        assertEquals("Leda", e.voice)
+        assertEquals("Achernar", e.voice)
         assertTrue(e.style.contains("sassy") && e.style.contains("playful") && e.style.contains("naughty"))
         assertTrue("fun, not romantic", e.style.contains("never romantic"))
-        // distinct from JARVIS / FRIDAY
-        assertEquals("Charon", GeminiVoiceCore.voiceFor(Persona.JARVIS)!!.voice)
-        assertEquals("Aoede", GeminiVoiceCore.voiceFor(Persona.FRIDAY)!!.voice)
+        // one assistant: the old owner ids speak in the same voice
+        assertEquals("Achernar", GeminiVoiceCore.voiceFor(Persona.JARVIS)!!.voice)
+        assertEquals("Achernar", GeminiVoiceCore.voiceFor(Persona.FRIDAY)!!.voice)
         val json = GeminiVoiceCore.setupJson("gemini-3.1-flash-live-preview", e)
-        assertTrue(json.contains("\"voiceName\":\"Leda\"")); assertTrue(json.contains("naughty"))
+        assertTrue(json.contains("\"voiceName\":\"Achernar\"")); assertTrue(json.contains("naughty"))
         // the brain's persona line asks for the same vibe and short replies
         val line = Persona.basePromptLine(Persona.EDITH)
         assertTrue(line.contains("sassy") && line.contains("chhote") && line.contains("kabhi romantic ya sexual nahi"))
@@ -40,10 +40,10 @@ class V163EditorTest {
         val jv = GeminiVoiceCore.ordered(Persona.JARVIS, "Charon")
         assertEquals("Charon", jv.first().name); assertFalse(jv[1].female)
         // an unknown / old name falls back to the persona default; a picked one is used as-is
-        assertEquals("Leda", GeminiVoiceCore.pv(Persona.EDITH, "NotAVoice").voice)
+        assertEquals("Achernar", GeminiVoiceCore.pv(Persona.EDITH, "NotAVoice").voice)   // v1.68 default
         assertEquals("Kore", GeminiVoiceCore.pv(Persona.EDITH, "kore").voice)
         assertEquals(GeminiVoiceCore.EDITH_STYLE, GeminiVoiceCore.pv(Persona.EDITH, "Kore").style)
-        assertTrue(GeminiVoiceCore.sampleLine(Persona.EDITH).contains("ISHA"))
+        assertTrue(GeminiVoiceCore.sampleLine(Persona.EDITH).contains("Karen"))   // v1.68
         // cache keys differ per voice, so a sample of Kore never plays for Leda
         assertNotEquals(GeminiVoiceCore.cacheKey(Persona.EDITH, "Leda", "x"), GeminiVoiceCore.cacheKey(Persona.EDITH, "Kore", "x"))
     }

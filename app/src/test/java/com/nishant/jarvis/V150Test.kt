@@ -96,11 +96,11 @@ class V150Test {
 
     // ---- his 10:14 AM report: "hello jarvis" on the overlay → no reply
     @Test fun nameAndGreetingsAlwaysGetAReply() {
-        for (g in listOf("hello jarvis", "Hello Jarvis!", "हेलो जार्विस", "hi jarvis", "hey jarvis", "namaste jarvis", "namaste", "hello", "good morning jarvis", "जार्विस", "ok jarvis sir"))
+        for (g in listOf("hello karen", "Hello Karen!", "हेलो कैरन", "hi karen", "hey karen", "namaste karen", "namaste", "hello", "good morning karen", "कैरन", "ok karen sir"))   // v1.68: Karen
             assertEquals(g, VoiceFlow.NameKind.GREETING.takeIf { g.lowercase().let { it.contains("hello") || it.contains("hi") || it.contains("hey") || it.contains("namaste") || it.contains("हेलो") || it.contains("morning") } } ?: VoiceFlow.NameKind.NAME_ONLY, VoiceFlow.nameKind(g))
-        assertEquals(VoiceFlow.NameKind.NAME_ONLY, VoiceFlow.nameKind("jarvis"))
-        assertEquals(VoiceFlow.NameKind.NAME_ONLY, VoiceFlow.nameKind("Jarvis?"))
-        for (c in listOf("kaise ho jarvis", "jarvis whatsapp kholo", "jarvis aaj ka weather batao", "hello mummy ko call karo", "हेलो जार्विस टॉर्च जलाओ"))
+        assertEquals(VoiceFlow.NameKind.NAME_ONLY, VoiceFlow.nameKind("karen"))
+        assertEquals(VoiceFlow.NameKind.NAME_ONLY, VoiceFlow.nameKind("Karen?"))
+        for (c in listOf("kaise ho karen", "karen whatsapp kholo", "karen aaj ka weather batao", "hello mummy ko call karo", "हेलो कैरन टॉर्च जलाओ"))
             assertEquals(c, VoiceFlow.NameKind.COMMAND, VoiceFlow.nameKind(c))
         assertEquals("Haan sir, boliye.", VoiceFlow.nameReply(VoiceFlow.NameKind.NAME_ONLY, 10))
         assertTrue(VoiceFlow.nameReply(VoiceFlow.NameKind.GREETING, 9).startsWith("Good morning sir!"))
@@ -108,11 +108,12 @@ class V150Test {
     }
 
     @Test fun nameStrippedFromARealSentence() {
-        assertEquals("kaise ho", VoiceFlow.stripName("kaise ho jarvis"))
-        assertEquals("whatsapp kholo", VoiceFlow.stripName("Jarvis whatsapp kholo"))
-        assertEquals("टॉर्च जलाओ", VoiceFlow.stripName("जार्विस टॉर्च जलाओ"))
-        assertEquals("jarvis", VoiceFlow.stripName("jarvis"))
-        assertEquals("kaise ho", VoiceFlow.stripName("kaise ho, jarvis?").trim(',', '?', ' '))
+        assertEquals("kaise ho", VoiceFlow.stripName("kaise ho karen"))
+        assertEquals("whatsapp kholo", VoiceFlow.stripName("Karen whatsapp kholo"))
+        assertEquals("टॉर्च जलाओ", VoiceFlow.stripName("कैरन टॉर्च जलाओ"))
+        assertEquals("karen", VoiceFlow.stripName("karen"))
+        assertEquals("kaise ho", VoiceFlow.stripName("kaise ho, karen?").trim(',', '?', ' '))
+        assertEquals("kaise ho jarvis", VoiceFlow.stripName("kaise ho jarvis"))   // v1.68: old names are ordinary words now
     }
 
     @Test fun greetingInTheOverlayRepliesThenListens() {

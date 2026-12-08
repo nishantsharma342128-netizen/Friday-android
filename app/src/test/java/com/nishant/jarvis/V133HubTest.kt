@@ -137,7 +137,7 @@ class V133HubTest {
         for (w in listOf("Live dashboard", "Voice app-lock", "Files by voice", "Health reminders")) assertTrue(w, pt.contains(w)); assertFalse(pt.contains("Clap + shake actions"))   // v1.55: in Settings › More › Jagana
         val m = Robolectric.buildActivity(McuHubActivity::class.java).setup().get(); val mt = V133Shots.all(m.window.decorView).split("\n").map { it.trim() }
         for (w in listOf("Bol ke baat (voice chat)", "Multi-step checklist", "AI Creator (ISHA)", "Video reminder")) assertFalse(w, mt.contains(w))
-        assertTrue(mt.contains("Kaam ka batwara")); assertTrue(mt.contains("Quiet hours"))
+        assertFalse(mt.contains("Kaam ka batwara")); assertTrue(mt.contains("Quiet hours"))   // v1.68: persona roles row removed (Karen does every job)
         val f = Robolectric.buildActivity(FridayStudioActivity::class.java, Intent(app, FridayStudioActivity::class.java).putExtra("offline", true)).setup().get(); val ft = V133Shots.all(f.window.decorView)
         assertFalse(ft.contains("Creator desk (purana)")); assertTrue(ft.contains("Video reminder")); assertTrue(ft.contains("Video Editor"))
     }

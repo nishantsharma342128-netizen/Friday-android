@@ -181,7 +181,8 @@ object McuHooks {
         }
         val v = RoleBook.enforce(addressed, body, parsed, McuStore.roles, (System.nanoTime() % 2).toInt().let { if (it < 0) -it else it })
         val cmd = RoleBook.cmdFor(v.owner, body, parsed, parse)
-        if (!v.handoff) {
+        // v1.68 one assistant: a "handoff" between two internal owner ids is Karen → Karen — no refusal line, no transfer, just do it
+        if (!v.handoff || McuStyle.display(addressed) == McuStyle.display(v.owner)) {
             if (Prefs.persona != addressed) Persona.set(addressed)
             McuStore.log(v.owner, body.take(80))
             Actions.execute(cmd, body)
@@ -224,7 +225,7 @@ object McuAgent {
         changed()
         try { ctx.startActivity(Intent(ctx, AgentActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)) } catch (e: Exception) { Err.log("McuAgent", e) }
         val who = Prefs.persona
-        Assistant.say(McuStyle.line(who, McuStyle.Ev.CONFIRM, "").let { _ -> "${McuStyle.honorific(who)}, ${steps.size} kaam hain. " + steps.joinToString(", ") { McuStyle.display(it.persona) }.let { "Team: $it." } }) { run(0) }
+        Assistant.say(McuStyle.line(who, McuStyle.Ev.CONFIRM, "").let { _ -> "${McuStyle.honorific(who)}, ${steps.size} kaam hain. " + steps.map { McuStyle.display(it.persona) }.distinct().joinToString(", ").let { "Team: $it." } }) { run(0) }
     }
 
     fun stop() {

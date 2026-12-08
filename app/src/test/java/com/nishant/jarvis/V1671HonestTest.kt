@@ -73,7 +73,7 @@ class V1671HonestTest {
 
     // ---------------------------------------------------------------- the bug, reproduced (failed on v1.67)
     @Test fun ishaCommaWhatsAppSendsUnderBoss() {
-        for (t in listOf("ISHA, Rahul ko WhatsApp pe hi bhejo", "Hey ISHA, Rahul ko WhatsApp pe hi bhejo", "isha: rahul ko whatsapp pe hi bhejo", "ईशा, राहुल को व्हाट्सएप पे हाय भेजो", "ISHA Rahul ko WhatsApp pe hi bhejo", "Rahul ko WhatsApp pe hi bhejo")) {
+        for (t in listOf("Karen, Rahul ko WhatsApp pe hi bhejo", "Hey Karen, Rahul ko WhatsApp pe hi bhejo", "karen: rahul ko whatsapp pe hi bhejo", "कैरन, राहुल को व्हाट्सएप पे हाय भेजो", "Karen Rahul ko WhatsApp pe hi bhejo", "Rahul ko WhatsApp pe hi bhejo")) {
             val r = go(t)
             val w = r.wa()
             assertTrue("$t → WhatsApp never opened: ${r.text} / ${r.started}", w != null)
@@ -81,29 +81,29 @@ class V1671HonestTest {
             assertEquals(t, "hi", w.data?.getQueryParameter("text"))
             ishaStillBoss(t, r)
             // no Screen Control on this phone → she says the truth (chat opened, press Send), never "bhej diya"
-            assertTrue("$t → ${r.text}", r.log.any { it.startsWith("ISHA:") && it.contains("Send dabao") })
+            assertTrue("$t → ${r.text}", r.log.any { it.startsWith("Karen:") && it.contains("Send dabao") })
         }
     }
 
     @Test fun everyPhoneActionRunsUnderIsha() {
         val cases = listOf<Pair<String, (R) -> Boolean>>(
-            "ISHA, YouTube kholo" to { r -> r.opened("com.google.android.youtube") },
+            "Karen, YouTube kholo" to { r -> r.opened("com.google.android.youtube") },
             "YouTube kholo" to { r -> r.opened("com.google.android.youtube") },
-            "Hey ISHA, WhatsApp kholo" to { r -> r.opened("com.whatsapp") },
-            "ISHA, call mummy" to { r -> r.started.any { it.action == Intent.ACTION_CALL && it.dataString?.contains("919822222222") == true } },
+            "Hey Karen, WhatsApp kholo" to { r -> r.opened("com.whatsapp") },
+            "Karen, call mummy" to { r -> r.started.any { it.action == Intent.ACTION_CALL && it.dataString?.contains("919822222222") == true } },
             "call mummy" to { r -> r.started.any { it.action == Intent.ACTION_CALL } },
-            "isha, mummy ko call karo" to { r -> r.started.any { it.action == Intent.ACTION_CALL } },
-            "ISHA, alarm 6 baje laga do" to { r -> r.started.any { it.action == android.provider.AlarmClock.ACTION_SET_ALARM } },
+            "karen, mummy ko call karo" to { r -> r.started.any { it.action == Intent.ACTION_CALL } },
+            "Karen, alarm 6 baje laga do" to { r -> r.started.any { it.action == android.provider.AlarmClock.ACTION_SET_ALARM } },
             "alarm 6 baje laga do" to { r -> r.started.any { it.action == android.provider.AlarmClock.ACTION_SET_ALARM } },
-            "ISHA, camera kholo" to { r -> r.started.any { it.action == android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA } },
-            "ISHA, volume badha do" to { r -> r.route.any { it.contains("volume") } },
-            "ISHA, torch on karo" to { r -> r.route.any { it.contains("torch") } },
+            "Karen, camera kholo" to { r -> r.started.any { it.action == android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA } },
+            "Karen, volume badha do" to { r -> r.route.any { it.contains("volume") } },
+            "Karen, torch on karo" to { r -> r.route.any { it.contains("torch") } },
         )
         for ((t, ok) in cases) { val r = go(t); assertTrue("$t → ${r.route} ${r.started} ${r.text}", ok(r)); ishaStillBoss(t, r) }
     }
 
     @Test fun realChainUnderBossStaysIsha() {
-        val r = go("ISHA, whatsapp kholo aur screenshot lo")
+        val r = go("Karen, whatsapp kholo aur screenshot lo")
         assertEquals(r.text, Persona.EDITH, Prefs.persona); assertTrue(IshaBoss.active())
         assertFalse(r.text, r.text.contains("JARVIS: whatsapp"))
         assertFalse(r.text, Regex("\\d\\. \\w+: edith(\\n|$)").containsMatchIn(r.text))
@@ -111,7 +111,7 @@ class V1671HonestTest {
     }
 
     @Test fun bossOffStillWorks() {
-        val r = go("ISHA, Rahul ko WhatsApp pe hi bhejo", boss = false)
+        val r = go("Karen, Rahul ko WhatsApp pe hi bhejo", boss = false)
         assertTrue(r.text, r.wa() != null)
     }
 
@@ -148,7 +148,7 @@ class V1671HonestTest {
         BrainEngine.ask(app, "mere bhai ko whatsapp pe wo wala message bhej do")
         val st = ArrayList<Intent>(); repeat(25) { idle(); st.addAll(drain()); Thread.sleep(40) }
         val log = Assistant.log.map { it.who + ":" + it.text }
-        assertFalse("fake success reached him: $log", log.any { it.startsWith("ISHA:") && it.contains("bhej diya") })
+        assertFalse("fake success reached him: $log", log.any { (it.startsWith("ISHA:") || it.startsWith("Karen:")) && it.contains("bhej diya") })
         assertTrue("$log", log.any { it.contains("🛡️") || it.contains("hua nahi") || it.contains("nahi mila") })
     }
 }
