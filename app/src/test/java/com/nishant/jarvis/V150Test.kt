@@ -166,7 +166,7 @@ class V150Test {
         assertTrue(opened.toString(), opened.size >= 10)
         val missing = opened - OverlayAudit.SCREENS.keys - setOf("HfTypeActivity")
         assertTrue("screens without an audit row: $missing", missing.isEmpty())
-        for (k in OverlayAudit.SCREENS.keys) assertTrue("$k is a real screen", File(src, "$k.kt").exists() || src.listFiles()!!.any { it.readText().contains("class $k") })
+        for (k in OverlayAudit.SCREENS.keys) assertTrue("$k is a real screen", File(src, "$k.kt").exists() || src.listFiles()!!.any { it.isFile && it.readText().contains("class $k") })
         try { File("/tmp/v150").mkdirs(); File("/tmp/v150/overlay_audit.txt").writeText(
             (OverlayAudit.OVERLAY_ROWS + OverlayAudit.SCREENS.values).joinToString("\n") { "${it.way}\t${it.feature}\t${it.why}" } + "\nopened by tools: $opened\n") } catch (_: Exception) {}
     }
