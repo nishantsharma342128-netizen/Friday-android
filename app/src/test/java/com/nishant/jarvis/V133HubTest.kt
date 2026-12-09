@@ -31,7 +31,7 @@ class V133HubTest {
     }
 
     @Test fun homeIsSmallerAndGroupedByPersona() {
-        assertEquals(71, HomeRegistry.ALL.size)   // v1.62: + idea_lab, ai_edit, code_library, video_hub, tools, yt_connect   // v1.56: + modes;   // v1.41: + ai_brain; v1.39: + connect_apps, bhasha; v1.40: + app_builder
+        assertEquals(72, HomeRegistry.ALL.size)   // v1.69: + karen_os, − roles   // v1.62: + idea_lab, ai_edit, code_library, video_hub, tools, yt_connect   // v1.56: + modes;   // v1.41: + ai_brain; v1.39: + connect_apps, bhasha; v1.40: + app_builder
         assertEquals(34, FeatureHub.ALL.size)   // v1.62: + Idea Lab   // v1.56: + Modes;   // v1.41: + AI Brain; v1.40: + App Builder   // v1.39: + Connect apps (Bhasha sits inside "Awaaz, bhasha & greeting")
         assertEquals(FeatureHub.ALL.size, FeatureHub.ALL.map { it.id }.toSet().size)
         assertEquals(FeatureHub.ALL.size, FeatureHub.ALL.map { it.title }.toSet().size)

@@ -47,6 +47,7 @@ class McuHubActivity : Activity() {
         val c = body; c.removeAllViews()
         c.addView(UiKit.helper(this, "Karen = ek hi AI: phone + daily life + baat-cheet + coding + YouTube/Insta/video. Lambe kaam background mein chalte hain, Karen update batati hai."))
         c.addView(UiKit.section(this, "Team"))
+        c.addView(UiKit.secondary(this, "🧠 Karen OS — workspaces, approvals, tasks, audit →") { startActivity(Intent(this, com.nishant.jarvis.os.OsHomeActivity::class.java)) }.apply { layoutParams = UiKit.lp(this@McuHubActivity, 6) })   // v1.69
         // v1.33: voice chat, Mere baare mein, video reminder, multi-step, FRIDAY Studio and AI Creator were repeated here — each has ONE home entry now
         // v1.68: "Kaam ka batwara" (persona roles) removed — Karen does every job
         c.addView(UiKit.section(this, "Rules"))

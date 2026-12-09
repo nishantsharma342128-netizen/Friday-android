@@ -63,7 +63,7 @@ object FeatureHub {
         Feature("wake_test", Section.SETTINGS, "🎙️", "Wake word (“Karen” bolke jagao)", "ON/OFF + test · taali / phone hilana", listOf("wake_test", "gestures")),
         Feature("voices", Section.SETTINGS, "🗣️", "Awaaz, bhasha & greeting", "36 voices · 🌐 35 bhashayein (Tamil, Spanish…) · app kholte hi kya bole", listOf("voices", "greeting", "bhasha")),
         Feature("look", Section.SETTINGS, "🎨", "Look", "Dark/light, colour, text · HUD style · character", listOf("look", "hud", "character")),
-        Feature("mcu_hub", Section.SETTINGS, "🤝", "AI team", "Kaam ka batwara · rules · khud se batana", listOf("mcu_hub")),
+        Feature("mcu_hub", Section.SETTINGS, "🤝", "AI team", "Kaam ka batwara · rules · khud se batana", listOf("mcu_hub", "karen_os")),
         Feature("ai_brain", Section.SETTINGS, "🧠", "AI Brain — saari API keys", "Gemini · Groq · OpenRouter · Pixabay · HF · Telegram · Kaggle — sab keys ek jagah", listOf("ai_brain"),   // v1.41; v1.53 all keys
             extraKeys = listOf("api key", "api keys", "gemini key", "pixabay key", "stock key", "b-roll key", "broll key", "hf token", "telegram token", "kaggle code", "keys")),
         Feature("settings_full", Section.SETTINGS, "⚙️", "Saari settings", "Naam, awaaz, permission (kam/normal/har baar), advanced", listOf("settings_full", "permissions")),

@@ -257,7 +257,7 @@ object HfTools {
     // ------------------------------------------------------------------ completeness maps
     /** Every v1.24 home destination → the tool that reaches it (dedicated tool or open_screen). */
     fun toolForDest(dest: String): String = when (dest) {
-        "mcu_hub", "roles", "ai_creator", "voice_chat", "agent" -> "mcu_hub"
+        "mcu_hub", "roles", "karen_os", "ai_creator", "voice_chat", "agent" -> "mcu_hub"
         "pdf_chat" -> "pdf_chat"; "browser" -> "browser"; "memory" -> "memory_recall"; "music" -> "music_open"
         "friday_studio", "studio", "creator_desk" -> "studio"; "edit_anything" -> "edit_anything"; "auto_edit" -> "auto_edit"; "videos" -> "my_videos"
         "video_pack" -> "video_pack"; "insta_pack" -> "insta_pack"; "calendar" -> "content_calendar"; "post_scheduler" -> "post_queue"; "autopilot" -> "autopilot"

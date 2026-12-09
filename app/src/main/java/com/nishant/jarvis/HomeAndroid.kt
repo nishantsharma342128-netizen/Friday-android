@@ -141,6 +141,7 @@ object HomeNav {
             "video_editor" -> i(VideoHubActivity::class.java)   // v1.33 one editor entry
             "live_info" -> i(ToolsActivity::class.java).putExtra(ToolsActivity.EXTRA_SECTION, "live")
             "mcu_hub" -> i(McuHubActivity::class.java)
+            "karen_os" -> i(com.nishant.jarvis.os.OsHomeActivity::class.java)   // v1.69
             "music" -> i(MusicSettingsActivity::class.java)
             "ai_creator", "edith_ai_apps" -> i(AiCreatorActivity::class.java)
             "voice_chat" -> i(VoiceChatActivity::class.java)
