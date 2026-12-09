@@ -12,20 +12,20 @@ import org.robolectric.annotation.Config
 class V117RemoteTest {
     @Test fun pinPrefixesAndAliases() {
         val phrases = listOf(
-            "JARVIS SeCrEt7 location" to RemoteCommand.Location::class.java,
-            "jarvis SeCrEt7 location bhej" to RemoteCommand.Location::class.java,
-            "JARVIS SeCrEt7 meri location bhejo" to RemoteCommand.Location::class.java,
-            "JARVIS SeCrEt7 apni location bhej de" to RemoteCommand.Location::class.java,
-            "JARVIS SeCrEt7 mere phone ki location send kar do" to RemoteCommand.Location::class.java,
-            "JARVIS SeCrEt7 phone bajao" to RemoteCommand.Ring::class.java,
-            "JARVIS SeCrEt7 mera phone baja do" to RemoteCommand.Ring::class.java,
-            "JARVIS SeCrEt7 battery" to RemoteCommand.Battery::class.java,
-            "JARVIS SeCrEt7 battery kitni hai" to RemoteCommand.Battery::class.java,
-            "JARVIS SeCrEt7 status" to RemoteCommand.Battery::class.java,
-            "JARVIS SeCrEt7 lost mode" to RemoteCommand.Lost::class.java,
-            "JARVIS SeCrEt7 help" to RemoteCommand.Help::class.java,
-            "JARVIS SeCrEt7 track 10" to RemoteCommand.Track::class.java,
-            "JARVIS SeCrEt7 phone kahan hai" to RemoteCommand.Location::class.java
+            "Karen SeCrEt7 location" to RemoteCommand.Location::class.java,
+            "karen SeCrEt7 location bhej" to RemoteCommand.Location::class.java,
+            "Karen SeCrEt7 meri location bhejo" to RemoteCommand.Location::class.java,
+            "Karen SeCrEt7 apni location bhej de" to RemoteCommand.Location::class.java,
+            "Karen SeCrEt7 mere phone ki location send kar do" to RemoteCommand.Location::class.java,
+            "Karen SeCrEt7 phone bajao" to RemoteCommand.Ring::class.java,
+            "Karen SeCrEt7 mera phone baja do" to RemoteCommand.Ring::class.java,
+            "Karen SeCrEt7 battery" to RemoteCommand.Battery::class.java,
+            "Karen SeCrEt7 battery kitni hai" to RemoteCommand.Battery::class.java,
+            "Karen SeCrEt7 status" to RemoteCommand.Battery::class.java,
+            "Karen SeCrEt7 lost mode" to RemoteCommand.Lost::class.java,
+            "Karen SeCrEt7 help" to RemoteCommand.Help::class.java,
+            "Karen SeCrEt7 track 10" to RemoteCommand.Track::class.java,
+            "Karen SeCrEt7 phone kahan hai" to RemoteCommand.Location::class.java
         )
         for ((message, kind) in phrases) {
             val parts = RemoteCore.parts(message)!!; assertEquals("SeCrEt7", parts.first)

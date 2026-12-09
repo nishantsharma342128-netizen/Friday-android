@@ -51,7 +51,7 @@ object KarenOsVoice {
     private val NEW = listOf(rx("^naya workspace (?:banao|bana do|banaao) (.{2,40})$"), rx("^(.{2,40}?) (?:naam ka )?naya workspace (?:banao|bana do)$"), rx("^create (?:a )?workspace (?:called )?(.{2,40})$"))
 
     fun parse(text0: String): Cmd? {
-        val t = text0.trim().trimEnd('?', '.', '!', '।').replace(Regex("\\s+"), " ").replace(Regex("^(?:karen|hey karen|ok karen)[,\\s]+", RegexOption.IGNORE_CASE), "")
+        val t = text0.trim().trimEnd('?', '.', '!', '।').replace(Regex("\\s+"), " ").replace(Regex("^(?:hey karen|ok karen|karen)(?![,\\s]+(?:os|dashboard|ki activity)\\b)[,\\s]+", RegexOption.IGNORE_CASE), "")
         if (t.length < 4 || t.length > 120) return null
         if (INBOX.any { it.matches(t) }) return Cmd.Inbox
         if (TASKS.any { it.matches(t) }) return Cmd.Tasks

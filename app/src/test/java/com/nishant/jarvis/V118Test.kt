@@ -81,7 +81,7 @@ class V118Test {
         assertFalse(RemoteSession.active(c, id))
         assertNull(RemoteCore.parts("FRIDAY ek logo bana"))
         assertFalse(RemoteCore.looksLikeCommand("ISHA code likh"))
-        assertNotNull(RemoteCore.parts("JARVIS Strong8 location"))
+        assertNotNull(RemoteCore.parts("Karen Strong8 location")); assertNull(RemoteCore.parts("JARVIS Strong8 location"))   // v1.69: Karen <PIN> only
         assertFalse(RemoteState.on(c))
         assertNull(RemotePersona.route("ek logo bana").persona)
     }

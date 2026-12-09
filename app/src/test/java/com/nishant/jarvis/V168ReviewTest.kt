@@ -19,9 +19,9 @@ class V168ReviewTest {
     private fun file(vararg p: String) = p.map { File(it) }.first { it.exists() }
 
     @Test fun versionIs168() {
-        assertEquals("1.68.0", AppVersion.NAME); assertEquals(83, AppVersion.CODE)
+        assertTrue(AppVersion.CODE >= 83)   // v1.69 bumps on top of the v1.68 fixes
         val g = file("build.gradle", "app/build.gradle").let { f -> if (f.readText().contains("versionName")) f else File("app/build.gradle") }.readText()
-        assertTrue(g.contains("versionName '1.68.0'") && g.contains("versionCode 83"))
+        assertTrue(g.contains("versionName '${AppVersion.NAME}'") && g.contains("versionCode ${AppVersion.CODE}"))
         assertEquals(1, Regex("com.tom-roush:pdfbox-android").findAll(g).count())
     }
 

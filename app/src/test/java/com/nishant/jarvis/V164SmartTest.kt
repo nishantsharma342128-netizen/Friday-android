@@ -275,7 +275,7 @@ class V164SmartTest {
         for (s in listOf("smart edit karo", "pro edit karo", "meri video ka smart edit karo", "professional edit kar do", "smart edit pro chalao"))
             assertEquals(s, Cmd.AutoEditRef("smart pro"), CommandParser.parse(s))
         assertEquals(VEdit.ApplyStyle("smart pro"), VideoParser.edit("smart edit karo"))
-        assertEquals(Cmd.Persona("friday", "smart edit karo"), CommandParser.parse("friday smart edit karo"))     // FRIDAY wakes, then runs the same route
+        assertFalse(CommandParser.parse("friday smart edit karo") is Cmd.Persona)     // v1.69: no FRIDAY switch; "smart edit karo" above is the route
         assertEquals(Cmd.AutoEdit, CommandParser.parse("meri video edit karo"))
         assertEquals(Cmd.AutoEditRef(null), CommandParser.parse("is video jaisa edit karo"))
     }

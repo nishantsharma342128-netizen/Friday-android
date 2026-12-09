@@ -119,9 +119,9 @@ class V1611VoiceTest {
         assertEquals(3, Regex("appRoot\\(\\)").findAll(svc).count() - 1)   // definition + smartSnapshot + scroll + editableTarget
         assertTrue(svc.contains("if (ownAt(x, y)) clearOwnUi()"))
         // one normaliser: no second Devanagari word table
-        assertEquals(1, src.listFiles()!!.count { it.readText().contains("\"सर्च\" to \"search\"") })
+        assertEquals(1, src.listFiles()!!.filter { it.isFile }.count { it.readText().contains("\"सर्च\" to \"search\"") })
         assertTrue(File(src, "AppCmd.kt").readText().contains("HfText.DEV + DEV_WORDS"))   // the v1.45 table is reused, not copied
-        assertEquals(1, src.listFiles()!!.count { it.readText().contains("fun voiceText(") })
+        assertEquals(1, src.listFiles()!!.filter { it.isFile }.count { it.readText().contains("fun voiceText(") })
     }
 
     @Test fun noNewPermissions() {

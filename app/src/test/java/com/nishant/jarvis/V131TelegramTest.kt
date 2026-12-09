@@ -109,9 +109,11 @@ class V131TelegramTest {
     }
 
     @Test fun routingPersonas() {
-        assertEquals(TgRoute.R.Switch(Persona.FRIDAY), TgRoute.parse("/friday", Persona.JARVIS))
-        assertEquals(TgRoute.R.Ask(Persona.EDITH, "python mein quiz game likh"), TgRoute.parse("/edith python mein quiz game likh", Persona.JARVIS))
-        assertEquals(TgRoute.R.Ask(Persona.FRIDAY, "kal ka post plan"), TgRoute.parse("FRIDAY, kal ka post plan", Persona.JARVIS))
+        // v1.69 Karen OS: only /karen and "Karen, …" address the assistant; old names are plain text now
+        assertEquals(TgRoute.R.Switch(Persona.EDITH), TgRoute.parse("/karen", Persona.JARVIS))
+        assertEquals(TgRoute.R.Ask(Persona.EDITH, "python mein quiz game likh"), TgRoute.parse("/karen python mein quiz game likh", Persona.JARVIS))
+        assertEquals(TgRoute.R.Ask(Persona.EDITH, "kal ka post plan"), TgRoute.parse("Karen, kal ka post plan", Persona.JARVIS))
+        assertFalse(TgRoute.parse("/friday", Persona.EDITH) is TgRoute.R.Switch)
         assertEquals(TgRoute.R.Ask(Persona.FRIDAY, "news"), TgRoute.parse("news", Persona.FRIDAY))
         assertEquals(TgRoute.R.Command("status"), TgRoute.parse("/status", Persona.JARVIS))
         assertEquals(TgRoute.R.Command("wallpaper", "neon tiger"), TgRoute.parse("/wallpaper@nishant_jarvis_bot neon tiger", Persona.JARVIS))
@@ -162,7 +164,7 @@ class V131TelegramTest {
         val no = kb.getJSONObject(1).getString("callback_data")
         TgBrain.handle(app, c, TgParse.update(JSONObject("{\"update_id\":9,\"callback_query\":{\"id\":\"Q\",\"from\":{\"id\":777},\"data\":\"$no\",\"message\":{\"message_id\":9,\"chat\":{\"id\":777,\"type\":\"private\"}}}}"))!!)
         assertEquals("👌 Nahi kiya.", api.sent().last())
-        send("/friday"); assertTrue(api.sent().last(), api.sent().last().contains("Karen")); assertEquals(Persona.FRIDAY, TgStore.persona(app))
+        send("/karen"); assertTrue(api.sent().last(), api.sent().last().contains("Karen")); assertEquals(Persona.EDITH, TgStore.persona(app))
         send("/unpair"); assertFalse(TgStore.pairing(app).paired)
         Prefs.apiKey = ""
         assertFalse("no reply ever carried the key", api.calls.any { it.second.contains("FAKEKEY_1234") })
@@ -172,7 +174,7 @@ class V131TelegramTest {
         val b = TgVoice.body("QUJD", "audio/ogg").toString()
         assertTrue(b.contains("inline_data")); assertTrue(b.replace("\\/", "/").contains("audio/ogg")); assertTrue(b.contains("QUJD"))
         assertEquals("kal ka mausam", TgVoice.parse("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"kal ka mausam\"}]}}]}"))
-        assertTrue(TgHelp.text("@x").contains("/friday"))
+        assertFalse(TgHelp.text("@x").contains("/friday")); assertTrue(TgHelp.text("@x").contains("post plan"))
         assertEquals(3, TgText.chunk("a\n".repeat(5000), 3900).size)
     }
 }

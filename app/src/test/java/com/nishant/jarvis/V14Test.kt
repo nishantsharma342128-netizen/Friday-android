@@ -172,12 +172,9 @@ class V14Test {
 
     // ------------------------------------------------------------ persona + routing
     @Test fun personaAndVideoRouting() {
-        assertEquals(Cmd.Persona("friday", null), CommandParser.parse("Friday"))
-        assertEquals(Cmd.Persona("friday", null), CommandParser.parse("hey friday"))
-        assertEquals(Cmd.Persona("friday", null), CommandParser.parse("Friday ko bulao"))
-        assertEquals(Cmd.Persona("friday", "video edit karo"), CommandParser.parse("Friday, video edit karo"))
-        assertEquals(Cmd.Persona("jarvis", null), CommandParser.parse("Jarvis wapas aao"))
-        assertEquals(Cmd.Persona("jarvis", null), CommandParser.parse("back to jarvis"))
+        // v1.69 Karen OS: "Friday" no longer switches persona
+        assertFalse(CommandParser.parse("Friday") is Cmd.Persona); assertFalse(CommandParser.parse("hey friday") is Cmd.Persona)
+        for (s in listOf("Friday ko bulao", "Friday, video edit karo", "Jarvis wapas aao", "back to jarvis")) assertFalse(s, CommandParser.parse(s) is Cmd.Persona)
         assertEquals(Cmd.AutoEdit, CommandParser.parse("video edit karo"))
         assertEquals(Cmd.AutoEdit, CommandParser.parse("is video ko edit karo"))
         assertEquals(Cmd.AutoEdit, CommandParser.parse("shorts bana do"))

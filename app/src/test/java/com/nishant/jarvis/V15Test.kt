@@ -228,7 +228,7 @@ class V15Test {
         assertEquals(Cmd.AutoEditRef("mrbeast"), VideoParser.parse("mrbeast style mein edit karo"))
         assertEquals(Cmd.AutoEdit, VideoParser.parse("shorts bana do"))
         val p = VideoParser.parse("friday is video jaisa edit karo")
-        assertTrue("$p", p is Cmd.Persona && (p as Cmd.Persona).who == "friday")
+        assertTrue("$p", p !is Cmd.Persona)   // v1.69: no persona switch; "is video jaisa edit karo" above is the route
     }
 
     @Test fun exportNotificationShowsProgress() {
