@@ -232,8 +232,9 @@ object AutoManageCore {
     fun siteUrl(ctx: Context): String = sp(ctx).getString("site_url", DEFAULT_SITE_URL)?.trim().orEmpty().ifBlank { DEFAULT_SITE_URL }
     fun setSiteUrl(ctx: Context, url: String) = sp(ctx).edit().putString("site_url", url.trim().trimEnd('/').ifBlank { DEFAULT_SITE_URL }).apply()
 
-    fun adminKey(ctx: Context): String = sp(ctx).getString("admin_key", "")?.trim().orEmpty()
-    fun setAdminKey(ctx: Context, key: String) = sp(ctx).edit().putString("admin_key", key.trim()).apply()
+    // v1.69 Karen OS: secrets live in the encrypted SecurityService store, never in plain prefs
+    fun adminKey(ctx: Context): String = com.nishant.jarvis.os.SecurityService.secret(ctx, com.nishant.jarvis.os.SecurityService.AM_ADMIN_KEY)
+    fun setAdminKey(ctx: Context, key: String) = com.nishant.jarvis.os.SecurityService.setSecret(ctx, com.nishant.jarvis.os.SecurityService.AM_ADMIN_KEY, key)
 
     fun githubRepo(ctx: Context): String = sp(ctx).getString("gh_repo", "")?.trim().orEmpty() // owner/repo
     fun setGithubRepo(ctx: Context, repo: String) = sp(ctx).edit().putString("gh_repo", repo.trim()).apply()
@@ -241,8 +242,8 @@ object AutoManageCore {
     fun githubSiteRepo(ctx: Context): String = sp(ctx).getString("gh_site_repo", "")?.trim().orEmpty() // owner/site-repo
     fun setGithubSiteRepo(ctx: Context, repo: String) = sp(ctx).edit().putString("gh_site_repo", repo.trim()).apply()
 
-    fun githubToken(ctx: Context): String = sp(ctx).getString("gh_token", "")?.trim().orEmpty()
-    fun setGithubToken(ctx: Context, token: String) = sp(ctx).edit().putString("gh_token", token.trim()).apply()
+    fun githubToken(ctx: Context): String = com.nishant.jarvis.os.SecurityService.secret(ctx, com.nishant.jarvis.os.SecurityService.AM_GH_TOKEN)
+    fun setGithubToken(ctx: Context, token: String) = com.nishant.jarvis.os.SecurityService.setSecret(ctx, com.nishant.jarvis.os.SecurityService.AM_GH_TOKEN, token)
 
     fun githubBranch(ctx: Context): String = sp(ctx).getString("gh_branch", "main")?.trim().orEmpty().ifBlank { "main" }
     fun setGithubBranch(ctx: Context, branch: String) = sp(ctx).edit().putString("gh_branch", branch.trim().ifBlank { "main" }).apply()

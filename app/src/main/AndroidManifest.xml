@@ -301,6 +301,14 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+        <!-- v1.69 Karen OS -->
+        <activity android:name=".os.OsHomeActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".os.ApprovalInboxActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name=".os.AuditLogActivity" android:exported="false" android:screenOrientation="portrait" />
+        <!-- v1.69: WorkManager starts on demand (JarvisApp is its Configuration.Provider) -->
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup" tools:node="remove" />
+        </provider>
         <activity android:name=".MemoryActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".PowerActivity" android:exported="false" android:launchMode="singleTop" android:screenOrientation="portrait" />
         <activity android:name=".LockActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTask"

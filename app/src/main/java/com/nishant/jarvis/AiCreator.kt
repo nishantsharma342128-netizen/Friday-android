@@ -193,7 +193,7 @@ object AiCreator {
         return list.firstOrNull { a -> val n = norm(a.name)
             Regex("^(?:$n (?:se|ke saath) (?:baat|baatein|chat) (?:karo|karni hai|karna hai|karein|kara do|shuru)|$n ko bulao|$n bulao|$n mode(?: on)?|$n kholo|talk to $n|open $n|chat with $n)$").matches(t) }
     }
-    private val STOP = Regex("^(?:bas|band karo|stop|bye|alvida|exit|jarvis wapas aao|jarvis aao|chat band|baat band karo|wapas jarvis|karen wapas aao|karen aao|wapas karen|back to karen|wapas aao|edith)$")   // v1.68: "Karen wapas aao" (stripped to "wapas aao"; bare "Karen" reads "edith")
+    private val STOP = Regex("^(?:bas|band karo|stop|bye|alvida|exit|chat band|baat band karo|karen wapas aao|karen aao|wapas karen|back to karen|wapas aao|edith)$")   // v1.68: "Karen wapas aao" (stripped to "wapas aao"; bare "Karen" reads "edith")
     fun isStop(text: String) = STOP.matches(norm(text))
 
     // ----------------------------------------------------------------- export / import (share as JSON)

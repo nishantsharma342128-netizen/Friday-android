@@ -150,14 +150,14 @@ object TgRoute {
         val m = Regex("^/([a-zA-Z_]+)(?:@\\w+)?\\s*([\\s\\S]*)$").find(t)
         if (m != null) {
             val cmd = m.groupValues[1].lowercase(Locale.ROOT); val arg = m.groupValues[2].trim()
-            val p = when (cmd) { "jarvis" -> Persona.JARVIS; "friday" -> Persona.FRIDAY; "karen", "edith", "isha", "ishaa" -> Persona.EDITH; else -> null }
+            val p = when (cmd) { "karen" -> Persona.EDITH; else -> null }   // v1.69: only /karen (no /jarvis /friday /isha)
             if (p != null) return if (arg.isBlank()) R.Switch(p) else R.Ask(p, arg)
             if (cmd in COMMANDS) return R.Command(cmd, arg)
             return R.Ask(current, arg.ifBlank { cmd })
         }
-        val who = Regex("^(?:hey |ok |oye )?(karen|jarvis|friday|edith|isha|ishaa)\\b[\\s,:!-]*", RegexOption.IGNORE_CASE).find(t)
+        val who = Regex("^(?:hey |ok |oye )?(karen)\\b[\\s,:!-]*", RegexOption.IGNORE_CASE).find(t)
         if (who != null) {
-            val p = when (who.groupValues[1].lowercase(Locale.ROOT)) { "friday" -> Persona.FRIDAY; "karen", "edith", "isha", "ishaa" -> Persona.EDITH; else -> Persona.JARVIS }
+            val p = Persona.EDITH
             val rest = t.substring(who.range.last + 1).trim()
             return if (rest.isBlank()) R.Switch(p) else R.Ask(p, rest)
         }
@@ -226,10 +226,10 @@ Seedha likho jaise app mein bolte ho:
 • "live score kya hai", "aaj ki news", "aaj mausam"
 • link bhejo + "iska summary"
 • PDF bhejo → phir sawaal poochho (page number ke saath)
-• /friday kal 6 baje ka post plan · /isha python mein quiz game likh (files aayengi)
+• "kal 6 baje ka post plan" · "python mein quiz game likh" (files aayengi)
 • "neon Iron Man wallpaper laga" → photos + buttons
 • /status phone ki battery/storage · /queue posts · /autopilot
 • 🎙️ voice note bhi chalega (Gemini key se)
-/jarvis /friday /isha = kisse baat karni hai. /unpair = is account ko hatao.
-Call / message / delete / post jaise kaam se pehle main ✅ poochunga."""
+/unpair = is account ko hatao.
+Call / message / delete / post jaise kaam se pehle main ✅ poochungi."""
 }

@@ -15,8 +15,8 @@ android {
         applicationId 'com.nishant.friday'
         minSdk 26
         targetSdk 35
-        versionCode 83
-        versionName '1.68.0'
+        versionCode 84
+        versionName '1.69.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         // v1.64: the only native code is the Play-services TFLite client stub; phones only (his SM-M066B = arm64), no x86
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
@@ -66,6 +66,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-location:21.3.0'
     implementation 'com.google.android.gms:play-services-auth:21.3.0'   // v1.60 YouTube sign-in (Identity AuthorizationClient; matches base 18.5 / basement 18.4)
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'   // v1.68: EncryptedSharedPreferences for API keys
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'   // v1.69 Karen OS: background scheduler (task retries, workflows)
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'   // v1.57 Gemini Live voice (WebSocket)
     implementation 'androidx.media3:media3-transformer:1.6.1'
     implementation 'androidx.media3:media3-effect:1.6.1'

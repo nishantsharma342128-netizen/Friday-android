@@ -48,6 +48,8 @@ object VideoParser {
     private val META = Regex("^(?:(?:video ka |iska |is video ka |youtube )?(?:title|titles|description|hashtags?|tags)(?: (?:aur|and|\\+) (?:description|hashtags?|tags))*\\s+(?:likho|likh do|likhdo|bana do|banao|do|de do|dikhao|batao|suggest karo))$")
     private val REPORT = Regex("^(?:(?:mere |my )?(?:youtube )?channel(?: ka| ki)? (?:report|analytics|stats|growth)(?: do| dikhao| batao| bhejo)?|(?:youtube )?analytics (?:dikhao|batao)|channel kaisa chal raha hai|(?:trending|trend|niche|coding|tech) (?:topics?|ideas?|report)(?: (?:dikhao|batao|do|khojo|find karo|suggest karo))?|(?:friday |creator )?(?:desk|manager)(?: kholo| dikhao| open karo)?|instagram (?:report|ideas|captions)(?: dikhao| batao| do)?)$")
 
+    private const val OLD_NAMES = false
+
     fun isVideoCommand(t: String) = EDIT_VIDEO.matches(t) || META.matches(t) || REPORT.matches(t)
 
     /** Persona switches and video work, on the normalised (not yet cleaned) text. */
@@ -59,15 +61,16 @@ object VideoParser {
         val lead = setOf("hey", "hi", "hello", "ok", "okay", "oye", "arey", "are")
         var i = 0
         while (i < words.size && words[i] in lead) i++
-        if (i < words.size && isFridayToken(words[i])) {
+        // v1.69: Karen only — "Friday …" / "Jarvis wapas aao" no longer switch to an old persona
+        if (OLD_NAMES && i < words.size && isFridayToken(words[i])) {
             val rest = words.drop(i + 1).joinToString(" ").trim()
             if (Regex("^(?:wali|wala|ki|jaisi)\\b.*").matches(rest)) return null   // "friday wali awaaz" is a voice setting
             val r2 = rest.replace(Regex("^(?:ko\\s+)?(?:bulao|bula do|bulado|aao|aa jao|ao|here|mode|mode on|on|please|ji|tum ho|kahan ho|where are you|are you there|activate)\\s*"), "").trim()
             return Cmd.Persona("friday", r2.ifBlank { null })
         }
-        if (Regex("^(?:switch to|talk to|call|bring|baat karao|connect to)\\s+(?:friday|fryday)(?:\\s+.*)?$").matches(t) || Regex("^(?:friday|fryday) (?:ko )?(?:bulao|bula do)$").matches(t))
+        if (OLD_NAMES && Regex("^(?:switch to|talk to|call|bring|baat karao|connect to)\\s+(?:friday|fryday)(?:\\s+.*)?$").matches(t) || OLD_NAMES && Regex("^(?:friday|fryday) (?:ko )?(?:bulao|bula do)$").matches(t))
             return Cmd.Persona("friday", null)
-        if (Regex("^(?:(?:hey |ok )?jarvis\\s+(?:wapas aao|wapas ao|wapas aa jao|ko bulao|mode|mode on|aao|back|come back|wapas)|(?:switch to|back to|talk to)\\s+jarvis|wapas jarvis|jarvis ko wapas lao)$").matches(t))
+        if (OLD_NAMES && Regex("^(?:(?:hey |ok )?jarvis\\s+(?:wapas aao|wapas ao|wapas aa jao|ko bulao|mode|mode on|aao|back|come back|wapas)|(?:switch to|back to|talk to)\\s+jarvis|wapas jarvis|jarvis ko wapas lao)$").matches(t))
             return Cmd.Persona("jarvis", null)
         val c = CommandParser.clean(t)
         refCommand(c)?.let { return it }

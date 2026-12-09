@@ -2,7 +2,8 @@ package com.nishant.jarvis
 
 import android.app.Application
 
-class JarvisApp : Application() {
+class JarvisApp : Application(), androidx.work.Configuration.Provider {
+    override val workManagerConfiguration: androidx.work.Configuration get() = androidx.work.Configuration.Builder().setMinimumLoggingLevel(android.util.Log.INFO).build()
     companion object { @Volatile var ctx: android.content.Context? = null }
     override fun onCreate() {
         super.onCreate()
@@ -31,6 +32,7 @@ class JarvisApp : Application() {
         try { ChatStore.init(this) } catch (_: Exception) {}   // v1.24 on-device JARVIS chat history
         PowerPack.init(this)
         BrainEngine.init(this)   // v1.16
+        try { com.nishant.jarvis.os.KarenOs.startBackground(this) } catch (t: Throwable) { Err.log("KarenOs", t) }   // v1.69 Karen OS (db, approvals → tasks, WorkManager)
         try { McuStore.init(this); McuEco.schedule(this) } catch (_: Exception) {}   // v1.21 MCU ecosystem
         try { if (EditRunner.interruptedFirstTime(this)) EditExportService.notifyInterrupted(this) } catch (_: Throwable) {}   // v1.55 never silently forget an edit
     }

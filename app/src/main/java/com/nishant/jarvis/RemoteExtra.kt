@@ -39,7 +39,7 @@ object RemoteNatural {
         Regex("(?i)^(.+?)\\s+ka (?:phone )?number (?:bhej|batao|do)$").matchEntire(text)?.let { return RemoteAction.Contact(it.groupValues[1].trim()) }
         Regex("(?is)^(?:sms|text message|message)\\s+(.+?)\\s+(?:ko\\s+)?(?:bhejo|send|likho|ki)[: ]+(.+)$").matchEntire(text)?.let { return RemoteAction.Sms(it.groupValues[1].trim(), it.groupValues[2].trim()) }
         Regex("(?is)^(.*?)\\s+ko sms (?:bhejo|karo|send karo)[: ]+(.+)$").matchEntire(text)?.let { return RemoteAction.Sms(it.groupValues[1].trim(), it.groupValues[2].trim()) }
-        Regex("(?i)^(?:pucho|poochho|ask|sawal|question|jarvis se pucho)\\s+(.+)$").matchEntire(text)?.let { return RemoteAction.Ask(it.groupValues[1]) }
+        Regex("(?i)^(?:pucho|poochho|ask|sawal|question|karen se pucho)\\s+(.+)$").matchEntire(text)?.let { return RemoteAction.Ask(it.groupValues[1]) }
         Regex("""(?i)^(?:note|likh lo|yaad rakhna|note karlo|note karo)[: ]+(.+)$""").matchEntire(text)?.let { return RemoteAction.Note(it.groupValues[1].take(300)) }
         Regex("""(?i)^(?:volume|awaz|sound)\s+(\d{1,3})(?:\s*%)?(?:\s*(?:karo|kar do|set karo))?$""").matchEntire(s)?.let {
             val level = it.groupValues[1].toInt(); if (level in 0..100) return RemoteAction.Volume(level)

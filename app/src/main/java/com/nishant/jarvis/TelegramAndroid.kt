@@ -322,7 +322,7 @@ object TgTools {
     }
     fun autopilot(ctx: Context): String = try {
         val c = AutoPilot.config(ctx); val last = AutoPilot.days(ctx).lastOrNull()
-        if (c.folderId.isBlank()) "🤖 Auto-Pilot set nahi hai. Bolo: /friday <Drive folder link> isme se roz 6 baje post kar"
+        if (c.folderId.isBlank()) "🤖 Auto-Pilot set nahi hai. Bolo: <Drive folder link> isme se roz 6 baje post kar"
         else "🤖 Karen Auto-Pilot: ${if (c.enabled) "ON" else "OFF"} · roz ${c.timeLabel} · ${c.platforms.joinToString(" + ") { PostPlatform.label(it) }}${if (c.approve) " · pehle tujhe dikhayegi" else ""}\n" +
             (AutoPilot.nextAt(ctx).takeIf { it > 0 }?.let { "Agla run: " + java.text.SimpleDateFormat("d MMM, h:mm a", java.util.Locale.ENGLISH).format(java.util.Date(it)) + "\n" } ?: "") +
             "Ho chuki: ${AutoPilot.done(ctx).size} videos" + (last?.let { "\nPichla (${it.day}): ${if (it.ok) "✅" else "❌"} ${it.text.take(150)}" } ?: "")
@@ -436,7 +436,7 @@ class TelegramActivity : Activity() {
         c.addView(UiKit.helper(this, "Telegram pe Karen se seedha chat. Free, koi server nahi — bot tere phone pe isi app ke andar chalta hai. Sirf tera Telegram account chalega."))
         val has = TgVault.has(this); val st = TgStore.pairing(this)
         c.addView(UiKit.section(this, "Setup (2 minute)"))
-        c.addView(UiKit.text(this, "1️⃣ Telegram mein @BotFather kholo\n2️⃣ /newbot bhejo → naam do (jaise \"Nishant Karen\") → username jo \"bot\" pe khatam ho (jaise nishant_jarvis_bot)\n3️⃣ BotFather ek token dega (123456789:ABC…) — copy karo\n4️⃣ Neeche paste karo → \"Save + Test\"", 15f, UiKit.TEXT))
+        c.addView(UiKit.text(this, "1️⃣ Telegram mein @BotFather kholo\n2️⃣ /newbot bhejo → naam do (jaise \"Nishant Karen\") → username jo \"bot\" pe khatam ho (jaise nishant_karen_bot)\n3️⃣ BotFather ek token dega (123456789:ABC…) — copy karo\n4️⃣ Neeche paste karo → \"Save + Test\"", 15f, UiKit.TEXT))
         c.addView(UiKit.secondary(this, "📲 @BotFather kholo") { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/BotFather"))) } catch (_: Exception) { msg = "Telegram app install karo."; render() } }.apply { layoutParams = UiKit.lp(this@TelegramActivity, 8) })
         // v1.53: the token box moved to 🧠 AI Brain (all keys in one place); this screen tests it
         c.addView(UiKit.text(this, if (has) "🔑 Token saved 🔒" else "🔑 Token abhi nahi daala", 15f, if (has) UiKit.OK else UiKit.TEXT, bold = true))

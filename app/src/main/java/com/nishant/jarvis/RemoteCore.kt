@@ -20,9 +20,9 @@ sealed class RemoteCommand {
 }
 
 object RemoteCore {
-    private val prefix = Regex("(?is)^\\s*(?:karen|jarvis)\\s+([^\\s]+)\\s+(.+?)\\s*$")
+    private val prefix = Regex("(?is)^\\s*(?:karen)\\s+([^\\s]+)\\s+(.+?)\\s*$")
     fun parts(input: String): Pair<String, String>? = prefix.matchEntire(input.take(400))?.let { it.groupValues[1] to it.groupValues[2] }
-    fun looksLikeCommand(input: String): Boolean = Regex("(?is)^\\s*jarvis(?:\\s|$)").containsMatchIn(input)
+    fun looksLikeCommand(input: String): Boolean = Regex("(?is)^\\s*karen(?:\\s|$)").containsMatchIn(input)
     fun parse(text: String): RemoteCommand {
         val s = text.trim().lowercase(Locale.ROOT).replace(Regex("[?!.,]+$"), "").replace(Regex("\\s+"), " ")
         Regex("^(?:track|tracking|location track|track karo)\\s+(\\d{1,2})(?:\\s*(?:min|minutes?|minute))?$", RegexOption.IGNORE_CASE).matchEntire(s)?.let {

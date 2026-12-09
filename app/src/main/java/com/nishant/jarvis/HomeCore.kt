@@ -202,7 +202,7 @@ object PersonaSwitch {
             val name = customs.firstOrNull { it.first == cid }?.second ?: n
             return Target(null, cid, name)
         }
-        if (Regex("^(?:wapas karen|vapas karen|back to karen|karen pe wapas|wapas jarvis|vapas jarvis|back to jarvis|jarvis pe wapas|wapas friday|vapas friday|back to friday|friday pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Karen", back = true)
+        if (Regex("^(?:wapas karen|vapas karen|back to karen|karen pe wapas|main ai wapas)$").matches(t)) return Target(Persona.JARVIS, null, "Karen", back = true)
         return null
     }
 

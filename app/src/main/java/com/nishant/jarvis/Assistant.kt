@@ -1242,6 +1242,11 @@ object Assistant {
                 val took = try { MovieAndroid.handleVoice(app, text) } catch (e: Throwable) { Err.log("Assistant", e); false }
                 if (took) { routeStage = "movie"; return@post }
             }
+            // v1.69 Karen OS ("approvals dikhao", "tasks dikhao", "karen os kholo", "audit log dikhao", "memory mein dhundo X", "X workspace kholo")
+            if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
+                val took = try { com.nishant.jarvis.os.KarenOsVoice.handleVoice(app, text) } catch (e: Throwable) { Err.log("Assistant", e); false }
+                if (took) { routeStage = "karen os"; return@post }
+            }
             // v1.56 Modes ("coding mode on", "mode band karo", "kaunsa mode chal raha hai", "naya mode banao Gym: …") — JARVIS-owned, before the
             // owner gate so "coding mode" is not bounced to EDITH by the word "coding" (the mode itself switches the AI)
             if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null && !PowerPack.chainRunning) {

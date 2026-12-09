@@ -71,7 +71,7 @@ jobs:
       - name: Publish APK as release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: karen-v1.68.0-${{ github.run_number }}
-          name: Karen v1.68.0 (debug, run ${{ github.run_number }})
+          tag_name: karen-v1.69.0-${{ github.run_number }}
+          name: Karen v1.69.0 (debug, run ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
           files: app/build/outputs/apk/debug/*.apk
