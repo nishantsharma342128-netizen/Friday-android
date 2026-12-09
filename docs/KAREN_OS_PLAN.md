@@ -152,3 +152,33 @@ Roughly **20–26k new lines** (main + tests, + ~1k backend), **60–80 CI runs*
 - Green CI run **48035793026** (#9) on commit `801c18a`: build OK, 1787 tests, 152 failures (baseline 179; 0 new failures), 34 skipped.
 - Debug release `karen-v1.68.0-9`: https://github.com/nishantsharma342128-netizen/Friday-android/releases/tag/karen-v1.68.0-9 — APK https://github.com/nishantsharma342128-netizen/Friday-android/releases/download/karen-v1.68.0-9/app-debug.apk (31,644,122 bytes).
 - These docs were committed after that run with `[skip ci]` (docs only, no code change).
+
+## Progress — Phase 1 (2026-12-09)
+Branch `karen-os` (main untouched). Commits, each verified on CI (workflow `build-debug-apk.yml`):
+
+| Run | Commit | What | Tests (fail / total) | New vs 152 baseline |
+|---|---|---|---|---|
+| #10 (48275037579, rerun) | 7074bcd | Phase 1 core: `os/` package (KarenDb, AuditLog, SecurityService, WorkspaceService, ApprovalService, MemoryService, KarenAi, KarenCore, KarenOs+WorkManager, KarenOsVoice, OsScreens); AutoManage admin key / GitHub PAT moved to encrypted SecurityService (`AM_ADMIN_KEY`/`AM_GH_TOKEN`); v1.69.0 (84); Telegram `/karen` only; SMS `Karen <PIN>` only | 163 / 1799 | 11 (first attempt hit a Robolectric android-all download flake: 1388 errors, infra only) |
+| #11 (48279208472) | 03bfc43 | Fixed the 11: Karen-only SMS/Telegram/voice test expectations, `karen os kholo` prefix bug in KarenOsVoice, source scans skip `os/` dir, V168 version test → `>= 83` | green | 0 |
+| #12 (48279247926) | e457d56 | Removed persona roles picker `RolesActivity` (persona-only: per-category persona chips + reset; its strict toggle already lives in AI team hub). "kaam ka batwara" now opens AI team hub with a Karen line. RoleBook/PersonaOwner routing logic unchanged | 151 / 1798 | 0 (rolesScreen test removed — was baseline-failing) |
+| #13 (48282335157) | 57f9031 | All 23 one-shot `Gemini.raw` call sites → `KarenAi.raw(purpose, …)` (same call + exceptions, + audit row) | flake run (80 Robolectric download errors) — superseded by #14 which contains it | — |
+| #14 (48282402371) | b84c7ee | Karen OS entry: Home tile `karen_os` (AI team group, member of the AI team feature) + button in AI team screen | 151 / 1798 | 0 |
+| #15 (48284875193) | 25b6d45 | V150 source scan skips `os/` dir (order-dependent FileNotFoundException seen in #13) | 151 / 1798 | 0 |
+| #16 (48291253706) | 58d27a2 | v1.70.0 (85): HfTools OS tools `os_tasks` / `os_approvals` / `os_memory_search` / `os_workspace_switch` (slice `os/KarenOsTools.kt`, first in `V146.SLICES`, anchored phrases via `KarenOsVoice.parse`); voice "approval 3 approve karo" / "reject 3" (`KarenOsVoice.Cmd.Decide` → HandsFree policy Haan/Nahi + his-own-words check; Telegram/remote can't decide; AI/task can't approve); `os/RiskApproval.kt` RiskPolicy → ApprovalService (publish, deploy, destructive, credentials, client-data share, other; payments stay REFUSED, no payment category); KarenCore `hf.<tool>` steps run real headless HfTools via `HandsFree.exec` (`KarenCore.hfExec`, set in `KarenOs.init`) with per-args gate at create + re-check at run; deny list (calls/WA/share/post/mail/persona, `os_*`, buy/pay ids, non-headless); `V170KarenOsToolsTest` (11 tests) | 151 / 1809 | 0 |
+
+Latest verified release: `karen-v1.70.0-16` (run 48291253706, commit 58d27a2) — https://github.com/nishantsharma342128-netizen/Friday-android/releases/download/karen-v1.70.0-16/app-debug.apk (32,170,851 bytes, verified via releases API).
+
+Previous release: `karen-v1.69.0-15` (run 48284875193, commit 25b6d45) — https://github.com/nishantsharma342128-netizen/Friday-android/releases/download/karen-v1.69.0-15/app-debug.apk (32,154,467 bytes). V168* and V169KarenOsTest all pass.
+
+User-visible Jarvis/Friday string sweep: a string-literal scan (`strlits.py`) of all main Kotlin + res finds no user-visible JARVIS/FRIDAY strings left — only the reserved-name list (AiCreator, kept on purpose), IshaAlias OLD_TAGS (maps old saved chat tags → shown as "Karen"), and code inside templates (`Persona.JARVIS` ids). Internal ids stay.
+
+Feature-preservation rule (Nishant, 2026-12-09): every capability Jarvis/Friday had stays and works under Karen; only names / persona switching / persona picker go. Tests are deleted only when they assert a persona NAME or switching; feature tests get Karen expectations.
+
+- User rule 2026-12-09: NO payment features anywhere in Karen (no payment tools, providers, or payment approval flows).
+
+### Still open in Phase 1
+- Triage of the 151 pre-existing failures: buckets in `phase1_failure_triage.md` (≈60 persona name/switching/roles, ≈78 other feature assertions, 5 router-accuracy thresholds, 4 NPE, 4 missing local fixtures). Persona-switching ones need a per-test read before delete/update.
+- Done in #16: HfTools OS tools, RiskPolicy → ApprovalService mapping (publish/deploy/destructive/credentials/client-data — payment deliberately NOT mapped), KarenCore → real HfTools via HandsFree.
+- Payment leftovers from #10 (left as-is, nothing new added): `ApprovalService.Action.PAYMENT` enum value (generic engine), `KarenCore.defaultRisk(PAYMENT)` line, the words "payment" in `ApprovalService.speak` (0 pending line), OsScreens inbox helper text, and plan text for Phase 9 payment providers. RiskPolicy's old `Act.PAYMENT` + HfPolicy refuse list stay (they REFUSE money actions). Nothing creates a PAYMENT approval. Decide later whether to drop the enum value + strings.
+- Not built yet: a step picker UI for `hf.*` steps in workflows (engine + `KarenCore.hfToolIds()` exist); foreground voice actions still use the one Haan/Nahi (they are not mirrored into the Approval Inbox).
+- Not yet done on a phone: on-device check of Karen OS screens, WorkManager tick, encrypted-secret migration.
