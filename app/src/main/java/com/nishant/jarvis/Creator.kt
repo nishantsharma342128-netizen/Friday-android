@@ -176,7 +176,7 @@ object ImageGen {
     fun enhance(subject: String): String {
         if (Prefs.apiKey.isNotBlank()) {
             try {
-                val p = Gemini.raw(IMG_SYS, subject, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, 300, 0.8, "low").trim().trim('"').replace(Regex("\\s+"), " ")
+                val p = com.nishant.jarvis.os.KarenAi.raw("creator", IMG_SYS, subject, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, 300, 0.8, "low").trim().trim('"').replace(Regex("\\s+"), " ")
                 if (p.length in 3..900) return p
             } catch (_: Exception) {}
         }
@@ -351,7 +351,7 @@ Units, axes and the parts list (centre and size per part, in model units; y is u
             }
         }
         if (Prefs.apiKey.isBlank()) throw NetError(-1, "no key")
-        val c = Gemini.raw(PART_SYS, user, Gemini.CODE_MODELS, 12000, 0.5, "low").trim()
+        val c = com.nishant.jarvis.os.KarenAi.raw("creator", PART_SYS, user, Gemini.CODE_MODELS, 12000, 0.5, "low").trim()
         var code = c
         Regex("```(?:javascript|js)?\\s*([\\s\\S]*?)```", RegexOption.IGNORE_CASE).find(code)?.let { code = it.groupValues[1].trim() }
         val k = code.indexOf("function createPart")
@@ -373,7 +373,7 @@ Units, axes and the parts list (centre and size per part, in model units; y is u
         var lastErr: Exception = NetError(0, "failed")
         if (Prefs.apiKey.isNotBlank()) {
             try {
-                val c = clean(Gemini.raw(SYS + EXAMPLE, user, Gemini.CODE_MODELS, 24000, 0.6, "low"))
+                val c = clean(com.nishant.jarvis.os.KarenAi.raw("creator", SYS + EXAMPLE, user, Gemini.CODE_MODELS, 24000, 0.6, "low"))
                 if (looksValid(c)) return c
                 lastErr = NetError(0, "no createModel")
             } catch (e: NetError) {

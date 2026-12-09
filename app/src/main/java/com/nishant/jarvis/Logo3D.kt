@@ -146,7 +146,7 @@ object Logo3D {
     /** AI fallback: Gemini (his key) first, then the free text model. */
     fun aiSvg(subject: String): String? {
         val user = "Logo/icon to draw: $subject"
-        if (Prefs.apiKey.isNotBlank()) try { cleanSvg(Gemini.raw(SVG_SYS, user, Gemini.CODE_MODELS, 4000, 0.4, "low"))?.let { return it } } catch (_: Exception) {}
+        if (Prefs.apiKey.isNotBlank()) try { cleanSvg(com.nishant.jarvis.os.KarenAi.raw("logo3d", SVG_SYS, user, Gemini.CODE_MODELS, 4000, 0.4, "low"))?.let { return it } } catch (_: Exception) {}
         return try {
             val body = JSONObject().put("model", "openai").put("max_tokens", 1800).put("messages", JSONArray()
                 .put(JSONObject().put("role", "system").put("content", SVG_SYS)).put(JSONObject().put("role", "user").put("content", user)))

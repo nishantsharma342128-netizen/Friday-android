@@ -39,7 +39,7 @@ object MovieAndroid {
     /** Gemini call (system, user, grounded) → reply text, or null. Replaced in tests with a canned reply. */
     @Volatile var llm: (String, String, Boolean) -> String? = { system, user, grounded ->
         if (Prefs.apiKey.isBlank()) null
-        else try { Gemini.raw(system, user, if (grounded) Prefs.FALLBACK_MODELS.ifEmpty { PowerPack.ROUTER_MODELS } else PowerPack.ROUTER_MODELS, 300, 0.0, null, grounded) } catch (e: Exception) { Err.log("Movie", e); null }
+        else try { com.nishant.jarvis.os.KarenAi.raw("movieandroid", system, user, if (grounded) Prefs.FALLBACK_MODELS.ifEmpty { PowerPack.ROUTER_MODELS } else PowerPack.ROUTER_MODELS, 300, 0.0, null, grounded) } catch (e: Exception) { Err.log("Movie", e); null }
     }
     /** HTTP GET → body, or null. Replaced in tests. */
     @Volatile var http: (String) -> String? = { url -> try { Net.get(url) } catch (e: Exception) { Err.log("Movie", e); null } }

@@ -489,7 +489,7 @@ object V146FAndroid {
         }
         val sys = V146FSum.system(style, kind)
         val ai = try { HandsFree.freeChat(ctx, sys, "Title: $title\n\n${body.take(14_000)}")?.first } catch (_: Throwable) { null }
-            ?: try { if (Prefs.apiKey.isNotBlank()) Gemini.raw(sys, "Title: $title\n\n${body.take(14_000)}", listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 900, temperature = 0.3, thinking = null) else null } catch (_: Throwable) { null }
+            ?: try { if (Prefs.apiKey.isNotBlank()) com.nishant.jarvis.os.KarenAi.raw("v146fandroid", sys, "Title: $title\n\n${body.take(14_000)}", listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 900, temperature = 0.3, thinking = null) else null } catch (_: Throwable) { null }
         val sum = ai?.trim()?.takeIf { it.isNotBlank() } ?: V146FSum.extractive(body.substringAfter("Transcript:\n", body), if (style == "full") 6 else 3).joinToString(if (style == "points") "\n• " else " ").let { if (style == "points") "• $it" else it }
         val head = "🔗 $title\n($label${if (ai == null) " · offline saar, AI key nahi chali" else ""})\n\n"
         HandsFree.copy(ctx, sum)

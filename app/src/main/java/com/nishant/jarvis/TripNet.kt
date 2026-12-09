@@ -295,7 +295,7 @@ object TripPlanner {
         }
         val system = "You are Karen, an Indian trip planner. Write a day-wise plan in casual Hinglish (Roman script), max 900 characters, one line per day starting 'Din N:'. " +
             "Use ONLY the given distances/days (never invent km or prices), suggest start time, 2-3 sights, local food, and night stay area. No markdown, no bullets."
-        val out = Gemini.raw(system, facts, models, 700, 0.6, null).trim()
+        val out = com.nishant.jarvis.os.KarenAi.raw("tripnet", system, facts, models, 700, 0.6, null).trim()
         BrainEngine.meter.call(models.first())
         return out.takeIf { it.contains("Din", true) && it.length > 60 }?.take(1400)
     }

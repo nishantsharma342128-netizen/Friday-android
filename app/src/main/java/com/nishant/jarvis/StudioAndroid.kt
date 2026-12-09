@@ -96,14 +96,14 @@ object StudioNet {
 object StudioAi {
     private const val SYS = "You are Karen, a careful YouTube/Instagram content assistant. Follow the JSON format exactly. Never invent analytics."
     fun polishVideo(p: StudioPacks.VideoPack, ch: StudioChannels.Channel): Pair<StudioPacks.VideoPack, String?> = try {
-        StudioPacks.mergeVideo(p, Gemini.raw(SYS, StudioPacks.aiPrompt(p.topic, ch, false), Gemini.CHAT_MODELS, 1400, 0.6, null)) to null
+        StudioPacks.mergeVideo(p, com.nishant.jarvis.os.KarenAi.raw("studioandroid", SYS, StudioPacks.aiPrompt(p.topic, ch, false), Gemini.CHAT_MODELS, 1400, 0.6, null)) to null
     } catch (e: NetError) { p to GeminiErr.hinglish(e) } catch (e: Exception) { p to "AI polish nahi hua, local pack ready hai." }
     fun polishInsta(p: StudioPacks.InstaPack, ch: StudioChannels.Channel): Pair<StudioPacks.InstaPack, String?> = try {
-        StudioPacks.mergeInsta(p, Gemini.raw(SYS, StudioPacks.aiPrompt(p.topic, ch, true), Gemini.CHAT_MODELS, 1400, 0.6, null)) to null
+        StudioPacks.mergeInsta(p, com.nishant.jarvis.os.KarenAi.raw("studioandroid", SYS, StudioPacks.aiPrompt(p.topic, ch, true), Gemini.CHAT_MODELS, 1400, 0.6, null)) to null
     } catch (e: NetError) { p to GeminiErr.hinglish(e) } catch (e: Exception) { p to "AI polish nahi hua, local pack ready hai." }
     fun replies(comment: String, ch: StudioChannels.Channel): Pair<List<String>, String?> {
         val local = StudioReplies.drafts(comment, ch)
-        return try { StudioReplies.mergeAi(local, Gemini.raw(SYS, StudioReplies.aiPrompt(comment, ch), Gemini.CHAT_MODELS, 600, 0.7, null)) to null }
+        return try { StudioReplies.mergeAi(local, com.nishant.jarvis.os.KarenAi.raw("studioandroid", SYS, StudioReplies.aiPrompt(comment, ch), Gemini.CHAT_MODELS, 600, 0.7, null)) to null }
         catch (e: NetError) { local to GeminiErr.hinglish(e) } catch (e: Exception) { local to "AI drafts nahi bane, local drafts dikha rahi hoon." }
     }
 }

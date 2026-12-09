@@ -304,7 +304,7 @@ class BrowserActivity : Activity() {
             }
             if (Prefs.apiKey.isBlank()) { task = null; return@js }
             Thread {
-                val a = try { BrowserAgent.parseAction(Gemini.raw(BrowserAgent.system(), BrowserAgent.prompt(t, s, history), listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 500, temperature = 0.2, thinking = null)) }
+                val a = try { BrowserAgent.parseAction(com.nishant.jarvis.os.KarenAi.raw("browseractivity", BrowserAgent.system(), BrowserAgent.prompt(t, s, history), listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 500, temperature = 0.2, thinking = null)) }
                     catch (e: NetError) { runOnUiThread { log("❌ " + GeminiErr.hinglish(e, BrainEngine.meter.resetIst()), UiKit.ERR) }; null } catch (_: Exception) { null }
                 runOnUiThread { if (a == null) { log("⚠️ AI ka jawab samajh nahi aaya, ruk raha hoon.", UiKit.DIM); task = null } else act(a, s) }
             }.start()
@@ -358,7 +358,7 @@ class BrowserActivity : Activity() {
             val title = j.optString("title"); val text = j.optString("text")
             if (Prefs.apiKey.isBlank() || text.length < 200) { val s = BrowserAgent.offlineSummary(title, text); log(s); return@js }
             Thread {
-                val out = try { Gemini.raw("Summarise this web page for an Indian student in simple Hinglish: 5-7 bullet points, key numbers/names exact, then one line 'Matlab:'. Never invent.", "TITLE: $title\nURL: ${j.optString("url")}\n\n${text.take(9000)}",
+                val out = try { com.nishant.jarvis.os.KarenAi.raw("browseractivity", "Summarise this web page for an Indian student in simple Hinglish: 5-7 bullet points, key numbers/names exact, then one line 'Matlab:'. Never invent.", "TITLE: $title\nURL: ${j.optString("url")}\n\n${text.take(9000)}",
                     listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 700, temperature = 0.3) } catch (e: NetError) { GeminiErr.hinglish(e, BrainEngine.meter.resetIst()) + "\n\n" + BrowserAgent.offlineSummary(title, text) } catch (e: Exception) { BrowserAgent.offlineSummary(title, text) }
                 runOnUiThread { log("📰 $title\n$out"); say(out) }
             }.start()

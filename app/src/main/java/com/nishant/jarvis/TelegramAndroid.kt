@@ -353,7 +353,7 @@ object TgTools {
             return
         }
         TgBrain.reply(ctx, c, u, "💻 Karen ${p.lang.label} mein likh rahi hai…"); c.typing(u.chatId, "upload_document")
-        val res = try { val r = CodeGen.parse(Gemini.raw(CodeGen.system(p.lang), CodeGen.user(p, text, null), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)); CodeGen.apply(p, r, now) to r.summary } catch (e: NetError) { null to GeminiErr.hinglish(e, BrainEngine.meter.resetIst()) }
+        val res = try { val r = CodeGen.parse(com.nishant.jarvis.os.KarenAi.raw("telegramandroid", CodeGen.system(p.lang), CodeGen.user(p, text, null), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)); CodeGen.apply(p, r, now) to r.summary } catch (e: NetError) { null to GeminiErr.hinglish(e, BrainEngine.meter.resetIst()) }
         val np = res.first ?: run { TgBrain.reply(ctx, c, u, "❌ " + res.second); return }
         CodeStore.save(ctx, np)
         val main = np.files[np.lang.main]

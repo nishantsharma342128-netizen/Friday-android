@@ -38,7 +38,7 @@ If it looks right and recognisable, reply {"ok":true}. Otherwise reply with the 
         var last: Exception = NetError(0, "failed")
         if (Prefs.apiKey.isNotBlank()) try {
             progress("Gemini parts ka naksha bana raha hai…")
-            val s = Spec3D.parse(Gemini.raw(SPEC_SYS, "Object: $prompt", Gemini.CODE_MODELS, 12000, 0.4, "low")); s.source = "gemini"
+            val s = Spec3D.parse(com.nishant.jarvis.os.KarenAi.raw("gen3d", SPEC_SYS, "Object: $prompt", Gemini.CODE_MODELS, 12000, 0.4, "low")); s.source = "gemini"
             return Out(s, Spec3D.validateAndRepair(s), "gemini")
         } catch (e: NetError) { if (e.code == 401) throw e; last = e } catch (e: Exception) { last = e }
         try {

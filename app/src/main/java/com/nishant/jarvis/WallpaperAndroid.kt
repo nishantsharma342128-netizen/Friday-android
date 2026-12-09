@@ -61,7 +61,7 @@ object WallGen {
     /** Optional prompt polish with his own key (never required). */
     fun polish(spec: WallSpec): WallSpec {
         if (Prefs.apiKey.isBlank() || spec.surprise) return spec
-        return try { WallPrompt.aiParse(Gemini.raw(WallPrompt.aiSystem(), spec.source, listOf("gemini-flash-lite-latest") + Prefs.FALLBACK_MODELS, maxTokens = 300, temperature = 0.4, thinking = null), spec) } catch (_: Exception) { spec }
+        return try { WallPrompt.aiParse(com.nishant.jarvis.os.KarenAi.raw("wallpaperandroid", WallPrompt.aiSystem(), spec.source, listOf("gemini-flash-lite-latest") + Prefs.FALLBACK_MODELS, maxTokens = 300, temperature = 0.4, thinking = null), spec) } catch (_: Exception) { spec }
     }
 
     /** Runs on a background thread. [onPreview] fires as each image lands; [onDone] once with everything + a Hinglish note. */

@@ -171,7 +171,7 @@ class RepoAiActivity : Activity() {
         fun lastRepo(ctx: Context): String? = sp(ctx).getString("repo_last", null)
         fun setLast(ctx: Context, r: RepoRef) = sp(ctx).edit().putString("repo_last", r.url).apply()
         fun open(ctx: Context, q: String?) = try { ctx.startActivity(Intent(ctx, RepoAiActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).apply { if (!q.isNullOrBlank()) putExtra(EXTRA_Q, q) }) } catch (_: Throwable) {}
-        fun ai(sys: String, user: String): String = aiForTests?.invoke(sys, user) ?: Gemini.raw(sys, user, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 900, temperature = 0.3, thinking = null)
+        fun ai(sys: String, user: String): String = aiForTests?.invoke(sys, user) ?: com.nishant.jarvis.os.KarenAi.raw("repoai", sys, user, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 900, temperature = 0.3, thinking = null)
         fun hasKey(): Boolean = aiForTests != null || try { Prefs.apiKey.isNotBlank() } catch (_: Throwable) { false }
     }
     private val ui = Handler(Looper.getMainLooper())

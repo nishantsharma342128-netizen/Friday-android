@@ -166,7 +166,7 @@ object LangRuntime {
         LangCmd.toHinglish(text)?.let { t -> log("${l.hinglishName} → \"$t\" (offline)"); return t }
         if (Prefs.apiKey.isBlank() || text.split(Regex("\\s+")).size > 16) return text
         return try {
-            val r = LangTranslate.clean(Gemini.raw(LangTranslate.SYSTEM, LangTranslate.user(text, l.name), Gemini.CODE_MODELS, 120, 0.1, null))
+            val r = LangTranslate.clean(com.nishant.jarvis.os.KarenAi.raw("v139android", LangTranslate.SYSTEM, LangTranslate.user(text, l.name), Gemini.CODE_MODELS, 120, 0.1, null))
             if (r != null) { log("${l.hinglishName} → \"$r\" (Gemini)"); r } else text
         } catch (_: Throwable) { text }
     }

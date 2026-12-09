@@ -79,7 +79,7 @@ object PowerPack {
         if (anyKnown && MultiStep.looksChained(text) && Prefs.apiKey.isNotBlank()) {
             Assistant.thinking(true)
             thread(name = "chain-split") {
-                val list = try { MultiStep.parseGeminiList(Gemini.raw("You split phone-assistant commands. Output JSON only.", MultiStep.geminiPrompt(text), EdithGen.models("auto"), 300, 0.1, null)) } catch (_: Exception) { emptyList() }
+                val list = try { MultiStep.parseGeminiList(com.nishant.jarvis.os.KarenAi.raw("powerpack", "You split phone-assistant commands. Output JSON only.", MultiStep.geminiPrompt(text), EdithGen.models("auto"), 300, 0.1, null)) } catch (_: Exception) { emptyList() }
                 val st = list.map { MultiStep.Step(it, CommandParser.parse(it)) }.filter { MultiStep.actionable(it.cmd) }
                 main.post {
                     Assistant.thinking(false)
@@ -166,7 +166,7 @@ object PowerPack {
         if (d.ambiguous && Prefs.apiKey.isNotBlank()) {
             Assistant.thinking(true)
             thread(name = "route") {
-                val who = try { PersonaRouter.parseGemini(Gemini.raw("Answer with one word.", PersonaRouter.geminiPrompt(text), ROUTER_MODELS, 20, 0.0, null)) } catch (_: Exception) { null } ?: Persona.JARVIS
+                val who = try { PersonaRouter.parseGemini(com.nishant.jarvis.os.KarenAi.raw("powerpack", "Answer with one word.", PersonaRouter.geminiPrompt(text), ROUTER_MODELS, 20, 0.0, null)) } catch (_: Exception) { null } ?: Persona.JARVIS
                 main.post { Assistant.thinking(false); handoff(d.copy(persona = who)) }
             }
             return true

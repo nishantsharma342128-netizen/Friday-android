@@ -122,7 +122,7 @@ object DocImport {
 /** Embeddings (his own key) + answering. */
 object DocEngine {
     @Volatile var post: (String, org.json.JSONObject) -> String = { url, body -> Net.postJson(url, body, mapOf("x-goog-api-key" to Prefs.apiKey), timeoutMs = 60_000) }
-    @Volatile var ask: (String, String) -> String = { sys, user -> Gemini.raw(sys, user, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 1200, temperature = 0.2, thinking = null) }
+    @Volatile var ask: (String, String) -> String = { sys, user -> com.nishant.jarvis.os.KarenAi.raw("docchatandroid", sys, user, listOf(Prefs.model) + Prefs.FALLBACK_MODELS, maxTokens = 1200, temperature = 0.2, thinking = null) }
     private const val URL = "https://generativelanguage.googleapis.com/v1beta/models/${DocVec.MODEL}:batchEmbedContents"
     private val qcache = HashMap<String, FloatArray>()
 

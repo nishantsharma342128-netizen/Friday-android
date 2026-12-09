@@ -367,7 +367,7 @@ class CodeStudioActivity : Activity() {
         busy = "Karen likh raha hai: \"${ask.take(50)}\"…"; project = p.copy(chat = p.chat + ("you" to ask)); render()
         Thread {
             val res = try {
-                val txt = Gemini.raw(CodeGen.system(p.lang), CodeGen.user(p, ask, error), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)
+                val txt = com.nishant.jarvis.os.KarenAi.raw("codestudioactivity", CodeGen.system(p.lang), CodeGen.user(p, ask, error), Gemini.CODE_MODELS, maxTokens = 16000, temperature = 0.3)
                 val r = CodeGen.parse(txt)
                 if (r.files.isEmpty() && r.deleted.isEmpty()) Triple(p, "Karen: " + r.summary.ifBlank { "Koi file nahi badli." }, false)
                 else Triple(CodeGen.apply(p, r, System.currentTimeMillis()), r.summary.ifBlank { "Ho gaya." } + "\n✏️ " + (r.files.keys.map { (if (it in p.files) "~ " else "+ ") + it } + r.deleted.map { "− $it" }).joinToString(", ") +

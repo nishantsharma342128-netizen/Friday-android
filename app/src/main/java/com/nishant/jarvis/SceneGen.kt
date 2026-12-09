@@ -36,7 +36,7 @@ Apply the command and reply with the COMPLETE updated scene JSON only (same form
     fun scene(prompt: String, progress: (String) -> Unit = {}): Out {
         if (Prefs.apiKey.isNotBlank()) try {
             progress("Gemini scene ka naksha bana raha hai…")
-            val s = Scene3D.parse(Gemini.raw(SYS, "Scene: $prompt", MODELS, 6000, 0.6, "low"))
+            val s = Scene3D.parse(com.nishant.jarvis.os.KarenAi.raw("scenegen", SYS, "Scene: $prompt", MODELS, 6000, 0.6, "low"))
             s.source = "gemini"; s.prompt = prompt
             if (s.objects.size >= 2) { val rep = Scene3D.validateAndRepair(s); return Out(s, rep, "gemini") }
         } catch (e: NetError) { Assistant.addLog("SYS", "Scene AI: ${e.code} ${e.message?.take(60)}") } catch (e: Exception) { Assistant.addLog("SYS", "Scene AI parse: ${e.message?.take(80)}") }
@@ -50,7 +50,7 @@ Apply the command and reply with the COMPLETE updated scene JSON only (same form
         if (Prefs.apiKey.isBlank()) return null
         return try {
             val user = "Selected: ${selected ?: "none"}\nCommand: $command\nScene:\n" + s.json().toString().take(24000)
-            val n = Scene3D.parse(Gemini.raw(EDIT_SYS, user, MODELS, 6000, 0.3, "low")); n.source = "gemini-edit"; n.prompt = s.prompt
+            val n = Scene3D.parse(com.nishant.jarvis.os.KarenAi.raw("scenegen", EDIT_SYS, user, MODELS, 6000, 0.3, "low")); n.source = "gemini-edit"; n.prompt = s.prompt
             Scene3D.validateAndRepair(n); n
         } catch (_: Exception) { null }
     }
