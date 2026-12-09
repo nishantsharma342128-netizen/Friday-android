@@ -40,6 +40,8 @@ object KarenOs {
             KarenAi.init(a)
             ApprovalService.onDecision = { db, r -> KarenCore.onApproval(db, r) }
             MemoryService.embedder = GeminiEmbedder
+            // v1.70: task steps `hf.<tool>` run real registry tools through HandsFree (risk-gated in KarenCore / RiskApproval)
+            KarenCore.hfExec = { t, args, heard -> com.nishant.jarvis.HandsFree.exec(a, t, args, heard) }
         }
     }
 

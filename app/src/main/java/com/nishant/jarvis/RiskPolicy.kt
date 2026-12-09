@@ -169,6 +169,7 @@ object RiskPolicy {
         "camera_look" to Act.CAMERA, "look" to Act.CAMERA, "screen_copy" to Act.CAMERA,
         "earth_route" to Act.NAVIGATION, "earth_open" to Act.NAVIGATION, "earth_search" to Act.NAVIGATION, "phone_nav" to Act.NAVIGATION,
         "translate" to Act.TRANSLATE, "screen_translate" to Act.TRANSLATE, "ocr_translate" to Act.TRANSLATE, "translator_mode" to Act.TRANSLATE,
+        "os_tasks" to Act.READ_ALOUD, "os_memory_search" to Act.SEARCH, "os_workspace_switch" to Act.APP_OPEN,   // v1.70 Karen OS tools
         "auto_edit" to Act.CREATOR_EDIT, "studio_enhance" to Act.CREATOR_EDIT, "edit_anything" to Act.CREATOR_EDIT, "friday_creator_reel" to Act.CREATOR_EDIT,
         "friday_today_reel" to Act.CREATOR_EDIT, "thumb_make" to Act.CREATOR_EDIT, "image_gen" to Act.CREATOR_EDIT, "edith_code" to Act.CREATOR_EDIT, "app_build" to Act.CREATOR_EDIT)
 
@@ -178,6 +179,8 @@ object RiskPolicy {
             "wa_message" -> return forMessage(args["text"].orEmpty(), saved = !looksLikeNumber(args["contact"].orEmpty()), group = isGroupName(args["contact"].orEmpty()))
             "call", "wa_call" -> { val c = args["contact"].orEmpty(); return forCall(c, saved = !looksLikeNumber(c)) }
             "files" -> if (n(args["action"].orEmpty()) == "delete") return Act.DELETE
+            // v1.70: listing approvals is reading; deciding one is never reversible → always his Haan (on top of his own spoken number)
+            "os_approvals" -> return if (n(args["action"].orEmpty()) in setOf("approve", "reject")) Act.UNKNOWN_IRREVERSIBLE else Act.READ_ALOUD
         }
         TOOL[id]?.let { return it }
         forWords(text)?.let { if (risk != HfTools.Risk.SAFE) return it }

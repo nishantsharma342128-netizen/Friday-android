@@ -27,6 +27,8 @@ object KarenOsVoice {
         data class MemorySearch(val query: String) : Cmd()
         data class SwitchWorkspace(val name: String) : Cmd()
         data class NewWorkspace(val name: String) : Cmd()
+        /** v1.70 "approval 3 approve karo" / "reject 3" — his own explicit decision on ONE request (runs through HandsFree os_approvals). */
+        data class Decide(val id: Long, val approve: Boolean) : Cmd()
     }
 
     private fun rx(p: String) = Regex(p, RegexOption.IGNORE_CASE)
@@ -48,12 +50,24 @@ object KarenOsVoice {
     private val SWITCH = listOf(
         rx("^(.{2,40}?) workspace (?:kholo|khol do|pe jao|par jao|switch karo|chalao|chuno)$"),
         rx("^workspace (?:badlo|switch karo|change karo) (?:to )?(.{2,40})$"), rx("^switch (?:to )?(.{2,40}?) workspace$"))
+    private const val YESW = "approve|approved|accept|manzoor|allow"
+    private const val NOW_ = "reject|rejected|deny|mana|na ?manzoor"
+    private const val DO = "(?: karo| kar do| kardo| kar de| please)?"
+    private val DECIDE = listOf(
+        rx("^approval (?:number |no\\.? |#)?(\\d{1,6}) (?:ko )?($YESW|$NOW_)$DO$"),
+        rx("^($YESW|$NOW_)(?: karo| kar do)? (?:approval |request )?(?:number |no\\.? |#)?(\\d{1,6})$"),
+        rx("^(\\d{1,6}) (?:number )?(?:wala |wali |waala )?approval (?:ko )?($YESW|$NOW_)$DO$"))
     private val NEW = listOf(rx("^naya workspace (?:banao|bana do|banaao) (.{2,40})$"), rx("^(.{2,40}?) (?:naam ka )?naya workspace (?:banao|bana do)$"), rx("^create (?:a )?workspace (?:called )?(.{2,40})$"))
 
     fun parse(text0: String): Cmd? {
         val t = text0.trim().trimEnd('?', '.', '!', '।').replace(Regex("\\s+"), " ").replace(Regex("^(?:hey karen|ok karen|karen)(?![,\\s]+(?:os|dashboard|ki activity)\\b)[,\\s]+", RegexOption.IGNORE_CASE), "")
         if (t.length < 4 || t.length > 120) return null
         if (INBOX.any { it.matches(t) }) return Cmd.Inbox
+        for (r in DECIDE) r.matchEntire(t)?.let { m ->
+            val g = m.groupValues.drop(1)
+            val num = g.first { it.all(Char::isDigit) }.toLong(); val verb = g.first { !it.all(Char::isDigit) }.lowercase(Locale.ROOT)
+            return Cmd.Decide(num, Regex("^(?:$YESW)$").matches(verb))
+        }
         if (TASKS.any { it.matches(t) }) return Cmd.Tasks
         if (HOME.any { it.matches(t) }) return Cmd.Home
         if (AUDIT.any { it.matches(t) }) return Cmd.Audit
@@ -78,6 +92,7 @@ object KarenOsVoice {
 
     fun handleVoice(ctx: Context, text: String): Boolean {
         val cmd = parse(text) ?: return false
+        if (cmd is Cmd.Decide) return false   // v1.70: HandsFree's os_approvals takes it (policy Haan/Nahi + his-own-words check)
         RouteProbe.hit("tool", "karen_os")
         try {
             val db = KarenOs.db(ctx)
@@ -103,6 +118,7 @@ object KarenOsVoice {
                     val w = WorkspaceService.create(db, cmd.name); WorkspaceService.switchTo(ctx, db, w.id)
                     Assistant.say("${w.name} workspace ban gaya aur wahi chalu hai.")
                 } catch (e: WorkspaceService.Invalid) { Assistant.say(e.message ?: "Workspace nahi ban paaya.") }
+                is Cmd.Decide -> {}
             }
         } catch (e: Throwable) {
             Err.log("KarenOsVoice", e)

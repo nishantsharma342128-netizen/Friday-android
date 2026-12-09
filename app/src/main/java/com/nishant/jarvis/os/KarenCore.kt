@@ -25,8 +25,10 @@ object KarenCore {
     class Permanent(msg: String) : Exception(msg)
 
     /** What a running tool can see. */
-    class ToolCtx(val db: KarenDb, val workspaceId: Long, val taskId: Long, val stepIdx: Int)
-    class Tool(val id: String, val title: String, val approval: ApprovalService.Action? = null, val run: (ToolCtx, JSONObject) -> JSONObject)
+    class ToolCtx(val db: KarenDb, val workspaceId: Long, val taskId: Long, val stepIdx: Int, val approvalAction: String? = null)
+    /** [gate] (v1.70): per-call risk check from the args — decides the approval category at task creation, refuses never-do work. */
+    class Tool(val id: String, val title: String, val approval: ApprovalService.Action? = null,
+               val gate: ((KarenDb, Long, JSONObject) -> RiskApproval.Decision)? = null, val run: (ToolCtx, JSONObject) -> JSONObject)
 
     data class StepSpec(val title: String, val toolId: String, val args: JSONObject = JSONObject(), val approval: ApprovalService.Action? = null,
                         val reason: String = "", val expectedOutcome: String = "", val risks: String = "", val rollback: String = "") {
@@ -50,7 +52,7 @@ object KarenCore {
     // ------------------------------------------------------------------ tool registry
     private val tools = LinkedHashMap<String, Tool>()
     fun register(t: Tool) = synchronized(tools) { tools[t.id] = t }
-    fun tool(id: String): Tool? = synchronized(tools) { tools[id] }
+    fun tool(id: String): Tool? = synchronized(tools) { tools[id] } ?: hfTool(id)
     fun toolIds(): List<String> = synchronized(tools) { tools.keys.toList() }
     @Volatile var onProgress: ((Task) -> Unit)? = null
 
@@ -74,11 +76,72 @@ object KarenCore {
         })
     }
 
+    private fun gateAction(db: KarenDb, workspaceId: Long, tool: Tool, args: JSONObject): ApprovalService.Action? {
+        val g = tool.gate ?: return tool.approval
+        return when (val d = g(db, workspaceId, args)) {
+            is RiskApproval.Decision.Refuse -> throw IllegalArgumentException(d.why)
+            is RiskApproval.Decision.NeedsApproval -> d.action
+            RiskApproval.Decision.Run -> tool.approval
+        }
+    }
+
+    // ------------------------------------------------------------------ v1.70 bridge: real HfTools (the HandsFree registry) as task steps
+    /** Step tool ids `hf.<registry id>` run that HfTools tool through HandsFree. */
+    const val HF = "hf."
+    /** Android: [com.nishant.jarvis.HandsFree.exec] (set in [KarenOs.init]); tests: a fake. Runs on the calling (background) thread. */
+    @Volatile var hfExec: ((com.nishant.jarvis.HfTools.T, Map<String, String>, String) -> com.nishant.jarvis.HfResults.R?)? = null
+    /**
+     * Registry tools that never run from a background task: ones that need his own tap or voice by design (calls, WhatsApp, share sheets,
+     * post scheduling, mail, persona / listening / chat-log controls), the OS tools themselves (an approval can never be decided by a task)
+     * and anything that sounds like buying / paying.
+     */
+    val HF_DENY = setOf("call", "wa_message", "wa_call", "post_schedule", "mail_compose", "tab_build", "share_text", "persona_switch", "listen_stop",
+        "clear_chat", "default_assistant", "headset_wake", "translator_mode")
+    private val BUY = Regex("(?i)(?:^|_)(?:buy|pay|payment|purchase|checkout|order)(?:_|$)")
+
+    /** null = this registry tool may be a task step; else why not (Hinglish). */
+    fun hfBlocked(t: com.nishant.jarvis.HfTools.T): String? = when {
+        t.id.startsWith("os_") -> "Karen OS ke apne tools task mein nahi chalte (approval sirf aap dete ho)"
+        t.id in HF_DENY -> "${t.title} ke liye aapka khud ka tap / awaaz chahiye"
+        BUY.containsMatchIn(t.id) -> "Kharidna / paise wale kaam Karen nahi karti"
+        t.risk == com.nishant.jarvis.HfTools.Risk.NEVER_AUTO -> "Ye kaam kabhi apne aap nahi hota"
+        !t.exec.startsWith("n:") || !t.headless -> "${t.title} ko screen chahiye — background task mein nahi chal sakta"
+        else -> null
+    }
+    /** Registry tools a task may use (for the step picker / docs). */
+    fun hfToolIds(): List<String> = com.nishant.jarvis.HfTools.ALL.filter { hfBlocked(it) == null }.map { HF + it.id }
+
+    private fun clientWs(db: KarenDb, workspaceId: Long) = try { WorkspaceService.get(db, workspaceId)?.kind == WorkspaceService.CLIENT } catch (_: Throwable) { false }
+    private fun strArgs(a: JSONObject): Map<String, String> = a.keys().asSequence().associateWith { k -> a.opt(k)?.toString().orEmpty() }
+
+    private fun hfTool(id: String): Tool? {
+        if (!id.startsWith(HF)) return null
+        val t = com.nishant.jarvis.HfTools.byId(id.removePrefix(HF)) ?: return null
+        if (hfBlocked(t) != null) return null
+        return Tool(id, t.title, gate = { db, ws, a -> RiskApproval.forTool(t, strArgs(a), a.optString("_heard"), clientWs(db, ws)) }) { c, a ->
+            val (args, problem) = com.nishant.jarvis.HfTools.validate(t, strArgs(a))
+            if (problem != null) throw Permanent("${t.title}: $problem")
+            // re-check with the args it will really run with (Modify can change them): never-do → stop; newly risky without approval → stop
+            when (val d = RiskApproval.forTool(t, args, a.optString("_heard"), clientWs(c.db, c.workspaceId))) {
+                is RiskApproval.Decision.Refuse -> throw Permanent(d.why)
+                is RiskApproval.Decision.NeedsApproval -> if (c.approvalAction == null) throw Permanent("Is step ko ab ${d.action.hi.lowercase()} approval chahiye — naya task banao")
+                RiskApproval.Decision.Run -> {}
+            }
+            val exec = hfExec ?: throw Transient("HandsFree abhi tayyar nahi")
+            val r = exec(t, args, a.optString("_heard").ifBlank { t.title })
+            if (r == null) throw Permanent("${t.title}: koi result nahi aaya")
+            if (r.text.startsWith("❌")) throw Permanent(r.text.removePrefix("❌").trim().take(200))
+            JSONObject().put("tool", t.id).put("text", r.text).apply { r.data.forEach { (k, v) -> put(k, v) } }
+        }
+    }
+
     // ------------------------------------------------------------------ tasks
     fun createTask(db: KarenDb, workspaceId: Long, title: String, steps: List<StepSpec>, kind: String = "manual", maxRetries: Int = 3, workflowId: Long? = null, input: JSONObject? = null): Long {
         require(title.isNotBlank()) { "title" }
         require(steps.isNotEmpty()) { "Task mein kam se kam ek step chahiye" }
         for (s in steps) require(tool(s.toolId) != null) { "Ye tool nahi hai: ${s.toolId}" }
+        // v1.70: each step's own risk (from its args) → approval category; never-do work (payments / passwords) is refused up front
+        val actions = steps.map { s -> s.approval ?: gateAction(db, workspaceId, tool(s.toolId)!!, s.args) }
         val now = KarenDb.now()
         val w = db.writableDatabase
         w.beginTransaction()
@@ -87,7 +150,7 @@ object KarenCore {
             id = w.insertOrThrow("task", null, cv("workspace_id" to workspaceId, "title" to title.take(140), "kind" to kind, "status" to QUEUED, "progress" to 0, "step" to 0,
                 "input_json" to input?.toString(), "retries" to 0, "max_retries" to maxRetries, "next_run_at" to 0L, "workflow_id" to workflowId, "created_at" to now, "updated_at" to now))
             steps.forEachIndexed { i, s ->
-                val action = s.approval ?: tool(s.toolId)?.approval
+                val action = actions[i]
                 w.insertOrThrow("task_step", null, cv("workspace_id" to workspaceId, "task_id" to id, "idx" to i, "title" to s.title.ifBlank { tool(s.toolId)?.title ?: s.toolId },
                     "status" to "pending", "tool_id" to s.toolId, "args_json" to s.args.toString(), "approval_action" to action?.id,
                     "result_json" to JSONObject().put("_spec", s.toJson()).toString(), "created_at" to now, "updated_at" to now))
@@ -159,7 +222,7 @@ object KarenCore {
             setStep(db, s.id, "status" to RUNNING)
             setTask(db, taskId, "step" to s.idx)
             try {
-                val out = tool.run(ToolCtx(db, t.workspaceId, t.id, s.idx), args)
+                val out = tool.run(ToolCtx(db, t.workspaceId, t.id, s.idx, s.approvalAction), args)
                 setStep(db, s.id, "status" to "done", "result_json" to out.toString(), "error" to null)
                 setTask(db, taskId, "step" to s.idx + 1, "progress" to ((s.idx + 1) * 100 / all.size), "retries" to 0, "output_json" to out.toString())
                 AuditLog.log(db, t.workspaceId, AuditLog.KAREN, "task_step", "${t.title} · ${s.title}", AuditLog.OK, "", s.approvalId)
