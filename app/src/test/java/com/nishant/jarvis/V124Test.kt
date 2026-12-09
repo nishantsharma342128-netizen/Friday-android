@@ -29,7 +29,7 @@ class V124Test {
             "content calendar kholo" to "calendar", "comment reply kholo" to "comment_reply", "creator desk kholo" to "creator_desk",
             "3d studio kholo" to "scene3d", "gallery kholo" to "gallery", "photo se poocho kholo" to "image_ask",
             "ISHA projects dikhao" to "edith", "ai apps kholo" to "edith_ai_apps",
-            "mcu team kholo" to "mcu_hub", "kaam ka batwara kholo" to "roles", "AI creator kholo" to "ai_creator", "voice chat chalao" to "voice_chat", "memory kholo" to "memory",
+            "mcu team kholo" to "mcu_hub", "AI creator kholo" to "ai_creator", "voice chat chalao" to "voice_chat", "memory kholo" to "memory",
             "remote jarvis kholo" to "remote", "scheduled messages kholo" to "remote_schedule", "lost mode kholo" to "remote_lost", "power pack kholo" to "power",
             "app lock kholo" to "app_lock", "dashboard dikhao" to "dashboard", "permissions kholo" to "permissions",
             "trip planner kholo" to "trip", "purane trips dikhao" to "trips", "cricket score dikhao" to "cricket", "rates dikhao" to "rates",

@@ -38,15 +38,6 @@ class V121ScreensTest {
         org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS, android.Manifest.permission.RECORD_AUDIO)
     }
 
-    @Test fun rolesScreen() {
-        McuStore.roles = RoleBook.DEFAULTS + (RoleBook.Cat.GENERAL to Persona.EDITH)
-        val a = Robolectric.buildActivity(RolesActivity::class.java).setup().get()
-        val t = all(a.window.decorView)
-        assertTrue(t.contains("Kaam ka batwara")); assertTrue(t.contains("Ye ISHA ka kaam hai sir")); assertTrue(t.contains("ISHA: General sawaal, Coding"))
-        saveTall(a.window.decorView, "v121_kaam_ka_batwara.png")
-        McuStore.roles = RoleBook.DEFAULTS
-    }
-
     @Test fun profileScreen() {
         val p = McuStore.profile(); val now = System.currentTimeMillis(); val d = ProfileModel.DAY
         listOf("python loop", "react hooks kya hai", "react useState", "react project", "termux setup", "python list", "cricket score").forEachIndexed { i, s -> p.learn(s, now - i * d / 2, if (i % 2 == 0) 21 else 22) }

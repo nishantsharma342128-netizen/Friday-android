@@ -88,7 +88,7 @@ object SettingsTree {
             Section("Aur features", fes("music", "browser", "pdf_chat", "image_ask", "live_info", "wallpaper", "voice_chat")),
             Section("Keys aur dimaag", listOf(
                 dest("ai_brain", "🔑", "API keys (sab ek jagah)", "Gemini, Groq, Pixabay, HF, Telegram — saari keys yahin", tech = "AI Brain"),
-                Row("mcu_hub", "🤝", "AI team: kaun kya karega", "Kaam ka batwara — kaunsa kaam kis AI ka", Kind.DEST, "mcu_hub", covers = listOf("roles")),
+                Row("mcu_hub", "🤝", "AI team: kaun kya karega", "Kaam ka batwara — kaunsa kaam kis AI ka", Kind.DEST, "mcu_hub"),
                 inline("auto_route", "🔀", "Sahi AI khud aaye", "Phone, code, video — sab kaam Karen khud sambhaalti hai", tech = "Auto-route"))),
             Section("Jagana aur bhasha", listOf(
                 Row(WAKE, "🎙️", "\"Karen\" bolke jagana", "Wake word, taali / phone hilana, sunne ki status", Kind.PAGE, WAKE),

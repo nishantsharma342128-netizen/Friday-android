@@ -150,7 +150,6 @@
         <activity android:name=".VideoPlayerActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />   <!-- v0.9.0 Friday video player -->
         <activity android:name=".ToolsActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".McuHubActivity" android:exported="false" android:screenOrientation="portrait" />
-        <activity android:name=".RolesActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".ProfileActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".VideoReminderActivity" android:exported="false" android:screenOrientation="portrait" />
         <activity android:name=".DeskBuddyActivity" android:exported="false" android:screenOrientation="fullSensor" android:launchMode="singleTop" android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden" />   <!-- v1.66 ISHA Desk Buddy · v1.67 all 4 orientations -->

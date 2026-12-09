@@ -51,7 +51,7 @@ class V133HubTest {
         same("auto_edit", "edit_anything", "studio", "videos")          // 4 editors → Video Editor
         same("voices", "greeting"); same("look", "hud", "character"); same("ai_creator", "edith_ai_apps"); same("self_check", "editor_test")
         same("code_studio", "edith"); same("remote", "remote_schedule", "remote_lost"); same("trip", "trips"); same("memory", "profile")
-        same("friday_studio", "video_pack", "insta_pack", "calendar", "video_reminder", "comment_reply", "creator_desk"); same("mcu_hub", "roles")
+        same("friday_studio", "video_pack", "insta_pack", "calendar", "video_reminder", "comment_reply", "creator_desk")
         same("cricket", "news", "weather", "rates"); same("post_scheduler", "autopilot"); same("settings_full", "permissions"); same("about", "intro")
         same("power", "dashboard", "app_lock", "files", "reminders"); same("wake_test", "gestures")   // v1.55: taali/hilana → Settings › More › Jagana
     }

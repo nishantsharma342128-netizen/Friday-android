@@ -105,7 +105,7 @@ class V155SettingsTest {
         for (t in listOf("gallery", "scene3d", "auto_edit")) assertEquals(Persona.FRIDAY, PersonaOwner.ownerOf(t))
         // More settings: what no AI runs
         val more = setOf(SettingsTree.MORE, SettingsTree.VOICE, SettingsTree.CHARACTER, SettingsTree.WAKE, SettingsTree.OVERLAY, SettingsTree.ADVANCED)
-        for (id in listOf("voices", "character", "look", "ai_brain", "wake_test", "gestures", "bhasha", "permissions", "hud", "greeting", "about", "self_check", "mcu_hub", "roles"))
+        for (id in listOf("voices", "character", "look", "ai_brain", "wake_test", "gestures", "bhasha", "permissions", "hud", "greeting", "about", "self_check", "mcu_hub"))
             assertTrue(id, SettingsTree.locate(id)!!.first.id in more)
     }
 

@@ -36,7 +36,6 @@ object HomeRegistry {
     val ALL: List<Dest> = listOf(
         // ---- AI team
         Dest("mcu_hub", Group.AI_TEAM, "🤖", "MCU Team", "Karen ek jagah", listOf("mcu team", "mcu hub", "ai team", "team screen", "mcu")),
-        Dest("roles", Group.AI_TEAM, "🔀", "Kaam ka batwara", "Kaunsa kaam kis AI ka (re-allot)", listOf("kaam ka batwara", "batwara", "roles", "role settings", "kaam allot", "kaam ka bantwara")),
         Dest("ai_creator", Group.AI_TEAM, "🧪", "AI Creator (meri AI)", "Apni AI banao: naam, kaam, awaaz", listOf("ai creator", "meri ai", "custom ai", "apni ai", "my ai", "ai banane wala")),
         Dest("voice_chat", Group.AI_TEAM, "🗣️", "Voice chat (bol ke baat)", "Hands-free baat, har jawab ke baad khud sunega", listOf("voice chat", "bol ke baat", "bolke baat", "baat cheet mode", "conversation mode")),
         Dest("modes", Group.PHONE, "🎛️", "Modes", "Coding, chill, work, shoot, sleep, game + apne modes", listOf("modes", "mode screen", "modes kholo", "saare modes", "mode settings")),   // v1.56

@@ -90,7 +90,7 @@ class V153CleanupTest {
             assertEquals(w, "ai_brain", HomeRegistry.find(HomeText.norm(w))?.id)
         for (w in listOf("pixabay key", "api keys")) assertEquals(w, "ai_brain", FeatureHub.search(w).first().feature.id)
         // old words still go to one place
-        for ((w, id) in listOf("saari settings" to "settings_full", "kaam ka batwara" to "roles", "mcu team" to "mcu_hub", "purane trips" to "trips", "ai brain" to "ai_brain"))
+        for ((w, id) in listOf("saari settings" to "settings_full", "mcu team" to "mcu_hub", "purane trips" to "trips", "ai brain" to "ai_brain"))
             assertEquals(w, id, HomeRegistry.find(HomeText.norm(w))?.id)
         assertEquals(1, FeatureHub.ALL.count { it.title.contains("key", ignoreCase = true) || it.sub.contains("Gemini") })
     }

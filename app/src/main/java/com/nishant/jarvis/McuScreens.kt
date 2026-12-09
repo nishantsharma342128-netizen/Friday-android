@@ -73,39 +73,6 @@ class McuHubActivity : Activity() {
     }
 }
 
-class RolesActivity : Activity() {
-    lateinit var body: LinearLayout; private set
-    override fun onCreate(b: Bundle?) {
-        super.onCreate(b); McuUi.init(this)
-        val (root, c, foot) = UiKit.screen(this); setContentView(root); Perms.applyInsets(root)
-        c.addView(UiKit.appBar(this, "🧩 Kaam ka batwara", { finish() }))
-        c.addView(UiKit.helper(this, "Kaun sa kaam kaun karega, aap decide karo. Jiska kaam nahi, wo khud nahi karega — bolega \"Ye Karen ka kaam hai sir, usse de raha hoon\" aur de dega."))
-        body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }; c.addView(body)
-        foot.addView(UiKit.secondary(this, "↩️ Default pe wapas") { McuStore.roles = RoleBook.DEFAULTS; render() })
-        render()
-    }
-    fun render() {
-        body.removeAllViews()
-        val m = McuStore.roles
-        for (cat in RoleBook.ALLOTTABLE) {
-            val box = UiKit.box(this)
-            box.addView(UiKit.label(this, "${cat.emoji} ${cat.label}"))
-            box.addView(UiKit.helper(this, cat.helper))
-            box.addView(McuUi.row(this, listOf(Persona.JARVIS, Persona.FRIDAY, Persona.EDITH).map { p ->
-                McuUi.personaChip(this, p, m[cat] == p) { McuStore.roles = McuStore.roles + (cat to p); render() }
-            }))
-            body.addView(box)
-        }
-        body.addView(UiKit.box(this).apply {
-            addView(UiKit.label(this@RolesActivity, "💬 Baat-cheet"))
-            addView(UiKit.helper(this@RolesActivity, "Hi/hello, thanks, settings — jisse baat kar rahe ho wahi jawab dega."))
-        })
-        body.addView(UiKit.section(this, "Abhi ka batwara"))
-        body.addView(UiKit.text(this, RoleBook.describe(m).replace(" | ", "\n"), 15f, UiKit.TEXT))
-        body.addView(UiKit.toggleRow(this, "🛡️", "Strict roles ON", "OFF = purana auto-router (koi bhi sawaal jiska chat khula ho)", McuStore.strict) { McuStore.strict = it })
-    }
-}
-
 class ProfileActivity : Activity() {
     lateinit var body: LinearLayout; private set
     override fun onCreate(b: Bundle?) {

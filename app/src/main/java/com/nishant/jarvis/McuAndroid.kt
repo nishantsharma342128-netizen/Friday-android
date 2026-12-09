@@ -149,7 +149,7 @@ object McuHooks {
             McuCommands.Op.VIDEO_DONE -> { McuStore.markVideoDone(); if (Prefs.persona != Persona.FRIDAY) Persona.set(Persona.FRIDAY); Assistant.say(McuStyle.line(Persona.FRIDAY, McuStyle.Ev.DONE) + " Aaj ka video mark kar diya, reminder band.") }
             McuCommands.Op.SUMMARY -> Assistant.say(McuStyle.line(Prefs.persona, McuStyle.Ev.SUMMARY, prof.weeklySummary(now) + "."))
             McuCommands.Op.PROFILE -> { open(ProfileActivity::class.java); Assistant.say(McuStyle.line(Prefs.persona, McuStyle.Ev.SUMMARY, if (prof.isEmpty()) "abhi main aapke baare mein kuch nahi seekha. Baat karte rahiye, sab sirf phone pe rahega." else prof.weeklySummary(now) + ".")) }
-            McuCommands.Op.ROLES -> open(RolesActivity::class.java)
+            McuCommands.Op.ROLES -> { open(McuHubActivity::class.java); Assistant.say("Ab saara kaam Karen khud sambhalti hai sir — alag-alag AI ka batwara hata diya.") }   // v1.69 Karen OS: roles screen removed
             McuCommands.Op.REMINDER -> open(VideoReminderActivity::class.java)
             McuCommands.Op.HUB -> open(McuHubActivity::class.java)
             McuCommands.Op.IDEAS -> {

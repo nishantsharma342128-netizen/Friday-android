@@ -142,7 +142,6 @@ object HomeNav {
             "live_info" -> i(ToolsActivity::class.java).putExtra(ToolsActivity.EXTRA_SECTION, "live")
             "mcu_hub" -> i(McuHubActivity::class.java)
             "music" -> i(MusicSettingsActivity::class.java)
-            "roles" -> i(RolesActivity::class.java)
             "ai_creator", "edith_ai_apps" -> i(AiCreatorActivity::class.java)
             "voice_chat" -> i(VoiceChatActivity::class.java)
             "agent" -> i(AgentActivity::class.java)
