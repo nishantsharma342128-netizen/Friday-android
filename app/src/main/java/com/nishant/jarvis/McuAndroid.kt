@@ -388,7 +388,7 @@ object McuEco {
                 val lat = Prefs.lastLat; val lon = Prefs.lastLon
                 if (!lat.isNaN() && !lon.isNaN()) Weather.fetch(lat, lon, "").let { r -> "Mausam: ${r.temp.toInt()}°C, ${Weather.describe(r.code, false)}, baarish ${r.rainChance}%." } else null
             } catch (_: Exception) { null }
-            val cricket = try { CricketLive.fetch("india match", { ToolExec.get(it) }).matches.firstOrNull { it.live && (it.t1 + it.t2).contains("India", true) }?.let { m -> "${m.name} ${CricketLive.scoreLine(m)} ${m.status}".take(90) } } catch (_: Exception) { null }
+            val cricket = try { CricketLive.fetch("india match").matches.firstOrNull { it.live && (it.t1 + it.t2).contains("India", true) }?.let { m -> "${m.name} ${CricketLive.scoreLine(m)} ${m.status}".take(90) } } catch (_: Exception) { null }
             val ns = McuStore.nudge; val cal = Calendar.getInstance(tz).apply { timeInMillis = now }
             val plan = if (ns.enabled && cal.get(Calendar.DAY_OF_WEEK) in ns.days) "Aaj ${VideoNudge.hm(ns.atMin)} video ka time hai." else null
             val t = Proactive.morningText(weather, cricket, plan, (now / 86_400_000L).toInt())

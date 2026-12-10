@@ -56,23 +56,10 @@ class V118Test {
         assertEquals(listOf("hello"), CreateIntent.chunks(" hello "))
         assertEquals(emptyList<String>(), CreateIntent.chunks("   "))
     }
-    private fun fixture(f: String) = javaClass.classLoader!!.getResource("v118/$f.html")!!.readText()
-    @Test fun cricketFixturesNoNetwork() {
-        val urls = CricbuzzLive.links(fixture("index"))
-        assertEquals(2, urls.size)
-        assertTrue(urls.all { it.startsWith("https://www.cricbuzz.com/live-cricket-scores/") })
-        val live = CricbuzzLive.parse(fixture("live"), urls[0])!!
-        assertTrue(live.name.contains("New Zealand vs India"))
-        assertEquals("live", live.status)
-        assertTrue(live.score!!.startsWith("NZ 4/0"))
-        val pause = CricbuzzLive.parse(fixture("break"), urls[0])!!
-        assertEquals("Innings Break", pause.status)
-        assertEquals("IND 180/6 (20)", pause.score)
-        val result = CricbuzzLive.parse(fixture("result"), urls[0])!!
-        assertTrue(result.status.contains("won by 7 wickets"))
-        assertNull(CricbuzzLive.parse(fixture("nomatch"), urls[0]))
-        assertEquals(live, CricbuzzLive.select("IND NZ score", listOf(live, CricbuzzLive.Match("Australia vs England", "AUS 8/0", "live", urls[1]))))
+    /** v1.71: the Cricbuzz HTML scraper this test covered is removed (Karen uses CricketData.org → Cricinfo RSS); only the intent check stays. */
+    @Test fun cricketIntentStillDetected() {
         assertTrue(CricbuzzLive.query("India ka match"))
+        assertFalse(CricbuzzLive.query("credit score kaise badhaye"))
     }
     @Test fun remotePinStillMandatory() {
         val c = RuntimeEnvironment.getApplication()

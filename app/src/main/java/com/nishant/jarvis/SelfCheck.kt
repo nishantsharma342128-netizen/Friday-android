@@ -35,7 +35,7 @@ object SelfCheck {
         Probe("Mausam (Open-Meteo)", "https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.21&current=temperature_2m", "temperature_2m"),
         Probe("Route (OSRM)", "https://router.project-osrm.org/route/v1/driving/77.21,28.61;77.31,28.58?overview=false", "\"Ok\""),
         Probe("Jagah dhundo (Nominatim)", "https://nominatim.openstreetmap.org/search?q=Delhi&format=jsonv2&limit=1", "\"lat\""),
-        Probe("Cricket score (Cricbuzz)", CricketLive.CRICBUZZ, "live-cricket-scores", mapOf("User-Agent" to ToolExec.UA)),   // v1.28: browser UA (same as the score tool)
+        Probe("Cricket score (Cricinfo RSS)", CricketLive.CRICINFO_RSS, "<item>", mapOf("User-Agent" to com.nishant.jarvis.os.KarenApis.UA)),   // v1.71: Cricbuzz scraping removed
         Probe("Cricket backup (Cricinfo RSS)", CricketLive.CRICINFO_RSS, "<item>"),
         Probe("News (Google News)", "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en", "<item>", mapOf("User-Agent" to ToolExec.UA)),
         Probe("Crypto rate (CoinGecko)", MarketRates.CG + "?ids=bitcoin&vs_currencies=inr", "bitcoin"),

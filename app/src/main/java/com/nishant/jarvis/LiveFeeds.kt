@@ -8,8 +8,6 @@ import java.util.Locale
  * Pure (network injected as [get]) so the parsers are unit-tested on fixtures saved from the box (Oct 29, 2026).
  */
 object CricketLive {
-    const val CRICBUZZ = "https://www.cricbuzz.com/cricket-match/live-scores"
-    const val CRICBUZZ_M = "https://m.cricbuzz.com/cricket-match/live-scores"
     const val CRICINFO_RSS = "https://static.cricinfo.com/rss/livescores.xml"
 
     data class Inn(val runs: Int, val wkts: Int, val overs: Double)
@@ -48,52 +46,7 @@ object CricketLive {
 
     fun objectAtLarge(s: String, start: Int) = objectAt(s, start, 3_000_000)
 
-    private fun inns(o: JSONObject?): List<Inn> {
-        if (o == null) return emptyList()
-        return listOf("inngs1", "inngs2").mapNotNull { k -> o.optJSONObject(k)?.let { Inn(it.optInt("runs"), it.optInt("wickets"), it.optDouble("overs", 0.0).let { d -> if (d.isNaN()) 0.0 else d }) } }
-    }
-
-    /** Source 1: the Cricbuzz live-scores page's embedded JSON (scores + status for every match, one request). */
-    fun parseCricbuzzJson(html: String): List<Match> {
-        val s = unescape(html)
-        val out = LinkedHashMap<String, Match>()
-        var from = 0
-        while (true) {
-            val i = s.indexOf("{\"match\":{\"matchInfo\"", from); if (i < 0) break
-            from = i + 20
-            val js = objectAt(s, i) ?: continue
-            try {
-                val m = JSONObject(js).getJSONObject("match")
-                val info = m.getJSONObject("matchInfo")
-                val id = info.optString("matchId")
-                if (id.isBlank() || out.containsKey(id)) continue
-                val t1 = info.optJSONObject("team1"); val t2 = info.optJSONObject("team2")
-                val sc = m.optJSONObject("matchScore")
-                out[id] = Match(id, t1?.optString("teamName").orEmpty(), t1?.optString("teamSName").orEmpty(), t2?.optString("teamName").orEmpty(), t2?.optString("teamSName").orEmpty(),
-                    info.optString("matchDesc"), info.optString("seriesName"), info.optString("matchFormat"), info.optString("state"), info.optString("status"),
-                    inns(sc?.optJSONObject("team1Score")), inns(sc?.optJSONObject("team2Score")), "Cricbuzz")
-            } catch (_: Exception) { }
-        }
-        return out.values.filter { it.t1.isNotBlank() && it.t2.isNotBlank() }
-    }
-
-    private val ANCHOR = Regex("<a title=\"([^\"]+?)\\s*\" href=\"(/live-cricket-scores/(\\d+)/[^\"]+)\"")
-    /** Source 2: the match links on the same page — "England vs Sri Lanka, 6th Match - Need 310 to win" (status only, no score). */
-    fun parseCricbuzzLinks(html: String): List<Match> {
-        val out = LinkedHashMap<String, Match>()
-        for (a in ANCHOR.findAll(html)) {
-            val title = a.groupValues[1].replace("&amp;", "&").replace("&#x27;", "'").trim()
-            val id = a.groupValues[3]
-            if (out.containsKey(id)) continue
-            val teams = Regex("^(.+?) vs (.+?)(?:, (.+?))?(?: - (.+))?$").find(title) ?: continue
-            val st = teams.groupValues[4].trim()
-            out[id] = Match(id, teams.groupValues[1].trim(), short(teams.groupValues[1]), teams.groupValues[2].trim(), short(teams.groupValues[2]), teams.groupValues[3].trim(), "", "",
-                if (Regex("(?i)preview").containsMatchIn(st)) "Preview" else if (Regex("(?i)won|drawn|tied|no result|abandon").containsMatchIn(st)) "Complete" else "In Progress", st, emptyList(), emptyList(), "Cricbuzz")
-        }
-        return out.values.toList()
-    }
-
-    /** Source 3: Cricinfo's live-scores RSS — "Jharkhand 131/4 * v Delhi 515/5". */
+    /** Cricinfo's live-scores RSS — "Jharkhand 131/4 * v Delhi 515/5". */
     fun parseCricinfoRss(xml: String): List<Match> {
         val out = ArrayList<Match>()
         for (it in Regex("(?s)<item>.*?<title>(.*?)</title>.*?<guid>(.*?)</guid>").findAll(xml)) {
@@ -165,26 +118,12 @@ object CricketLive {
         return Answer(head + "\n" + show.joinToString("\n") { line(it) } + "\n— $source", show.firstOrNull()?.let { spoken(it) } ?: "Koi match nahi mila.", source, show, true)
     }
 
-    /** Tries Cricbuzz JSON → Cricbuzz mobile JSON → Cricbuzz link titles → Cricinfo RSS. [tried] gets one line per attempt (for Self-check). */
-    fun fetch(q: String, get: (String) -> String, tried: MutableList<String>? = null): Answer {
-        var linkFallback: List<Match> = emptyList()
-        for (u in listOf(CRICBUZZ, CRICBUZZ_M)) {
-            try {
-                val html = get(u)
-                val js = parseCricbuzzJson(html)
-                tried?.add("Cricbuzz${if (u == CRICBUZZ_M) " (mobile)" else ""}: ${js.size} matches")
-                if (js.isNotEmpty()) return answer(q, js, "Cricbuzz")
-                if (linkFallback.isEmpty()) linkFallback = parseCricbuzzLinks(html)
-            } catch (e: Exception) { tried?.add("Cricbuzz: ${e.message?.take(60)}") }
-        }
-        try {
-            val ci = parseCricinfoRss(get(CRICINFO_RSS))
-            tried?.add("Cricinfo RSS: ${ci.size} matches")
-            if (ci.isNotEmpty() && (linkFallback.isEmpty() || teamsIn(q).let { t -> t.isNotEmpty() && ci.any { m -> t.any { has(m, it) } } })) return answer(q, ci, "Cricinfo")
-        } catch (e: Exception) { tried?.add("Cricinfo: ${e.message?.take(60)}") }
-        if (linkFallback.isNotEmpty()) { tried?.add("Cricbuzz links: ${linkFallback.size} (status only)"); return answer(q, linkFallback, "Cricbuzz (sirf status)") }
-        return answer(q, emptyList(), "Cricbuzz, Cricinfo")
-    }
+    /**
+     * v1.71: CricketData.org (only with his key) → Cricinfo RSS → honest "key chahiye / score abhi nahi mila" ([com.nishant.jarvis.os.KarenApis.cricket]).
+     * The old Cricbuzz HTML scraping path is removed. [get] null = Karen's own HTTP with the 60-second cache; tests inject a fake.
+     */
+    fun fetch(q: String, get: ((String) -> String)? = null, tried: MutableList<String>? = null, key: String? = null): Answer =
+        com.nishant.jarvis.os.KarenApis.cricket(q, key, get?.let { g -> { u: String, _: Map<String, String> -> g(u) } }, tried)
 }
 
 object NewsLive {
@@ -216,14 +155,101 @@ object NewsLive {
         "politics" to listOf("politics", "rajneeti", "election", "chunav"), "world" to listOf("world", "duniya", "international", "videsh"))
     fun topicOf(t: String?): String? = t?.lowercase(Locale.ROOT)?.trim()?.takeIf { it.isNotBlank() }
 
+    // v1.71 Karen free APIs: more publisher feeds + a combined "India + tech daily" (KarenApis / news_daily tool)
+    const val HN_TOP = "https://hacker-news.firebaseio.com/v0/topstories.json"
+    fun hnItem(id: Long) = "https://hacker-news.firebaseio.com/v0/item/$id.json"
+    fun isTech(topic: String?): Boolean = topic != null && Regex("(?i)^(?:tech|technology|gadget|gadgets|mobile|ai|science|sci-tech|startup|startups)(?: news)?$").matches(topic.trim())
+
+    /** India headlines, in fallback order (Google News first). */
+    fun indiaFeeds(hindi: Boolean): List<Pair<String, String>> {
+        val loc = if (hindi) "hl=hi&gl=IN&ceid=IN:hi" else "hl=en-IN&gl=IN&ceid=IN:en"
+        return listOfNotNull(
+            "Google News" to "https://news.google.com/rss?$loc",
+            if (hindi) "BBC Hindi" to "https://feeds.bbci.co.uk/hindi/rss.xml" else null,
+            "Times of India" to "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+            "The Hindu" to "https://www.thehindu.com/news/national/feeder/default.rss",
+            "NDTV" to "https://feeds.feedburner.com/ndtvnews-top-stories",
+            if (!hindi) "BBC Hindi" to "https://feeds.bbci.co.uk/hindi/rss.xml" else null)
+    }
+    /** Tech headlines, in fallback order; Hacker News (Firebase API, JSON) last. */
+    fun techFeeds(hindi: Boolean): List<Pair<String, String>> {
+        val loc = if (hindi) "hl=hi&gl=IN&ceid=IN:hi" else "hl=en-IN&gl=IN&ceid=IN:en"
+        return listOf(
+            "Google News" to "https://news.google.com/rss/search?q=technology&$loc",
+            "The Hindu Sci-Tech" to "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+            "Gadgets360" to "https://feeds.feedburner.com/gadgets360-latest",
+            "Livemint Tech" to "https://www.livemint.com/rss/technology",
+            "Hacker News" to HN_TOP)
+    }
+
+    /** Hacker News top story ids (JSON array) → first [limit] ids. */
+    fun parseHnIds(json: String, limit: Int): List<Long> {
+        val arr = org.json.JSONArray(json); val out = ArrayList<Long>()
+        for (i in 0 until minOf(limit, arr.length())) out.add(arr.optLong(i))
+        return out.filter { it > 0 }
+    }
+    fun parseHnItem(json: String): Item? {
+        val o = JSONObject(json)
+        val t = o.optString("title").trim(); if (t.isBlank() || o.optBoolean("deleted") || o.optBoolean("dead")) return null
+        return Item(t.take(180), "Hacker News", o.optString("url").ifBlank { "https://news.ycombinator.com/item?id=${o.optLong("id")}" })
+    }
+    /** One feed → items (RSS, or the Hacker News API). */
+    fun items(name: String, url: String, get: (String) -> String, limit: Int): List<Item> =
+        if (url == HN_TOP) parseHnIds(get(url), limit).mapNotNull { id -> try { parseHnItem(get(hnItem(id))) } catch (_: Exception) { null } }
+        else parseRss(get(url), name, limit)
+
+    private fun firstOk(list: List<Pair<String, String>>, get: (String) -> String, limit: Int, tried: MutableList<String>?): Pair<String, List<Item>>? {
+        for ((name, url) in list) {
+            try {
+                val got = items(name, url, get, limit)
+                tried?.add("$name: ${got.size}")
+                if (got.isNotEmpty()) return name to got
+            } catch (e: Exception) { tried?.add("$name: ${e.message?.take(60)}") }
+        }
+        return null
+    }
+
+    /** "India + tech daily": India top stories + tech, each from the first feed that answers. ok=false only when both fail. */
+    fun daily(hindi: Boolean, get: (String) -> String, limit: Int = 4, tried: MutableList<String>? = null): Answer {
+        val india = firstOk(indiaFeeds(hindi), get, limit, tried)
+        val tech = firstOk(techFeeds(hindi), get, limit, tried)
+        if (india == null && tech == null) return Answer("❌ Aaj ki news abhi kisi source se nahi aayi (Google News, TOI, The Hindu, NDTV, BBC Hindi, Gadgets360, Livemint, Hacker News). Net check karke dobara pucho.",
+            "News abhi nahi aa paayi, internet check karo.", emptyList(), "", false)
+        val sb = StringBuilder("📰 Aaj ka India + Tech digest")
+        india?.let { (n, l) -> sb.append("
+
+🇮🇳 India:
+").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("
+")).append("
+— $n") }
+            ?: sb.append("
+
+🇮🇳 India: abhi nahi aayi")
+        tech?.let { (n, l) -> sb.append("
+
+💻 Tech:
+").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("
+")).append("
+— $n") }
+            ?: sb.append("
+
+💻 Tech: abhi nahi aayi")
+        val spoken = "Aaj ki khabrein. " + (india?.second?.take(2)?.joinToString(". ") { it.title }?.let { "India: $it. " } ?: "") +
+            (tech?.second?.take(2)?.joinToString(". ") { it.title }?.let { "Tech: $it." } ?: "")
+        val all = (india?.second ?: emptyList()) + (tech?.second ?: emptyList())
+        return Answer(sb.toString(), spoken, all, listOfNotNull(india?.first, tech?.first).distinct().joinToString(" + "), true)
+    }
+
     fun feeds(topic: String?, hindi: Boolean): List<Pair<String, String>> {
         val loc = if (hindi) "hl=hi&gl=IN&ceid=IN:hi" else "hl=en-IN&gl=IN&ceid=IN:en"
         val enc = { s: String -> java.net.URLEncoder.encode(s, "UTF-8") }
+        if (isTech(topic)) return techFeeds(hindi)
         return if (topic == null) listOfNotNull(
             "Google News" to "https://news.google.com/rss?$loc",
             if (hindi) "BBC Hindi" to "https://feeds.bbci.co.uk/hindi/rss.xml" else "Times of India" to "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
             "The Hindu" to "https://www.thehindu.com/news/national/feeder/default.rss",
-            "NDTV" to "https://feeds.feedburner.com/ndtvnews-top-stories")
+            "NDTV" to "https://feeds.feedburner.com/ndtvnews-top-stories",
+            if (hindi) "Times of India" to "https://timesofindia.indiatimes.com/rssfeedstopstories.cms" else "BBC Hindi" to "https://feeds.bbci.co.uk/hindi/rss.xml")
         else listOf(
             "Google News" to "https://news.google.com/rss/search?q=${enc(topic)}&$loc",
             "Bing News" to "https://www.bing.com/news/search?q=${enc(topic + " India")}&format=rss",
@@ -234,7 +260,7 @@ object NewsLive {
         val tp = topicOf(topic)
         for ((name, url) in feeds(tp, hindi)) {
             try {
-                val items = parseRss(get(url), name, limit)
+                val items = this.items(name, url, get, limit)
                 tried?.add("$name: ${items.size}")
                 if (items.isNotEmpty()) {
                     val head = if (tp == null) "📰 Aaj ki top headlines" else "📰 ${tp.replaceFirstChar { it.uppercase() }} ki latest news"

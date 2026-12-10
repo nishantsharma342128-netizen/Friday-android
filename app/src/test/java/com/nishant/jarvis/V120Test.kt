@@ -127,7 +127,7 @@ class V120Test {
     @Test fun selfCheckCoverage() {
         val c: Context = RuntimeEnvironment.getApplication(); Prefs.init(c); Prefs.apiKey = ""
         val titles = SelfCheck.PROBES.joinToString { it.title }
-        for (w in listOf("Open-Meteo", "OSRM", "Nominatim", "Cricbuzz", "CoinGecko", "er-api", "Pollinations")) assertTrue(w, titles.contains(w))
+        for (w in listOf("Open-Meteo", "OSRM", "Nominatim", "Cricinfo", "CoinGecko", "er-api", "Pollinations")) assertTrue(w, titles.contains(w))
         val local = SelfCheck.local(c)
         assertTrue(local.any { it.title.startsWith("Gemini key") && it.ok == false })
         assertTrue(local.filter { it.ok == false }.all { it.fix != null || it.optional })

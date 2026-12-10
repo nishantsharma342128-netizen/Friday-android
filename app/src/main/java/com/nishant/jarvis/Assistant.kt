@@ -1237,6 +1237,12 @@ object Assistant {
                 }
             }
             try { McuHooks.onHeard(text) } catch (e: Exception) { Err.log("Assistant", e) }   // v1.21: learns him (on-device only)
+            // v1.71 Karen free APIs ("Dangal ki rating kya hai", "Dangal ka trailer dikhao", "Panchayat kis app pe hai", "aaj ki India aur tech news") —
+            // info only, checked BEFORE movie playback so an info question never starts a film
+            if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
+                val took = try { com.nishant.jarvis.os.KarenApiTools.handleVoice(app, text) } catch (e: Throwable) { Err.log("Assistant", e); false }
+                if (took) { routeStage = "karen apis"; return@post }
+            }
             // v1.68 movies by voice ("Jawan movie chalao", "Netflix pe X chalao", "X watchlist mein daal do", "meri watchlist") — legal sources only
             if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
                 val took = try { MovieAndroid.handleVoice(app, text) } catch (e: Throwable) { Err.log("Assistant", e); false }

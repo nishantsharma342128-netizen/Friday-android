@@ -176,7 +176,7 @@ object J2Cricket {
     fun tick(ctx: Context): List<String> {
         val team = team(ctx) ?: return emptyList()
         val sp = J2Store.sp(ctx)
-        val ans = try { (fetcher ?: { q -> CricketLive.fetch(q, { u -> Net.get(u) }) })(team) } catch (_: Throwable) { null }
+        val ans = try { (fetcher ?: { q -> CricketLive.fetch(q) })(team) } catch (_: Throwable) { null }
         val m = ans?.matches?.firstOrNull { (it.t1 + " " + it.t2 + " " + it.t1s + " " + it.t2s).lowercase(Locale.ROOT).contains(team.lowercase(Locale.ROOT).take(5)) || (team == "india" && Regex("\\bIND\\b").containsMatchIn(it.t1s + " " + it.t2s)) }
         if (m == null || m.preview) {
             val miss = sp.getInt("cric_miss", 0) + 1

@@ -132,7 +132,9 @@ object MovieCore {
         Regex("^(.+?\\s+$MOVIE_W)\\s+(?:save kar lo|save karo|save kar do|save kar le|yaad rakhna|note kar lo)$").find(t)?.let { m ->
             return Ask.Save(cleanTitle(orig(raw, m.groups[1]!!.range))) }
 
-        // ---- play
+        // ---- play (v1.71: an INFO question — trailer / rating / review / cast / "kis app pe hai" / "kahan dekhein" — is never a play;
+        //      Karen's movie_info tool answers it with links only)
+        if (isInfoAsk(t)) return null
         val plat = findPlatform(t)
         val hasMovieWord = Regex("(?<![a-z])$MOVIE_W(?![a-z])").containsMatchIn(t)
         // "Netflix pe X chalao" / "X netflix pe chalao" / "play X on netflix"
@@ -162,6 +164,16 @@ object MovieCore {
             val title = cleanTitle(orig(raw, m.groups[1]!!.range)); if (title.isNotBlank()) return Ask.Play(title) }
         Regex("^$MOVIE_W\\s+(.+?)\\s+$PLAY_V$").find(t)?.let { m -> val title = cleanTitle(orig(raw, m.groups[1]!!.range)); if (title.isNotBlank()) return Ask.Play(title) }
         return null
+    }
+
+    /** v1.71: "Dangal ka trailer dikhao", "Dangal ki rating kya hai", "Panchayat kis app pe hai", "X kahan dekh sakte hain" → info, not playback. */
+    fun isInfoAsk(text: String): Boolean {
+        val t = text.lowercase(Locale.ROOT)
+        return Regex("(?<![a-z])(?:trailer|teaser|rating|ratings|imdb|review|reviews|cast|star ?cast|director|box ?office|release date|kab release|kab aayegi|kab aaegi|story kya|kahani kya|ke baare mein|ke bare me|ke bare mein|details|jaankari|jankari)(?![a-z])").containsMatchIn(t) ||
+            Regex("(?<![a-z])(?:kis|kaun ?se|kaunsi|konse|konsi|which) (?:app|ott|platform|channel)(?![a-z])").containsMatchIn(t) ||
+            Regex("(?<![a-z])(?:kahan|kaha|kidhar|where)(?: pe| par)? (?:dekh|dekhein|dekhe|dekhu|milegi|milega|stream|available|watch)").containsMatchIn(t) ||
+            Regex("(?<![a-z])where (?:can i |to |do i )?(?:watch|stream)(?![a-z])").containsMatchIn(t) ||
+            Regex("(?<![a-z])(?:kaisi|kaisa) (?:movie|film|series|web series|show) hai(?![a-z])").containsMatchIn(t)
     }
 
     private fun orig(raw: String, r: IntRange): String = raw.substring(r.first.coerceIn(0, raw.length), (r.last + 1).coerceIn(0, raw.length))

@@ -239,7 +239,7 @@ object TgBrain {
         val doc = TgStore.doc(ctx)
         if (doc != null && (call == null || call.tool == "pdf_chat" || call.tool == "chat")) { TgTools.docAnswer(ctx, c, u, doc, text); return }
         when (call?.tool) {
-            "cricket_score" -> { val r = CricketLive.fetch(call.arg("query").ifBlank { text }, ToolExec::get); reply(ctx, c, u, r.text) }
+            "cricket_score" -> { val r = CricketLive.fetch(call.arg("query").ifBlank { text }); reply(ctx, c, u, r.text) }
             "news" -> { val r = NewsLive.fetch(call.arg("topic").ifBlank { null }, Prefs.replyStyle == "hindi", ToolExec::get); reply(ctx, c, u, r.text) }
             "link_summary", "link_points", "link_caption", "link_script" -> TgTools.link(ctx, c, u, call)
             "code_studio", "edith_code" -> TgTools.code(ctx, c, u, text)

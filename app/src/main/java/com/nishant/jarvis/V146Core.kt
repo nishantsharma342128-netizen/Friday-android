@@ -17,7 +17,7 @@ object V146 {
         fun route(t: String, raw: String): HfRouter.Route?
         fun native(ctx: Context, name: String, a: Map<String, String>, heard: String): HfResults.R?
     }
-    val SLICES: List<Slice> get() = listOf(com.nishant.jarvis.os.KarenOsTools, V162Plain, V160Slice, V170AutoManage, V149Repo, V1481Gpt, V148AutoEdit, V148Studio, V146J1, V146J2, V146F, V146E, V147Earth, V148Kaggle, V147AiEdit, V147Thumb)   // v1.48: inshot_open + studio_open first (J1 files took "last video … khol" / "pichli video studio mein kholo"); Kaggle before AiEdit; v1.70 Karen OS tools first (anchored phrases only)
+    val SLICES: List<Slice> get() = listOf(com.nishant.jarvis.os.KarenApiTools, com.nishant.jarvis.os.KarenOsTools, V162Plain, V160Slice, V170AutoManage, V149Repo, V1481Gpt, V148AutoEdit, V148Studio, V146J1, V146J2, V146F, V146E, V147Earth, V148Kaggle, V147AiEdit, V147Thumb)   // v1.48: inshot_open + studio_open first (J1 files took "last video … khol" / "pichli video studio mein kholo"); Kaggle before AiEdit; v1.70 Karen OS tools first (anchored phrases only); v1.71 Karen free-API tools (news_daily, movie_info) before them
 
     fun merge(base: List<HfTools.T>): List<HfTools.T> {
         val ov = SLICES.flatMap { it.OVERRIDES }.associateBy { it.id }

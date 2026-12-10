@@ -38,7 +38,7 @@ object ToolExec {
         val cur = try { Prefs.persona } catch (_: Throwable) { Persona.JARVIS }
         if (tool != null && tool.persona != cur && PersonaOwner.target(call.tool, cur, PersonaGate.strict(), PersonaGate.allot()) != null) Assistant.addLog("SYS", "🔀 ${McuStyle.display(cur)} → ${tool.title} (${McuStyle.display(tool.persona)} ka tool)")
         when (call.tool) {
-            "cricket_score" -> bg("Score la raha hoon…") { val r = CricketLive.fetch(call.arg("query").ifBlank { call.text }, ::get); show(r.text, r.spoken) }
+            "cricket_score" -> bg("Score la raha hoon…") { val r = CricketLive.fetch(call.arg("query").ifBlank { call.text }); show(r.text, r.spoken) }
             "news" -> bg(null) {
                 val hindi = try { Prefs.replyStyle == "hindi" } catch (_: Throwable) { false }
                 val r = NewsLive.fetch(call.arg("topic").ifBlank { null }, hindi, ::get); show(r.text, r.spoken)

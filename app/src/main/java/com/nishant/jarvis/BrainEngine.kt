@@ -36,7 +36,9 @@ object BrainEngine {
 
     enum class Src { CACHE, LOCAL, GEMINI, GROUNDED, FREE_SOURCE, NO_KEY, QUOTA, OFFLINE, ERROR, TOOL }
     /** v1.28: browser-UA GET for the live score/news sources (tests swap it). */
-    @Volatile var liveGet: (String) -> String = { ToolExec.get(it) }
+    /** v1.71: the default live fetcher — cricket then uses Karen's own HTTP + 60-second cache; tests swap in a fake. */
+    val DEFAULT_LIVE_GET: (String) -> String = { ToolExec.get(it) }
+    @Volatile var liveGet: (String) -> String = DEFAULT_LIVE_GET
     /** v1.28: Gemini with the tool list as function declarations (tests swap it): (question, extra, history, persona) → reply (may carry a call). */
     @Volatile var geminiTools: (String, String, List<ConvoMemory.Turn>, String) -> Gemini.Reply = { q, extra, hist, p -> Gemini.chat(q, extra, hist, false, meter, tools = ToolRouter.toolsBlock(p)) }
     /** v1.45: AI tool calling on EVERY provider (installed by the app in [ask]; null in unit tests → v1.28 behaviour). (question, persona) → decision. */
@@ -77,7 +79,8 @@ object BrainEngine {
         if (!follow && !live && !request) cache.get(key)?.let { return Result(it, Src.CACHE, "♻️ Pehle ka jawab (0 AI calls)") }
         Calc.answer(q)?.let { return Result(it, Src.LOCAL) }
         if (MarketRates.query(q)) try { MarketRates.answer(q, fetch::get)?.let { return Result(it, Src.FREE_SOURCE, "Live rate, 60-second cache") } } catch (_: Exception) { /* existing live lookup follows */ }
-        if (CricbuzzLive.query(q)) try { val a = CricketLive.fetch(q, liveGet); if (a.ok) return Result(a.text, Src.FREE_SOURCE, "Live score (${a.source})", spokenOverride = a.spoken) } catch (_: Exception) { /* existing live lookup follows (it never states a score it didn't read) */ }
+        if (CricbuzzLive.query(q)) try { val a = CricketLive.fetch(q, liveGet.takeIf { it !== DEFAULT_LIVE_GET });   // v1.71: CricketData.org (key) → Cricinfo RSS, no Cricbuzz scraping
+            if (a.ok) return Result(a.text, Src.FREE_SOURCE, "Live score (${a.source})", spokenOverride = a.spoken) } catch (_: Exception) { /* existing live lookup follows (it never states a score it didn't read) */ }
         // v1.45: the AI picks features through ANY provider he has a key for (Groq / OpenRouter / Mistral / Gemini / Custom / keyless)
         val hfT = hfTools
         // v0.9.4: Groq is the brain for coding / website / app-dev requests only; plain chat goes to Gemini (GroqRoute)

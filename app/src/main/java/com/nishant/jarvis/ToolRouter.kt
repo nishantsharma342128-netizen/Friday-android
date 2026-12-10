@@ -23,7 +23,7 @@ object ToolBook {
     private val Q = Param("query", "what he asked, in his words")
     val ALL: List<Tool> = listOf(
         // live info (any persona)
-        Tool("cricket_score", Persona.JARVIS, "🏏 Live cricket score", "Live cricket score / match status from Cricbuzz/Cricinfo. Use for any score, match, IPL, T20, ODI, Test, team-vs-team question.", listOf(Param("teams", "team names if he said any, e.g. India, NZ"), Q)),
+        Tool("cricket_score", Persona.JARVIS, "🏏 Live cricket score", "Live cricket score / match status from CricketData.org (his key) or the Cricinfo RSS feed. Use for any score, match, IPL, T20, ODI, Test, team-vs-team question.", listOf(Param("teams", "team names if he said any, e.g. India, NZ"), Q)),
         Tool("news", Persona.JARVIS, "📰 News", "Today's news headlines, optionally on a topic (sports, tech, business, a city, a person).", listOf(Param("topic", "topic, blank for top headlines"))),
         Tool("weather", Persona.JARVIS, "🌦️ Mausam", "Weather now / today for a city.", listOf(Param("city", "city, blank = his location")), "aaj ka mausam batao"),
         Tool("rates", Persona.JARVIS, "💰 Rates", "Live gold, silver, petrol, diesel, dollar/currency, crypto rates.", listOf(Q), "aaj ke rates batao"),

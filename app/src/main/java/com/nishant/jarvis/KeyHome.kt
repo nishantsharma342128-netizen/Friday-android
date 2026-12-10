@@ -20,6 +20,10 @@ object KeyHome {
         Slot("pexels", "🎞️", "Pexels (purani key)", "Sirf agar pehle se lagi hai — Pexels nayi key nahi deta.", "https://www.pexels.com/api/"),
         Slot("hf", "🧊", "Hugging Face token (HQ 3D)", "huggingface.co → Settings → Access Tokens → New (Read). Bina token ~1-2 HQ models/day.", "https://huggingface.co/settings/tokens"),
         Slot("telegram", "✈️", "Telegram bot token", "@BotFather → /newbot → jo token mile wo yahan. Save karte hi test hota hai.", "https://t.me/BotFather"),
+        // v1.71 optional free-API keys (encrypted store, never in code). Bina key bhi movies (Wikipedia/TVmaze) aur cricket (Cricinfo RSS) chalte hain.
+        Slot("tmdb", "🎬", "TMDB key (movies: rating, cast, OTT)", "themoviedb.org pe free account → Settings → API → API Key (v3) ya Read Access Token copy karke yahan paste karo. Isse rating, cast, trailer aur 'kis app pe hai' milta hai.", "https://www.themoviedb.org/settings/api"),
+        Slot("omdb", "🎞️", "OMDb key (movies: IMDb rating)", "omdbapi.com/apikey.aspx pe FREE key lo (email pe aati hai, activate link dabao), phir yahan paste karo.", "https://www.omdbapi.com/apikey.aspx"),
+        Slot("cricketdata", "🏏", "CricketData.org key (live score)", "cricketdata.org pe free sign up → dashboard se API key copy → yahan paste. Bina key: Cricinfo RSS se score.", "https://cricketdata.org/"),
     )
     /** Where each old screen's key box went (for the report / tests). */
     val MOVED = listOf("Gemini key: Saari settings → AI Brain (Gemini card)", "Pixabay + Pexels key: Saari settings → AI Brain", "HF token: Saari settings › Advanced → AI Brain",
@@ -28,6 +32,7 @@ object KeyHome {
     fun get(ctx: Context, id: String): String = when (id) {
         "pixabay" -> Prefs.pixabayKey; "pexels" -> Prefs.pexelsKey; "hf" -> Prefs.hfToken; "youtube" -> Prefs.youtubeKey
         "telegram" -> if (TgVault.has(ctx)) "saved" else ""
+        in com.nishant.jarvis.os.KarenApis.KEY_SLOTS -> com.nishant.jarvis.os.SecurityService.secret(ctx, com.nishant.jarvis.os.KarenApis.secretName(id))
         else -> ""
     }
     /** Saves one key; telegram goes through the bot vault (encrypted) and is then tested on the Telegram screen. */
@@ -37,6 +42,8 @@ object KeyHome {
         "youtube" -> { Prefs.youtubeKey = v.trim(); true }
         "hf" -> { Prefs.hfToken = v.trim(); true }
         "telegram" -> v.isNotBlank() && TgVault.looksLikeToken(v.trim()) && TgVault.save(ctx, v.trim())
+        in com.nishant.jarvis.os.KarenApis.KEY_SLOTS -> v.trim().let { k -> if (k.length < 6 || k.length > 400 || k.any { it.isWhitespace() }) false
+            else { com.nishant.jarvis.os.SecurityService.setSecret(ctx, com.nishant.jarvis.os.KarenApis.secretName(id), k); com.nishant.jarvis.os.KarenApis.clearCache(); true } }
         else -> false
     }
     fun mask(v: String) = if (v.isBlank()) "" else if (v == "saved") "🔒" else "••••" + v.takeLast(3)
@@ -58,7 +65,7 @@ object KeyHome {
     fun box(a: Activity, focus: String?, onSaved: () -> Unit): LinearLayout {
         val box = UiKit.box(a)
         box.tag = "other_keys_box"
-        box.addView(UiKit.text(a, "🔑 Baaki keys (video, 3D, Telegram)", 16f, bold = true))
+        box.addView(UiKit.text(a, "🔑 Baaki keys (video, 3D, Telegram, movies, cricket)", 16f, bold = true))
         box.addView(UiKit.text(a, "Sab keys sirf yahin. Phone pe hi rehti hain, kisi ko mat bhejna.", 13f, UiKit.DIM))
         for (s in SLOTS) {
             if (s.id == "pexels" && Prefs.pexelsKey.isBlank()) continue

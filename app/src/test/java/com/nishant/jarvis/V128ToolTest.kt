@@ -40,35 +40,27 @@ class V128ToolTest {
         listOf("ipl score", "ind vs nz kya hua", "test match ka haal", "kitne wicket gire", "India ki batting chal rahi hai kya", "scorecard dikhao", "Pakistan haar gaya kya").forEach { assertEquals(it, "cricket_score", ToolRouter.early(it)?.tool) }
     }
 
-    @Test fun cricbuzzEmbeddedJson() {
-        val m = CricketLive.parseCricbuzzJson(fx("cricbuzz_live.html"))
-        assertTrue("matches ${m.size}", m.size >= 5)
-        val eng = m.first { it.t1s == "ENG" && it.t2s == "SL" }
-        assertEquals(386, eng.inn1[0].runs); assertEquals(5, eng.inn1[0].wkts); assertEquals(77, eng.inn2[0].runs)
-        assertTrue(eng.live)
-        assertTrue(CricketLive.scoreLine(eng), CricketLive.scoreLine(eng).contains("ENG 386/5 (50 ov)"))
-        val a = CricketLive.answer("england ka score", m, "Cricbuzz")
-        assertTrue(a.text, a.text.contains("386/5") && a.text.contains("Sri Lanka need 310"))
-        // India's match is a preview: honest, no invented score
-        val ind = CricketLive.answer("India ka match kitne pe hai", m, "Cricbuzz")
-        assertTrue(ind.text, ind.text.contains("India") && !Regex("IND \\d+/").containsMatchIn(ind.text))
-        // nothing → says so, never guesses
+    /** v1.71: Cricinfo RSS is the keyless score source (Cricbuzz scraping removed); answers never invent a score. */
+    @Test fun cricinfoRssAnswers() {
+        val m = CricketLive.parseCricinfoRss(fx("cricinfo_live.xml"))
+        assertTrue("matches ${m.size}", m.size >= 3)
+        val d = m.first { it.t1 == "Jharkhand" }
+        assertEquals(131, d.inn1[0].runs); assertEquals(4, d.inn1[0].wkts); assertEquals(515, d.inn2[0].runs)
+        val a = CricketLive.answer("england ka score", m, "Cricinfo")
+        assertTrue(a.text, a.ok && a.text.contains("386/5"))
         val none = CricketLive.answer("India ka score", emptyList(), "x"); assertFalse(none.ok); assertTrue(none.text.contains("andaza nahi"))
     }
 
+    /** v1.71 chain: no key → Cricinfo RSS → honest "key chahiye" message; Cricbuzz is never requested. */
     @Test fun cricketFallbacksInOrder() {
-        val html = fx("cricbuzz_live.html"); val rss = fx("cricinfo_live.xml")
+        val rss = fx("cricinfo_live.xml")
+        val asked = ArrayList<String>()
         val tried = ArrayList<String>()
-        val a = CricketLive.fetch("score", { u -> if (u == CricketLive.CRICBUZZ) throw NetError(503, "down") else if (u == CricketLive.CRICBUZZ_M) html else rss }, tried)
-        assertTrue(tried.toString(), a.ok && a.source == "Cricbuzz")
-        val b = CricketLive.fetch("score", { u -> if (u.contains("cricbuzz")) throw NetError(403, "x") else rss }, ArrayList())
-        assertTrue(b.text, b.ok && b.source == "Cricinfo")
-        val links = CricketLive.parseCricbuzzLinks(html)
-        assertTrue(links.any { it.status.contains("Need 310") })
-        val c = CricketLive.fetch("score", { u -> if (u.contains("cricinfo")) throw NetError(0, "x") else "<a title=\"England vs Sri Lanka, 6th Match - Need 310 to win \" href=\"/live-cricket-scores/170751/eng-vs-sl\">" }, ArrayList())
-        assertTrue(c.text, c.ok && c.text.contains("Need 310"))
-        val d = CricketLive.fetch("score", { throw NetError(0, "offline") }, ArrayList()); assertFalse(d.ok)
-        val ci = CricketLive.parseCricinfoRss(rss); assertTrue(ci.size >= 3); assertTrue(ci[0].inn1.isNotEmpty())
+        val a = CricketLive.fetch("score", { u -> asked.add(u); rss }, tried, key = "")
+        assertTrue(tried.toString(), a.ok && a.source == "Cricinfo")
+        val d = CricketLive.fetch("score", { u -> asked.add(u); throw NetError(0, "offline") }, ArrayList(), key = ""); assertFalse(d.ok)
+        assertTrue(d.text, d.text.contains("andaza nahi") && d.text.contains("CricketData"))
+        assertTrue(asked.toString(), asked.none { it.contains("cricbuzz") })
     }
 
     @Test fun newsFeedsAndFallback() {
@@ -108,9 +100,13 @@ class V128ToolTest {
         BrainEngine.hasKey = { true }
         var geminiCalled = false
         BrainEngine.gemini = { _, _, _, _ -> geminiCalled = true; Gemini.Reply("India 250/3", "m", false, emptyList()) }
-        BrainEngine.liveGet = { u -> if (u.contains("cricbuzz")) fx("cricbuzz_live.html") else throw NetError(0, "x") }
+        // v1.71: the live score now comes from Karen's chain (CricketData.org with a key → Cricinfo RSS) — still a live score, never Gemini
+        com.nishant.jarvis.os.KarenApis.keys = { "" }
+        val asked = ArrayList<String>()
+        BrainEngine.liveGet = { u -> asked.add(u); if (u.contains("cricinfo")) fx("cricinfo_live.xml") else throw NetError(0, "x") }
         val r = BrainEngine.answer("england ka score kya hai", Persona.JARVIS)
         assertFalse(geminiCalled); assertTrue(r.text, r.text.contains("386/5"))
+        assertTrue(asked.toString(), asked.none { it.contains("cricbuzz") })
         // Gemini chooses a tool for an un-routed ask
         BrainEngine.liveGet = { throw NetError(0, "x") }
         BrainEngine.geminiTools = { _, _, _, _ -> Gemini.Reply("", "m", false, emptyList(), ToolRouter.Call("post_queue")) }

@@ -56,11 +56,11 @@ class V128ScreensTest {
     }
 
     @Test fun chatUsesTools() {
-        val cb = CricketLive.parseCricbuzzJson(fx("cricbuzz_live.html"))
+        val cb = CricketLive.parseCricinfoRss(fx("cricinfo_live.xml"))
         ChatStore.add("YOU", "live score kya hai")
-        ChatStore.add("JARVIS", CricketLive.answer("live score kya hai", cb, "Cricbuzz").text)
+        ChatStore.add("JARVIS", CricketLive.answer("live score kya hai", cb, "Cricinfo").text)
         ChatStore.add("YOU", "ISHA, India ka match kitne pe hai")
-        ChatStore.add("ISHA", CricketLive.answer("India ka match kitne pe hai", cb, "Cricbuzz").text)
+        ChatStore.add("ISHA", CricketLive.answer("India ka match kitne pe hai", cb, "Cricinfo").text)
         val c0 = Robolectric.buildActivity(MainActivity::class.java).setup(); idle()
         window(c0.get(), "v128_chat_score.png"); c0.pause().stop().destroy()
         File(app.filesDir, "home_chat/chat.json").delete(); ChatStore.reinit(app)

@@ -177,7 +177,7 @@ class ToolsActivity : Activity() {
 
     private fun about() {
         AlertDialog.Builder(this).setTitle("Karen ${AppVersion.NAME}")
-            .setMessage("v1.33: saare features ek jagah — ${FeatureHub.summary()}\n\nNaya simple Karen:\n• App khulte hi Karen, neeche chat + mic\n• “Karen kaha hai” / “Karen kaha hai” → control us AI ke paas\n• “Karen wapas aao” → wapas\n• ⚙️ mein saare features\n• Bolke: “is video ko editing studio mein khol”, “3D scene ko change kar”, “app dark kar de”\n\nSab kuch phone pe; AI jawab aapki free Gemini key se.")
+            .setMessage("v1.33: saare features ek jagah — ${FeatureHub.summary()}\n\nNaya simple Karen:\n• App khulte hi Karen, neeche chat + mic\n• “Karen kaha hai” / “Karen kaha hai” → control us AI ke paas\n• “Karen wapas aao” → wapas\n• ⚙️ mein saare features\n• Bolke: “is video ko editing studio mein khol”, “3D scene ko change kar”, “app dark kar de”\n\nSab kuch phone pe; AI jawab aapki free Gemini key se.\n\n" + com.nishant.jarvis.os.KarenApis.CREDITS)
             .setPositiveButton("Theek hai", null).setNeutralButton("Tips dobara") { _, _ -> startActivity(Intent(this, OnboardingActivity::class.java).putExtra("forceIntro", true)) }.show()
     }
 }

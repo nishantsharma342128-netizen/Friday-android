@@ -328,28 +328,11 @@ ${HonestGuard.RULE}"""
 object Weather {
     data class Report(val place: String, val temp: Double, val feels: Double, val humidity: Int, val code: Int, val wind: Double, val max: Double, val min: Double, val rainChance: Int)
 
-    fun geocode(city: String): Triple<Double, Double, String>? {
-        val r = Net.get("https://geocoding-api.open-meteo.com/v1/search?name=${Net.enc(city)}&count=1&language=en&format=json")
-        val arr = JSONObject(r).optJSONArray("results") ?: return null
-        if (arr.length() == 0) return null
-        val o = arr.getJSONObject(0)
-        return Triple(o.getDouble("latitude"), o.getDouble("longitude"), o.optString("name", city))
-    }
+    /** v1.71: Open-Meteo geocoding → Nominatim backup (KarenApis), cached. Every existing caller gets the backup. */
+    fun geocode(city: String): Triple<Double, Double, String>? = com.nishant.jarvis.os.KarenApis.geocode(city)
 
-    fun fetch(lat: Double, lon: Double, place: String): Report {
-        val url = "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
-            "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m" +
-            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1"
-        val j = JSONObject(Net.get(url))
-        val c = j.getJSONObject("current")
-        val d = j.getJSONObject("daily")
-        return Report(
-            place, c.optDouble("temperature_2m"), c.optDouble("apparent_temperature"), c.optInt("relative_humidity_2m"),
-            c.optInt("weather_code"), c.optDouble("wind_speed_10m"),
-            d.getJSONArray("temperature_2m_max").optDouble(0), d.getJSONArray("temperature_2m_min").optDouble(0),
-            d.optJSONArray("precipitation_probability_max")?.optInt(0, 0) ?: 0
-        )
-    }
+    /** v1.71: Open-Meteo → MET Norway backup (KarenApis), 15-minute cache. Throws only when both fail. */
+    fun fetch(lat: Double, lon: Double, place: String): Report = com.nishant.jarvis.os.KarenApis.weather(lat, lon, place).report
 
     fun describe(code: Int, hindi: Boolean): String = when (code) {
         0 -> if (hindi) "आसमान साफ़ है" else "aasman saaf hai"
