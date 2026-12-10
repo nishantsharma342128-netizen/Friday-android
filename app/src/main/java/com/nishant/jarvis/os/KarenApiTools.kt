@@ -46,7 +46,7 @@ object KarenApiTools : V146.Slice {
     private const val SAY = "(?: dikhao| dikha do| batao| bata do| sunao| suna do| do| chahiye| bhejo| please)?"
     private const val MW = "(?:movie|film|picture|web series|webseries|series|show)"
     private const val OF = "(?: $MW)? (?:ka|ki|ke)"
-    private val NEWS = listOf(
+    private val NEWS_RX = listOf(
         rx("^(?:aaj ki |aaj ka |aaj ke |daily |roz ki |subah ki )?(?:india (?:aur|and|&|\\+) tech|tech (?:aur|and|&|\\+) india|india tech)(?: ki| ka| ke)? (?:news|khabar|khabrein|khabren|headlines|digest|update|updates)$SAY$"),
         rx("^(?:aaj ka |daily |roz ka )?news digest$SAY$"),
         rx("^daily news(?: digest)?$SAY$"),
@@ -75,7 +75,7 @@ object KarenApiTools : V146.Slice {
     fun parse(text0: String): Cmd? {
         val t = text0.trim().trimEnd('?', '.', '!', '।').replace(Regex("\\s+"), " ").replace(Regex("^(?:hey karen|ok karen|karen)[,\\s]+", RegexOption.IGNORE_CASE), "")
         if (t.length < 4 || t.length > 140) return null
-        if (NEWS.any { it.matches(t) }) return Cmd.News(Regex("(?i)hindi").containsMatchIn(t))
+        if (NEWS_RX.any { it.matches(t) }) return Cmd.News(Regex("(?i)hindi").containsMatchIn(t))
         val groups = listOf(TRAILER to KarenApis.Aspect.TRAILER, RATING to KarenApis.Aspect.RATING, WHERE to KarenApis.Aspect.WHERE, CAST to KarenApis.Aspect.CAST, INFO to KarenApis.Aspect.INFO)
         for ((list, aspect) in groups) for (r in list) r.matchEntire(t)?.let { m -> title(m.groupValues[1])?.let { return Cmd.Movie(it, aspect) } }
         return null
