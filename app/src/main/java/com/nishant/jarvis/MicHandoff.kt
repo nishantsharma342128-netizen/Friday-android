@@ -7,8 +7,8 @@ package com.nishant.jarvis
  * driven by [Assistant] (listenNow → stop+destroy wake → wait → start command → on any end resumeWake after a pause).
  */
 object MicHandoff {
-    /** The old code started the command 160 ms after the chirp, whether or not a wake session had just been torn down. */
-    const val CHIRP_MS = 160L
+    /** v1.71: was 160 ms — the chirp no longer holds the mic back (the recognizer needs longer than this to get ready anyway). */
+    const val CHIRP_MS = 60L
     /** Time the recognition service gets to free the mic after the wake recognizer was cancelled + destroyed. */
     const val SETTLE_AFTER_WAKE_MS = 450L
     /** The wake loop comes back this long after a command ended (results, error, timeout). Was 350 ms. */

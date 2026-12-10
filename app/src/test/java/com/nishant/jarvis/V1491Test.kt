@@ -62,12 +62,12 @@ class V1491Test {
     // ---- v1.49.1 mic hand-off: wake loop ON/OFF × overlay / orb / in-app / wake-hit start; every end path resumes the wake loop
 
     @Test fun handoffDelays() {
-        assertEquals("no wake session: old 160 ms chirp gap", 160L, MicHandoff.startDelay(false, true, 10_000))
+        assertEquals("no wake session: v1.71 short 60 ms chirp gap (was 160)", 60L, MicHandoff.startDelay(false, true, 10_000))
         assertEquals("no chirp, no wake: start now", 0L, MicHandoff.startDelay(false, false, 10_000))
         assertEquals("wake recognizer just destroyed: wait for the mic", 450L, MicHandoff.startDelay(true, true, 0))
         assertEquals(450L, MicHandoff.startDelay(true, false, 0))
         assertEquals("partly settled already", 250L, MicHandoff.startDelay(true, false, 200))
-        assertEquals("long settled: chirp gap only", 160L, MicHandoff.startDelay(true, true, 5_000))
+        assertEquals("long settled: chirp gap only", 60L, MicHandoff.startDelay(true, true, 5_000))
         assertTrue(MicHandoff.RESUME_AFTER_MS >= 500)
     }
 
@@ -109,7 +109,7 @@ class V1491Test {
         for (origin in starts) for (end in listOf("results", "no-match", "timeout", "busy-then-results")) {
             val m = MicHandoff.Machine(wakeOn = false)
             assertEquals(MicHandoff.Machine.S.IDLE, m.state)
-            assertEquals("$origin: no wake to stop → old 160 ms gap", 160L, m.request(withChirp = true))
+            assertEquals("$origin: no wake to stop → v1.71 60 ms chirp gap", MicHandoff.CHIRP_MS, m.request(withChirp = true))
             assertFalse(m.log.contains("stopWake"))
             m.started()
             when (end) { "results" -> m.results(); "no-match" -> m.error(6, false, 5_000); "timeout" -> m.timeout(); else -> { m.error(8, false, 100); m.started(); m.results() } }

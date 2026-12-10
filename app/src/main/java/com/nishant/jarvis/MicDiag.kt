@@ -41,10 +41,17 @@ object MicDiag {
 
     private fun stamp(): String = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.ROOT).format(Date())
 
+    /** v1.71: file appends run on one background thread (they were on the main thread, several per mic tap). Tests may set it true. */
+    @Volatile var syncForTests = false
+    private val io = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "mic-diag").apply { isDaemon = true } }
+
     private fun write(s: String) {
         val line = "${stamp()} $s"
         try { Log.i(TAG, line) } catch (_: Throwable) {}
         val d = dir ?: return
+        if (syncForTests) append(d, line) else try { io.execute { append(d, line) } } catch (_: Throwable) {}
+    }
+    private fun append(d: File, line: String) {
         synchronized(lock) {
             try {
                 val f = File(d, FILE)

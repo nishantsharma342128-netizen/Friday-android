@@ -169,6 +169,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         Assistant.onState(stateL); Assistant.onLog(logL); Assistant.onPartial(partialL)
+        try { Assistant.prewarmMic() } catch (_: Throwable) {}   // v1.71: warm command recognizer before the first mic tap
         try { if (!TaskHub.listeners.contains(teamL)) TaskHub.listeners.add(teamL); showTeam(TaskHub.jobs(this).lastOrNull()) } catch (_: Throwable) {}   // v1.67
         // v1.67.1: once per update — an app update can switch Screen Control (Accessibility) off; then WhatsApp only opens the chat (no auto-send). Say it plainly.
         try {

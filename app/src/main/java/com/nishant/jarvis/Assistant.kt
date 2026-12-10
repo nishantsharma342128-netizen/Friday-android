@@ -512,6 +512,58 @@ object Assistant {
     // =============================== Speech recognition ===============================
     private enum class Mode { WAKE, COMMAND }
     private var rec: SpeechRecognizer? = null
+    // v1.71 mic latency: one warm command recognizer reused between taps (MicWarm), instant listening UI, cached availability
+    private var spareCmd: SpeechRecognizer? = null
+    private var spareAt = 0L
+    private var keepListeningUi = false
+    private var recAvailAt = 0L
+    private var recAvail = false
+    private fun recognitionAvailable(): Boolean {
+        val now = System.currentTimeMillis()
+        if (MicWarm.needsAvailCheck(recAvailAt, recAvail, now)) { recAvail = try { SpeechRecognizer.isRecognitionAvailable(app) } catch (_: Throwable) { false }; recAvailAt = now }
+        return recAvail
+    }
+    /** Ends a recognizer: a cleanly finished COMMAND one is parked for the next tap, everything else is destroyed. */
+    private fun releaseRec(r: SpeechRecognizer?, m: Mode, error: Int?) {
+        if (r == null) return
+        if (m == Mode.COMMAND && MicWarm.shouldPark(error) && r !== spareCmd) {
+            try { r.cancel() } catch (e: Exception) { Err.log("Assistant", e) }
+            val old = spareCmd
+            spareCmd = r; spareAt = System.currentTimeMillis()
+            if (old != null) try { old.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
+            return
+        }
+        try { r.cancel() } catch (e: Exception) { Err.log("Assistant", e) }
+        try { r.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
+    }
+    private fun takeSpare(m: Mode): SpeechRecognizer? {
+        if (m != Mode.COMMAND) return null   // the wake loop keeps its own short-lived recognizers; the warm one stays parked
+        val s = spareCmd ?: return null
+        spareCmd = null
+        if (MicWarm.reuse(m == Mode.COMMAND, System.currentTimeMillis() - spareAt)) return s
+        try { s.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
+        return null
+    }
+    /**
+     * v1.71: called when a screen with the mic button opens — creates the command recognizer ahead of the tap and (API 33+) binds the
+     * recognition service now via checkRecognitionSupport, so the first tap does not pay for the bind. Never touches the mic.
+     */
+    fun prewarmMic() {
+        main.post {
+            try {
+                if (spareCmd != null || !hasMic() || commandPending || state == JState.LISTENING) return@post
+                if (!recognitionAvailable()) return@post
+                val r = createRecognizer(Mode.COMMAND)
+                spareCmd = r; spareAt = System.currentTimeMillis()
+                if (Build.VERSION.SDK_INT >= 33) try {
+                    r.checkRecognitionSupport(buildIntent(Mode.COMMAND), app.mainExecutor, object : android.speech.RecognitionSupportCallback {
+                        override fun onSupportResult(recognitionSupport: android.speech.RecognitionSupport) {}
+                        override fun onError(error: Int) {}
+                    })
+                } catch (e: Throwable) { Err.log("Assistant", e) }
+            } catch (e: Throwable) { Err.log("Assistant", e) }
+        }
+    }
     private var mode = Mode.WAKE
     private var wakeErrors = 0
     private var onDeviceBroken = false
@@ -570,12 +622,9 @@ object Assistant {
         rec = null
         if (r != null) { if (mode == Mode.WAKE) wakeStoppedAt = System.currentTimeMillis(); commandSession++ }   // v1.49.1: a cancelled recognizer's late onError/onResults can no longer restart the wake loop
         if (r != null) fence.end()   // v1.49.2: the session's fence closes with it
-        if (r != null) {
-            try { r.cancel() } catch (e: Exception) { Err.log("Assistant", e) }
-            try { r.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
-        }
+        if (r != null) releaseRec(r, mode, MicWarm.CANCELLED)   // v1.71: a command recognizer is parked for reuse; wake ones are destroyed
         restoreVolume()
-        if (state == JState.LISTENING || state == JState.WAKE) setState(JState.IDLE)
+        if ((state == JState.LISTENING && !keepListeningUi) || state == JState.WAKE) setState(JState.IDLE)
     }
 
     private val wakeRunnable = Runnable { startWakeNow() }
@@ -601,7 +650,7 @@ object Assistant {
 
     fun stopAllListening() { cancelPendingCommand(); stopRecognizer() }
     /** v1.49.1: a command listen that was waiting for the mic hand-off is dropped (dismiss / timeout / service stop). */
-    private fun cancelPendingCommand() { main.removeCallbacks(pendingCommandStart); commandPending = false }
+    private fun cancelPendingCommand() { main.removeCallbacks(pendingCommandStart); commandPending = false; keepListeningUi = false }
 
     private fun startWakeNow() {
         if (!serviceActive || !Prefs.wakeWord || wakePaused) return
@@ -643,7 +692,7 @@ object Assistant {
                 say("Boss, mic ki permission chahiye. Setup screen se allow kar do.")
                 return@post
             }
-            if (!SpeechRecognizer.isRecognitionAvailable(app)) {
+            if (!recognitionAvailable()) {   // v1.71: cached (was a PackageManager query on every tap)
                 pendingFollowUp = null
                 MicDiag.fail("recognizer", "mic: recognizer nahi mila", "isRecognitionAvailable false")   // v0.9.3
                 say("Is phone pe speech recognition nahi mila. Google app install ya update kar do.")
@@ -666,6 +715,8 @@ object Assistant {
             stopRecognizer()
             cmdMaxRms = 0f; cmdRetries = 0
             if (withChirp) chirp()
+            // v1.71: the orb / overlay shows "listening" NOW, not after the hand-off wait + recognizer creation
+            if (MicWarm.instantUi(origin)) { keepListeningUi = true; setState(JState.LISTENING); setPartial("") }
             main.postDelayed(pendingCommandStart, MicHandoff.startDelay(wakeWasActive || System.currentTimeMillis() - wakeStoppedAt < MicHandoff.SETTLE_AFTER_WAKE_MS, withChirp, System.currentTimeMillis() - wakeStoppedAt))
         }
     }
@@ -733,6 +784,7 @@ object Assistant {
     }
 
     private fun createRecognizer(m: Mode): SpeechRecognizer {
+        takeSpare(m)?.let { return it }   // v1.71: warm command recognizer (no new service bind)
         if (m == Mode.WAKE && Prefs.onDeviceWake && !onDeviceBroken && Build.VERSION.SDK_INT >= 31) {
             try {
                 if (SpeechRecognizer.isOnDeviceRecognitionAvailable(app)) return SpeechRecognizer.createOnDeviceSpeechRecognizer(app)
@@ -754,6 +806,7 @@ object Assistant {
         if (m == Mode.WAKE && commandPending) return   // v1.49.1: never re-grab the mic between the overlay tap and its listen
         if (m == Mode.COMMAND) { commandPending = false; main.removeCallbacks(pendingCommandStart); cmdStartedAt = System.currentTimeMillis(); cmdHeard = false; lastCmdPartial = "" }
         stopRecognizer()
+        keepListeningUi = false
         mode = m
         heardWakeInPartial = false
         if (m == Mode.COMMAND && !liveSkip && GeminiLiveInput.wanted(app) && startLiveCommand()) return
@@ -960,7 +1013,8 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2: this session is over — a second callback from it is dropped
-        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
+        if (r != null && r === spareCmd) spareCmd = null
+        releaseRec(r, Mode.COMMAND, error)   // v1.71: no-speech → parked for the next tap; busy / client / server → destroyed
         // v1.49.2 ROOT CAUSE fix: the overlay already showed his words (partials) and the recognizer then ended with NO_MATCH /
         // SPEECH_TIMEOUT / CLIENT / SERVER_DISCONNECTED instead of onResults → the command was thrown away and nothing replied.
         if (VoiceFlow.rescueOnError(error, lastCmdPartial)) {
@@ -1027,7 +1081,7 @@ object Assistant {
         val r = rec
         rec = null
         fence.end()   // v1.49.2: results delivered — nothing may cancel / re-handle this session now
-        try { r?.destroy() } catch (e: Exception) { Err.log("Assistant", e) }
+        releaseRec(r, Mode.COMMAND, null)   // v1.71: kept warm for the next tap
         abandonFocus()
         setPartial("")
         setState(JState.IDLE)
@@ -1237,6 +1291,11 @@ object Assistant {
                 }
             }
             try { McuHooks.onHeard(text) } catch (e: Exception) { Err.log("Assistant", e) }   // v1.21: learns him (on-device only)
+            // v1.71 builder only on a clear creation ask: "mujhe ek website chahiye" / "app banana hai" → one Haan/Nahi first (BuildIntent)
+            if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
+                val took = try { BuildIntent.handleVoice(text, { q, cb -> ask(q, cb) }, { t -> Actions.execute(Cmd.Edith(t), t) }, { t -> handleText(t, fromVoice = false, source = source, langDone = true) }) } catch (e: Throwable) { Err.log("Assistant", e); false }
+                if (took) { routeStage = "build confirm"; return@post }
+            }
             // v1.71 Karen free APIs ("Dangal ki rating kya hai", "Dangal ka trailer dikhao", "Panchayat kis app pe hai", "aaj ki India aur tech news") —
             // info only, checked BEFORE movie playback so an info question never starts a film
             if (!ownerDone && editorTarget == null && edithTarget == null && sceneTarget == null && partsTarget == null) {
