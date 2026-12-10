@@ -17,7 +17,7 @@ object BuildIntent {
 
     const val CONFIRM_Q = "Aap naya app/website banwana chahte ho? Haan/Nahi"
     /** HfTools ids that start a builder. */
-    val BUILDER_TOOLS = setOf("edith_code", "app_build", "app_mix", "idea_test_page")
+    val BUILDER_TOOLS = setOf("edith_code", "app_build", "app_mix")
 
     private const val OBJ = "(?:website|websites|web site|webside|websit|web page|webpage|web app|webapp|site|landing page|portfolio|blog|app|apps|application|android app|mobile app|game|html page|dashboard|link in bio)"
     private const val VERB = "(?:bana|banao|bana do|banado|bana de|banade|bana dijiye|banaiye|bna|bnao|bna do|bnado|bna de|bana dena|bana kar do|banakar do|bana ke do|bnake do|banwa do|banwao|banwa de|banwado|" +
@@ -55,6 +55,11 @@ object BuildIntent {
         return V.NOT_CREATE
     }
     fun isCreate(text: String) = classify(text) == V.CREATE
+    /** Does the sentence name an app / website at all? (Context asks like "ab isko banao" keep their old routing.) */
+    fun mentionsObject(text: String): Boolean = HAS_OBJ.containsMatchIn(norm(text))
+    /** The fix in one line: it says "app" / "website" but is not a clear creation ask → never the builder. */
+    fun blocksBuilder(text: String): Boolean = mentionsObject(text) && classify(text) != V.CREATE
+    fun clearBypassForTests() { bypassText = null; bypassAt = 0L }
 
     /** Assistant.handleText hook: an AMBIGUOUS ask gets one Haan/Nahi; Haan → builder, Nahi → the same words go on without the builder. */
     fun handleVoice(text: String, ask: (String, (String) -> Unit) -> Unit, build: (String) -> Unit, passOn: (String) -> Unit): Boolean {

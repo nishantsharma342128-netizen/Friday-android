@@ -96,7 +96,7 @@ object HandsFree {
     fun run(ctx: Context, t: HfTools.T, args0: Map<String, String>, heard: String, confirmed: Boolean = false, done: ((HfResults.R?) -> Unit)? = null) {
         // v1.71: an AI-chosen builder tool runs only on a clear creation ask; a need without a verb gets one Haan/Nahi; open / search /
         // question words go back to the normal chain without AI tools (never the builder)
-        if (!confirmed && t.id in BuildIntent.BUILDER_TOOLS && heard.isNotBlank()) when (BuildIntent.classify(heard)) {
+        if (!confirmed && t.id in BuildIntent.BUILDER_TOOLS && BuildIntent.mentionsObject(heard)) when (BuildIntent.classify(heard)) {
             BuildIntent.V.NOT_CREATE -> { legacy(ctx, heard); done?.invoke(null); return }
             BuildIntent.V.AMBIGUOUS -> { ui { try { Assistant.ask(BuildIntent.CONFIRM_Q) { a -> if (BuildIntent.answer(a) == true) run(ctx, t, args0, heard, true, done) else { BuildIntent.bypassOnce(heard); show("policy", "Theek hai, builder nahi khola."); done?.invoke(null) } } } catch (e: Throwable) { Err.log("HandsFree", e) } }; return }
             BuildIntent.V.CREATE -> {}

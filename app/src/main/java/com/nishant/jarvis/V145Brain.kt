@@ -40,7 +40,7 @@ object HfRouter {
     /** Null → not a command (chat / AI decides). */
     /** v1.71: a builder tool (website / app builder) only for a clear creation ask (BuildIntent); "WhatsApp app kholo" never builds. */
     fun route(text0: String, ctx: Ctx = Ctx()): Route? = buildGate(route0(text0, ctx), text0)
-    fun buildGate(r: Route?, text: String): Route? = if (r != null && r.tool in BuildIntent.BUILDER_TOOLS && !BuildIntent.isCreate(text)) null else r
+    fun buildGate(r: Route?, text: String): Route? = if (r != null && r.tool in BuildIntent.BUILDER_TOOLS && BuildIntent.blocksBuilder(text)) null else r
     private fun route0(text0: String, ctx: Ctx): Route? {
         val base = HfTyped.fix(text0)          // romanised + typo-fixed + normalised
         val t = HfText.strip(base)

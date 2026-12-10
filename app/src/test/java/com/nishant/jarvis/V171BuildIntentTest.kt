@@ -14,6 +14,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class V171BuildIntentTest {
+    @org.junit.Before fun setUp() { BuildIntent.clearBypassForTests() }
     private val CREATE = listOf(
         "ek website banao", "mere liye app bana do", "todo app bana do", "ek todo app bana do", "portfolio website banao", "meri dukaan ki website banao",
         "coaching class ki website bana do", "ek calculator app banao", "kotlin mein notes app banao", "snake game banao", "landing page bana do",
@@ -75,6 +76,13 @@ class V171BuildIntentTest {
         asked = null
         assertFalse(BuildIntent.handleVoice("ek website banao", ask, {}, {})); assertFalse(BuildIntent.handleVoice("WhatsApp app kholo", ask, {}, {})); assertNull(asked)
         assertEquals(true, BuildIntent.answer("haan bana do")); assertEquals(false, BuildIntent.answer("nahi rehne do")); assertNull(BuildIntent.answer("shayad"))
+    }
+
+    @Test fun contextBuildsWithoutTheWordKeepOldRouting() {
+        // no "app"/"website" in the sentence → the gate stays out of the way ("ab isko banao" after an idea plan, "ek form bana do")
+        assertFalse(BuildIntent.blocksBuilder("ab isko banao")); assertFalse(BuildIntent.blocksBuilder("idea test karo"))
+        assertTrue(BuildIntent.blocksBuilder("WhatsApp app kholo")); assertTrue(BuildIntent.blocksBuilder("mujhe ek website chahiye")); assertFalse(BuildIntent.blocksBuilder("ek website banao"))
+        assertEquals("app_build", HfRouter.buildGate(HfRouter.Route("app_build", emptyMap(), "test"), "ab isko banao")?.tool)
     }
 
     @Test fun builderToolsListed() {

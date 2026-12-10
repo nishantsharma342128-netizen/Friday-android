@@ -52,7 +52,7 @@ object PersonaRouter {
         // v2.1 (ISHA only): video-edit asks reach the auto editor; typing stays typing; general chat stays chat (Ai);
         // only a coder / website ask (keyword score) goes to the coder path. Was: every Ai/Type → coder path.
         if ((c is Cmd.Ai || c is Cmd.Type) && EDIT_RE.containsMatchIn(t)) return Cmd.AutoEdit
-        if (who == Persona.EDITH && c is Cmd.Ai && score(t, EDITH_KW) > 0 && BuildIntent.isCreate(rest)) return Cmd.Edith(rest)   // v1.71: builder only on a clear "banao"
+        if (who == Persona.EDITH && c is Cmd.Ai && score(t, EDITH_KW) > 0 && !BuildIntent.blocksBuilder(rest)) return Cmd.Edith(rest)   // v1.71: builder only on a clear "banao"
         return c
     }
     /** For multi-step splitting: a step addressed to a persona is always a real step. */
@@ -121,7 +121,7 @@ object PersonaRouter {
                 if (cmd is Cmd.Ai && isGeneralQuestion(text)) return Decision(current, ai, text, false, false, "general sawaal")
                 if (cmd is Cmd.Ai && inChat && isFollowUp(text)) return Decision(current, ai, text, false, false, "follow-up")
                 // v1.71: a website/code WORD is not a build request — the builder starts only on a clear creation ask (BuildIntent)
-                fun d(p: String, why: String, amb: Boolean = false) = Decision(p, if (p == Persona.EDITH && BuildIntent.isCreate(text)) Cmd.Edith(text) else ai, text, false, amb, why)
+                fun d(p: String, why: String, amb: Boolean = false) = Decision(p, if (p == Persona.EDITH && !BuildIntent.blocksBuilder(text)) Cmd.Edith(text) else ai, text, false, amb, why)
                 when {
                     // v1.54: "Rahul ko WhatsApp pe hello bhejo" said to EDITH/FRIDAY is JARVIS's job — never EDITH's code builder
                     e == 0 && f == 0 && PHONE_JOB.containsMatchIn(t) -> d(Persona.JARVIS, "phone control")
