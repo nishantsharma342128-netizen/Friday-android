@@ -216,24 +216,10 @@ object NewsLive {
         if (india == null && tech == null) return Answer("❌ Aaj ki news abhi kisi source se nahi aayi (Google News, TOI, The Hindu, NDTV, BBC Hindi, Gadgets360, Livemint, Hacker News). Net check karke dobara pucho.",
             "News abhi nahi aa paayi, internet check karo.", emptyList(), "", false)
         val sb = StringBuilder("📰 Aaj ka India + Tech digest")
-        india?.let { (n, l) -> sb.append("
-
-🇮🇳 India:
-").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("
-")).append("
-— $n") }
-            ?: sb.append("
-
-🇮🇳 India: abhi nahi aayi")
-        tech?.let { (n, l) -> sb.append("
-
-💻 Tech:
-").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("
-")).append("
-— $n") }
-            ?: sb.append("
-
-💻 Tech: abhi nahi aayi")
+        india?.let { (n, l) -> sb.append("\n\n🇮🇳 India:\n").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("\n")).append("\n— $n") }
+            ?: sb.append("\n\n🇮🇳 India: abhi nahi aayi")
+        tech?.let { (n, l) -> sb.append("\n\n💻 Tech:\n").append(l.mapIndexed { i, it -> "${i + 1}. ${it.title}" + (if (it.source != n) " (${it.source})" else "") }.joinToString("\n")).append("\n— $n") }
+            ?: sb.append("\n\n💻 Tech: abhi nahi aayi")
         val spoken = "Aaj ki khabrein. " + (india?.second?.take(2)?.joinToString(". ") { it.title }?.let { "India: $it. " } ?: "") +
             (tech?.second?.take(2)?.joinToString(". ") { it.title }?.let { "Tech: $it." } ?: "")
         val all = (india?.second ?: emptyList()) + (tech?.second ?: emptyList())
