@@ -27,7 +27,8 @@ object EdithParser {
             if (Regex("^(?:wali|wala|ki|jaisi)\\b.*").matches(rest)) return null
             val r2 = rest.replace(Regex("^(?:ko\\s+)?(?:bulao|bula do|bulado|aao|aa jao|ao|here|mode|mode on|on|please|ji|sun|suno|tum ho|kahan ho|activate)\\s*"), "").trim()
             if (Regex("^(?:kholo|khol do|open|open karo|screen|dikhao|projects?(?: dikhao)?)$").matches(r2)) return Cmd.Edith(null)
-            return if (r2.isBlank()) Cmd.Persona(Persona.EDITH, null) else Cmd.Edith(r2)
+            // v1.71: "Karen …" is just Karen being addressed — only a clear creation ask goes to the builder ("Karen WhatsApp app kholo" does not)
+            return if (r2.isBlank()) Cmd.Persona(Persona.EDITH, null) else if (BuildIntent.isCreate(r2)) Cmd.Edith(r2) else null
         }
         if (Regex("^(?:switch to|talk to|call|baat karao|connect to)\\s+(?:edith|edeeth)$").matches(t)) return Cmd.Persona(Persona.EDITH, null)
         if (OPEN.matches(t)) return Cmd.Edith(null)
@@ -36,6 +37,7 @@ object EdithParser {
     }
 
     fun isBuildRequest(t: String): Boolean {
+        if (!BuildIntent.isCreate(t)) return false   // v1.71: clear creation verb + app/website object only (AMBIGUOUS asks Haan/Nahi first)
         if (NOT_BUILD.containsMatchIn(t) && !Regex("\\b(website|web app|webapp|landing page|portfolio)\\b").containsMatchIn(t)) return false
         if (Regex("^(?:whatsapp|youtube|instagram|chrome|settings|camera|gallery)\\b").containsMatchIn(t)) return false
         return REQUEST.matches(t) || ENGLISH.matches(t)

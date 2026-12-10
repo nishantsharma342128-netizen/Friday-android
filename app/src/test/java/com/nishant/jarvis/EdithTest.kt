@@ -186,7 +186,8 @@ class EdithTest {
 
     @Test fun intentsAndWakeWord() {
         fun c(s: String) = CommandParser.parse(s)
-        assertEquals(Cmd.Edith("mujhe ek gym ki website chahiye"), c("mujhe ek gym ki website chahiye"))
+        // v1.71: a need without a creation verb asks Haan/Nahi first (BuildIntent), it no longer opens the builder by itself
+        assertFalse(c("mujhe ek gym ki website chahiye") is Cmd.Edith); assertEquals(BuildIntent.V.AMBIGUOUS, BuildIntent.classify("mujhe ek gym ki website chahiye"))
         assertEquals(Cmd.Edith("ek todo app bana do"), c("ek todo app bana do"))
         assertEquals(Cmd.Edith("ek todo app bana do"), c("ISHA ek todo app bana do"))
         assertEquals(Cmd.Persona(Persona.EDITH, null), c("hey edith"))

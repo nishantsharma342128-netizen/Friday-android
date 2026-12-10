@@ -38,7 +38,10 @@ object HfRouter {
     private val APPWORD = Regex("\\b(?:app|apps|application|apk)\\b")
 
     /** Null → not a command (chat / AI decides). */
-    fun route(text0: String, ctx: Ctx = Ctx()): Route? {
+    /** v1.71: a builder tool (website / app builder) only for a clear creation ask (BuildIntent); "WhatsApp app kholo" never builds. */
+    fun route(text0: String, ctx: Ctx = Ctx()): Route? = buildGate(route0(text0, ctx), text0)
+    fun buildGate(r: Route?, text: String): Route? = if (r != null && r.tool in BuildIntent.BUILDER_TOOLS && !BuildIntent.isCreate(text)) null else r
+    private fun route0(text0: String, ctx: Ctx): Route? {
         val base = HfTyped.fix(text0)          // romanised + typo-fixed + normalised
         val t = HfText.strip(base)
         if (t.isBlank()) return null
@@ -52,7 +55,8 @@ object HfRouter {
     }
 
     /** The v1.45 intents (checked in Assistant.handleText before the old chain). */
-    fun native(t: String, raw: String = t): Route? {
+    fun native(t: String, raw: String = t): Route? = buildGate(native0(t, raw), raw)
+    private fun native0(t: String, raw: String): Route? {
         if (DEFAULT_ASSIST.containsMatchIn(t)) return Route("default_assistant", via = "v1.45")
         V146.route(t, raw)?.let { return it }
         if (REM_LIST.containsMatchIn(t) && !HEALTH.containsMatchIn(t)) return Route("reminders_list", via = "v1.45 reminders")
