@@ -176,6 +176,29 @@ Feature-preservation rule (Nishant, 2026-12-09): every capability Jarvis/Friday 
 
 - User rule 2026-12-09: NO payment features anywhere in Karen (no payment tools, providers, or payment approval flows).
 
+## Progress — v1.71.0 free APIs + mic + builder routing (2026-12-10)
+Branch `karen-os` (main untouched). Plan from the 2026-12-09 audit, built as:
+
+| Run | Commit | What | Tests (fail / total) | New vs 151 baseline |
+|---|---|---|---|---|
+| #17 (48529482097) | 22e487e | free-API core + slice (compile error: string escapes in LiveFeeds) | — | build failed |
+| #18 (48530756637) | b6f54c5 | + mic latency + BuildIntent (compile error: `NEWS` name clash in KarenApiTools) | — | build failed |
+| #19 (48531460388) | 20f2846 | first full build; release `karen-v1.71.0-19` published but NOT used (3 new failures: V146EIdeaTest ×2 — builder gate too wide for context asks; V171BuildIntentTest order-dependent bypass) | 154 / 1839 | 3 |
+| #20 (48535107723) | 6405450 | gate only when the sentence names an app/website; test bypass reset | 151 / 1840 (same 151 as baseline) | **0** ✅ |
+
+**What shipped in v1.71.0 (86):**
+- `os/KarenApis.kt` — pure core, injectable `KarenHttp (url, headers) -> String`, 8 s connect / 10 s read, UA `Karen-Android/1.71.0 (+repo url)`, TTL cache (weather 15 min, news 10 min, cricket 60 s, movies 24 h; production HTTP only, error-shaped 200s not cached).
+  - Weather: Open-Meteo → MET Norway locationforecast 2.0 compact (≤4-decimal coords; rain chance = share of next-24 h hourly slots ≥0.1 mm, feels-like = air temp — MET compact has neither field). Geocode: Open-Meteo → Nominatim. Hooked into `Weather.fetch/geocode` so every existing caller gets the backup.
+  - News: `NewsLive` extended (not duplicated): India chain Google News RSS → TOI → The Hindu national → NDTV → BBC Hindi; tech chain Google News (technology) → The Hindu sci-tech → Gadgets360 → Livemint tech → Hacker News Firebase API. New `NewsLive.daily` = "India + tech daily".
+  - Cricket: CricketData.org `currentMatches` (only with his key; reads `status` because a bad key answers HTTP 200 `status:"failure"`) → Cricinfo RSS → honest "key chahiye / score abhi nahi mila". Legacy Cricbuzz HTML scraping REMOVED (CricbuzzLive scraper, `parseCricbuzzJson/Links`, SelfCheck probe, fixtures); `CricketLive.fetch`, `BrainEngine` (line ~80), `RemoteExtra` via `CricbuzzLive.liveText`, `ToolExec`/Telegram `cricket_score`, MCU, J2 alerts all use the new chain. `V128ToolTest.brainUsesLiveScoreNotGemini` now asserts the Cricinfo-chain live score (never Gemini, never cricbuzz URLs).
+  - Movies INFO ONLY: TMDB (key; `search/multi` region IN + `append_to_response=credits,videos,watch/providers`) → OMDb (key) → Wikipedia search + REST summary (films) / TVmaze singlesearch+cast (series; webChannel/network = OTT). Rating, cast, director, story, YouTube trailer LINK, where-to-watch + deep link via `MovieCore.Platform`. No playing, streaming, pirate sources or scraping.
+- `os/KarenApiTools.kt` — first in `V146.SLICES`; tools `news_daily`, `movie_info` (SAFE, headless); anchored Hinglish routes; `Assistant.handleText` hook runs them BEFORE movie playback. `MovieCore.isInfoAsk` makes trailer / rating / review / cast / "kis app pe hai" / "kahan dekhein" never a play ("Dangal movie ka trailer youtube pe dikhao" used to look like a YouTube play).
+- Keys: `KeyHome.SLOTS` + `tmdb`, `omdb`, `cricketdata` → `SecurityService.setSecret("api_<slot>")` (encrypted), never in code. About dialog shows `KarenApis.CREDITS` (TMDB notice sentence, JustWatch, Open-Meteo/MET Norway CC BY 4.0, OSM, Wikipedia/TVmaze CC BY-SA).
+- Mic latency (`MicWarm.kt`): root causes were a new SpeechRecognizer per tap (service re-bind), a fixed 160 ms chirp wait, LISTENING shown only after wait+creation, synchronous MicDiag file writes on the main thread, and an `isRecognitionAvailable` PackageManager query per tap. Now: warm command recognizer parked/reused after a clean end (results / no-speech / own cancel; fresh one after busy/client/server errors), pre-created + pre-bound on MainActivity resume (API 33+ `checkRecognitionSupport`), instant listening UI for taps, 60 ms chirp gap (wake hand-off still 450 ms), cached availability, MicDiag on a background thread. Needs an on-phone check.
+- Builder routing (`BuildIntent.kt`): "app"/"website" in a sentence without a clear creation verb never starts the builder — EdithParser (incl. "Karen …" addressed text, which used to send ANY rest to the builder), PersonaRouter keyword hand-off, HfRouter builder tools (`edith_code`, `app_build`, `app_mix`) and AI-chosen builder tools in `HandsFree.run`. A need without a verb ("mujhe ek website chahiye", "app banana hai", "bana sakti ho?") asks "Aap naya app/website banwana chahte ho? Haan/Nahi" (Nahi / unclear → same words go on without the builder). Sentences that don't name an app/website ("ab isko banao") keep their old routing.
+Latest verified release: `karen-v1.71.0-20` (run 48535107723, commit 6405450) — https://github.com/nishantsharma342128-netizen/Friday-android/releases/download/karen-v1.71.0-20/app-debug.apk (32,219,999 bytes, verified via releases API). Do not use `karen-v1.71.0-19` (published by run #19 with 3 new test failures).
+- Tests: `os/V171KarenApisTest` (mocked HTTP: parsers, fallback order, cache, bad/missing keys, routing, keys, credits), `V171BuildIntentTest`, `V171MicLatencyTest`; updated V118/V120/V128/V1491/EdithTest expectations.
+
 ### Still open in Phase 1
 - Triage of the 151 pre-existing failures: buckets in `phase1_failure_triage.md` (≈60 persona name/switching/roles, ≈78 other feature assertions, 5 router-accuracy thresholds, 4 NPE, 4 missing local fixtures). Persona-switching ones need a per-test read before delete/update.
 - Done in #16: HfTools OS tools, RiskPolicy → ApprovalService mapping (publish/deploy/destructive/credentials/client-data — payment deliberately NOT mapped), KarenCore → real HfTools via HandsFree.
