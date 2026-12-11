@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.nishant.jarvis.KarenWidgetConfigActivity"
     android:description="@string/hf_widget_mini_desc"
     android:initialLayout="@layout/hf_widget_mini"
     android:minWidth="40dp"
     android:minHeight="40dp"
-    android:resizeMode="none"
+    android:resizeMode="horizontal|vertical"
+    android:maxResizeWidth="160dp"
+    android:maxResizeHeight="160dp"
     android:targetCellWidth="1"
     android:targetCellHeight="1"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

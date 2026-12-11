@@ -614,6 +614,27 @@
         <receiver android:name=".V146FReceiver" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
         </receiver>
+        <!-- v1.72 widget: small voice card (mic / quick buttons) — answers over the home screen, never opens the full app -->
+        <activity
+            android:name=".KarenWidgetVoiceActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.nishant.jarvis.widgetvoice"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
+        <!-- v1.72 widget settings: long-press → Settings (Android 12+ reconfigurable) or the gear on the widget -->
+        <activity
+            android:name=".KarenWidgetConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Karen widget settings"
+            android:taskAffinity="com.nishant.jarvis.widgetconfig"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
         <receiver
             android:name=".HfWidget"
             android:exported="true"

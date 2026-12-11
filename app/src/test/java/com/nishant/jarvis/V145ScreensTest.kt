@@ -74,7 +74,7 @@ class V145ScreensTest {
         // app icons row for scale
         val ip = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(70, 255, 255, 255) }
         for (i in 0 until 4) c.drawRoundRect(RectF(60f + i * 165f, 620f, 172f + i * 165f, 732f), 30f, 30f, ip)
-        assertTrue(texts(big).contains("Torch"))
+        assertTrue(texts(big).contains("Mausam"))   // v1.72 default quick buttons
         save(b, "01_widget_home.png")
     }
 

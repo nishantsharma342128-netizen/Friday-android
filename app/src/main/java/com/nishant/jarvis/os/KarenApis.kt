@@ -27,7 +27,7 @@ typealias KarenHttp = (String, Map<String, String>) -> String
  * Keys (tmdb / omdb / cricketdata) live only in the encrypted [SecurityService] store, never in code.
  */
 object KarenApis {
-    const val VERSION = "1.71.0"
+    const val VERSION = "1.72.0"
     const val UA = "Karen-Android/$VERSION (+https://github.com/nishantsharma342128-netizen/Friday-android)"
     const val CONNECT_MS = 8_000
     const val READ_MS = 10_000

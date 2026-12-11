@@ -2,10 +2,12 @@
 <resources>
     <string name="hf_widget_label">Karen · Bolo</string>
     <string name="hf_widget_mini_label">Karen mic</string>
-    <string name="hf_widget_desc">Ek tap: Karen sunne lagta hai, app khole bina. Torch, score, last jawab, aur likh ke command.</string>
+    <string name="hf_widget_desc">Mic dabao, kuch bhi bolo: Karen yahin jawab deti hai (app khole bina). Mausam, news, score, music buttons. Long-press → Settings: transparency, theme, buttons.</string>
     <string name="hf_widget_mini_desc">Ek tap: Karen sunne lagta hai</string>
     <string name="hf_widget_mic">Karen se bolo</string>
     <string name="hf_widget_type">Karen ko likho</string>
+    <string name="karen_widget_hint">🎙 Mic dabao aur kuch bhi pucho</string>
+    <string name="karen_widget_settings">Widget settings</string>
     <string name="shortcut_type_short">Likh ke bolo</string>
     <string name="shortcut_type_long">Karen ko command likho</string>
     <string name="shortcut_last_short">Last jawab</string>

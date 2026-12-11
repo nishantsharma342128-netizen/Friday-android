@@ -15,8 +15,8 @@ android {
         applicationId 'com.nishant.friday'
         minSdk 26
         targetSdk 35
-        versionCode 86
-        versionName '1.71.0'
+        versionCode 87
+        versionName '1.72.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         // v1.64: the only native code is the Play-services TFLite client stub; phones only (his SM-M066B = arm64), no x86
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }

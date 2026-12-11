@@ -120,12 +120,15 @@ object MovieAndroid {
     fun resolve(title: String, explicit: MovieCore.Platform?, installed: (MovieCore.Platform) -> String?): List<MovieCore.Target> {
         val avail = if (explicit == null) MovieCore.parseAvail(llm(MovieCore.AVAIL_SYSTEM, MovieCore.availPrompt(title), true)) else null
         val out = ArrayList<MovieCore.Target>()
+        // v1.72: from the home-screen widget a play only opens the official OTT app / site (no in-app players)
+        val ottOnly = try { KarenWidgetSession.ottOnly() } catch (_: Throwable) { false }
         val inApp = MovieCore.wantsInApp(explicit, avail)
-        if (inApp == MovieCore.Platform.ARCHIVE || (explicit == null && avail == null)) archive(title)?.let { out.add(it) }
-        if (inApp == MovieCore.Platform.YOUTUBE) youtube(title, avail?.url)?.let { out.add(MovieCore.Target.YouTubeEmbed(it)) }
+        if (!ottOnly && (inApp == MovieCore.Platform.ARCHIVE || (explicit == null && avail == null))) archive(title)?.let { out.add(it) }
+        if (!ottOnly && inApp == MovieCore.Platform.YOUTUBE) youtube(title, avail?.url)?.let { out.add(MovieCore.Target.YouTubeEmbed(it)) }
         out.addAll(MovieCore.plan(title, explicit, avail, installed))
-        lastPlan = out
-        return out
+        val res = if (ottOnly) KarenWidgetCore.ottOnly(out) else out
+        lastPlan = res
+        return res
     }
 
     /** Internet Archive public-domain film → its MP4 (null when there is no legal match). */

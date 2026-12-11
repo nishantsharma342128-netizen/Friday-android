@@ -32,5 +32,5 @@ object MicWarm {
     fun needsAvailCheck(lastCheckAt: Long, lastResult: Boolean, now: Long): Boolean = !lastResult || lastCheckAt <= 0L || now - lastCheckAt >= AVAIL_TTL_MS
 
     /** Show the listening UI right away on a tap (not on wake / follow-up, which have their own sound + orb flow). */
-    fun instantUi(origin: String): Boolean = origin == "manual" || origin == "gesture" || origin == "overlay" || origin == "tile"
+    fun instantUi(origin: String): Boolean = origin == "manual" || origin == "gesture" || origin == "overlay" || origin == "tile" || origin == "widget"
 }

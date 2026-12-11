@@ -16,6 +16,7 @@ import android.widget.TextView
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -45,17 +46,19 @@ class V145AndroidTest {
     @After fun tearDown() { HandsFree.syncForTests = false; HandsFree.lockOverride = null; HandsFree.ytFetch = null; HfReady.override = null }
 
     @Test fun widgetHasMicChipsAndType() {
+        // v1.72: mic + quick buttons open the small Karen voice card (never the full app); default buttons Mausam / News / Score / Music
         val v = HfWidget.views(app, false).apply(app, FrameLayout(app))
-        assertEquals("🔦 Torch", v.findViewById<TextView>(R.id.hf_chip1).text.toString())
-        assertEquals(3, HfWidget.CHIPS.size)
+        assertEquals("🌤 Mausam", v.findViewById<TextView>(R.id.hf_chip1).text.toString())
+        assertEquals(4, HfWidget.CHIPS.size)
         v.findViewById<TextView>(R.id.hf_mic).performClick(); idle()
         val started = shadowOf(app).nextStartedActivity
-        assertEquals(HfListenActivity::class.java.name, started.component?.className)
+        assertEquals(KarenWidgetVoiceActivity::class.java.name, started.component?.className)
+        assertNull(started.getStringExtra(KarenWidgetVoiceActivity.EXTRA_TEXT))
         v.findViewById<TextView>(R.id.hf_type).performClick(); idle()
         assertEquals(HfListenActivity.ACTION_TYPE, shadowOf(app).nextStartedActivity.action)
-        v.findViewById<TextView>(R.id.hf_chip2).performClick(); idle()
-        val svc = shadowOf(app).nextStartedService
-        assertEquals(HfWidget.ACTION_TEXT, svc.action); assertEquals("live score batao", svc.getStringExtra("text"))
+        v.findViewById<TextView>(R.id.hf_chip3).performClick(); idle()
+        val chip = shadowOf(app).nextStartedActivity
+        assertEquals(KarenWidgetVoiceActivity::class.java.name, chip.component?.className); assertEquals("live score batao", chip.getStringExtra(KarenWidgetVoiceActivity.EXTRA_TEXT))
         val mini = HfWidget.views(app, true).apply(app, FrameLayout(app)); assertNotNull(mini.findViewById(R.id.hf_mic))
         // the providers are real installed widgets
         val mgr = AppWidgetManager.getInstance(app)

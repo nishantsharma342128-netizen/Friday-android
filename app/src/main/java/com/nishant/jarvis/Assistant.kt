@@ -73,6 +73,7 @@ object Assistant {
     fun addLog(who: String, text: String) {
         val e = LogEntry(who, text)
         try { HfNotif.onLog(who, text) } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.45: a command typed from the notification gets its answer there
+        try { KarenWidgetSession.onLog(who, text) } catch (e: Throwable) { Err.log("Assistant", e) }   // v1.72: a widget command's answer goes back into the widget
         main.post {
             log.add(e)
             while (log.size > 150) log.removeAt(0)

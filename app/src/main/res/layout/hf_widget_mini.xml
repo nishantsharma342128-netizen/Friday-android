@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 1x1 mic; v1.72: optional see-through background (hf_bg tint + alpha) -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hf_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="4dp">
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/hf_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/karen_wbg_r28" />
     <TextView
         android:id="@+id/hf_mic"
         android:layout_width="56dp"

@@ -524,28 +524,36 @@ class HfTypeActivity : Activity() {
     }
 }
 
-/** Home-screen widget 4x1: 🎙 Bolo + 3 quick chips (run headless through the service) + ⌨️. */
+/**
+ * Home-screen widget (v1.45 4x1, v1.72 advanced): mic → [KarenWidgetVoiceActivity] (small card, answers here, never the full app),
+ * configurable quick buttons, last answer + mausam/news line, per-widget transparency / theme / corners / text size
+ * ([KarenWidgetConfigActivity], long-press → Settings). Resizable: 1 row ↔ 4x2+ (layout picked from the launcher's size options).
+ */
 open class HfWidget : AppWidgetProvider() {
     companion object {
         const val ACTION_TEXT = "com.nishant.jarvis.HF_TEXT"
-        val CHIPS = listOf("🔦 Torch" to "torch on karo", "🏏 Score" to "live score batao", "🔁 Last" to "wo dobara bolo")
-        fun views(ctx: Context, mini: Boolean): RemoteViews {
-            val v = RemoteViews(ctx.packageName, if (mini) R.layout.hf_widget_mini else R.layout.hf_widget)
-            val fl = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            v.setOnClickPendingIntent(R.id.hf_mic, PendingIntent.getActivity(ctx, 60, Intent(ctx, HfListenActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION), fl))
-            if (!mini) {
-                val ids = listOf(R.id.hf_chip1, R.id.hf_chip2, R.id.hf_chip3)
-                CHIPS.forEachIndexed { i, (label, cmd) ->
-                    v.setTextViewText(ids[i], label)
-                    v.setOnClickPendingIntent(ids[i], PendingIntent.getForegroundService(ctx, 61 + i, Intent(ctx, JarvisService::class.java).setAction(ACTION_TEXT).putExtra("text", cmd), fl))
-                }
-                v.setOnClickPendingIntent(R.id.hf_type, PendingIntent.getActivity(ctx, 65, Intent(ctx, HfListenActivity::class.java).setAction(HfListenActivity.ACTION_TYPE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), fl))
-            }
-            return v
+        /** The default quick buttons (label to command); he can pick others in the widget settings. */
+        val CHIPS: List<Pair<String, String>> get() = KarenWidgetCore.DEFAULT_QUICK.mapNotNull { KarenWidgetCore.quick(it) }.map { it.label to it.command }
+        fun views(ctx: Context, mini: Boolean, widgetId: Int = 0, minW: Int = 0, minH: Int = 0): RemoteViews = KarenWidgetViews.build(ctx, widgetId, mini, minW, minH)
+        fun render(ctx: Context, mgr: AppWidgetManager, id: Int, mini: Boolean) {
+            try {
+                val o = try { mgr.getAppWidgetOptions(id) } catch (_: Throwable) { null }
+                mgr.updateAppWidget(id, views(ctx, mini, id, o?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0, o?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) ?: 0))
+            } catch (e: Throwable) { Err.log("HandsFree", e) }
+        }
+        /** Re-draws every placed Karen widget (new answer, new settings). */
+        fun updateAll(ctx: Context) {
+            try {
+                val mgr = AppWidgetManager.getInstance(ctx) ?: return
+                for (id in mgr.getAppWidgetIds(ComponentName(ctx, HfWidget::class.java))) render(ctx, mgr, id, false)
+                for (id in mgr.getAppWidgetIds(ComponentName(ctx, HfWidgetMini::class.java))) render(ctx, mgr, id, true)
+            } catch (e: Throwable) { Err.log("HandsFree", e) }
         }
     }
     open val mini = false
-    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) { for (id in ids) mgr.updateAppWidget(id, views(ctx, mini)) }
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) { for (id in ids) render(ctx, mgr, id, mini) }
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, newOptions: Bundle?) { render(ctx, mgr, id, mini) }
+    override fun onDeleted(ctx: Context, ids: IntArray) { for (id in ids) KarenWidgetPrefs.delete(ctx, id) }
 }
 class HfWidgetMini : HfWidget() { override val mini = true }
 

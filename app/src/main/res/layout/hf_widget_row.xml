@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.72 Karen widget (one row, 4x1 / short): mic + quick buttons + type + settings. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hf_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/hf_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/karen_wbg_r28" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+        <TextView
+            android:id="@+id/hf_mic"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/hf_mic_bg"
+            android:contentDescription="@string/hf_widget_mic"
+            android:gravity="center"
+            android:text="🎙"
+            android:textSize="22sp" />
+        <TextView android:id="@+id/hf_chip1" style="@style/HfChip" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="8dp" android:layout_weight="1" />
+        <TextView android:id="@+id/hf_chip2" style="@style/HfChip" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <TextView android:id="@+id/hf_chip3" style="@style/HfChip" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <TextView android:id="@+id/hf_chip4" style="@style/HfChip" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <TextView android:id="@+id/hf_type" style="@style/HfChip" android:layout_width="36dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:contentDescription="@string/hf_widget_type" android:text="✍" />
+        <TextView
+            android:id="@+id/hf_cfg"
+            android:layout_width="28dp"
+            android:layout_height="38dp"
+            android:contentDescription="@string/karen_widget_settings"
+            android:gravity="center"
+            android:text="⚙"
+            android:textColor="#FFE6FBFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+</FrameLayout>

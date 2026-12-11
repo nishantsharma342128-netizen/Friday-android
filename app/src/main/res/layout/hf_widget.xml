@@ -1,48 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- v1.72 Karen widget (FULL size): mic + last answer + info line + settings, quick buttons below. Background = hf_bg (tint + alpha). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/hf_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/hf_widget_bg"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="8dp">
-    <TextView
-        android:id="@+id/hf_mic"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="@drawable/hf_mic_bg"
-        android:contentDescription="@string/hf_widget_mic"
-        android:gravity="center"
-        android:text="🎙"
-        android:textSize="22sp" />
-    <TextView
-        android:id="@+id/hf_chip1"
-        style="@style/HfChip"
-        android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="8dp"
-        android:layout_weight="1" />
-    <TextView
-        android:id="@+id/hf_chip2"
-        style="@style/HfChip"
-        android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="6dp"
-        android:layout_weight="1" />
-    <TextView
-        android:id="@+id/hf_chip3"
-        style="@style/HfChip"
-        android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="6dp"
-        android:layout_weight="1" />
-    <TextView
-        android:id="@+id/hf_type"
-        style="@style/HfChip"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="6dp"
-        android:contentDescription="@string/hf_widget_type"
-        android:text="✍" />
-</LinearLayout>
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/hf_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/karen_wbg_r28" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="10dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/hf_mic"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/hf_mic_bg"
+                android:contentDescription="@string/hf_widget_mic"
+                android:gravity="center"
+                android:text="🎙"
+                android:textSize="24sp" />
+            <LinearLayout
+                android:id="@+id/hf_answer_col"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/hf_answer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="3"
+                    android:text="@string/karen_widget_hint"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/hf_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#B3E6FBFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/hf_cfg"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:contentDescription="@string/karen_widget_settings"
+                android:gravity="center"
+                android:text="⚙"
+                android:textColor="#FFE6FBFF"
+                android:textSize="18sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/hf_quick_row"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+            <TextView android:id="@+id/hf_chip1" style="@style/HfChip" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <TextView android:id="@+id/hf_chip2" style="@style/HfChip" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" />
+            <TextView android:id="@+id/hf_chip3" style="@style/HfChip" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" />
+            <TextView android:id="@+id/hf_chip4" style="@style/HfChip" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:layout_weight="1" />
+            <TextView android:id="@+id/hf_type" style="@style/HfChip" android:layout_width="38dp" android:layout_height="match_parent" android:layout_marginStart="6dp" android:contentDescription="@string/hf_widget_type" android:text="✍" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
