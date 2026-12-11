@@ -61,7 +61,7 @@ object KarenWidgetCore {
         )
     }
 
-    /** Known ids only, no repeats, at most [MAX_QUICK]; an empty choice falls back to the defaults. */
+    /** Known ids only, no repeats, at most [MAX_QUICK]; an empty choice means no quick buttons. */
     fun cleanQuick(ids: List<String>): List<String> = ids.map { it.trim().lowercase(Locale.ROOT) }.filter { quick(it) != null }.distinct().take(MAX_QUICK)
 
     /** Transparency % → background alpha byte (0 % = 255 opaque, 100 % = 0 invisible). */

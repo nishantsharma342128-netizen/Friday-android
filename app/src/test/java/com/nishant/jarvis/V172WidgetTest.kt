@@ -24,7 +24,9 @@ class V172WidgetTest {
         assertEquals(12, c.radiusDp)                       // nearest allowed radius
         assertEquals("medium", c.textSize)                 // unknown falls back
         assertEquals(listOf("mausam", "news", "score", "music"), c.quick)  // known, distinct, max 4
-        assertEquals(KarenWidgetCore.DEFAULT_QUICK, KarenWidgetCore.Config(quick = emptyList()).normalized().quick)
+        // no quick buttons chosen = none shown (the "Quick buttons" switch is the separate on/off)
+        assertEquals(emptyList<String>(), KarenWidgetCore.Config(quick = emptyList()).normalized().quick)
+        assertEquals(KarenWidgetCore.DEFAULT_QUICK, KarenWidgetCore.Config().normalized().quick)
     }
 
     @Test fun prefsRoundTrip() {
